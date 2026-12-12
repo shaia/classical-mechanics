@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-1.3-1
+      - OBJ-1.3-2
     qualitative: true
     prompt: גלגל ברדיוס 2 התגלגל בקו ישר בזווית $x$ רדיאנים בכיוון ההתקדמות. מה
       המרחק שעבר? איזו משוואה מתאימה כנקודת מוצא?
@@ -26,6 +27,47 @@ questions:
     explanation: אילוץ הולונומי ניתן לניסוח כמשוואת מקום וזמן. הופעת מהירויות לבדה
       אינה מספיקה לסיווג. גלגל הנע על קו ישר בלי החלקה מספק קשר שניתן
       לאינטגרציה, בשונה מגלגל שכיוון נסיעתו חופשי במישור.
+  - type: numeric
+    id: Q-1.3-calc0
+    objectives: *a1
+    level: basic
+    prompt: גלגל ברדיוס 2 התגלגל בקו ישר בזווית $x$ רדיאנים בכיוון ההתקדמות. מה
+      המרחק שעבר? הציבו $x=2$.
+    answer: 4
+    unit: ""
+    hints:
+      - $\sum_i a_i(q,t)\dot q_i+b(q,t)=0$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $4$.
+    wrongFeedback: בדקו את ההצבה בביטוי $ds=2d\theta\Rightarrow s=2x$.
+    explanation: $\sum_i a_i(q,t)\dot q_i+b(q,t)=0$ $ds=2d\theta\Rightarrow s=2x$
+      בהצבת $x=2$ מתקבלת התוצאה $4$.
+  - id: Q-1.3-extra1
+    type: numeric
+    objectives:
+      - OBJ-1.3-1
+    prompt: גלגל ברדיוס 3 נע ללא החלקה ימינה במהירות 12. מה קצב הגלגול החיובי?
+    answer: 4
+    unit: ""
+    hints:
+      - השוו את מהירות השפה למהירות המרכז.
+    level: basic
+    correctFeedback: נכון. $\dot\theta=12/3=4$.
+    wrongFeedback: השוו את מהירות השפה למהירות המרכז.
+    explanation: $\dot\theta=12/3=4$.
+  - id: Q-1.3-extra2
+    type: numeric
+    objectives:
+      - OBJ-1.3-1
+    prompt: גלגל ברדיוס 2 מתחיל במקום 5 ובזווית אפס. מה מקומו לאחר שינוי זווית חיובי
+      של 3 רדיאנים?
+    answer: 11
+    unit: ""
+    hints:
+      - שמרו את קבוע האינטגרציה.
+    level: basic
+    correctFeedback: נכון. $s=5+2\cdot3=11$.
+    wrongFeedback: שמרו את קבוע האינטגרציה.
+    explanation: $s=5+2\cdot3=11$.
   - id: Q-1.3-concept
     objectives: *a1
     type: mc
@@ -45,20 +87,6 @@ questions:
           בלי החלקה מספק קשר שניתן לאינטגרציה, בשונה מגלגל שכיוון נסיעתו חופשי
           במישור.
   - type: numeric
-    id: Q-1.3-calc0
-    objectives: *a1
-    level: basic
-    prompt: גלגל ברדיוס 2 התגלגל בקו ישר בזווית $x$ רדיאנים בכיוון ההתקדמות. מה
-      המרחק שעבר? הציבו $x=2$.
-    answer: 4
-    unit: ""
-    hints:
-      - $\sum_i a_i(q,t)\dot q_i+b(q,t)=0$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $4$.
-    wrongFeedback: בדקו את ההצבה בביטוי $ds=2d\theta\Rightarrow s=2x$.
-    explanation: $\sum_i a_i(q,t)\dot q_i+b(q,t)=0$ $ds=2d\theta\Rightarrow s=2x$
-      בהצבת $x=2$ מתקבלת התוצאה $4$.
-  - type: numeric
     id: Q-1.3-calc1
     objectives: *a1
     level: mid
@@ -72,6 +100,20 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $ds=2d\theta\Rightarrow s=2x$.
     explanation: $\sum_i a_i(q,t)\dot q_i+b(q,t)=0$ $ds=2d\theta\Rightarrow s=2x$
       בהצבת $x=5$ מתקבלת התוצאה $10$.
+  - id: Q-1.3-extra3
+    type: numeric
+    objectives:
+      - OBJ-1.3-2
+    prompt: מרכז גלגל נע ימינה במהירות 4 ללא החלקה. מה מהירות הנקודה העליונה ימינה
+      במעבדה?
+    answer: 8
+    unit: ""
+    hints:
+      - בראש הגלגל שתי התרומות באותו כיוון.
+    level: mid
+    correctFeedback: נכון. התרגום תורם 4 והסיבוב עוד 4.
+    wrongFeedback: בראש הגלגל שתי התרומות באותו כיוון.
+    explanation: התרגום תורם 4 והסיבוב עוד 4.
   - type: numeric
     id: Q-1.3-change
     objectives: *a1
@@ -84,3 +126,30 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $ds=2d\theta\Rightarrow s=2x$ הערך הסופי הוא $12$ וההתחלתי $2$.
+  - id: Q-1.3-extra4
+    type: numeric
+    objectives:
+      - OBJ-1.3-2
+    prompt: באילוץ $x^2+y^2=L^2(t)$ נתון $L=5,\dot L=2$. מה ערך $x\dot x+y\dot y$?
+    answer: 10
+    unit: ""
+    hints:
+      - גזרו גם את אגף ימין.
+    level: bagrut
+    correctFeedback: נכון. מתקבל $L\dot L=10$.
+    wrongFeedback: גזרו גם את אגף ימין.
+    explanation: מתקבל $L\dot L=10$.
+  - id: Q-1.3-extra5
+    type: numeric
+    objectives:
+      - OBJ-1.3-2
+    prompt: גלגל התקדם 3 ימינה, הסתובב במקום לתנועה מעלה ונסע לאחור 3. מה גודל ההעתק
+      הסופי?
+    answer: 4.242640687
+    unit: ""
+    hints:
+      - סכמו וקטורים ולא זוויות גלגול.
+    level: bagrut
+    correctFeedback: נכון. וקטור ההעתק הוא $(3,-3)$ וגודלו $\sqrt{18}$.
+    wrongFeedback: סכמו וקטורים ולא זוויות גלגול.
+    explanation: וקטור ההעתק הוא $(3,-3)$ וגודלו $\sqrt{18}$.

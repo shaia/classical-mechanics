@@ -3,15 +3,75 @@ practice:
   - id: W-1.3-01
     objectives:
       - OBJ-1.3-1
+    level: basic
+    prompt: גלגל ברדיוס 3 נע ללא החלקה ימינה במהירות 12. מה קצב הגלגול החיובי?
+    answer: $4$
+    solution:
+      - kind: reasoning
+        text: השוו את מהירות השפה למהירות המרכז.
+      - kind: result
+        text: $\dot\theta=12/3=4$.
+  - id: W-1.3-02
+    objectives:
+      - OBJ-1.3-1
+    level: basic
+    prompt: גלגל ברדיוס 2 מתחיל במקום 5 ובזווית אפס. מה מקומו לאחר שינוי זווית חיובי
+      של 3 רדיאנים?
+    answer: $11$
+    solution:
+      - kind: reasoning
+        text: שמרו את קבוע האינטגרציה.
+      - kind: result
+        text: $s=5+2\cdot3=11$.
+  - id: W-1.3-03
+    objectives:
+      - OBJ-1.3-2
     level: mid
-    prompt: גלגל ברדיוס 2 התגלגל בקו ישר בזווית $x$ רדיאנים בכיוון ההתקדמות. מה
-      המרחק שעבר? פתחו ביטוי כללי והציבו $x=7$.
-    answer: $14$
+    prompt: מרכז גלגל נע ימינה במהירות 4 ללא החלקה. מה מהירות הנקודה העליונה ימינה
+      במעבדה?
+    answer: $8$
+    solution:
+      - kind: reasoning
+        text: בראש הגלגל שתי התרומות באותו כיוון.
+      - kind: result
+        text: התרגום תורם 4 והסיבוב עוד 4.
+  - id: W-1.3-04
+    objectives:
+      - OBJ-1.3-2
+    level: bagrut
+    prompt: באילוץ $x^2+y^2=L^2(t)$ נתון $L=5,\dot L=2$. מה ערך $x\dot x+y\dot y$?
+    answer: $10$
+    solution:
+      - kind: reasoning
+        text: גזרו גם את אגף ימין.
+      - kind: result
+        text: מתקבל $L\dot L=10$.
+  - id: W-1.3-05
+    objectives:
+      - OBJ-1.3-2
+    level: bagrut
+    prompt: גלגל התקדם 3 ימינה, הסתובב במקום לתנועה מעלה ונסע לאחור 3. מה גודל ההעתק
+      הסופי?
+    answer: $4.2426$
+    solution:
+      - kind: reasoning
+        text: סכמו וקטורים ולא זוויות גלגול.
+      - kind: result
+        text: וקטור ההעתק הוא $(3,-3)$ וגודלו $\sqrt{18}$.
+  - id: W-1.3-06
+    level: bagrut
+    objectives:
+      - OBJ-1.3-1
+      - OBJ-1.3-2
+    prompt: בדקו אם אילוץ המהירות $y\dot x+x\dot y=2t$ הולונומי. נתון שבזמן אפס
+      המקום הוא $(1,2)$. הציעו משתנה יחיד לתיאור התנועה.
+    answer: $xy=t^2+2$. אפשר לבחור את $x$ בענף החיובי.
     solution:
       - kind: law
-        text: $\sum_i a_i(q,t)\dot q_i+b(q,t)=0$
+        text: אגף שמאל הוא נגזרת המכפלה $xy$ ואגף ימין נגזרת $t^2$.
       - kind: manipulation
-        text: $ds=2d\theta\Rightarrow s=2x$
+        text: אינטגרציה נותנת $xy-t^2=C$. הצבה במצב ההתחלתי קובעת $C=2$.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $14$.
+        text: המכפלה חיובית תמיד ולכן במסלול רציף מהמצב הנתון $x$ נשאר חיובי ואפשר להציב
+          $y=(t^2+2)/x$.
 challenge: []

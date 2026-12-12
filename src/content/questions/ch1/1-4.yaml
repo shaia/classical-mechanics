@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-1.4-1
+      - OBJ-1.4-2
     qualitative: true
     prompt: כוח $(3,4)$ פועל על חרוז במסילה אופקית. חשבו את מקדם העבודה עבור העתקה
       $(x,0)\delta a$. איזו משוואה מתאימה כנקודת מוצא?
@@ -27,6 +28,47 @@ questions:
     explanation: מקפיאים את הזמן ומשווים בין שתי תצורות סמוכות המותרות לפי האילוץ.
       על משטח חלק כוח התגובה ניצב להעתקה המותרת ולכן אינו תורם לעבודה
       הווירטואלית.
+  - type: numeric
+    id: Q-1.4-calc0
+    objectives: *a1
+    level: basic
+    prompt: כוח $(3,4)$ פועל על חרוז במסילה אופקית. חשבו את מקדם העבודה עבור העתקה
+      $(x,0)\delta a$. הציבו $x=2$.
+    answer: 6
+    unit: ""
+    hints:
+      - $\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $6$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\delta W/\delta a=3x+4\cdot0$.
+    explanation: $\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i$ $\delta W/\delta
+      a=3x+4\cdot0$ בהצבת $x=2$ מתקבלת התוצאה $6$.
+  - id: Q-1.4-extra1
+    type: numeric
+    objectives:
+      - OBJ-1.4-1
+    prompt: כוח 8 ניוטון יוצר זווית שישים מעלות עם המסילה. מה הכוח המוכלל לאורך
+      המסילה בניוטון?
+    answer: 4
+    unit: ""
+    hints:
+      - הטילו על הכיוון המותר.
+    level: basic
+    correctFeedback: נכון. $8\cos60^\circ=4$.
+    wrongFeedback: הטילו על הכיוון המותר.
+    explanation: $8\cos60^\circ=4$.
+  - id: Q-1.4-extra2
+    type: numeric
+    objectives:
+      - OBJ-1.4-1
+    prompt: מה העבודה בג׳ול של כוח 5 ניוטון בכיוון ההעתק עבור שני סנטימטרים?
+    answer: 0.1
+    unit: ""
+    hints:
+      - המירו סנטימטרים למטרים.
+    level: basic
+    correctFeedback: נכון. $5\cdot0.02=0.1$.
+    wrongFeedback: המירו סנטימטרים למטרים.
+    explanation: $5\cdot0.02=0.1$.
   - id: Q-1.4-concept
     objectives: *a1
     type: mc
@@ -45,20 +87,6 @@ questions:
           האילוץ. על משטח חלק כוח התגובה ניצב להעתקה המותרת ולכן אינו תורם
           לעבודה הווירטואלית.
   - type: numeric
-    id: Q-1.4-calc0
-    objectives: *a1
-    level: basic
-    prompt: כוח $(3,4)$ פועל על חרוז במסילה אופקית. חשבו את מקדם העבודה עבור העתקה
-      $(x,0)\delta a$. הציבו $x=2$.
-    answer: 6
-    unit: ""
-    hints:
-      - $\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $6$.
-    wrongFeedback: בדקו את ההצבה בביטוי $\delta W/\delta a=3x+4\cdot0$.
-    explanation: $\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i$ $\delta W/\delta
-      a=3x+4\cdot0$ בהצבת $x=2$ מתקבלת התוצאה $6$.
-  - type: numeric
     id: Q-1.4-calc1
     objectives: *a1
     level: mid
@@ -72,6 +100,20 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $\delta W/\delta a=3x+4\cdot0$.
     explanation: $\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i$ $\delta W/\delta
       a=3x+4\cdot0$ בהצבת $x=5$ מתקבלת התוצאה $15$.
+  - id: Q-1.4-extra3
+    type: numeric
+    objectives:
+      - OBJ-1.4-2
+    prompt: כוח משיק 6 ניוטון פועל בכיוון הגדלת הזווית ברדיוס 2 מטרים. מה המומנט
+      בניוטון מטר?
+    answer: 12
+    unit: ""
+    hints:
+      - העתק הקשת הוא הרדיוס כפול שינוי הזווית.
+    level: mid
+    correctFeedback: נכון. $Q_\theta=6\cdot2=12$.
+    wrongFeedback: העתק הקשת הוא הרדיוס כפול שינוי הזווית.
+    explanation: $Q_\theta=6\cdot2=12$.
   - type: numeric
     id: Q-1.4-change
     objectives: *a1
@@ -84,3 +126,30 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $\delta W/\delta a=3x+4\cdot0$ הערך הסופי הוא $18$ וההתחלתי $3$.
+  - id: Q-1.4-extra4
+    type: numeric
+    objectives:
+      - OBJ-1.4-2
+    prompt: במטוטלת עם $mg=20$ ואורך 3 בזווית שלושים מעלות מהאנך מטה, מה המומנט
+      המוכלל של הכובד?
+    answer: -30
+    unit: ""
+    hints:
+      - הכובד מקטין את הזווית החיובית.
+    level: bagrut
+    correctFeedback: נכון. $Q_\theta=-20\cdot3\sin30^\circ=-30$.
+    wrongFeedback: הכובד מקטין את הזווית החיובית.
+    explanation: $Q_\theta=-20\cdot3\sin30^\circ=-30$.
+  - id: Q-1.4-extra5
+    type: numeric
+    objectives:
+      - OBJ-1.4-2
+    prompt: מעלית עולה שני מטרים ומפעילה נורמל 40 ניוטון. מה עבודתו האמיתית בג׳ול?
+    answer: 80
+    unit: ""
+    hints:
+      - השתמשו בהעתק הממשי של הארגז.
+    level: bagrut
+    correctFeedback: נכון. $W=40\cdot2=80$ אף שהעבודה הווירטואלית של הנורמל מתאפסת.
+    wrongFeedback: השתמשו בהעתק הממשי של הארגז.
+    explanation: $W=40\cdot2=80$ אף שהעבודה הווירטואלית של הנורמל מתאפסת.

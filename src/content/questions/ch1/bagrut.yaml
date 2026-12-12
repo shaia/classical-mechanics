@@ -2,193 +2,187 @@ chapter: 1
 questions:
   - id: Q-1-bagrut-1
     type: bagrut
-    title: דרגות חופש ומרחב הקונפיגורציות
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: שני חרוזים נעים על צירים ניצבים במישור במקומות $(x,0),(0,y)$. מוט קשיח
+      באורך $L>0$ מחבר ביניהם.
+    title: זוג חרוזים מחוברים
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: &a5
+        type: open
+        prompt: ספרו דרגות חופש ובחרו פרמטר מתאים.
+        objectives:
           - OBJ-1.1-1
-        prompt: יש $x$ חלקיקים במרחב, כל אחד נע על כדור קבוע משלו. כמה דרגות חופש יש
-          למערכת? הציבו $x=8$ ונמקו את החישוב.
+        standalone: true
         solution:
-          - kind: law
-            text: $d=3N-k$
           - kind: manipulation
-            text: $d=3x-x=2x$
+            text: המרחק הקבוע מחייב $x^2+y^2=L^2$, עם גרדיאנט שונה מאפס על המעגל.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $16$.
+            text: דרגה אחת. נבחר $x=L\cos q,y=L\sin q$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a1
-          - OBJ-1.2-1
-        prompt: חרוז במרחק $x$ מהראשית מחליק במהירות רדיאלית 3 על מוט המסתובב במהירות
-          זוויתית 2. חשבו את גודל מהירותו. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: חשבו את מהירויות החרוזים והסבירו מדוע מקום החרוז הראשון אינו תמיד פרמטר
+          טוב.
+        objectives:
+          - OBJ-1.1-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\dot{\mathbf r}=\sum_i\partial_{q_i}\mathbf r\,\dot q_i+\partial_t\mathbf
-              r$
           - kind: manipulation
-            text: $v=\sqrt{3^2+(2x)^2}$
+            text: גוזרים לפי הזמן. בקצות תחום התנועה האופקית שינוי זווית אינו משנה את המקום
+              האופקי בסדר ראשון.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $18.2483$.
+            text: $\dot x=-L\sin q\dot q,\dot y=L\cos q\dot q$. ליד $q=0$ אותו מקום אופקי
+              מתאים לשני סימני הגובה.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-1-bagrut-2
     type: bagrut
-    title: מהירויות מוכללות
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: נקודת התלייה נעה אופקית במהירות קבועה $u$. המקום הוא $(ut+\ell\sin
+      q,-\ell\cos q)$.
+    title: מטוטלת עם ציר נע
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a1
-        prompt: חרוז במרחק $x$ מהראשית מחליק במהירות רדיאלית 3 על מוט המסתובב במהירות
-          זוויתית 2. חשבו את גודל מהירותו. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: חשבו את מהירות המסה במעבדה.
+        objectives:
+          - OBJ-1.2-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\dot{\mathbf r}=\sum_i\partial_{q_i}\mathbf r\,\dot q_i+\partial_t\mathbf
-              r$
           - kind: manipulation
-            text: $v=\sqrt{3^2+(2x)^2}$
+            text: נגזור את שני רכיבי המקום כולל איבר ההזזה המפורש בזמן.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $16.2788$.
+            text: $\mathbf v=(u+\ell\dot q\cos q,\ell\dot q\sin q)$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a2
-          - OBJ-1.3-1
-        prompt: גלגל ברדיוס 2 התגלגל בקו ישר בזווית $x$ רדיאנים בכיוון ההתקדמות. מה
-          המרחק שעבר? הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: בנו את האנרגיה הקינטית והסבירו מתי האיבר המעורב מתאפס.
+        objectives:
+          - OBJ-1.2-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\sum_i a_i(q,t)\dot q_i+b(q,t)=0$
           - kind: manipulation
-            text: $ds=2d\theta\Rightarrow s=2x$
+            text: נעלה כל רכיב בריבוע ונשתמש בזהות הטריגונומטרית.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $18$.
+            text: $T=m(u^2+2u\ell\dot q\cos q+\ell^2\dot q^2)/2$. עבור מהירויות שאינן אפס
+              האיבר מתאפס כשהחוט אופקי.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-1-bagrut-3
     type: bagrut
-    title: אילוצים הולונומיים ולא־הולונומיים
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: חרוז נע במישור ומקיים $x\dot x+y\dot y=at$ כאשר $a>0$. הרדיוס ההתחלתי
+      $R>0$.
+    title: רדיוס משתנה
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a2
-        prompt: גלגל ברדיוס 2 התגלגל בקו ישר בזווית $x$ רדיאנים בכיוון ההתקדמות. מה
-          המרחק שעבר? הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: האם האילוץ הולונומי? הציגו את קשר המקום.
+        objectives:
+          - OBJ-1.3-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\sum_i a_i(q,t)\dot q_i+b(q,t)=0$
           - kind: manipulation
-            text: $ds=2d\theta\Rightarrow s=2x$
+            text: נכפיל בשתיים ונזהה נגזרת מלאה של ריבוע המרחק. נבצע אינטגרציה מאפס.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $16$.
+            text: $x^2+y^2=R^2+at^2$, ולכן האילוץ הולונומי ותלוי בזמן.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a3
-          - OBJ-1.4-1
-        prompt: כוח $(3,4)$ פועל על חרוז במסילה אופקית. חשבו את מקדם העבודה עבור העתקה
-          $(x,0)\delta a$. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את הרכיב הרדיאלי של המהירות ואת כיוון ההעתק הווירטואלי.
+        objectives:
+          - OBJ-1.3-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i$
           - kind: manipulation
-            text: $\delta W/\delta a=3x+4\cdot0$
+            text: גזירה בזמן נותנת $r\dot r=at$. בווריאציה בזמן קבוע אגף ימין של קשר המקום
+              קבוע.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $27$.
+            text: $\dot r=at/r$. ההעתק הווירטואלי משיק למעגל הרגעי.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-1-bagrut-4
     type: bagrut
-    title: עבודה וירטואלית
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: חרוז על מסילה חלקה בזווית $\alpha$ מעל האופק נתון לכוח אופקי ימינה בגודל
+      $F$ ולכובד. המסילה עולה ימינה והזווית חדה.
+    title: שיווי משקל במדרון
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a3
-        prompt: כוח $(3,4)$ פועל על חרוז במסילה אופקית. חשבו את מקדם העבודה עבור העתקה
-          $(x,0)\delta a$. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: חשבו עבודה וירטואלית בהעתק מכוון במעלה המסילה.
+        objectives:
+          - OBJ-1.4-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i$
           - kind: manipulation
-            text: $\delta W/\delta a=3x+4\cdot0$
+            text: ההעתק הוא $(\cos\alpha,\sin\alpha)\delta s$. הנורמל אינו תורם.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $24$.
+            text: $\delta W=(F\cos\alpha-mg\sin\alpha)\delta s$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a4
-          - OBJ-1.5-1
-        prompt: מסה $x$ נעה על מסילה חלקה. רכיב הכוח המשיק הוא 12. מה התאוצה המשיקית?
-          הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו כוח לשיווי משקל ובדקו את הגבול האופקי.
+        objectives:
+          - OBJ-1.4-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\sum_i(\mathbf F_i-m_i\mathbf a_i)\cdot\delta\mathbf r_i=0$
           - kind: manipulation
-            text: $(12-xa_t)\delta s=0\Rightarrow a_t=12/x$
+            text: מאפסים את המקדם של העתק שרירותי ומחלקים בקוסינוס.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $1.33333$.
+            text: $F=mg\tan\alpha$. כשהזווית שואפת לאפס הכוח הדרוש שואף לאפס.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-1-bagrut-5
     type: bagrut
-    title: עקרון ד׳אלמבר
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: עגלה מסה $M$ נעה על שולחן חלק ומחוברת דרך גלגלת אידאלית למסה תלויה $m$.
+    title: עגלה ומשקולת
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a4
-        prompt: מסה $x$ נעה על מסילה חלקה. רכיב הכוח המשיק הוא 12. מה התאוצה המשיקית?
-          הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: בחרו משתנה אחד ומצאו את התאוצה בעזרת ד׳אלמבר.
+        objectives:
+          - OBJ-1.5-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\sum_i(\mathbf F_i-m_i\mathbf a_i)\cdot\delta\mathbf r_i=0$
           - kind: manipulation
-            text: $(12-xa_t)\delta s=0\Rightarrow a_t=12/x$
+            text: מקום העגלה לכיוון הגלגלת וגובה הירידה משתנים באותו גודל. מתקבל
+              $[-Ma+mg-ma]\delta q=0$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $1.5$.
+            text: $a=mg/(m+M)$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: *a5
-        prompt: יש $x$ חלקיקים במרחב, כל אחד נע על כדור קבוע משלו. כמה דרגות חופש יש
-          למערכת? הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: חשבו את המתיחות ובדקו מה קורה לעגלה כבדה מאוד.
+        objectives:
+          - OBJ-1.5-2
+        standalone: false
         solution:
-          - kind: law
-            text: $d=3N-k$
           - kind: manipulation
-            text: $d=3x-x=2x$
+            text: על העגלה פועלת אופקית רק המתיחות, ולכן $T=Ma$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $18$.
+            text: $T=Mmg/(m+M)$. כשהעגלה כבדה מאוד התאוצה שואפת לאפס והמתיחות שואפת למשקל
+              התלוי.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה

@@ -2,224 +2,179 @@ chapter: 0
 questions:
   - id: Q-0-bagrut-1
     type: bagrut
-    title: נגזרת מלאה
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: נתון שדה $f(q,t)=(q-ct)^2$ עם $c$ קבוע.
+    title: שדה נע
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: &a4
+        type: open
+        prompt: חשבו את השינוי המקומי בזמן.
+        objectives:
           - OBJ-0.1-1
-        prompt: נתון $f=q^2+t$ ברגע שבו $q=2$ והמהירות היא $x$. חשבו את קצב השינוי לאורך
-          המסלול. הציבו $x=8$ ונמקו את החישוב.
+        standalone: true
         solution:
-          - kind: law
-            text: ${\mathrm d f\over\mathrm dt}=f_q\dot q+f_t$
           - kind: manipulation
-            text: $2q\dot q+1=4x+1$
+            text: מחזיקים את $q$ קבוע וגוזרים את הביטוי הפנימי בזמן.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $33$.
+            text: $\partial_t f=-2c(q-ct)$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a1
-          - OBJ-0.2-1
-        prompt: למטריצה מסדר שני איברי אלכסון $x$ ושני איברים מחוץ לאלכסון השווים
-          ליחידה. מצאו את הערך העצמי בכיוון $(1,1)$. הציבו $x=9$ ונמקו את
-          החישוב.
+        type: open
+        prompt: איזו מהירות שומרת על קריאה קבועה בכל מקום?
+        objectives:
+          - OBJ-0.1-2
+        standalone: false
         solution:
-          - kind: law
-            text: $Av=\lambda v$
           - kind: manipulation
-            text: $A(1,1)^T=(x+1)(1,1)^T$
+            text: הוספת השינוי המרחבי נותנת $\dot f=2(q-ct)(\dot q-c)$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $10$.
+            text: בחירת $\dot q=c$ שומרת על הקריאה גם מחוץ למינימום.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-0-bagrut-2
     type: bagrut
-    title: ערכים עצמיים ותבניות ריבועיות
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: נתון $V=(5x^2-6xy+5y^2)/2$ ומטריצת מסה יחידה.
+    title: שני כיווני קפיץ
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a1
-        prompt: למטריצה מסדר שני איברי אלכסון $x$ ושני איברים מחוץ לאלכסון השווים
-          ליחידה. מצאו את הערך העצמי בכיוון $(1,1)$. הציבו $x=8$ ונמקו את
-          החישוב.
+        type: open
+        prompt: קבעו את מטריצת הקשיחות ואת ערכיה העצמיים.
+        objectives:
+          - OBJ-0.2-1
+        standalone: true
         solution:
-          - kind: law
-            text: $Av=\lambda v$
           - kind: manipulation
-            text: $A(1,1)^T=(x+1)(1,1)^T$
+            text: הנגזרות השניות הטהורות הן 5 והמעורבת מינוס 3. המשוואה האופיינית היא
+              $(5-\lambda)^2-9=0$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $9$.
+            text: הערכים הם 2 ו־8.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a2
-          - OBJ-0.3-1
-        prompt: נתון $\dot q=v,\ \dot v=-4q$. ברגע השחרור $q=x,v=0$. מהי התאוצה באותו
-          רגע? הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את הכיוון הרך ואת יחס התדירות הגבוהה לנמוכה.
+        objectives:
+          - OBJ-0.2-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\dot z=Az\Rightarrow z(t)=e^{At}z(0)$
           - kind: manipulation
-            text: $\ddot q=\dot v=-4x$
+            text: בכיוון $(1,1)$ הרכיבים המעורבים מקטינים את הכוח המחזיר ומתקבל ערך 2.
+              בכיוון הניצב מתקבל 8.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $-36$.
+            text: הכיוון הרך הוא $(1,1)/\sqrt2$. יחס התדירויות הוא $\sqrt{8/2}=2$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-0-bagrut-3
     type: bagrut
-    title: מערכות משוואות דיפרנציאליות
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: מתנד מקיים $\ddot q=-9q$ עם $q(0)=1,\dot q(0)=3$.
+    title: שחרור מחוץ למרכז
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a2
-        prompt: נתון $\dot q=v,\ \dot v=-4q$. ברגע השחרור $q=x,v=0$. מהי התאוצה באותו
-          רגע? הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את הפתרון ואת המשרעת.
+        objectives:
+          - OBJ-0.3-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\dot z=Az\Rightarrow z(t)=e^{At}z(0)$
           - kind: manipulation
-            text: $\ddot q=\dot v=-4x$
+            text: נציב $q=A\cos3t+B\sin3t$. המיקום קובע $A=1$ והמהירות קובעת $3B=3$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $-32$.
+            text: $q=\cos3t+\sin3t$ והמשרעת $\sqrt2$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a3
-          - OBJ-0.4-1
-        prompt: עבור $S=\int_0^1 q^2dt$ והמסלול הקבוע $q=x$ חשבו את הווריאציה בכיוון
-          $\eta=t(1-t)$. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מתי תהיה נקודת הפנייה הראשונה אחרי השחרור?
+        objectives:
+          - OBJ-0.3-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\delta S={d\over d\epsilon}S[q+\epsilon\eta]\big\rvert_{\epsilon=0}$
           - kind: manipulation
-            text: $\delta S=2x\int_0^1(t-t^2)dt=x/3$
+            text: נגזור ונפתור $3(\cos3t-\sin3t)=0$. הזווית החיובית הראשונה היא $\pi/4$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $3$.
+            text: $t=\pi/12$ ושם המקום $\sqrt2$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-0-bagrut-4
     type: bagrut
-    title: חשבון וריאציות
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: לחלקיק חופשי במסה 2 מסלולים $q=t+a\sin(2\pi t)$ בקטע היחידה.
+    title: מסלול ישר וניסוי עקום
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a3
-        prompt: עבור $S=\int_0^1 q^2dt$ והמסלול הקבוע $q=x$ חשבו את הווריאציה בכיוון
-          $\eta=t(1-t)$. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: בדקו את הקצוות וחשבו את הפעולה.
+        objectives:
+          - OBJ-0.4-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\delta S={d\over d\epsilon}S[q+\epsilon\eta]\big\rvert_{\epsilon=0}$
           - kind: manipulation
-            text: $\delta S=2x\int_0^1(t-t^2)dt=x/3$
+            text: הסינוס מתאפס בשני הקצוות. אינטגרל הקוסינוס על מחזור מתאפס ואינטגרל ריבועו
+              שווה חצי.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $2.66667$.
+            text: $q(0)=0,q(1)=1$ וכן $S=1+2\pi^2a^2$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: *a4
-        prompt: נתון $f=q^2+t$ ברגע שבו $q=2$ והמהירות היא $x$. חשבו את קצב השינוי לאורך
-          המסלול. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו סטציונריות והסבירו את גבולות המסקנה.
+        objectives:
+          - OBJ-0.4-2
+        standalone: false
         solution:
-          - kind: law
-            text: ${\mathrm d f\over\mathrm dt}=f_q\dot q+f_t$
           - kind: manipulation
-            text: $2q\dot q+1=4x+1$
+            text: נגזור לפי הפרמטר ונקבל $4\pi^2a$. הנגזרת השנייה חיובית.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $37$.
+            text: מתקבל מינימום במשפחה ב־$a=0$. בדיקה זו לבדה אינה בוחנת את כל ההפרעות.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-0-bagrut-5
     type: bagrut
-    title: בדיקת טענות
-    prompt: נמקו כל תשובה לפני הבחירה.
+    prompt: נתונה האנרגיה הקינטית $T=(1+q^2)\dot q^2/2$.
+    title: מסה תלויה במקום
     parts:
-      - type: mc
-        objectives: *a4
-        points: 5
-        label: א
-        prompt: האם הטענה נכונה? כן, נגזרת חלקית אפס מבטיחה קריאה קבועה
-        choices:
-          - text: כן
-            correct: false
-            feedback: בנקודה קבועה מודדים רק את השינוי המפורש בזמן. צופה הנע עם החלקיק חוצה
-              גם קווי גובה של השדה. כדי לחשב מה ימדוד, מוסיפים לשינוי המקומי את
-              מכפלת השיפוע במהירות.
-          - text: לא
-            correct: true
-            feedback: בנקודה קבועה מודדים רק את השינוי המפורש בזמן. צופה הנע עם החלקיק חוצה
-              גם קווי גובה של השדה. כדי לחשב מה ימדוד, מוסיפים לשינוי המקומי את
-              מכפלת השיפוע במהירות.
-      - type: mc
-        objectives: *a1
-        points: 5
-        label: ב
-        prompt: האם הטענה נכונה? בחירת בסיס אורתונורמלי של וקטורים עצמיים
-        choices:
-          - text: כן
-            correct: true
-            feedback: במטריצה סימטרית ממשית אפשר לבחור בסיס אורתונורמלי של כיוונים עצמיים.
-              בבסיס זה האיברים המעורבים בתבנית הריבועית נעלמים. כך מזהים אילו
-              כיוונים עולים באנרגיה.
-          - text: לא
-            correct: false
-            feedback: במטריצה סימטרית ממשית אפשר לבחור בסיס אורתונורמלי של כיוונים עצמיים.
-              בבסיס זה האיברים המעורבים בתבנית הריבועית נעלמים. כך מזהים אילו
-              כיוונים עולים באנרגיה.
-      - type: mc
-        objectives: *a2
-        points: 5
-        label: ג
-        prompt: האם הטענה נכונה? מספיק לדעת את המיקום ההתחלתי
-        choices:
-          - text: כן
-            correct: false
-            feedback: מיקום לבדו אינו קובע את העתיד של מתנד. מצרפים את המהירות וכך מחליפים
-              משוואה מסדר שני בשתי משוואות מסדר ראשון. לאורך כיוון עצמי כל רכיבי
-              המצב משתנים באותו גורם.
-          - text: לא
-            correct: true
-            feedback: מיקום לבדו אינו קובע את העתיד של מתנד. מצרפים את המהירות וכך מחליפים
-              משוואה מסדר שני בשתי משוואות מסדר ראשון. לאורך כיוון עצמי כל רכיבי
-              המצב משתנים באותו גורם.
-      - type: mc
-        objectives: *a3
-        points: 5
-        label: ד
-        prompt: האם הטענה נכונה? ערכה מתאפס בשני הקצוות
-        choices:
-          - text: כן
-            correct: true
-            feedback: פונקציונל מקבל מסלול שלם ומחזיר מספר. כדי לגזור אותו בוחרים כיוון
-              שינוי של המסלול ומודדים את האיבר הליניארי בפרמטר ההפרעה. אם הקצוות
-              קבועים, ההפרעה חייבת להתאפס בשניהם.
-          - text: לא
-            correct: false
-            feedback: פונקציונל מקבל מסלול שלם ומחזיר מספר. כדי לגזור אותו בוחרים כיוון
-              שינוי של המסלול ומודדים את האיבר הליניארי בפרמטר ההפרעה. אם הקצוות
-              קבועים, ההפרעה חייבת להתאפס בשניהם.
+      - label: א
+        points: 10
+        type: open
+        prompt: חשבו את התנע המוכלל ואת הנגזרת החלקית של האנרגיה לפי המקום.
+        objectives:
+          - OBJ-0.1-1
+        standalone: true
+        solution:
+          - kind: manipulation
+            text: בכל גזירה מקפיאים את המשתנה האחר.
+          - kind: result
+            text: $p=(1+q^2)\dot q$ וגם $T_q=q\dot q^2$.
+        rubric:
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
+        points: 10
+        type: open
+        prompt: פשטו את הביטוי $\dot p-T_q$ לאורך מסלול.
+        objectives:
+          - OBJ-0.1-2
+        standalone: false
+        solution:
+          - kind: manipulation
+            text: כלל המכפלה נותן $\dot p=(1+q^2)\ddot q+2q\dot q^2$.
+          - kind: result
+            text: $(1+q^2)\ddot q+q\dot q^2$.
+        rubric:
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה

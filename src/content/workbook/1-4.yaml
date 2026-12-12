@@ -3,15 +3,78 @@ practice:
   - id: W-1.4-01
     objectives:
       - OBJ-1.4-1
+    level: basic
+    prompt: כוח 8 ניוטון יוצר זווית שישים מעלות עם המסילה. מה הכוח המוכלל לאורך
+      המסילה בניוטון?
+    answer: $4$
+    solution:
+      - kind: reasoning
+        text: הטילו על הכיוון המותר.
+      - kind: result
+        text: $8\cos60^\circ=4$.
+  - id: W-1.4-02
+    objectives:
+      - OBJ-1.4-1
+    level: basic
+    prompt: מה העבודה בג׳ול של כוח 5 ניוטון בכיוון ההעתק עבור שני סנטימטרים?
+    answer: $0.1$
+    solution:
+      - kind: reasoning
+        text: המירו סנטימטרים למטרים.
+      - kind: result
+        text: $5\cdot0.02=0.1$.
+  - id: W-1.4-03
+    objectives:
+      - OBJ-1.4-2
     level: mid
-    prompt: כוח $(3,4)$ פועל על חרוז במסילה אופקית. חשבו את מקדם העבודה עבור העתקה
-      $(x,0)\delta a$. פתחו ביטוי כללי והציבו $x=7$.
-    answer: $21$
+    prompt: כוח משיק 6 ניוטון פועל בכיוון הגדלת הזווית ברדיוס 2 מטרים. מה המומנט
+      בניוטון מטר?
+    answer: $12$
+    solution:
+      - kind: reasoning
+        text: העתק הקשת הוא הרדיוס כפול שינוי הזווית.
+      - kind: result
+        text: $Q_\theta=6\cdot2=12$.
+  - id: W-1.4-04
+    objectives:
+      - OBJ-1.4-2
+    level: bagrut
+    prompt: במטוטלת עם $mg=20$ ואורך 3 בזווית שלושים מעלות מהאנך מטה, מה המומנט
+      המוכלל של הכובד?
+    answer: $-30$
+    solution:
+      - kind: reasoning
+        text: הכובד מקטין את הזווית החיובית.
+      - kind: result
+        text: $Q_\theta=-20\cdot3\sin30^\circ=-30$.
+  - id: W-1.4-05
+    objectives:
+      - OBJ-1.4-2
+    level: bagrut
+    prompt: מעלית עולה שני מטרים ומפעילה נורמל 40 ניוטון. מה עבודתו האמיתית בג׳ול?
+    answer: $80$
+    solution:
+      - kind: reasoning
+        text: השתמשו בהעתק הממשי של הארגז.
+      - kind: result
+        text: $W=40\cdot2=80$ אף שהעבודה הווירטואלית של הנורמל מתאפסת.
+  - id: W-1.4-06
+    level: bagrut
+    objectives:
+      - OBJ-1.4-1
+      - OBJ-1.4-2
+    prompt: מוט חסר מסה מסתובב סביב נקודה קבועה. עליו פועלים שני כוחות אנכיים מטה
+      משני צדי הציר במרחקים $a,b$ ובגדלים $F_1,F_2$. גזרו את תנאי האיזון כשהמוט
+      אופקי.
+    answer: $aF_1=bF_2$.
     solution:
       - kind: law
-        text: $\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i$
+        text: נבחר סיבוב חיובי שמעלה את הקצה הימני. המקום השמאלי יורד ב־$a\delta\theta$
+          והימני עולה ב־$b\delta\theta$.
       - kind: manipulation
-        text: $\delta W/\delta a=3x+4\cdot0$
+        text: תגובת הציר אינה תורמת כי נקודת הפעלתה קבועה. העבודה הכוללת היא
+          $(aF_1-bF_2)\delta\theta$.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $21$.
+        text: העבודה חייבת להתאפס לכל שינוי זווית מותר ולכן המומנטים המנוגדים שווים
+          בגודלם.
 challenge: []

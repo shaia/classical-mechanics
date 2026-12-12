@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-1.2-1
+      - OBJ-1.2-2
     qualitative: true
     prompt: חרוז במרחק $x$ מהראשית מחליק במהירות רדיאלית 3 על מוט המסתובב במהירות
       זוויתית 2. חשבו את גודל מהירותו. איזו משוואה מתאימה כנקודת מוצא?
@@ -26,6 +27,49 @@ questions:
           להעתקה המותרת ולכן אינו תורם לעבודה הווירטואלית.
     explanation: גם כשהקואורדינטה קבועה, המסילה יכולה לנוע. במערכת קוטבית נגזרת
       וקטור היחידה הרדיאלי פונה בכיוון המשיק ולכן מופיע רכיב מהירות נוסף.
+  - type: numeric
+    id: Q-1.2-calc0
+    objectives: *a1
+    level: basic
+    prompt: חרוז במרחק $x$ מהראשית מחליק במהירות רדיאלית 3 על מוט המסתובב במהירות
+      זוויתית 2. חשבו את גודל מהירותו. הציבו $x=2$.
+    answer: 5
+    unit: ""
+    hints:
+      - $\dot{\mathbf r}=\sum_i\partial_{q_i}\mathbf r\,\dot
+        q_i+\partial_t\mathbf r$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $5$.
+    wrongFeedback: בדקו את ההצבה בביטוי $v=\sqrt{3^2+(2x)^2}$.
+    explanation: $\dot{\mathbf r}=\sum_i\partial_{q_i}\mathbf r\,\dot
+      q_i+\partial_t\mathbf r$ $v=\sqrt{3^2+(2x)^2}$ בהצבת $x=2$ מתקבלת התוצאה
+      $5$.
+  - id: Q-1.2-extra1
+    type: numeric
+    objectives:
+      - OBJ-1.2-1
+    prompt: מה גודל המהירות המשיקית ברדיוס 3 ובמהירות זוויתית 4?
+    answer: 12
+    unit: ""
+    hints:
+      - זהו קצב השינוי של אורך הקשת ברדיוס קבוע.
+    level: basic
+    correctFeedback: נכון. $v_\theta=r\dot\theta=12$.
+    wrongFeedback: זהו קצב השינוי של אורך הקשת ברדיוס קבוע.
+    explanation: $v_\theta=r\dot\theta=12$.
+  - id: Q-1.2-extra2
+    type: numeric
+    objectives:
+      - OBJ-1.2-1
+    prompt: חרוז קבוע ביחס למוט ברדיוס 5. המוט מסתובב במהירות זוויתית 2. מה גודל
+      מהירות החרוז במעבדה?
+    answer: 10
+    unit: ""
+    hints:
+      - ההחלקה מתאפסת אבל הבסיס מסתובב.
+    level: basic
+    correctFeedback: נכון. $v=5\cdot2=10$.
+    wrongFeedback: ההחלקה מתאפסת אבל הבסיס מסתובב.
+    explanation: $v=5\cdot2=10$.
   - id: Q-1.2-concept
     objectives: *a1
     type: mc
@@ -43,22 +87,6 @@ questions:
           יכולה לנוע. במערכת קוטבית נגזרת וקטור היחידה הרדיאלי פונה בכיוון המשיק
           ולכן מופיע רכיב מהירות נוסף.
   - type: numeric
-    id: Q-1.2-calc0
-    objectives: *a1
-    level: basic
-    prompt: חרוז במרחק $x$ מהראשית מחליק במהירות רדיאלית 3 על מוט המסתובב במהירות
-      זוויתית 2. חשבו את גודל מהירותו. הציבו $x=2$.
-    answer: 5
-    unit: ""
-    hints:
-      - $\dot{\mathbf r}=\sum_i\partial_{q_i}\mathbf r\,\dot
-        q_i+\partial_t\mathbf r$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $5$.
-    wrongFeedback: בדקו את ההצבה בביטוי $v=\sqrt{3^2+(2x)^2}$.
-    explanation: $\dot{\mathbf r}=\sum_i\partial_{q_i}\mathbf r\,\dot
-      q_i+\partial_t\mathbf r$ $v=\sqrt{3^2+(2x)^2}$ בהצבת $x=2$ מתקבלת התוצאה
-      $5$.
-  - type: numeric
     id: Q-1.2-calc1
     objectives: *a1
     level: mid
@@ -74,6 +102,20 @@ questions:
     explanation: $\dot{\mathbf r}=\sum_i\partial_{q_i}\mathbf r\,\dot
       q_i+\partial_t\mathbf r$ $v=\sqrt{3^2+(2x)^2}$ בהצבת $x=5$ מתקבלת התוצאה
       $10.4403$.
+  - id: Q-1.2-extra3
+    type: numeric
+    objectives:
+      - OBJ-1.2-2
+    prompt: המוט מסתובב בקצב קבוע 3 והחרוז מחליק החוצה במהירות 2. מה רכיב התאוצה
+      המשיקי?
+    answer: 12
+    unit: ""
+    hints:
+      - שני איברים שווים מתקבלים בגזירה.
+    level: mid
+    correctFeedback: נכון. $a_\theta=2\dot r\dot\theta=2\cdot2\cdot3=12$.
+    wrongFeedback: שני איברים שווים מתקבלים בגזירה.
+    explanation: $a_\theta=2\dot r\dot\theta=2\cdot2\cdot3=12$.
   - type: numeric
     id: Q-1.2-change
     objectives: *a1
@@ -86,3 +128,30 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $v=\sqrt{3^2+(2x)^2}$ הערך הסופי הוא $12.3693$ וההתחלתי $3.60555$.
+  - id: Q-1.2-extra4
+    type: numeric
+    objectives:
+      - OBJ-1.2-2
+    prompt: במהירות רדיאלית קבועה וברדיוס 3, מה רכיב התאוצה הרדיאלי אם קצב הסיבוב 2?
+    answer: -12
+    unit: ""
+    hints:
+      - הכיוון הרדיאלי החיובי פונה החוצה.
+    level: bagrut
+    correctFeedback: נכון. $a_r=0-3\cdot2^2=-12$.
+    wrongFeedback: הכיוון הרדיאלי החיובי פונה החוצה.
+    explanation: $a_r=0-3\cdot2^2=-12$.
+  - id: Q-1.2-extra5
+    type: numeric
+    objectives:
+      - OBJ-1.2-2
+    prompt: מסה 2 מחליקה במהירות רדיאלית 4 במרחק 3 מהציר ובקצב סיבוב 2. מה האנרגיה
+      הקינטית במעבדה?
+    answer: 52
+    unit: ""
+    hints:
+      - סכמו את ריבועי הרכיבים.
+    level: bagrut
+    correctFeedback: נכון. $T=(2/2)(4^2+6^2)=52$.
+    wrongFeedback: סכמו את ריבועי הרכיבים.
+    explanation: $T=(2/2)(4^2+6^2)=52$.

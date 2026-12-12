@@ -1,4 +1,5 @@
-﻿import fs from 'node:fs'
+import {goalsFor,writeLesson,writeReview} from './foundations.mjs'
+import fs from 'node:fs'
 import path from 'node:path'
 import {stringify} from 'yaml'
 import {models} from './models.mjs'
@@ -21,7 +22,7 @@ for(const line of fs.readFileSync('scripts/lessons.txt','utf8').replace(/^\uFEFF
  }
  const [title,formula,body,example,work]=line.split('|')
  const fn=models[count++], order=c.lessons.length+1,id=n+'.'+order, slug=n+'-'+order
- const objectives=[{id:'OBJ-'+id+'-1',text:'לפתור בעיה בנושא '+title+' ולהסביר את המעבר מהמשוואה לתוצאה'}]
+ const objectives=goalsFor(id,'לפתור בעיה בנושא '+title+' ולהסביר את המעבר מהמשוואה לתוצאה')
  c.lessons.push({id,title,objectives})
  sheet[n].items.push({label:title,tex:formula})
  glossary.push({id:'term-'+slug,term:title,en:'',lesson:id,definition:body})
@@ -60,6 +61,7 @@ for(const [n,group] of groups.entries()){
    qs.push({type:'numeric',id:base+'calc'+j,objectives,level:j?'mid':'basic',prompt:example+' הציבו $x='+x+'$.',answer:round(fn(x)),unit:'',hints:['$'+formula+'$'],correctFeedback:'נכון. '+solve(l,x)[2].text,wrongFeedback:'בדקו את ההצבה בביטוי $'+work+'$.',explanation:solve(l,x).map(s=>s.text).join(' ')})
   }
   qs.push({type:'numeric',id:base+'change',objectives,level:'bagrut',prompt:example+' הזינו את ההפרש בין התוצאה עבור $x=6$ לתוצאה עבור $x=1$, לפי סדר זה.',answer:round(fn(6)-fn(1)),unit:'',correctFeedback:'נכון, חישבתם את השינוי עם הסימן.',wrongFeedback:'חשבו כל ערך בנפרד לפני החיסור.',explanation:'לפי $'+work+'$ הערך הסופי הוא $'+round(fn(6))+'$ וההתחלתי $'+round(fn(1))+'$.'})
+  if(writeLesson(save,fields,qs))continue
   save('content/questions/ch'+n+'/'+slug+'.yaml',{chapter:n,questions:qs})
   save('content/workbook/'+slug+'.yaml',{lesson:id,practice:[{id:'W-'+id+'-01',objectives,level:'mid',prompt:example+' פתחו ביטוי כללי והציבו $x=7$.',answer:'$'+round(fn(7))+'$',solution:solve(l,7)}],challenge:[]})
   summary+='\n## '+title+'\n\n'+body+'\n\n$$\n'+formula+'\n$$\n'
@@ -79,6 +81,7 @@ for(const [n,group] of groups.entries()){
   'לפני הזזת המחוון נסו לחזות את התוצאה כאשר הפרמטר מוכפל. בדקו את התחזית בגרף.','',
   '</Spread>','',fs.existsSync(extra)?fs.readFileSync(extra,'utf8').replace(/^\uFEFF/,''):'','','<Check ids={["'+base+'concept","'+base+'calc0"]} />',''].join('\n'))
  }
+ if(writeReview(save,n,c))continue
  save('content/summaries/ch'+n+'.mdx',summary)
  const questions=group.map((l,i)=>({id:'Q-'+n+'-bagrut-'+(i+1),type:'bagrut',title:l.title,prompt:'עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.',parts:[open(l,8,'א',10),open(group[(i+1)%group.length],9,'ב',10)]}))
  if(questions.length<5)questions.push({id:'Q-'+n+'-bagrut-5',type:'bagrut',title:'בדיקת טענות',prompt:'נמקו כל תשובה לפני הבחירה.',parts:group.map(({id,body,objectives},j)=>{
@@ -99,4 +102,3 @@ for(const [index,[lesson,title,prompt,...fields]] of rows('exams').entries()){
  })
  save('content/exams/'+exam+'/q'+n+'.yaml',{id:'E-'+exam+'-'+n,type:'bagrut',title,prompt,parts})
 }
-

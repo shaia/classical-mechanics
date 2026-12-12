@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs'
+import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {parse} from 'yaml'
 import {models} from './models.mjs'
@@ -21,6 +21,12 @@ for(const {n,lessons} of chapters){
   const f=models[i++]
   for(let t=10;t<=100;t++)assert.ok(Number.isFinite(f(t/10)))
   const {questions}=read('questions/ch'+n+'/'+slug)
+  if(n<=1){
+   assert.equal(questions.length,10,id)
+   assert.equal(read('workbook/'+slug).practice.length,6,id)
+   for(const o of objectives)assert.ok(questions.some(q=>q.objectives.includes(o.id)),id)
+   for(const [,ref] of text.matchAll(/"(Q-[^"]+)"/g))assert.ok(questions.some(q=>q.id===ref),ref)
+  }
   for(const q of questions){
    assert.ok(!seen.has(q.id))
    seen.add(q.id)
