@@ -3,15 +3,148 @@ practice:
   - id: W-3.1-01
     objectives:
       - OBJ-3.1-1
+    level: basic
+    prompt: מסה שתיים ברדיוס שלוש ובמהירות זוויתית ארבע. מה התנע הזוויתי?
+    answer: $72$
+    solution:
+      - kind: reasoning
+        text: מומנט ההתמדה הוא מסה כפול רדיוס בריבוע.
+      - kind: result
+        text: $J=2\cdot9\cdot4=72$.
+  - id: W-3.1-02
+    objectives:
+      - OBJ-3.1-1
+    level: basic
+    prompt: נתון $L=(1+t)\dot x^2/2$ עם מהירות התחלתית שמונה. מה המהירות בזמן שלוש?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: שמרו על מכפלת המקדם במהירות.
+      - kind: result
+        text: $p=8=4\dot x$ ולכן המהירות שתיים.
+  - id: W-3.1-03
+    objectives:
+      - OBJ-3.1-2
     level: mid
-    prompt: למערכת $L=x(t)\dot q^2/2$ תנע קבוע 6. מה המהירות כאשר המקדם הוא $x$?
-      פתחו ביטוי כללי והציבו $x=7$.
-    answer: $0.857143$
+    prompt: מסה אחת, רדיוס שתיים ותנע ארבע. חשבו את התרומה הסיבובית לפוטנציאל האפקטיבי.
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: חלקו את ריבוע התנע בפעמיים מומנט ההתמדה.
+      - kind: result
+        text: $16/(2\cdot4)=2$.
+  - id: W-3.1-04
+    objectives:
+      - OBJ-3.1-2
+    level: bagrut
+    prompt: באיור הקפיץ עם תנע ארבע, מה רדיוס המינימום?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: השוו את שני האיברים במשוואת התאוצה.
+      - kind: result
+        text: $r^4=16$ ולכן השורש החיובי שתיים.
+  - id: W-3.1-05
+    objectives:
+      - OBJ-3.1-2
+    level: bagrut
+    prompt: נתון $L=\dot q^2+3\dot q$. מצאו מהירות עבור תנע אחת.
+    answer: $-1$
+    solution:
+      - kind: reasoning
+        text: גזרו גם את האיבר הליניארי.
+      - kind: result
+        text: $2\dot q+3=1$ ולכן המהירות מינוס אחת.
+  - id: W-3.1-06
+    level: bagrut
+    objectives:
+      - OBJ-3.1-1
+      - OBJ-3.1-2
+    prompt: מסה אחת מחליקה ללא חיכוך על טבעת מתכווצת מרדיוס שלוש לאחת. המהירות
+      הזוויתית בתחילה שתיים והמהירות הרדיאלית אפס בשני הקצוות. חשבו את המהירות
+      הזוויתית הסופית. חשבו את עבודת המנוע על החרוז.
+    answer: המהירות הזוויתית הסופית שמונה עשרה. העבודה היא מאה ארבעים וארבע יחידות
+      אנרגיה.
     solution:
       - kind: law
-        text: $\partial_q L=0\Rightarrow\dot p_q=0$
+        text: התנע נשמר וערכו שמונה עשרה.
       - kind: manipulation
-        text: $p=x\dot q=6\Rightarrow\dot q=6/x$
+        text: המהירות הזוויתית הסופית שמונה עשרה. האנרגיות הקינטיות בקצוות הן שמונה עשרה
+          ומאה שישים ושתיים.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $0.857143$.
+        text: העבודה היא מאה ארבעים וארבע יחידות אנרגיה.
+  - prompt: חשבו את הזווית הנוספת בזמן $t$ עבור $R=R_0+ut$ חיובי.
+    level: mid
+    answer: $\Delta\phi=Jt/(mR_0R(t))$. גם בגבול קצב אפס מתקבלת תנועה אחידה.
+    solution:
+      - kind: law
+        text: הציבו את הרדיוס באינטגרל לשחזור הזווית.
+      - kind: manipulation
+        text: אינטגרציה של החזקה מינוס שתיים נותנת $(1/R_0-1/R(t))/u$ כשקצב השינוי אינו
+          אפס.
+      - kind: result
+        text: $\Delta\phi=Jt/(mR_0R(t))$. גם בגבול קצב אפס מתקבלת תנועה אחידה.
+    id: W-3.1-07
+    objectives:
+      - OBJ-3.1-1
+      - OBJ-3.1-2
+  - prompt: מנוע משיקי מפעיל מומנט קבוע $M$ על החרוז. האם היעדר הזווית מן האנרגיה
+      הקינטית מספיק?
+    level: mid
+    answer: $J=J_0+Mt$. יש לבדוק גם כוחות מחוץ ללגרנז׳יאן.
+    solution:
+      - kind: law
+        text: משוואת לגרנז׳ כוללת כעת אגף חיצוני.
+      - kind: manipulation
+        text: $\dot J=M$ ולכן לאחר אינטגרציה מתווסף $Mt$.
+      - kind: result
+        text: $J=J_0+Mt$. יש לבדוק גם כוחות מחוץ ללגרנז׳יאן.
+    id: W-3.1-08
+    objectives:
+      - OBJ-3.1-1
+      - OBJ-3.1-2
+  - prompt: עבור $L=(\dot x^2+2a\dot x\dot y+2\dot y^2)/2-V(y)$ מצאו מה נשמר.
+    level: bagrut
+    answer: $p_x=\dot x+a\dot y$. המהירות האופקית משתנה כאשר המהירות האנכית משתנה
+      והצימוד אינו אפס.
+    solution:
+      - kind: law
+        text: המקום האופקי נעדר מהביטוי.
+      - kind: manipulation
+        text: התנע האופקי מקבל תרומה משתי המהירויות.
+      - kind: result
+        text: $p_x=\dot x+a\dot y$. המהירות האופקית משתנה כאשר המהירות האנכית משתנה
+          והצימוד אינו אפס.
+    id: W-3.1-09
+    objectives:
+      - OBJ-3.1-1
+      - OBJ-3.1-2
+  - prompt: בדקו את יציבות המסלול המעגלי של הקפיץ המרכזי עם תנע שונה מאפס.
+    level: bagrut
+    answer: העקמומיות $4k$ חיובית ותדירות התנודה הרדיאלית הקטנה $2\sqrt{k/m}$.
+    solution:
+      - kind: law
+        text: חשבו את עקמומיות הפוטנציאל האפקטיבי.
+      - kind: manipulation
+        text: $V_{\rm eff}''=3J^2/(mr^4)+k$. במינימום $J^2/(mr^4)=k$.
+      - kind: result
+        text: העקמומיות $4k$ חיובית ותדירות התנודה הרדיאלית הקטנה $2\sqrt{k/m}$.
+    id: W-3.1-10
+    objectives:
+      - OBJ-3.1-1
+      - OBJ-3.1-2
+  - prompt: האם בתנע זוויתי אפס אפשר לעבור דרך המרכז בפוטנציאל הקפיץ?
+    level: bagrut
+    answer: בראשית עצמה הזווית אינה מוגדרת. אפשר להמשיך במשתנים קרטזיים.
+    solution:
+      - kind: law
+        text: בדקו את האנרגיה הנדרשת במרכז.
+      - kind: manipulation
+        text: המחסום מתאפס. תנועה ישרה דרך הראשית אפשרית באנרגיה חיובית.
+      - kind: result
+        text: בראשית עצמה הזווית אינה מוגדרת. אפשר להמשיך במשתנים קרטזיים.
+    id: W-3.1-11
+    objectives:
+      - OBJ-3.1-1
+      - OBJ-3.1-2
 challenge: []

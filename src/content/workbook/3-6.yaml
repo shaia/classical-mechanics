@@ -3,15 +3,148 @@ practice:
   - id: W-3.6-01
     objectives:
       - OBJ-3.6-1
+    level: basic
+    prompt: אנרגיה כוללת שמונה במתנד הרמוני. חשבו ממוצע אנרגיה קינטית על מחזור.
+    answer: $4$
+    solution:
+      - kind: reasoning
+        text: הפוטנציאל מדרגה שתיים.
+      - kind: result
+        text: הממוצעים שווים וסכומם שמונה, לכן כל אחד ארבע.
+  - id: W-3.6-02
+    objectives:
+      - OBJ-3.6-1
+    level: basic
+    prompt: במסלול קשור $E=-7$. מצאו את הפוטנציאל הממוצע.
+    answer: $-14$
+    solution:
+      - kind: reasoning
+        text: האנרגיה היא מחצית הפוטנציאל הממוצע.
+      - kind: result
+        text: $\langle V\rangle=2E=-14$.
+  - id: W-3.6-03
+    objectives:
+      - OBJ-3.6-2
     level: mid
-    prompt: במסלול כבידתי קשור ממוצע הפוטנציאל הוא $-x$. מה ממוצע האנרגיה הקינטית?
-      פתחו ביטוי כללי והציבו $x=7$.
-    answer: $3.5$
+    prompt: בפוטנציאל $ax^4$ עם $a>0$ האנרגיה הכוללת תשע. מה ממוצע האנרגיה הקינטית?
+    answer: $6$
+    solution:
+      - kind: reasoning
+        text: האנרגיה הקינטית הממוצעת כפולה מהפוטנציאל הממוצע.
+      - kind: result
+        text: מחלקים את האנרגיה ביחס שתיים לאחת ומקבלים שש.
+  - id: W-3.6-04
+    objectives:
+      - OBJ-3.6-2
+    level: bagrut
+    prompt: ערכי הוויריאל בתחילת המדידה ובסופה הם מינוס שלוש וחמש. משך המדידה עשרים.
+      מה אגף הקצה?
+    answer: $0.4$
+    solution:
+      - kind: reasoning
+        text: הפחיתו ערך התחלתי מן הסופי.
+      - kind: result
+        text: $(5+3)/20=0.4$.
+  - id: W-3.6-05
+    objectives:
+      - OBJ-3.6-2
+    level: bagrut
+    prompt: גודל הוויריאל חסום בשלוש ומשך התצפית מאה. מה החסם הישיר על גודל אגף הקצה?
+    answer: $0.06$
+    solution:
+      - kind: reasoning
+        text: שני הקצוות יכולים להיות בעלי סימנים מנוגדים.
+      - kind: result
+        text: $2C/\tau=6/100=0.06$.
+  - id: W-3.6-06
+    level: bagrut
+    objectives:
+      - OBJ-3.6-1
+      - OBJ-3.6-2
+    prompt: מתנד ריבועי בעל אנרגיה קבועה עשר נמדד במשך חמש יחידות זמן. הוויריאל עלה
+      בשתיים. מצאו את ההפרש בין הממוצע הקינטי לממוצע הפוטנציאלי. חשבו כל ממוצע
+      בנפרד.
+    answer: ההפרש הוא $0.2$. הממוצע הקינטי $5.1$ והפוטנציאלי $4.9$.
     solution:
       - kind: law
-        text: $2\langle T\rangle=n\langle V\rangle$
+        text: פעמיים ההפרש שווה לשינוי הוויריאל חלקי משך המדידה.
       - kind: manipulation
-        text: $n=-1\Rightarrow\langle T\rangle=(-1)(-x)/2$
+        text: ההפרש הוא $0.2$. הסכום הוא עשר וההפרש שתי עשיריות.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $3.5$.
+        text: הממוצע הקינטי $5.1$ והפוטנציאלי $4.9$.
+  - prompt: הוסיפו קבוע $C$ לפוטנציאל קפיץ. האם הממוצעים עדיין שווים?
+    level: mid
+    answer: $\langle T\rangle=\langle V\rangle-C$. הפונקציה עם התוספת אינה הומוגנית
+      מדרגה שתיים.
+    solution:
+      - kind: law
+        text: גזרו את הפוטנציאל החדש לפי המקום.
+      - kind: manipulation
+        text: עבור $V=kx^2/2+C$ מתקיים $xV'=2(V-C)$.
+      - kind: result
+        text: $\langle T\rangle=\langle V\rangle-C$. הפונקציה עם התוספת אינה הומוגנית
+          מדרגה שתיים.
+    id: W-3.6-07
+    objectives:
+      - OBJ-3.6-1
+      - OBJ-3.6-2
+  - prompt: מצאו את היחס עבור $V=ax^2+bx^4$ עם מקדמים חיוביים.
+    level: mid
+    answer: $\langle T\rangle=a\langle x^2\rangle+2b\langle x^4\rangle$. אין חזקה
+      יחידה עבור הסכום.
+    solution:
+      - kind: law
+        text: השתמשו בנגזרת המלאה של הפוטנציאל.
+      - kind: manipulation
+        text: $xV'=2ax^2+4bx^4$.
+      - kind: result
+        text: $\langle T\rangle=a\langle x^2\rangle+2b\langle x^4\rangle$. אין חזקה
+          יחידה עבור הסכום.
+    id: W-3.6-08
+    objectives:
+      - OBJ-3.6-1
+      - OBJ-3.6-2
+  - prompt: הראו שבמעגל כבידתי החוק הוויריאלי נכון גם רגעית.
+    level: bagrut
+    answer: $2T=-V$ בכל נקודה. במסלול אליפטי כללי אין ניצבות מתמדת.
+    solution:
+      - kind: law
+        text: התנע משיקי ולכן $G$ אפס כל הזמן.
+      - kind: manipulation
+        text: הנגזרת אפס בכל רגע, כך ש־$2T=rV'=k/r$.
+      - kind: result
+        text: $2T=-V$ בכל נקודה. במסלול אליפטי כללי אין ניצבות מתמדת.
+    id: W-3.6-09
+    objectives:
+      - OBJ-3.6-1
+      - OBJ-3.6-2
+  - prompt: בדקו חלקיק חופשי במסה שתיים ומהירות שלוש למשך זמן ארוך.
+    level: bagrut
+    answer: האנרגיה הקינטית תשע. אין הצדקה למחיקת איבר הקצה.
+    solution:
+      - kind: law
+        text: הוויריאל הוא $m(x_0+vt)v$.
+      - kind: manipulation
+        text: הפרש הקצוות חלקי הזמן הוא $mv^2=18$.
+      - kind: result
+        text: האנרגיה הקינטית תשע. אין הצדקה למחיקת איבר הקצה.
+    id: W-3.6-10
+    objectives:
+      - OBJ-3.6-1
+      - OBJ-3.6-2
+  - prompt: מהו ממוצע $1/r$ במסלול כבידתי קשור בעל אנרגיה $E$?
+    level: bagrut
+    answer: $\langle 1/r\rangle=-2E/k$. אין להחליף ממוצע הופכי בהופכי הממוצע ללא הצדקה.
+    solution:
+      - kind: law
+        text: נציב $V=-k/r$ בקשר הממוצעים.
+      - kind: manipulation
+        text: $-k\langle 1/r\rangle=2E$.
+      - kind: result
+        text: $\langle 1/r\rangle=-2E/k$. אין להחליף ממוצע הופכי בהופכי הממוצע ללא
+          הצדקה.
+    id: W-3.6-11
+    objectives:
+      - OBJ-3.6-1
+      - OBJ-3.6-2
 challenge: []

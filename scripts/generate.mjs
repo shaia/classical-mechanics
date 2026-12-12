@@ -1,4 +1,5 @@
 import {goalsFor,writeLesson,writeReview} from './foundations.mjs'
+import {vocabulary} from './mechanics.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import {stringify} from 'yaml'
@@ -31,7 +32,7 @@ for(const line of fs.readFileSync('scripts/lessons.txt','utf8').replace(/^\uFEFF
 save('map.json',chapters)
 save('sheet.json',sheet)
 for(const [lesson,id,term,definition] of rows('terms')) glossary.push({lesson,id,term,definition,en:''})
-save('content/glossary/terms.yaml',glossary)
+save('content/glossary/terms.yaml',[...glossary,...vocabulary])
 for(const folder of ['misconceptions','videos'])save('content/'+folder+'/index.yaml',[])
 const round=v=>Number(v.toPrecision(6))
 function solve(l,x){

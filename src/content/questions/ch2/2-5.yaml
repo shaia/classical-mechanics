@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-2.5-1
+      - OBJ-2.5-2
     qualitative: true
     prompt: בולם מפעיל כוח משיק $-2v$ בקצה זרוע באורך $x$ המסתובבת במהירות זוויתית
       3. חשבו את המומנט. איזו משוואה מתאימה כנקודת מוצא?
@@ -28,6 +29,47 @@ questions:
     explanation: מזהים את הכוח המוכלל כמקדם ההעתקה הווירטואלית. כשמשתנה התצורה הוא
       זווית, המקדם מקבל יחידות מומנט. כוח חיכוך צמיגי פועל נגד המהירות ויש לכלול
       אותו פעם אחת במשוואת התנועה.
+  - type: numeric
+    id: Q-2.5-calc0
+    objectives: *a1
+    level: basic
+    prompt: בולם מפעיל כוח משיק $-2v$ בקצה זרוע באורך $x$ המסתובבת במהירות זוויתית
+      3. חשבו את המומנט. הציבו $x=2$.
+    answer: -24
+    unit: ""
+    hints:
+      - $Q_j=\sum_i\mathbf F_i\cdot\partial_{q_j}\mathbf r_i$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $-24$.
+    wrongFeedback: בדקו את ההצבה בביטוי $Q_\theta=x(-2v)=-6x^2$.
+    explanation: $Q_j=\sum_i\mathbf F_i\cdot\partial_{q_j}\mathbf r_i$
+      $Q_\theta=x(-2v)=-6x^2$ בהצבת $x=2$ מתקבלת התוצאה $-24$.
+  - id: Q-2.5-extra1
+    type: numeric
+    objectives:
+      - OBJ-2.5-1
+    prompt: כוח אופקי ימינה של שמונה ניוטון על מוט באורך חצי מטר בזווית שישים מעלות
+      מן האנך. מה המומנט?
+    answer: 2
+    unit: ""
+    hints:
+      - השתמשו בנגזרת המקום האופקי.
+    level: basic
+    correctFeedback: נכון. $Q=8\cdot0.5\cos(\pi/3)=2$ ניוטון מטר.
+    wrongFeedback: השתמשו בנגזרת המקום האופקי.
+    explanation: $Q=8\cdot0.5\cos(\pi/3)=2$ ניוטון מטר.
+  - id: Q-2.5-extra2
+    type: numeric
+    objectives:
+      - OBJ-2.5-1
+    prompt: בולם עם $b=3$ נע במהירות מינוס שתיים. מה ההספק שהוא מספק לגוף?
+    answer: -12
+    unit: ""
+    hints:
+      - הכוח חיובי כאן.
+    level: basic
+    correctFeedback: נכון. $F=6$ ולכן $P=6(-2)=-12$.
+    wrongFeedback: הכוח חיובי כאן.
+    explanation: $F=6$ ולכן $P=6(-2)=-12$.
   - id: Q-2.5-concept
     objectives: *a1
     type: mc
@@ -46,20 +88,6 @@ questions:
           כשמשתנה התצורה הוא זווית, המקדם מקבל יחידות מומנט. כוח חיכוך צמיגי
           פועל נגד המהירות ויש לכלול אותו פעם אחת במשוואת התנועה.
   - type: numeric
-    id: Q-2.5-calc0
-    objectives: *a1
-    level: basic
-    prompt: בולם מפעיל כוח משיק $-2v$ בקצה זרוע באורך $x$ המסתובבת במהירות זוויתית
-      3. חשבו את המומנט. הציבו $x=2$.
-    answer: -24
-    unit: ""
-    hints:
-      - $Q_j=\sum_i\mathbf F_i\cdot\partial_{q_j}\mathbf r_i$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $-24$.
-    wrongFeedback: בדקו את ההצבה בביטוי $Q_\theta=x(-2v)=-6x^2$.
-    explanation: $Q_j=\sum_i\mathbf F_i\cdot\partial_{q_j}\mathbf r_i$
-      $Q_\theta=x(-2v)=-6x^2$ בהצבת $x=2$ מתקבלת התוצאה $-24$.
-  - type: numeric
     id: Q-2.5-calc1
     objectives: *a1
     level: mid
@@ -73,6 +101,19 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $Q_\theta=x(-2v)=-6x^2$.
     explanation: $Q_j=\sum_i\mathbf F_i\cdot\partial_{q_j}\mathbf r_i$
       $Q_\theta=x(-2v)=-6x^2$ בהצבת $x=5$ מתקבלת התוצאה $-150$.
+  - id: Q-2.5-extra3
+    type: numeric
+    objectives:
+      - OBJ-2.5-2
+    prompt: מומנט שש מניע מוט באורך שלושה. מה הכוח הצמוד לאורך הקשת?
+    answer: 2
+    unit: ""
+    hints:
+      - השוו עבודות על אותה הזזה.
+    level: mid
+    correctFeedback: נכון. $6\delta\theta=Q_s3\delta\theta$ ולכן $Q_s=2$.
+    wrongFeedback: השוו עבודות על אותה הזזה.
+    explanation: $6\delta\theta=Q_s3\delta\theta$ ולכן $Q_s=2$.
   - type: numeric
     id: Q-2.5-change
     objectives: *a1
@@ -85,3 +126,30 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $Q_\theta=x(-2v)=-6x^2$ הערך הסופי הוא $-216$ וההתחלתי $-6$.
+  - id: Q-2.5-extra4
+    type: numeric
+    objectives:
+      - OBJ-2.5-2
+    prompt: מוט באורך ארבע עם בולם משיק במרכזו, $b=2,\dot\theta=3$. מצאו מומנט גרר.
+    answer: -24
+    unit: ""
+    hints:
+      - השתמשו במרחק הבולם מן הציר.
+    level: bagrut
+    correctFeedback: נכון. המרחק שתיים ולכן $Q=-2\cdot2^2\cdot3=-24$.
+    wrongFeedback: השתמשו במרחק הבולם מן הציר.
+    explanation: המרחק שתיים ולכן $Q=-2\cdot2^2\cdot3=-24$.
+  - id: Q-2.5-extra5
+    type: numeric
+    objectives:
+      - OBJ-2.5-2
+    prompt: לכוח מוכלל ערך חמש ומהירות מוכללת מינוס שלוש. נקודת התמיכה מוסיפה הספק
+      שבע. חשבו הספק כולל.
+    answer: -8
+    unit: ""
+    hints:
+      - סכמו את תרומת התנועה היחסית והתמיכה.
+    level: bagrut
+    correctFeedback: נכון. $P=5(-3)+7=-8$.
+    wrongFeedback: סכמו את תרומת התנועה היחסית והתמיכה.
+    explanation: $P=5(-3)+7=-8$.

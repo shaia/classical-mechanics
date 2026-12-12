@@ -3,15 +3,146 @@ practice:
   - id: W-2.3-01
     objectives:
       - OBJ-2.3-1
+    level: basic
+    prompt: נתון $L=2\dot x^2-8x^2$. מה התאוצה במקום שלוש?
+    answer: $-12$
+    solution:
+      - kind: reasoning
+        text: זהו את המסה מתוך הנגזרת לפי מהירות.
+      - kind: result
+        text: $p=4\dot x$ ו־$L_x=-16x$. חלוקה בארבע נותנת $\ddot x=-4x=-12$.
+  - id: W-2.3-02
+    objectives:
+      - OBJ-2.3-1
+    level: basic
+    prompt: אם $L=t\dot q^2/2$ בזמן חיובי, מה התאוצה בזמן שתיים כשהמהירות שש?
+    answer: $-3$
+    solution:
+      - kind: reasoning
+        text: גזרו את המכפלה שבתנע.
+      - kind: result
+        text: $t\ddot q+\dot q=0$ ולכן התאוצה היא $-6/2=-3$.
+  - id: W-2.3-03
+    objectives:
+      - OBJ-2.3-2
     level: mid
-    prompt: נתון $L=\dot q^2-3q^2$. מה התאוצה בנקודה $q=x$? פתחו ביטוי כללי והציבו
-      $x=7$.
-    answer: $-21$
+    prompt: למתנד יחידה ומסלול $q=\cos(3t)$ חשבו $L_q-\dot p$ בזמן אפס.
+    answer: $8$
+    solution:
+      - kind: reasoning
+        text: חשבו בנפרד את המקום והתאוצה.
+      - kind: result
+        text: $R=-1-(-9)=8$. הסרט נכשל בבדיקה.
+  - id: W-2.3-04
+    objectives:
+      - OBJ-2.3-2
+    level: bagrut
+    prompt: עבור $L=q^2\dot q^2/2$ מצאו תאוצה כאשר $q=2,\dot q=4$.
+    answer: $-8$
+    solution:
+      - kind: reasoning
+        text: שימו לב ששני אגפי המשוואה כוללים איבר ריבועי.
+      - kind: result
+        text: $q^2\ddot q+2q\dot q^2=q\dot q^2$ ולכן $\ddot q=-16/2=-8$.
+  - id: W-2.3-05
+    objectives:
+      - OBJ-2.3-2
+    level: bagrut
+    prompt: בפתרון פנימי $p_2=5$ והקצה הראשון קבוע. חשבו וריאציה עבור $\eta_2=-2$.
+    answer: $-10$
+    solution:
+      - kind: reasoning
+        text: הישארו עם איבר השפה.
+      - kind: result
+        text: $[p\eta]_1^2=5(-2)=-10$. דרושה הגבלה נוספת כדי לאפשר תנע כזה בקצה חופשי.
+  - id: W-2.3-06
+    level: bagrut
+    objectives:
+      - OBJ-2.3-1
+      - OBJ-2.3-2
+    prompt: נתון $L=\dot q^2/2+2q$ עם $q(0)=0$ וזמן סיום אחת. מצאו את כל פתרונות
+      המשוואה הפנימית עם נקודת ההתחלה הנתונה. מצאו את המסלול כשהמקום הסופי
+      חופשי.
+    answer: $q=t^2+Ct$. $C=-2$ ולכן המסלול הוא $q=t^2-2t$.
     solution:
       - kind: law
-        text: ${d\over dt}{\partial L\over\partial\dot q}={\partial L\over\partial q}$
+        text: נגזרת התנע שווה שתיים. מבצעים שתי אינטגרציות.
       - kind: manipulation
-        text: $2\ddot q=-6q\Rightarrow\ddot q=-3x$
+        text: $q=t^2+Ct$. מהיעלמות איבר השפה נדרש $\dot q(1)=0$.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $-21$.
+        text: $C=-2$ ולכן המסלול הוא $q=t^2-2t$.
+  - prompt: מצאו משוואות עבור $L=m(\dot x^2+\dot y^2)/2-k(x-y)^2/2$.
+    level: mid
+    answer: $m\ddot x=-k(x-y)$ ו־$m\ddot y=k(x-y)$. חיבור מבטל את הקפיץ.
+    solution:
+      - kind: law
+        text: שנו בכל פעם קואורדינטה אחת בלבד.
+      - kind: manipulation
+        text: בנגזרת לפי $y$ מופיע סימן נוסף מגזירת ההפרש. שני התנעים הם המסה כפול
+          המהירות המתאימה.
+      - kind: result
+        text: $m\ddot x=-k(x-y)$ ו־$m\ddot y=k(x-y)$. חיבור מבטל את הקפיץ.
+    id: W-2.3-07
+    objectives:
+      - OBJ-2.3-1
+      - OBJ-2.3-2
+  - prompt: הוסיפו $ct\dot q+cq$ ללגרנז׳יאן חופשי. האם המסה תאיץ?
+    level: mid
+    answer: המסה חופשית כבעבר. התוספת היא הנגזרת המלאה של $ctq$.
+    solution:
+      - kind: law
+        text: חשבו את תרומת כל איבר לשני האגפים.
+      - kind: manipulation
+        text: התנע גדל ב־$ct$, ולכן נגזרתו גדלה ב־$c$. גם הנגזרת לפי מקום גדלה ב־$c$.
+      - kind: result
+        text: המסה חופשית כבעבר. התוספת היא הנגזרת המלאה של $ctq$.
+    id: W-2.3-08
+    objectives:
+      - OBJ-2.3-1
+      - OBJ-2.3-2
+  - prompt: חלקיק חופשי מתחיל בנקודה נתונה ומסיים בזמן קבוע בכל מקום על הישר $y=1$.
+      מצאו את כיוון התנועה אם נקודת ההתחלה מחוץ לישר.
+    level: bagrut
+    answer: המסלול מאונך לישר. אין תנאי איפוס על התנע האנכי.
+    solution:
+      - kind: law
+        text: המשוואות בפנים נותנות מהירות קבועה. בקצה רק $\delta x$ חופשי.
+      - kind: manipulation
+        text: איבר השפה הוא $p_x\delta x$ ולכן $p_x=0$.
+      - kind: result
+        text: המסלול מאונך לישר. אין תנאי איפוס על התנע האנכי.
+    id: W-2.3-09
+    objectives:
+      - OBJ-2.3-1
+      - OBJ-2.3-2
+  - prompt: עבור $L=x\dot y-(x^2+y^2)/2$ מצאו את סדר המשוואות.
+    level: bagrut
+    answer: קיבלנו זוג משוואות מסדר ראשון. אין אפשרות לבחור ארבעה נתוני התחלה חופשיים.
+    solution:
+      - kind: law
+        text: התנע של $x$ אפס ושל $y$ הוא $x$.
+      - kind: manipulation
+        text: משוואת $x$ דורשת $\dot y=x$ ומשוואת $y$ נותנת $\dot x=-y$.
+      - kind: result
+        text: קיבלנו זוג משוואות מסדר ראשון. אין אפשרות לבחור ארבעה נתוני התחלה חופשיים.
+    id: W-2.3-10
+    objectives:
+      - OBJ-2.3-1
+      - OBJ-2.3-2
+  - prompt: מצאו את משוואת הרדיוס לחלקיק חופשי במישור הרחק מהראשית.
+    level: bagrut
+    answer: $\ddot r=r\dot\phi^2$. התאוצה הווקטורית עדיין אפס כי רכיבה הרדיאלי הוא
+      $\ddot r-r\dot\phi^2$.
+    solution:
+      - kind: law
+        text: הציבו $L=m(\dot r^2+r^2\dot\phi^2)/2$.
+      - kind: manipulation
+        text: $p_r=m\dot r$ ואילו $L_r=mr\dot\phi^2$.
+      - kind: result
+        text: $\ddot r=r\dot\phi^2$. התאוצה הווקטורית עדיין אפס כי רכיבה הרדיאלי הוא
+          $\ddot r-r\dot\phi^2$.
+    id: W-2.3-11
+    objectives:
+      - OBJ-2.3-1
+      - OBJ-2.3-2
 challenge: []

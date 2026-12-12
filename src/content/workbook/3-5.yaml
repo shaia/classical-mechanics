@@ -3,15 +3,145 @@ practice:
   - id: W-3.5-01
     objectives:
       - OBJ-3.5-1
+    level: basic
+    prompt: התנעים $(2,5)$ והמחולל $(3,-1)$ עם שפה אפס. מה המטען?
+    answer: $1$
+    solution:
+      - kind: reasoning
+        text: כפלו רכיבים מתאימים וסכמו.
+      - kind: result
+        text: $J=2\cdot3-5=1$. סימן המחולל קובע את כיוון ההזזה.
+  - id: W-3.5-02
+    objectives:
+      - OBJ-3.5-1
+    level: basic
+    prompt: נתון $p=4,\xi=2,B=-3$. חשבו את המטען.
+    answer: $11$
+    solution:
+      - kind: reasoning
+        text: הפחיתו את איבר השפה עם סימנו.
+      - kind: result
+        text: $J=8-(-3)=11$.
+  - id: W-3.5-03
+    objectives:
+      - OBJ-3.5-2
     level: mid
-    prompt: הלגרנז׳יאן אינו משתנה בהזזה בכיוון $(1,2)$. התנע הוא $(3,x)$. חשבו את
-      מטען נתר עבור איבר שפה אפס. פתחו ביטוי כללי והציבו $x=7$.
-    answer: $17$
+    prompt: חלקיק במסה שלוש התחיל במקום מינוס שתיים. מה המטען עבור $\xi=t$?
+    answer: $6$
+    solution:
+      - kind: reasoning
+        text: אפשר לחשב בזמן אפס.
+      - kind: result
+        text: $pt-mx$ בזמן אפס הוא $-3(-2)=6$.
+  - id: W-3.5-04
+    objectives:
+      - OBJ-3.5-2
+    level: bagrut
+    prompt: מסה שתיים בכבידה עשר נעה בזמן שלוש במהירות מינוס עשרים. מה המטען להזזה
+      כלפי מעלה?
+    answer: $20$
+    solution:
+      - kind: reasoning
+        text: הוסיפו לתנע את תיקון הכבידה.
+      - kind: result
+        text: $J=2(-20)+2\cdot10\cdot3=20$.
+  - id: W-3.5-05
+    objectives:
+      - OBJ-3.5-2
+    level: bagrut
+    prompt: נתון $p=3,\xi=2,E=5,\tau=2,B=1$. חשבו מטען.
+    answer: $-5$
+    solution:
+      - kind: reasoning
+        text: יש לכלול גם את איבר הזמן.
+      - kind: result
+        text: $J=6-10-1=-5$.
+  - id: W-3.5-06
+    level: bagrut
+    objectives:
+      - OBJ-3.5-1
+      - OBJ-3.5-2
+    prompt: נתון $L=m\dot x^2/2-U(x-ct)$ עם מהירות קבועה $c$. מצאו הזזה משולבת בזמן
+      ובמקום ששומרת על הביטוי. אמתו את השימור ישירות.
+    answer: $\tau=1,\xi=c,B=0$ ולכן $cp-E$ נשמר. $c\dot p-\dot E=0$ גם כשהאנרגיה
+      עצמה משתנה.
     solution:
       - kind: law
-        text: $J=\sum_i p_i\xi_i-B$
+        text: התקדמות בזמן ביחידה דורשת תוספת $c$ למקום כדי לשמור על הארגומנט.
       - kind: manipulation
-        text: $J=(3,x)\cdot(1,2)=3+2x$
+        text: $\tau=1,\xi=c,B=0$ ולכן $cp-E$ נשמר. מתקיים $\dot p=-U'$ וגם $\dot
+          E=-cU'$.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $17$.
+        text: $c\dot p-\dot E=0$ גם כשהאנרגיה עצמה משתנה.
+  - prompt: הפוטנציאל תלוי רק ב־$2x-y$. מצאו הזזה רציפה וחוק שימור עם אנרגיה קינטית
+      קרטזית רגילה.
+    level: mid
+    answer: $p_x+2p_y$ נשמר אף ששני המקומות מופיעים בפוטנציאל.
+    solution:
+      - kind: law
+        text: נדרוש $2\xi_x-\xi_y=0$.
+      - kind: manipulation
+        text: בחרו $(1,2)$. המהירויות אינן משתנות ואיבר השפה אפס.
+      - kind: result
+        text: $p_x+2p_y$ נשמר אף ששני המקומות מופיעים בפוטנציאל.
+    id: W-3.5-07
+    objectives:
+      - OBJ-3.5-1
+      - OBJ-3.5-2
+  - prompt: מצאו מטען לסיבוב קטן במישור בפוטנציאל מרכזי.
+    level: mid
+    answer: $J=xp_y-yp_x$ הוא התנע הזוויתי.
+    solution:
+      - kind: law
+        text: המחולל הוא $(-y,x)$.
+      - kind: manipulation
+        text: המרחק והמהירות בגודל קבועים תחת הסיבוב, לכן $B=0$.
+      - kind: result
+        text: $J=xp_y-yp_x$ הוא התנע הזוויתי.
+    id: W-3.5-08
+    objectives:
+      - OBJ-3.5-1
+      - OBJ-3.5-2
+  - prompt: מוסיפים $dF(q,t)/dt$ ללגרנז׳יאן. מה קורה למטען לשינוי מקום בזמן קבוע?
+    level: bagrut
+    answer: שתי התוספות מתבטלות במטען עד בחירת קבוע.
+    solution:
+      - kind: law
+        text: התנע החדש הוא $p+F_q$.
+      - kind: manipulation
+        text: השינוי של התוספת הוא $d(F_q\xi)/dt$, לכן גם $B$ גדל ב־$F_q\xi$.
+      - kind: result
+        text: שתי התוספות מתבטלות במטען עד בחירת קבוע.
+    id: W-3.5-09
+    objectives:
+      - OBJ-3.5-1
+      - OBJ-3.5-2
+  - prompt: עבור $L=m(\dot x^2-\omega^2 x^2)/2$ נסו $\xi=\cos(\omega t)$. מצאו $B$.
+    level: bagrut
+    answer: $J=m(\dot x\xi-x\dot\xi)$ נשמר ושווה לתנע ההתחלתי.
+    solution:
+      - kind: law
+        text: נצלו $\ddot\xi=-\omega^2\xi$.
+      - kind: manipulation
+        text: $D L=m(\dot x\dot\xi+x\ddot\xi)=d(mx\dot\xi)/dt$.
+      - kind: result
+        text: $J=m(\dot x\xi-x\dot\xi)$ נשמר ושווה לתנע ההתחלתי.
+    id: W-3.5-10
+    objectives:
+      - OBJ-3.5-1
+      - OBJ-3.5-2
+  - prompt: האם העובדה ש־$V(x)=x^4$ אינו משתנה תחת שיקוף מבטיחה שימור תנע?
+    level: bagrut
+    answer: אין הסקה של שימור תנע מן השיקוף. בפועל $\dot p=-4x^3$.
+    solution:
+      - kind: law
+        text: חפשו משפחה רציפה של הזזות ליד הזהות.
+      - kind: manipulation
+        text: השיקוף הוא שינוי בדיד. הזזה קטנה משנה את הפוטנציאל לפי $4x^3$.
+      - kind: result
+        text: אין הסקה של שימור תנע מן השיקוף. בפועל $\dot p=-4x^3$.
+    id: W-3.5-11
+    objectives:
+      - OBJ-3.5-1
+      - OBJ-3.5-2
 challenge: []

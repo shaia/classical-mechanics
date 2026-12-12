@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-2.6-1
+      - OBJ-2.6-2
     qualitative: true
     prompt: מסה 2 ומטען 3 נעים במהירות 4 לאורך ציר שבו רכיב הפוטנציאל הווקטורי הוא
       $x$. מה רכיב התנע הקנוני? איזו משוואה מתאימה כנקודת מוצא?
@@ -29,6 +30,46 @@ questions:
     explanation: האיבר הליניארי במהירות משנה את התנע הקנוני. גזירתו לפי המהירות
       משאירה את הפוטנציאל הווקטורי. לפיכך יש לדעת באיזה כיול משתמשים לפני
       שמסיקים מהירות מתנע קנוני.
+  - type: numeric
+    id: Q-2.6-calc0
+    objectives: *a1
+    level: basic
+    prompt: מסה 2 ומטען 3 נעים במהירות 4 לאורך ציר שבו רכיב הפוטנציאל הווקטורי הוא
+      $x$. מה רכיב התנע הקנוני? הציבו $x=2$.
+    answer: 14
+    unit: ""
+    hints:
+      - $L=\tfrac12 mv^2+e\mathbf A\cdot\mathbf v-e\phi$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $14$.
+    wrongFeedback: בדקו את ההצבה בביטוי $p=mv+eA=8+3x$.
+    explanation: $L=\tfrac12 mv^2+e\mathbf A\cdot\mathbf v-e\phi$ $p=mv+eA=8+3x$
+      בהצבת $x=2$ מתקבלת התוצאה $14$.
+  - id: Q-2.6-extra1
+    type: numeric
+    objectives:
+      - OBJ-2.6-1
+    prompt: נתון $m=2,e=-1,B=3,x=2,v_y=4$ בכיול הראשון. מה $p_y$?
+    answer: 2
+    unit: ""
+    hints:
+      - השאירו את סימן המטען.
+    level: basic
+    correctFeedback: נכון. $p_y=2\cdot4-3\cdot2=2$. החלק המכני גדול מהתנע הקנוני כאן.
+    wrongFeedback: השאירו את סימן המטען.
+    explanation: $p_y=2\cdot4-3\cdot2=2$. החלק המכני גדול מהתנע הקנוני כאן.
+  - id: Q-2.6-extra2
+    type: numeric
+    objectives:
+      - OBJ-2.6-1
+    prompt: עבור מסה ומטען יחידה, שדה שתיים ומהירות שלוש ימינה, מה התאוצה האנכית?
+    answer: -6
+    unit: ""
+    hints:
+      - השתמשו ברכיב האנכי של המכפלה הווקטורית.
+    level: basic
+    correctFeedback: נכון. $a_y=-eBv_x/m=-6$.
+    wrongFeedback: השתמשו ברכיב האנכי של המכפלה הווקטורית.
+    explanation: $a_y=-eBv_x/m=-6$.
   - id: Q-2.6-concept
     objectives: *a1
     type: mc
@@ -47,20 +88,6 @@ questions:
           הקנוני. גזירתו לפי המהירות משאירה את הפוטנציאל הווקטורי. לפיכך יש לדעת
           באיזה כיול משתמשים לפני שמסיקים מהירות מתנע קנוני.
   - type: numeric
-    id: Q-2.6-calc0
-    objectives: *a1
-    level: basic
-    prompt: מסה 2 ומטען 3 נעים במהירות 4 לאורך ציר שבו רכיב הפוטנציאל הווקטורי הוא
-      $x$. מה רכיב התנע הקנוני? הציבו $x=2$.
-    answer: 14
-    unit: ""
-    hints:
-      - $L=\tfrac12 mv^2+e\mathbf A\cdot\mathbf v-e\phi$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $14$.
-    wrongFeedback: בדקו את ההצבה בביטוי $p=mv+eA=8+3x$.
-    explanation: $L=\tfrac12 mv^2+e\mathbf A\cdot\mathbf v-e\phi$ $p=mv+eA=8+3x$
-      בהצבת $x=2$ מתקבלת התוצאה $14$.
-  - type: numeric
     id: Q-2.6-calc1
     objectives: *a1
     level: mid
@@ -74,6 +101,19 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $p=mv+eA=8+3x$.
     explanation: $L=\tfrac12 mv^2+e\mathbf A\cdot\mathbf v-e\phi$ $p=mv+eA=8+3x$
       בהצבת $x=5$ מתקבלת התוצאה $23$.
+  - id: Q-2.6-extra3
+    type: numeric
+    objectives:
+      - OBJ-2.6-2
+    prompt: מסה שלוש, גודל מטען שתיים, שדה ארבע ומהירות ניצבת שמונה. מה הרדיוס?
+    answer: 3
+    unit: ""
+    hints:
+      - השוו כוח מגנטי לגודל התאוצה המעגלית כפול המסה.
+    level: mid
+    correctFeedback: נכון. $R=mv/(\lvert e\rvert B)$ הוא שלוש.
+    wrongFeedback: השוו כוח מגנטי לגודל התאוצה המעגלית כפול המסה.
+    explanation: $R=mv/(\lvert e\rvert B)$ הוא שלוש.
   - type: numeric
     id: Q-2.6-change
     objectives: *a1
@@ -86,3 +126,29 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $p=mv+eA=8+3x$ הערך הסופי הוא $26$ וההתחלתי $11$.
+  - id: Q-2.6-extra4
+    type: numeric
+    objectives:
+      - OBJ-2.6-2
+    prompt: עבור מטען שתיים מוסיפים כיול $\chi=3x$. בכמה משתנה $p_x$?
+    answer: 6
+    unit: ""
+    hints:
+      - גזרו את פונקציית הכיול לפי המקום.
+    level: bagrut
+    correctFeedback: נכון. $\Delta p_x=e\partial_x\chi=2\cdot3=6$. המהירות נשארת בעינה.
+    wrongFeedback: גזרו את פונקציית הכיול לפי המקום.
+    explanation: $\Delta p_x=e\partial_x\chi=2\cdot3=6$. המהירות נשארת בעינה.
+  - id: Q-2.6-extra5
+    type: numeric
+    objectives:
+      - OBJ-2.6-2
+    prompt: נתון $A_x=4t,\phi=0$ ומטען שלוש במנוחה. מה הכוח האופקי?
+    answer: -12
+    unit: ""
+    hints:
+      - זכרו את הנגזרת המפורשת בזמן.
+    level: bagrut
+    correctFeedback: נכון. $E_x=-4$ ולכן $F_x=-12$.
+    wrongFeedback: זכרו את הנגזרת המפורשת בזמן.
+    explanation: $E_x=-4$ ולכן $F_x=-12$.

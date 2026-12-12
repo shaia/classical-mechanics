@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-3.1-1
+      - OBJ-3.1-2
     qualitative: true
     prompt: למערכת $L=x(t)\dot q^2/2$ תנע קבוע 6. מה המהירות כאשר המקדם הוא $x$?
       איזו משוואה מתאימה כנקודת מוצא?
@@ -24,6 +25,46 @@ questions:
           לשמר את התנע הזוויתי. קצב סריקת השטח נשאר קבוע.
     explanation: אם הקואורדינטה עצמה נעדרת מהלגרנז׳יאן, צד ימין במשוואת אוילר־לגרנז׳
       מתאפס. התנע נשמר גם כאשר המקדם של המהירות משתנה עם הזמן.
+  - type: numeric
+    id: Q-3.1-calc0
+    objectives: *a1
+    level: basic
+    prompt: למערכת $L=x(t)\dot q^2/2$ תנע קבוע 6. מה המהירות כאשר המקדם הוא $x$?
+      הציבו $x=2$.
+    answer: 3
+    unit: ""
+    hints:
+      - $\partial_q L=0\Rightarrow\dot p_q=0$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $3$.
+    wrongFeedback: בדקו את ההצבה בביטוי $p=x\dot q=6\Rightarrow\dot q=6/x$.
+    explanation: $\partial_q L=0\Rightarrow\dot p_q=0$ $p=x\dot q=6\Rightarrow\dot
+      q=6/x$ בהצבת $x=2$ מתקבלת התוצאה $3$.
+  - id: Q-3.1-extra1
+    type: numeric
+    objectives:
+      - OBJ-3.1-1
+    prompt: מסה שתיים ברדיוס שלוש ובמהירות זוויתית ארבע. מה התנע הזוויתי?
+    answer: 72
+    unit: ""
+    hints:
+      - מומנט ההתמדה הוא מסה כפול רדיוס בריבוע.
+    level: basic
+    correctFeedback: נכון. $J=2\cdot9\cdot4=72$.
+    wrongFeedback: מומנט ההתמדה הוא מסה כפול רדיוס בריבוע.
+    explanation: $J=2\cdot9\cdot4=72$.
+  - id: Q-3.1-extra2
+    type: numeric
+    objectives:
+      - OBJ-3.1-1
+    prompt: נתון $L=(1+t)\dot x^2/2$ עם מהירות התחלתית שמונה. מה המהירות בזמן שלוש?
+    answer: 2
+    unit: ""
+    hints:
+      - שמרו על מכפלת המקדם במהירות.
+    level: basic
+    correctFeedback: נכון. $p=8=4\dot x$ ולכן המהירות שתיים.
+    wrongFeedback: שמרו על מכפלת המקדם במהירות.
+    explanation: $p=8=4\dot x$ ולכן המהירות שתיים.
   - id: Q-3.1-concept
     objectives: *a1
     type: mc
@@ -40,20 +81,6 @@ questions:
         feedback: התנע הצמוד לה. אם הקואורדינטה עצמה נעדרת מהלגרנז׳יאן, צד ימין במשוואת
           אוילר־לגרנז׳ מתאפס. התנע נשמר גם כאשר המקדם של המהירות משתנה עם הזמן.
   - type: numeric
-    id: Q-3.1-calc0
-    objectives: *a1
-    level: basic
-    prompt: למערכת $L=x(t)\dot q^2/2$ תנע קבוע 6. מה המהירות כאשר המקדם הוא $x$?
-      הציבו $x=2$.
-    answer: 3
-    unit: ""
-    hints:
-      - $\partial_q L=0\Rightarrow\dot p_q=0$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $3$.
-    wrongFeedback: בדקו את ההצבה בביטוי $p=x\dot q=6\Rightarrow\dot q=6/x$.
-    explanation: $\partial_q L=0\Rightarrow\dot p_q=0$ $p=x\dot q=6\Rightarrow\dot
-      q=6/x$ בהצבת $x=2$ מתקבלת התוצאה $3$.
-  - type: numeric
     id: Q-3.1-calc1
     objectives: *a1
     level: mid
@@ -67,6 +94,19 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $p=x\dot q=6\Rightarrow\dot q=6/x$.
     explanation: $\partial_q L=0\Rightarrow\dot p_q=0$ $p=x\dot q=6\Rightarrow\dot
       q=6/x$ בהצבת $x=5$ מתקבלת התוצאה $1.2$.
+  - id: Q-3.1-extra3
+    type: numeric
+    objectives:
+      - OBJ-3.1-2
+    prompt: מסה אחת, רדיוס שתיים ותנע ארבע. חשבו את התרומה הסיבובית לפוטנציאל האפקטיבי.
+    answer: 2
+    unit: ""
+    hints:
+      - חלקו את ריבוע התנע בפעמיים מומנט ההתמדה.
+    level: mid
+    correctFeedback: נכון. $16/(2\cdot4)=2$.
+    wrongFeedback: חלקו את ריבוע התנע בפעמיים מומנט ההתמדה.
+    explanation: $16/(2\cdot4)=2$.
   - type: numeric
     id: Q-3.1-change
     objectives: *a1
@@ -78,3 +118,29 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $p=x\dot q=6\Rightarrow\dot q=6/x$ הערך הסופי הוא $1$ וההתחלתי $6$.
+  - id: Q-3.1-extra4
+    type: numeric
+    objectives:
+      - OBJ-3.1-2
+    prompt: באיור הקפיץ עם תנע ארבע, מה רדיוס המינימום?
+    answer: 2
+    unit: ""
+    hints:
+      - השוו את שני האיברים במשוואת התאוצה.
+    level: bagrut
+    correctFeedback: נכון. $r^4=16$ ולכן השורש החיובי שתיים.
+    wrongFeedback: השוו את שני האיברים במשוואת התאוצה.
+    explanation: $r^4=16$ ולכן השורש החיובי שתיים.
+  - id: Q-3.1-extra5
+    type: numeric
+    objectives:
+      - OBJ-3.1-2
+    prompt: נתון $L=\dot q^2+3\dot q$. מצאו מהירות עבור תנע אחת.
+    answer: -1
+    unit: ""
+    hints:
+      - גזרו גם את האיבר הליניארי.
+    level: bagrut
+    correctFeedback: נכון. $2\dot q+3=1$ ולכן המהירות מינוס אחת.
+    wrongFeedback: גזרו גם את האיבר הליניארי.
+    explanation: $2\dot q+3=1$ ולכן המהירות מינוס אחת.

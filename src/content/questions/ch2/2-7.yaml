@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-2.7-1
+      - OBJ-2.7-2
     qualitative: true
     prompt: חרוז מסה 2 נע על מעגל ברדיוס 4 במהירות $x$. אין כוח אחר בכיוון הרדיאלי.
       מה גודל התגובה? איזו משוואה מתאימה כנקודת מוצא?
@@ -30,6 +31,46 @@ questions:
       המאפסות את החלק הליניארי של האילוץ. כוח התגובה הוא צירוף של הנורמלים
       המתאימים. פותרים יחד את משוואות התנועה ואת האילוץ. באילוץ לא אינטגרבילי
       הצבה ישירה בפעולה עלולה לשנות את הדינמיקה.
+  - type: numeric
+    id: Q-2.7-calc0
+    objectives: *a1
+    level: basic
+    prompt: חרוז מסה 2 נע על מעגל ברדיוס 4 במהירות $x$. אין כוח אחר בכיוון הרדיאלי.
+      מה גודל התגובה? הציבו $x=2$.
+    answer: 2
+    unit: ""
+    hints:
+      - ${d\over dt}L_{\dot q_i}-L_{q_i}=\sum_a\lambda_a a_{ai}$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $2$.
+    wrongFeedback: בדקו את ההצבה בביטוי $F=mv^2/R=x^2/2$.
+    explanation: ${d\over dt}L_{\dot q_i}-L_{q_i}=\sum_a\lambda_a a_{ai}$
+      $F=mv^2/R=x^2/2$ בהצבת $x=2$ מתקבלת התוצאה $2$.
+  - id: Q-2.7-extra1
+    type: numeric
+    objectives:
+      - OBJ-2.7-1
+    prompt: מסה שתיים, אורך אחת, מהירות שלוש וכבידה עשר. חשבו מתיחות בתחתית.
+    answer: 38
+    unit: ""
+    hints:
+      - המתיחות מספקת תאוצה פנימה וגם מאזנת את המשקל.
+    level: basic
+    correctFeedback: נכון. $N=2(9+10)=38$.
+    wrongFeedback: המתיחות מספקת תאוצה פנימה וגם מאזנת את המשקל.
+    explanation: $N=2(9+10)=38$.
+  - id: Q-2.7-extra2
+    type: numeric
+    objectives:
+      - OBJ-2.7-1
+    prompt: בפסגה עם מסה ואורך יחידה, כבידה עשר ומהירות ארבע, מה המתיחות?
+    answer: 6
+    unit: ""
+    hints:
+      - הכובד מכוון פנימה.
+    level: basic
+    correctFeedback: נכון. $N=16-10=6$.
+    wrongFeedback: הכובד מכוון פנימה.
+    explanation: $N=16-10=6$.
   - id: Q-2.7-concept
     objectives: *a1
     type: mc
@@ -51,20 +92,6 @@ questions:
           התנועה ואת האילוץ. באילוץ לא אינטגרבילי הצבה ישירה בפעולה עלולה לשנות
           את הדינמיקה.
   - type: numeric
-    id: Q-2.7-calc0
-    objectives: *a1
-    level: basic
-    prompt: חרוז מסה 2 נע על מעגל ברדיוס 4 במהירות $x$. אין כוח אחר בכיוון הרדיאלי.
-      מה גודל התגובה? הציבו $x=2$.
-    answer: 2
-    unit: ""
-    hints:
-      - ${d\over dt}L_{\dot q_i}-L_{q_i}=\sum_a\lambda_a a_{ai}$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $2$.
-    wrongFeedback: בדקו את ההצבה בביטוי $F=mv^2/R=x^2/2$.
-    explanation: ${d\over dt}L_{\dot q_i}-L_{q_i}=\sum_a\lambda_a a_{ai}$
-      $F=mv^2/R=x^2/2$ בהצבת $x=2$ מתקבלת התוצאה $2$.
-  - type: numeric
     id: Q-2.7-calc1
     objectives: *a1
     level: mid
@@ -78,6 +105,19 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $F=mv^2/R=x^2/2$.
     explanation: ${d\over dt}L_{\dot q_i}-L_{q_i}=\sum_a\lambda_a a_{ai}$
       $F=mv^2/R=x^2/2$ בהצבת $x=5$ מתקבלת התוצאה $12.5$.
+  - id: Q-2.7-extra3
+    type: numeric
+    objectives:
+      - OBJ-2.7-2
+    prompt: באורך שתיים וכבידה עשר מה המהירות המזערית בתחתית לסיבוב עם חוט?
+    answer: 10
+    unit: ""
+    hints:
+      - הציבו בתנאי על ריבוע המהירות.
+    level: mid
+    correctFeedback: נכון. $v_b^2=5\cdot10\cdot2=100$. בוחרים שורש חיובי.
+    wrongFeedback: הציבו בתנאי על ריבוע המהירות.
+    explanation: $v_b^2=5\cdot10\cdot2=100$. בוחרים שורש חיובי.
   - type: numeric
     id: Q-2.7-change
     objectives: *a1
@@ -90,3 +130,29 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $F=mv^2/R=x^2/2$ הערך הסופי הוא $18$ וההתחלתי $0.5$.
+  - id: Q-2.7-extra4
+    type: numeric
+    objectives:
+      - OBJ-2.7-2
+    prompt: באיור השני בחרו $v=4,c=2$. מה הכופל?
+    answer: -1
+    unit: ""
+    hints:
+      - חלקו את הרכיב החתום של התגובה בגודל הגרדיאנט.
+    level: bagrut
+    correctFeedback: נכון. התגובה היא מינוס שמונה והגרדיאנט בגודל שמונה. הכופל מינוס אחת.
+    wrongFeedback: חלקו את הרכיב החתום של התגובה בגודל הגרדיאנט.
+    explanation: התגובה היא מינוס שמונה והגרדיאנט בגודל שמונה. הכופל מינוס אחת.
+  - id: Q-2.7-extra5
+    type: numeric
+    objectives:
+      - OBJ-2.7-2
+    prompt: כאשר $v_b^2=35,g=10,\ell=1$ מצאו את קוסינוס זווית ההתרופפות בעלייה.
+    answer: -0.5
+    unit: ""
+    hints:
+      - אפסו את המתיחות ובדקו שהמהירות ממשית.
+    level: bagrut
+    correctFeedback: נכון. $15+30\cos\theta=0$. מתקבל מינוס חצי וריבוע המהירות עדיין חמש.
+    wrongFeedback: אפסו את המתיחות ובדקו שהמהירות ממשית.
+    explanation: $15+30\cos\theta=0$. מתקבל מינוס חצי וריבוע המהירות עדיין חמש.

@@ -3,15 +3,146 @@ practice:
   - id: W-2.7-01
     objectives:
       - OBJ-2.7-1
+    level: basic
+    prompt: מסה שתיים, אורך אחת, מהירות שלוש וכבידה עשר. חשבו מתיחות בתחתית.
+    answer: $38$
+    solution:
+      - kind: reasoning
+        text: המתיחות מספקת תאוצה פנימה וגם מאזנת את המשקל.
+      - kind: result
+        text: $N=2(9+10)=38$.
+  - id: W-2.7-02
+    objectives:
+      - OBJ-2.7-1
+    level: basic
+    prompt: בפסגה עם מסה ואורך יחידה, כבידה עשר ומהירות ארבע, מה המתיחות?
+    answer: $6$
+    solution:
+      - kind: reasoning
+        text: הכובד מכוון פנימה.
+      - kind: result
+        text: $N=16-10=6$.
+  - id: W-2.7-03
+    objectives:
+      - OBJ-2.7-2
     level: mid
-    prompt: חרוז מסה 2 נע על מעגל ברדיוס 4 במהירות $x$. אין כוח אחר בכיוון הרדיאלי.
-      מה גודל התגובה? פתחו ביטוי כללי והציבו $x=7$.
-    answer: $24.5$
+    prompt: באורך שתיים וכבידה עשר מה המהירות המזערית בתחתית לסיבוב עם חוט?
+    answer: $10$
+    solution:
+      - kind: reasoning
+        text: הציבו בתנאי על ריבוע המהירות.
+      - kind: result
+        text: $v_b^2=5\cdot10\cdot2=100$. בוחרים שורש חיובי.
+  - id: W-2.7-04
+    objectives:
+      - OBJ-2.7-2
+    level: bagrut
+    prompt: באיור השני בחרו $v=4,c=2$. מה הכופל?
+    answer: $-1$
+    solution:
+      - kind: reasoning
+        text: חלקו את הרכיב החתום של התגובה בגודל הגרדיאנט.
+      - kind: result
+        text: התגובה היא מינוס שמונה והגרדיאנט בגודל שמונה. הכופל מינוס אחת.
+  - id: W-2.7-05
+    objectives:
+      - OBJ-2.7-2
+    level: bagrut
+    prompt: כאשר $v_b^2=35,g=10,\ell=1$ מצאו את קוסינוס זווית ההתרופפות בעלייה.
+    answer: $-0.5$
+    solution:
+      - kind: reasoning
+        text: אפסו את המתיחות ובדקו שהמהירות ממשית.
+      - kind: result
+        text: $15+30\cos\theta=0$. מתקבל מינוס חצי וריבוע המהירות עדיין חמש.
+  - id: W-2.7-06
+    level: bagrut
+    objectives:
+      - OBJ-2.7-1
+      - OBJ-2.7-2
+    prompt: חרוז חופשי לנוע על טבעת אופקית שרדיוסה המוכתב $R(t)$ חיובי. אין כוח
+      משיקי. מצאו גודל שמור. מצאו את התגובה הרדיאלית החתומה.
+    answer: $p_\theta=mR^2\dot\theta$ קבוע. $N=m\ddot R-p_\theta^2/(mR^3)$. ההספק
+      במעבדה הוא $N\dot R$.
     solution:
       - kind: law
-        text: ${d\over dt}L_{\dot q_i}-L_{q_i}=\sum_a\lambda_a a_{ai}$
+        text: האילוץ $r-R(t)$ אינו תלוי בזווית וגם האנרגיה הקינטית אינה תלויה בה במפורש.
       - kind: manipulation
-        text: $F=mv^2/R=x^2/2$
+        text: $p_\theta=mR^2\dot\theta$ קבוע. הציבו במשוואה הרדיאלית אחרי הגזירה.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $24.5$.
+        text: $N=m\ddot R-p_\theta^2/(mR^3)$. ההספק במעבדה הוא $N\dot R$.
+  - prompt: גזרו פעמיים את $\mathbf r^2=R^2$ עבור מרכז קבוע.
+    level: mid
+    answer: התאוצה הרדיאלית היא $-v^2/R$ גם כאשר הרדיוס קבוע.
+    solution:
+      - kind: law
+        text: הנגזרת הראשונה נותנת $\mathbf r\cdot\mathbf v=0$.
+      - kind: manipulation
+        text: גזירה נוספת של המכפלה נותנת $v^2+\mathbf r\cdot\mathbf a=0$.
+      - kind: result
+        text: התאוצה הרדיאלית היא $-v^2/R$ גם כאשר הרדיוס קבוע.
+    id: W-2.7-07
+    objectives:
+      - OBJ-2.7-1
+      - OBJ-2.7-2
+  - prompt: מסה על מסילה חלקה $y=ax$ בכבידה כלפי מטה. מצאו כופל עבור $f=y-ax$.
+    level: mid
+    answer: $\lambda=mg/(1+a^2)$ וגודל התגובה $mg/\sqrt{1+a^2}$.
+    solution:
+      - kind: law
+        text: רכיבי התגובה הם $(-a\lambda,\lambda)$.
+      - kind: manipulation
+        text: מציבים $m\ddot x=-a\lambda$ ו־$m\ddot y=\lambda-mg$ בתוך $\ddot y=a\ddot
+          x$.
+      - kind: result
+        text: $\lambda=mg/(1+a^2)$ וגודל התגובה $mg/\sqrt{1+a^2}$.
+    id: W-2.7-08
+    objectives:
+      - OBJ-2.7-1
+      - OBJ-2.7-2
+  - prompt: רצפה כופה $y=Y(t)$ כל עוד יש מגע. מצאו את הנורמל ומתי המגע אינו אפשרי.
+    level: bagrut
+    answer: $N=m(g+\ddot Y)$. אם הרצפה מאיצה מטה מהר יותר מנפילה חופשית יידרש נורמל
+      שלילי.
+    solution:
+      - kind: law
+        text: בחרו $f=y-Y(t)$.
+      - kind: manipulation
+        text: ממשוואת הגובה $m\ddot Y=N-mg$.
+      - kind: result
+        text: $N=m(g+\ddot Y)$. אם הרצפה מאיצה מטה מהר יותר מנפילה חופשית יידרש נורמל
+          שלילי.
+    id: W-2.7-09
+    objectives:
+      - OBJ-2.7-1
+      - OBJ-2.7-2
+  - prompt: מדוע $f=(r-\ell)^2$ בעייתי אף שאפסיו מתארים את המעגל?
+    level: bagrut
+    answer: אין כופל סופי שייצר תגובה רדיאלית שאינה אפס. יש לבחור אילוץ רגולרי.
+    solution:
+      - kind: law
+        text: בדקו את הגרדיאנט על המעגל.
+      - kind: manipulation
+        text: $\partial_r f=2(r-\ell)=0$ בכל נקודה מותרת.
+      - kind: result
+        text: אין כופל סופי שייצר תגובה רדיאלית שאינה אפס. יש לבחור אילוץ רגולרי.
+    id: W-2.7-10
+    objectives:
+      - OBJ-2.7-1
+      - OBJ-2.7-2
+  - prompt: שני גופים על ישר מחוברים במוט חסר מסה באורך קבוע. הראו שהתגובה הפנימית
+      אינה משנה את התנע הכולל.
+    level: bagrut
+    answer: בחיבור משוואות ניוטון הם מתבטלים. נשאר רק הכוח החיצוני הכולל.
+    solution:
+      - kind: law
+        text: נבחר $f=x_2-x_1-\ell$.
+      - kind: manipulation
+        text: כוחות האילוץ הם $-\lambda$ ו־$\lambda$.
+      - kind: result
+        text: בחיבור משוואות ניוטון הם מתבטלים. נשאר רק הכוח החיצוני הכולל.
+    id: W-2.7-11
+    objectives:
+      - OBJ-2.7-1
+      - OBJ-2.7-2
 challenge: []

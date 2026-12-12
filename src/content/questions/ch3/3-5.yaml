@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-3.5-1
+      - OBJ-3.5-2
     qualitative: true
     prompt: הלגרנז׳יאן אינו משתנה בהזזה בכיוון $(1,2)$. התנע הוא $(3,x)$. חשבו את
       מטען נתר עבור איבר שפה אפס. איזו משוואה מתאימה כנקודת מוצא?
@@ -27,6 +28,46 @@ questions:
     explanation: בשינוי תצורה רציף בזמן קבוע, שינוי הלגרנז׳יאן עשוי להיות נגזרת מלאה
       של איבר שפה. על פתרון גם הווריאציה של הלגרנז׳יאן היא נגזרת של התנע כפול
       מחולל השינוי. חיסור שתי הנגזרות נותן גודל שמור.
+  - type: numeric
+    id: Q-3.5-calc0
+    objectives: *a1
+    level: basic
+    prompt: הלגרנז׳יאן אינו משתנה בהזזה בכיוון $(1,2)$. התנע הוא $(3,x)$. חשבו את
+      מטען נתר עבור איבר שפה אפס. הציבו $x=2$.
+    answer: 7
+    unit: ""
+    hints:
+      - $J=\sum_i p_i\xi_i-B$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $7$.
+    wrongFeedback: בדקו את ההצבה בביטוי $J=(3,x)\cdot(1,2)=3+2x$.
+    explanation: $J=\sum_i p_i\xi_i-B$ $J=(3,x)\cdot(1,2)=3+2x$ בהצבת $x=2$ מתקבלת
+      התוצאה $7$.
+  - id: Q-3.5-extra1
+    type: numeric
+    objectives:
+      - OBJ-3.5-1
+    prompt: התנעים $(2,5)$ והמחולל $(3,-1)$ עם שפה אפס. מה המטען?
+    answer: 1
+    unit: ""
+    hints:
+      - כפלו רכיבים מתאימים וסכמו.
+    level: basic
+    correctFeedback: נכון. $J=2\cdot3-5=1$. סימן המחולל קובע את כיוון ההזזה.
+    wrongFeedback: כפלו רכיבים מתאימים וסכמו.
+    explanation: $J=2\cdot3-5=1$. סימן המחולל קובע את כיוון ההזזה.
+  - id: Q-3.5-extra2
+    type: numeric
+    objectives:
+      - OBJ-3.5-1
+    prompt: נתון $p=4,\xi=2,B=-3$. חשבו את המטען.
+    answer: 11
+    unit: ""
+    hints:
+      - הפחיתו את איבר השפה עם סימנו.
+    level: basic
+    correctFeedback: נכון. $J=8-(-3)=11$.
+    wrongFeedback: הפחיתו את איבר השפה עם סימנו.
+    explanation: $J=8-(-3)=11$.
   - id: Q-3.5-concept
     objectives: *a1
     type: mc
@@ -46,20 +87,6 @@ questions:
           הלגרנז׳יאן היא נגזרת של התנע כפול מחולל השינוי. חיסור שתי הנגזרות נותן
           גודל שמור.
   - type: numeric
-    id: Q-3.5-calc0
-    objectives: *a1
-    level: basic
-    prompt: הלגרנז׳יאן אינו משתנה בהזזה בכיוון $(1,2)$. התנע הוא $(3,x)$. חשבו את
-      מטען נתר עבור איבר שפה אפס. הציבו $x=2$.
-    answer: 7
-    unit: ""
-    hints:
-      - $J=\sum_i p_i\xi_i-B$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $7$.
-    wrongFeedback: בדקו את ההצבה בביטוי $J=(3,x)\cdot(1,2)=3+2x$.
-    explanation: $J=\sum_i p_i\xi_i-B$ $J=(3,x)\cdot(1,2)=3+2x$ בהצבת $x=2$ מתקבלת
-      התוצאה $7$.
-  - type: numeric
     id: Q-3.5-calc1
     objectives: *a1
     level: mid
@@ -73,6 +100,19 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $J=(3,x)\cdot(1,2)=3+2x$.
     explanation: $J=\sum_i p_i\xi_i-B$ $J=(3,x)\cdot(1,2)=3+2x$ בהצבת $x=5$ מתקבלת
       התוצאה $13$.
+  - id: Q-3.5-extra3
+    type: numeric
+    objectives:
+      - OBJ-3.5-2
+    prompt: חלקיק במסה שלוש התחיל במקום מינוס שתיים. מה המטען עבור $\xi=t$?
+    answer: 6
+    unit: ""
+    hints:
+      - אפשר לחשב בזמן אפס.
+    level: mid
+    correctFeedback: נכון. $pt-mx$ בזמן אפס הוא $-3(-2)=6$.
+    wrongFeedback: אפשר לחשב בזמן אפס.
+    explanation: $pt-mx$ בזמן אפס הוא $-3(-2)=6$.
   - type: numeric
     id: Q-3.5-change
     objectives: *a1
@@ -85,3 +125,30 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $J=(3,x)\cdot(1,2)=3+2x$ הערך הסופי הוא $15$ וההתחלתי $5$.
+  - id: Q-3.5-extra4
+    type: numeric
+    objectives:
+      - OBJ-3.5-2
+    prompt: מסה שתיים בכבידה עשר נעה בזמן שלוש במהירות מינוס עשרים. מה המטען להזזה
+      כלפי מעלה?
+    answer: 20
+    unit: ""
+    hints:
+      - הוסיפו לתנע את תיקון הכבידה.
+    level: bagrut
+    correctFeedback: נכון. $J=2(-20)+2\cdot10\cdot3=20$.
+    wrongFeedback: הוסיפו לתנע את תיקון הכבידה.
+    explanation: $J=2(-20)+2\cdot10\cdot3=20$.
+  - id: Q-3.5-extra5
+    type: numeric
+    objectives:
+      - OBJ-3.5-2
+    prompt: נתון $p=3,\xi=2,E=5,\tau=2,B=1$. חשבו מטען.
+    answer: -5
+    unit: ""
+    hints:
+      - יש לכלול גם את איבר הזמן.
+    level: bagrut
+    correctFeedback: נכון. $J=6-10-1=-5$.
+    wrongFeedback: יש לכלול גם את איבר הזמן.
+    explanation: $J=6-10-1=-5$.

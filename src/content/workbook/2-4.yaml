@@ -3,15 +3,156 @@ practice:
   - id: W-2.4-01
     objectives:
       - OBJ-2.4-1
+    level: basic
+    prompt: מוט באורך שתיים, $g=10$. מה התאוצה הזוויתית בשחרור מזווית חיובית ישרה?
+    answer: $-5$
+    solution:
+      - kind: reasoning
+        text: חשבו את הסינוס לפני החלוקה באורך.
+      - kind: result
+        text: $-(10/2)\sin(\pi/2)=-5$. הסימן מוביל לתחתית.
+  - id: W-2.4-02
+    objectives:
+      - OBJ-2.4-1
+    level: basic
+    prompt: למסה שלוש, אורך שתיים ומהירות זוויתית מינוס אחת חשבו תנע צמוד.
+    answer: $-12$
+    solution:
+      - kind: reasoning
+        text: התנע מכיל ריבוע של אורך.
+      - kind: result
+        text: $p_\theta=3\cdot4(-1)=-12$.
+  - id: W-2.4-03
+    objectives:
+      - OBJ-2.4-2
     level: mid
-    prompt: אורך המטוטלת $x$, תאוצת הכובד 10 והזווית שלושים מעלות. חשבו תאוצה
-      זוויתית. פתחו ביטוי כללי והציבו $x=7$.
-    answer: $-0.714286$
+    prompt: מסה אחת במוט באורך שתיים שוחררה ממנוחה בזווית שישים מעלות. מה ריבוע
+      מהירותה הקווית בתחתית עבור $g=10$?
+    answer: $20$
+    solution:
+      - kind: reasoning
+        text: מצאו את הפרש הגובה.
+      - kind: result
+        text: הגובה $2(1-1/2)=1$ ולכן $v^2=2gh=20$.
+  - id: W-2.4-04
+    objectives:
+      - OBJ-2.4-2
+    level: bagrut
+    prompt: ביחידות האיור השני התחילו במהירות זוויתית שבע. מה האנרגיה הקינטית בפסגה?
+    answer: $4.5$
+    solution:
+      - kind: reasoning
+        text: העלייה היא שני אורכים.
+      - kind: result
+        text: בתחתית האנרגיה $49/2$ ובפסגה האנרגיה הפוטנציאלית היא עשרים. נשארות $4.5$.
+  - id: W-2.4-05
+    objectives:
+      - OBJ-2.4-2
+    level: bagrut
+    prompt: פי כמה גדל זמן המחזור בקירוב הליניארי אם האורך מוכפל פי תשעה?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: הוציאו שורש מיחס האורכים.
+      - kind: result
+        text: $P=2\pi\sqrt{\ell/g}$ ולכן היחס שלוש.
+  - id: W-2.4-06
+    level: bagrut
+    objectives:
+      - OBJ-2.4-1
+      - OBJ-2.4-2
+    prompt: ציר המטוטלת עולה בגובה $Y(t)$, עם תאוצה קבועה $a$ כלפי מעלה. מצאו את
+      האיבר המעורב באנרגיה הקינטית. גזרו משוואה ובדקו נפילה חופשית.
+    answer: האיבר הוא $m\ell\dot Y\dot\theta\sin\theta$.
+      $\ell\ddot\theta=-(g+a)\sin\theta$. בנפילה חופשית הכוח המחזיר נעלם.
     solution:
       - kind: law
-        text: $L=\tfrac12 m\ell^2\dot\theta^2+mg\ell\cos\theta$
+        text: גוזרים $y=Y-\ell\cos\theta$ ומעלים את המהירות בריבוע.
       - kind: manipulation
-        text: $m x^2\ddot\theta=-10mx\sin(\pi/6)\Rightarrow\ddot\theta=-5/x$
+        text: האיבר הוא $m\ell\dot Y\dot\theta\sin\theta$. האיברים המכילים מהירות מעלית
+          מתבטלים. נותרת תרומה של התאוצה.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $-0.714286$.
+        text: $\ell\ddot\theta=-(g+a)\sin\theta$. בנפילה חופשית הכוח המחזיר נעלם.
+  - prompt: בחרו את הציר כאפס גובה. מה משתנה בפעולה במשך $\tau$?
+    level: mid
+    answer: הפעולה גדלה ב־$mg\ell\tau$ ומשוואת התנועה נשמרת.
+    solution:
+      - kind: law
+        text: כעת $V=-mg\ell\cos\theta$.
+      - kind: manipulation
+        text: הפוטנציאל החדש קטן ב־$mg\ell$ בכל תנוחה ולכן הלגרנז׳יאן גדל בקבוע.
+      - kind: result
+        text: הפעולה גדלה ב־$mg\ell\tau$ ומשוואת התנועה נשמרת.
+    id: W-2.4-07
+    objectives:
+      - OBJ-2.4-1
+      - OBJ-2.4-2
+  - prompt: הציבו $\theta=\pi+\alpha$ ומצאו מה יקרה לסטייה קטנה ממנוחה.
+    level: mid
+    answer: $\alpha=\alpha_0\cosh(\sqrt{g/\ell}\,t)$ כל עוד הסטייה קטנה.
+    solution:
+      - kind: law
+        text: $\sin(\pi+\alpha)\simeq-\alpha$.
+      - kind: manipulation
+        text: מתקבל $\ddot\alpha=(g/\ell)\alpha$. מצירוף שני הפתרונות המעריכיים נבחר
+          צירוף זוגי בזמן.
+      - kind: result
+        text: $\alpha=\alpha_0\cosh(\sqrt{g/\ell}\,t)$ כל עוד הסטייה קטנה.
+    id: W-2.4-08
+    objectives:
+      - OBJ-2.4-1
+      - OBJ-2.4-2
+  - prompt: מקום הציר הוא $X(t)$. פתחו את משוואת הזווית.
+    level: bagrut
+    answer: $\ell\ddot\theta=-g\sin\theta-\ddot X\cos\theta$. תנועה אחידה של הציר
+      אינה משנה את התנודה.
+    solution:
+      - kind: law
+        text: הוסיפו $X$ לרכיב האופקי. באנרגיה מופיע איבר מעורב $m\ell\dot
+          X\dot\theta\cos\theta$.
+      - kind: manipulation
+        text: בגזירת התנע מתקבלים $m\ell\ddot X\cos\theta$ ואיבר עם סינוס שמתבטל מול
+          הנגזרת לפי הזווית.
+      - kind: result
+        text: $\ell\ddot\theta=-g\sin\theta-\ddot X\cos\theta$. תנועה אחידה של הציר אינה
+          משנה את התנודה.
+    id: W-2.4-09
+    objectives:
+      - OBJ-2.4-1
+      - OBJ-2.4-2
+  - prompt: מנוע משנה את $\ell(t)$ באופן חלק. מה מתווסף למשוואה?
+    level: bagrut
+    answer: $\ddot\theta+2\dot\ell\dot\theta/\ell+(g/\ell)\sin\theta=0$. בקיצור המוט
+      האיבר הנוסף עשוי להגביר תנועה.
+    solution:
+      - kind: law
+        text: במהירות בריבוע מופיעים $\dot\ell^2+\ell^2\dot\theta^2$. בחרו גובה ביחס
+          לציר.
+      - kind: manipulation
+        text: התנע הוא $m\ell^2\dot\theta$. גזירת האורך בריבוע תורמת
+          $2m\ell\dot\ell\dot\theta$.
+      - kind: result
+        text: $\ddot\theta+2\dot\ell\dot\theta/\ell+(g/\ell)\sin\theta=0$. בקיצור המוט
+          האיבר הנוסף עשוי להגביר תנועה.
+    id: W-2.4-10
+    objectives:
+      - OBJ-2.4-1
+      - OBJ-2.4-2
+  - prompt: כתבו אינטגרל למחזור מהאמפליטודה $\theta_0$ הקטנה מחצי סיבוב.
+    level: bagrut
+    answer: $P=4\sqrt{\ell/(2g)}\int_0^{\theta_0}d\theta/\sqrt{\cos\theta-\cos\theta_0}$.
+      ארבעת הרבעים שווים מסימטריה.
+    solution:
+      - kind: law
+        text: השתמשו בשימור האנרגיה מרגע השחרור.
+      - kind: manipulation
+        text: ברבע מחזור גודל המהירות הזוויתית הוא
+          $\sqrt{2g(\cos\theta-\cos\theta_0)/\ell}$.
+      - kind: result
+        text: $P=4\sqrt{\ell/(2g)}\int_0^{\theta_0}d\theta/\sqrt{\cos\theta-\cos\theta_0}$.
+          ארבעת הרבעים שווים מסימטריה.
+    id: W-2.4-11
+    objectives:
+      - OBJ-2.4-1
+      - OBJ-2.4-2
 challenge: []

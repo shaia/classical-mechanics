@@ -3,15 +3,146 @@ practice:
   - id: W-3.2-01
     objectives:
       - OBJ-3.2-1
+    level: basic
+    prompt: שתי עגלות במסות אחת ושלוש מתחילות במנוחה ונפרדות. הראשונה נעה במהירות שש
+      ימינה. מה מהירות השנייה?
+    answer: $-2$
+    solution:
+      - kind: reasoning
+        text: בחרו ימינה כחיובי.
+      - kind: result
+        text: $6+3v=0$ ולכן $v=-2$. התנע הכולל נשאר אפס.
+  - id: W-3.2-02
+    objectives:
+      - OBJ-3.2-1
+    level: basic
+    prompt: מסות שתיים ושלוש נמצאות במקומות מינוס שלוש וארבע. היכן המרכז?
+    answer: $1.2$
+    solution:
+      - kind: reasoning
+        text: חשבו ממוצע משוקלל.
+      - kind: result
+        text: $X=(-6+12)/5=1.2$.
+  - id: W-3.2-03
+    objectives:
+      - OBJ-3.2-2
     level: mid
-    prompt: שתי מסות 2 ו־3 נעות בקו במהירויות $x$ ומינוס 1. מה התנע הכולל? פתחו
-      ביטוי כללי והציבו $x=7$.
-    answer: $11$
+    prompt: מצאו מסה מצומצמת למסות ארבע ושתים עשרה.
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: חלקו מכפלה בסכום.
+      - kind: result
+        text: $\mu=48/16=3$, קטנה משתי המסות.
+  - id: W-3.2-04
+    objectives:
+      - OBJ-3.2-2
+    level: bagrut
+    prompt: משקולת אחת ומסת עגלה שלוש, אורך שתיים והזווית שלושים מעלות. המרכז
+      בראשית. מה מקום העגלה?
+    answer: $-0.25$
+    solution:
+      - kind: reasoning
+        text: ההעתק היחסי הוא מטר אחד ימינה.
+      - kind: result
+        text: $4X+1=0$ ולכן העגלה זזה רבע מטר שמאלה.
+  - id: W-3.2-05
+    objectives:
+      - OBJ-3.2-2
+    level: bagrut
+    prompt: לתנע התחלתי מינוס חמש מתווסף כוח קבוע שלוש במשך ארבע שניות. מה התנע הסופי?
+    answer: $7$
+    solution:
+      - kind: reasoning
+        text: אינטגרל הכוח הוא שינוי התנע.
+      - kind: result
+        text: $P=-5+12=7$. כאן הכוח החיצוני הפך את הכיוון.
+  - id: W-3.2-06
+    level: bagrut
+    objectives:
+      - OBJ-3.2-1
+      - OBJ-3.2-2
+    prompt: מסות שתיים ושש נמצאות בתחילה במקומות אפס וארבע, התנע הכולל שמונה ואין
+      כוח חיצוני. מצאו את מקום המרכז בזמן שלוש. באותו זמן המרחק החתום של הגוף
+      השני מן הראשון הוא שתיים. שחזרו את המקומות.
+    answer: המרכז בזמן שלוש נמצא בשש. המקומות הם $4.5$ ו־$6.5$.
     solution:
       - kind: law
-        text: $\mathbf P=\sum_i\mathbf p_i$
+        text: המרכז מתחיל בשלוש ומהירותו אחת.
       - kind: manipulation
-        text: $P=2x+3(-1)$
+        text: המרכז בזמן שלוש נמצא בשש. הציבו $X=6,r=2$ במפת השחזור.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $11$.
+        text: המקומות הם $4.5$ ו־$6.5$.
+  - prompt: שתי מסות זהות $m$ מחוברות בקפיץ חופשי בקבוע $k$. מה תדירות התנודה היחסית?
+    level: mid
+    answer: $\omega=\sqrt{2k/m}$. בתמיכה קבועה התדירות קטנה פי שורש שתיים.
+    solution:
+      - kind: law
+        text: עבור המסות הזהות $\mu=m/2$.
+      - kind: manipulation
+        text: נסמן את ההתארכות מן המנוחה ב־$u$. המשוואה היא $\mu\ddot u=-ku$.
+      - kind: result
+        text: $\omega=\sqrt{2k/m}$. בתמיכה קבועה התדירות קטנה פי שורש שתיים.
+    id: W-3.2-07
+    objectives:
+      - OBJ-3.2-1
+      - OBJ-3.2-2
+  - prompt: מה קורה כאשר $m_2$ גדלה מאוד ו־$m_1$ קבועה?
+    level: mid
+    answer: המסה המצומצמת שואפת למסה הקלה. מרכז המסה צמוד כמעט לגוף הכבד.
+    solution:
+      - kind: law
+        text: חלקו מונה ומכנה של $\mu$ במסה הגדולה.
+      - kind: manipulation
+        text: $\mu=m_1/(1+m_1/m_2)$.
+      - kind: result
+        text: המסה המצומצמת שואפת למסה הקלה. מרכז המסה צמוד כמעט לגוף הכבד.
+    id: W-3.2-08
+    objectives:
+      - OBJ-3.2-1
+      - OBJ-3.2-2
+  - prompt: מנוע פנימי משנה את הקשיחות $k(t)$. האם נשמרים התנע והאנרגיה המכנית של
+      העגלות והקפיץ?
+    level: bagrut
+    answer: התנע נשמר. אנרגיה מכנית יכולה להשתנות דרך המנוע.
+    solution:
+      - kind: law
+        text: בדקו הזזה משותפת בנפרד משינוי זמן.
+      - kind: manipulation
+        text: גם כעת הפוטנציאל תלוי רק בהתארכות ובזמן. שינוי הקשיחות כשהקפיץ מתוח מבצע
+          עבודה.
+      - kind: result
+        text: התנע נשמר. אנרגיה מכנית יכולה להשתנות דרך המנוע.
+    id: W-3.2-09
+    objectives:
+      - OBJ-3.2-1
+      - OBJ-3.2-2
+  - prompt: שתי עגלות מתנגשות זו בזו ואחת גם בקיר. האם סכום התנע שלהן נשמר?
+    level: bagrut
+    answer: שינוי התנע שווה למתקף הקיר אם אין מתקף חיצוני נוסף.
+    solution:
+      - kind: law
+        text: קבעו את גבולות המערכת.
+      - kind: manipulation
+        text: הקיר מעביר מתקף שאינו פנימי למערכת שתי העגלות.
+      - kind: result
+        text: שינוי התנע שווה למתקף הקיר אם אין מתקף חיצוני נוסף.
+    id: W-3.2-10
+    objectives:
+      - OBJ-3.2-1
+      - OBJ-3.2-2
+  - prompt: מצאו תדירות קטנה למטוטלת על עגלה ממרכז מסה נח.
+    level: bagrut
+    answer: $\omega^2=g(M+m)/(M\ell)$. בעגלה כבדה מתקבל שוב $g/\ell$.
+    solution:
+      - kind: law
+        text: ליד התחתית $\ddot X\simeq-m\ell\ddot\theta/(M+m)$.
+      - kind: manipulation
+        text: הציבו במשוואת התמיכה הנעה $\ell\ddot\theta+g\theta=-\ddot X$.
+      - kind: result
+        text: $\omega^2=g(M+m)/(M\ell)$. בעגלה כבדה מתקבל שוב $g/\ell$.
+    id: W-3.2-11
+    objectives:
+      - OBJ-3.2-1
+      - OBJ-3.2-2
 challenge: []

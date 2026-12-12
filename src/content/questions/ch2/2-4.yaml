@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-2.4-1
+      - OBJ-2.4-2
     qualitative: true
     prompt: אורך המטוטלת $x$, תאוצת הכובד 10 והזווית שלושים מעלות. חשבו תאוצה
       זוויתית. איזו משוואה מתאימה כנקודת מוצא?
@@ -27,6 +28,48 @@ questions:
     explanation: מודדים זווית מן האנך כלפי מטה. אורך הקשת הוא מכפלת האורך בזווית
       ולכן המהירות פרופורציונית לאורך. הגובה ביחס לציר הוא מינוס היטל החוט על
       האנך. גזירה מחזירה מומנט המכוון לנקודה הנמוכה.
+  - type: numeric
+    id: Q-2.4-calc0
+    objectives: *a1
+    level: basic
+    prompt: אורך המטוטלת $x$, תאוצת הכובד 10 והזווית שלושים מעלות. חשבו תאוצה
+      זוויתית. הציבו $x=2$.
+    answer: -2.5
+    unit: ""
+    hints:
+      - $L=\tfrac12 m\ell^2\dot\theta^2+mg\ell\cos\theta$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $-2.5$.
+    wrongFeedback: בדקו את ההצבה בביטוי $m
+      x^2\ddot\theta=-10mx\sin(\pi/6)\Rightarrow\ddot\theta=-5/x$.
+    explanation: $L=\tfrac12 m\ell^2\dot\theta^2+mg\ell\cos\theta$ $m
+      x^2\ddot\theta=-10mx\sin(\pi/6)\Rightarrow\ddot\theta=-5/x$ בהצבת $x=2$
+      מתקבלת התוצאה $-2.5$.
+  - id: Q-2.4-extra1
+    type: numeric
+    objectives:
+      - OBJ-2.4-1
+    prompt: מוט באורך שתיים, $g=10$. מה התאוצה הזוויתית בשחרור מזווית חיובית ישרה?
+    answer: -5
+    unit: ""
+    hints:
+      - חשבו את הסינוס לפני החלוקה באורך.
+    level: basic
+    correctFeedback: נכון. $-(10/2)\sin(\pi/2)=-5$. הסימן מוביל לתחתית.
+    wrongFeedback: חשבו את הסינוס לפני החלוקה באורך.
+    explanation: $-(10/2)\sin(\pi/2)=-5$. הסימן מוביל לתחתית.
+  - id: Q-2.4-extra2
+    type: numeric
+    objectives:
+      - OBJ-2.4-1
+    prompt: למסה שלוש, אורך שתיים ומהירות זוויתית מינוס אחת חשבו תנע צמוד.
+    answer: -12
+    unit: ""
+    hints:
+      - התנע מכיל ריבוע של אורך.
+    level: basic
+    correctFeedback: נכון. $p_\theta=3\cdot4(-1)=-12$.
+    wrongFeedback: התנע מכיל ריבוע של אורך.
+    explanation: $p_\theta=3\cdot4(-1)=-12$.
   - id: Q-2.4-concept
     objectives: *a1
     type: mc
@@ -45,22 +88,6 @@ questions:
           האורך בזווית ולכן המהירות פרופורציונית לאורך. הגובה ביחס לציר הוא
           מינוס היטל החוט על האנך. גזירה מחזירה מומנט המכוון לנקודה הנמוכה.
   - type: numeric
-    id: Q-2.4-calc0
-    objectives: *a1
-    level: basic
-    prompt: אורך המטוטלת $x$, תאוצת הכובד 10 והזווית שלושים מעלות. חשבו תאוצה
-      זוויתית. הציבו $x=2$.
-    answer: -2.5
-    unit: ""
-    hints:
-      - $L=\tfrac12 m\ell^2\dot\theta^2+mg\ell\cos\theta$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $-2.5$.
-    wrongFeedback: בדקו את ההצבה בביטוי $m
-      x^2\ddot\theta=-10mx\sin(\pi/6)\Rightarrow\ddot\theta=-5/x$.
-    explanation: $L=\tfrac12 m\ell^2\dot\theta^2+mg\ell\cos\theta$ $m
-      x^2\ddot\theta=-10mx\sin(\pi/6)\Rightarrow\ddot\theta=-5/x$ בהצבת $x=2$
-      מתקבלת התוצאה $-2.5$.
-  - type: numeric
     id: Q-2.4-calc1
     objectives: *a1
     level: mid
@@ -76,6 +103,20 @@ questions:
     explanation: $L=\tfrac12 m\ell^2\dot\theta^2+mg\ell\cos\theta$ $m
       x^2\ddot\theta=-10mx\sin(\pi/6)\Rightarrow\ddot\theta=-5/x$ בהצבת $x=5$
       מתקבלת התוצאה $-1$.
+  - id: Q-2.4-extra3
+    type: numeric
+    objectives:
+      - OBJ-2.4-2
+    prompt: מסה אחת במוט באורך שתיים שוחררה ממנוחה בזווית שישים מעלות. מה ריבוע
+      מהירותה הקווית בתחתית עבור $g=10$?
+    answer: 20
+    unit: ""
+    hints:
+      - מצאו את הפרש הגובה.
+    level: mid
+    correctFeedback: נכון. הגובה $2(1-1/2)=1$ ולכן $v^2=2gh=20$.
+    wrongFeedback: מצאו את הפרש הגובה.
+    explanation: הגובה $2(1-1/2)=1$ ולכן $v^2=2gh=20$.
   - type: numeric
     id: Q-2.4-change
     objectives: *a1
@@ -89,3 +130,30 @@ questions:
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $m x^2\ddot\theta=-10mx\sin(\pi/6)\Rightarrow\ddot\theta=-5/x$
       הערך הסופי הוא $-0.833333$ וההתחלתי $-5$.
+  - id: Q-2.4-extra4
+    type: numeric
+    objectives:
+      - OBJ-2.4-2
+    prompt: ביחידות האיור השני התחילו במהירות זוויתית שבע. מה האנרגיה הקינטית בפסגה?
+    answer: 4.5
+    unit: ""
+    hints:
+      - העלייה היא שני אורכים.
+    level: bagrut
+    correctFeedback: נכון. בתחתית האנרגיה $49/2$ ובפסגה האנרגיה הפוטנציאלית היא
+      עשרים. נשארות $4.5$.
+    wrongFeedback: העלייה היא שני אורכים.
+    explanation: בתחתית האנרגיה $49/2$ ובפסגה האנרגיה הפוטנציאלית היא עשרים. נשארות $4.5$.
+  - id: Q-2.4-extra5
+    type: numeric
+    objectives:
+      - OBJ-2.4-2
+    prompt: פי כמה גדל זמן המחזור בקירוב הליניארי אם האורך מוכפל פי תשעה?
+    answer: 3
+    unit: ""
+    hints:
+      - הוציאו שורש מיחס האורכים.
+    level: bagrut
+    correctFeedback: נכון. $P=2\pi\sqrt{\ell/g}$ ולכן היחס שלוש.
+    wrongFeedback: הוציאו שורש מיחס האורכים.
+    explanation: $P=2\pi\sqrt{\ell/g}$ ולכן היחס שלוש.

@@ -2,267 +2,247 @@ chapter: 2
 questions:
   - id: Q-2-bagrut-1
     type: bagrut
-    title: הלגרנז׳יאן והפעולה
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: מסה שתיים נעה מאפס לארבע בזמן שתיים ללא פוטנציאל.
+    title: השוואת סרטים
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: &a7
+        type: open
+        prompt: חשבו את הפעולה עבור $q=2t$ ועבור $q=t^2$.
+        objectives:
           - OBJ-2.1-1
-        prompt: לאורך מסלול ניסיון האנרגיה הקינטית 8 והפוטנציאלית 3. מה הפעולה במשך זמן
-          $x$? הציבו $x=8$ ונמקו את החישוב.
+        standalone: true
         solution:
-          - kind: law
-            text: $S[q]=\int_{t_1}^{t_2}(T-V)\,dt$
           - kind: manipulation
-            text: $S=(8-3)x=5x$
+            text: האינטגרנדים הם $4$ ו־$4t^2$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $40$.
+            text: הפעולות הן $8$ ו־$32/3$ בהתאמה.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a1
-          - OBJ-2.2-1
-        prompt: עבור מסה 1 בזמן יחידה השוו את $q=t+x\sin(\pi t)$ למסלול $q=t$. מה התוספת
-          לפעולה החופשית? הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מוסיפים $d(tq)/dt$. חשבו את שתי הפעולות החדשות.
+        objectives:
+          - OBJ-2.1-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\delta S=0$
           - kind: manipulation
-            text: $\Delta S=\tfrac12\pi^2x^2\int_0^1\cos^2(\pi t)dt=\pi^2x^2/4$
+            text: בשני המקרים ערך הקצה הסופי הוא שמונה וההתחלתי אפס.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $199.859$.
+            text: הפעולות הן $16$ ו־$56/3$. הפער נשמר.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-2-bagrut-2
     type: bagrut
-    title: עקרון הפעולה הסטציונרית
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: נתון $L=(\dot q^2-4q^2)/2$ במשך $\pi$ סביב מנוחה.
+    title: הפרעה במיתר הזמן
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a1
-        prompt: עבור מסה 1 בזמן יחידה השוו את $q=t+x\sin(\pi t)$ למסלול $q=t$. מה התוספת
-          לפעולה החופשית? הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: פתחו את הפעולה עבור $\epsilon\sin(nt)$.
+        objectives:
+          - OBJ-2.2-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\delta S=0$
           - kind: manipulation
-            text: $\Delta S=\tfrac12\pi^2x^2\int_0^1\cos^2(\pi t)dt=\pi^2x^2/4$
+            text: לריבועי הסינוס והקוסינוס שטח $\pi/2$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $157.914$.
+            text: $\Delta S=\pi\epsilon^2(n^2-4)/4$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a2
-          - OBJ-2.3-1
-        prompt: נתון $L=\dot q^2-3q^2$. מה התאוצה בנקודה $q=x$? הציבו $x=9$ ונמקו את
-          החישוב.
+        type: open
+        prompt: סווגו את הכיוונים הראשונים ואת המסלול.
+        objectives:
+          - OBJ-2.2-2
+        standalone: false
         solution:
-          - kind: law
-            text: ${d\over dt}{\partial L\over\partial\dot q}={\partial L\over\partial q}$
           - kind: manipulation
-            text: $2\ddot q=-6q\Rightarrow\ddot q=-3x$
+            text: עבור אחת המקדם שלילי, בשתיים הוא אפס ובשלוש חיובי.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $-27$.
+            text: המנוחה היא אוכף סטציונרי בעל כיוון שטוח.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-2-bagrut-3
     type: bagrut
-    title: משוואות אוילר־לגרנז׳
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: נתון $L=\dot q^2/2+2q$ עם $q(0)=0$ וזמן סיום אחת.
+    title: הזזה של קצה
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a2
-        prompt: נתון $L=\dot q^2-3q^2$. מה התאוצה בנקודה $q=x$? הציבו $x=8$ ונמקו את
-          החישוב.
+        type: open
+        prompt: מצאו את כל פתרונות המשוואה הפנימית עם נקודת ההתחלה הנתונה.
+        objectives:
+          - OBJ-2.3-1
+        standalone: true
         solution:
-          - kind: law
-            text: ${d\over dt}{\partial L\over\partial\dot q}={\partial L\over\partial q}$
           - kind: manipulation
-            text: $2\ddot q=-6q\Rightarrow\ddot q=-3x$
+            text: נגזרת התנע שווה שתיים. מבצעים שתי אינטגרציות.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $-24$.
+            text: $q=t^2+Ct$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a3
-          - OBJ-2.4-1
-        prompt: אורך המטוטלת $x$, תאוצת הכובד 10 והזווית שלושים מעלות. חשבו תאוצה
-          זוויתית. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את המסלול כשהמקום הסופי חופשי.
+        objectives:
+          - OBJ-2.3-2
+        standalone: false
         solution:
-          - kind: law
-            text: $L=\tfrac12 m\ell^2\dot\theta^2+mg\ell\cos\theta$
           - kind: manipulation
-            text: $m x^2\ddot\theta=-10mx\sin(\pi/6)\Rightarrow\ddot\theta=-5/x$
+            text: מהיעלמות איבר השפה נדרש $\dot q(1)=0$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $-0.555556$.
+            text: $C=-2$ ולכן המסלול הוא $q=t^2-2t$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-2-bagrut-4
     type: bagrut
-    title: בניית לגרנז׳יאן למטוטלת
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: ציר המטוטלת עולה בגובה $Y(t)$, עם תאוצה קבועה $a$ כלפי מעלה.
+    title: שעון במעלית
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a3
-        prompt: אורך המטוטלת $x$, תאוצת הכובד 10 והזווית שלושים מעלות. חשבו תאוצה
-          זוויתית. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את האיבר המעורב באנרגיה הקינטית.
+        objectives:
+          - OBJ-2.4-1
+        standalone: true
         solution:
-          - kind: law
-            text: $L=\tfrac12 m\ell^2\dot\theta^2+mg\ell\cos\theta$
           - kind: manipulation
-            text: $m x^2\ddot\theta=-10mx\sin(\pi/6)\Rightarrow\ddot\theta=-5/x$
+            text: גוזרים $y=Y-\ell\cos\theta$ ומעלים את המהירות בריבוע.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $-0.625$.
+            text: האיבר הוא $m\ell\dot Y\dot\theta\sin\theta$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a4
-          - OBJ-2.5-1
-        prompt: בולם מפעיל כוח משיק $-2v$ בקצה זרוע באורך $x$ המסתובבת במהירות זוויתית
-          3. חשבו את המומנט. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: גזרו משוואה ובדקו נפילה חופשית.
+        objectives:
+          - OBJ-2.4-2
+        standalone: false
         solution:
-          - kind: law
-            text: $Q_j=\sum_i\mathbf F_i\cdot\partial_{q_j}\mathbf r_i$
           - kind: manipulation
-            text: $Q_\theta=x(-2v)=-6x^2$
+            text: האיברים המכילים מהירות מעלית מתבטלים. נותרת תרומה של התאוצה.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $-486$.
+            text: $\ell\ddot\theta=-(g+a)\sin\theta$. בנפילה חופשית הכוח המחזיר נעלם.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-2-bagrut-5
     type: bagrut
-    title: כוחות מוכללים
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: מוט באורך שתיים נושא מסה אחת בכבידה עשר. בולם משיק בקצה בעל מקדם שלוש
+      ומנוע מפעיל מומנט שש.
+    title: בולם ומנוע
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a4
-        prompt: בולם מפעיל כוח משיק $-2v$ בקצה זרוע באורך $x$ המסתובבת במהירות זוויתית
-          3. חשבו את המומנט. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: כתבו משוואת תנועה.
+        objectives:
+          - OBJ-2.5-1
+        standalone: true
         solution:
-          - kind: law
-            text: $Q_j=\sum_i\mathbf F_i\cdot\partial_{q_j}\mathbf r_i$
           - kind: manipulation
-            text: $Q_\theta=x(-2v)=-6x^2$
+            text: מומנט ההתמדה ארבע ומקדם הריסון הזוויתי שתים עשרה.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $-384$.
+            text: $4\ddot\theta+20\sin\theta=6-12\dot\theta$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a5
-          - OBJ-2.6-1
-        prompt: מסה 2 ומטען 3 נעים במהירות 4 לאורך ציר שבו רכיב הפוטנציאל הווקטורי הוא
-          $x$. מה רכיב התנע הקנוני? הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: בתחתית במהירות זוויתית אחת מצאו את קצב שינוי האנרגיה המכנית.
+        objectives:
+          - OBJ-2.5-2
+        standalone: false
         solution:
-          - kind: law
-            text: $L=\tfrac12 mv^2+e\mathbf A\cdot\mathbf v-e\phi$
           - kind: manipulation
-            text: $p=mv+eA=8+3x$
+            text: ההספק המניע שש והספק הבלימה מינוס שתים עשרה.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $35$.
+            text: האנרגיה יורדת בקצב שש יחידות לשנייה.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-2-bagrut-6
     type: bagrut
-    title: פוטנציאל תלוי מהירות
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: בכיול הראשון נתונים מסה ומטען יחידה, $B=2,p_y=4$ ומהירות כוללת שתיים.
+    title: המסלול מתוך התנע
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a5
-        prompt: מסה 2 ומטען 3 נעים במהירות 4 לאורך ציר שבו רכיב הפוטנציאל הווקטורי הוא
-          $x$. מה רכיב התנע הקנוני? הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את תחום המקומות האופקיים האפשריים.
+        objectives:
+          - OBJ-2.6-1
+        standalone: true
         solution:
-          - kind: law
-            text: $L=\tfrac12 mv^2+e\mathbf A\cdot\mathbf v-e\phi$
           - kind: manipulation
-            text: $p=mv+eA=8+3x$
+            text: המהירות האנכית $4-2x$ מוגבלת בין מינוס שתיים לשתיים.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $32$.
+            text: $1\le x\le3$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a6
-          - OBJ-2.7-1
-        prompt: חרוז מסה 2 נע על מעגל ברדיוס 4 במהירות $x$. אין כוח אחר בכיוון הרדיאלי.
-          מה גודל התגובה? הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את מיקום מרכז התנודה האופקית ואת התדירות.
+        objectives:
+          - OBJ-2.6-2
+        standalone: false
         solution:
-          - kind: law
-            text: ${d\over dt}L_{\dot q_i}-L_{q_i}=\sum_a\lambda_a a_{ai}$
           - kind: manipulation
-            text: $F=mv^2/R=x^2/2$
+            text: מציבים את המהירות האנכית במשוואה האופקית ומקבלים $\ddot x=8-4x$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $40.5$.
+            text: מרכז התנודה בשתיים והתדירות הזוויתית שתיים.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-2-bagrut-7
     type: bagrut
-    title: כופלי לגרנז׳ וכוחות אילוץ
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: חרוז חופשי לנוע על טבעת אופקית שרדיוסה המוכתב $R(t)$ חיובי. אין כוח משיקי.
+    title: מסילה מתרחבת
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a6
-        prompt: חרוז מסה 2 נע על מעגל ברדיוס 4 במהירות $x$. אין כוח אחר בכיוון הרדיאלי.
-          מה גודל התגובה? הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו גודל שמור.
+        objectives:
+          - OBJ-2.7-1
+        standalone: true
         solution:
-          - kind: law
-            text: ${d\over dt}L_{\dot q_i}-L_{q_i}=\sum_a\lambda_a a_{ai}$
           - kind: manipulation
-            text: $F=mv^2/R=x^2/2$
+            text: האילוץ $r-R(t)$ אינו תלוי בזווית וגם האנרגיה הקינטית אינה תלויה בה במפורש.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $32$.
+            text: $p_\theta=mR^2\dot\theta$ קבוע.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: *a7
-        prompt: לאורך מסלול ניסיון האנרגיה הקינטית 8 והפוטנציאלית 3. מה הפעולה במשך זמן
-          $x$? הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את התגובה הרדיאלית החתומה.
+        objectives:
+          - OBJ-2.7-2
+        standalone: false
         solution:
-          - kind: law
-            text: $S[q]=\int_{t_1}^{t_2}(T-V)\,dt$
           - kind: manipulation
-            text: $S=(8-3)x=5x$
+            text: הציבו במשוואה הרדיאלית אחרי הגזירה.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $45$.
+            text: $N=m\ddot R-p_\theta^2/(mR^3)$. ההספק במעבדה הוא $N\dot R$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה

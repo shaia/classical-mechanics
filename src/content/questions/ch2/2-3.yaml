@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-2.3-1
+      - OBJ-2.3-2
     qualitative: true
     prompt: נתון $L=\dot q^2-3q^2$. מה התאוצה בנקודה $q=x$? איזו משוואה מתאימה
       כנקודת מוצא?
@@ -28,6 +29,46 @@ questions:
     explanation: מפתחים את הפעולה עד סדר ראשון בהפרעה. אינטגרציה בחלקים מעבירה את
       נגזרת ההפרעה אל התנע. איבר השפה מתאפס בקצוות קבועים. מאחר שצורת ההפרעה
       בפנים חופשית, המקדם שלה חייב להתאפס בכל רגע.
+  - type: numeric
+    id: Q-2.3-calc0
+    objectives: *a1
+    level: basic
+    prompt: נתון $L=\dot q^2-3q^2$. מה התאוצה בנקודה $q=x$? הציבו $x=2$.
+    answer: -6
+    unit: ""
+    hints:
+      - ${d\over dt}{\partial L\over\partial\dot q}={\partial L\over\partial q}$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $-6$.
+    wrongFeedback: בדקו את ההצבה בביטוי $2\ddot q=-6q\Rightarrow\ddot q=-3x$.
+    explanation: ${d\over dt}{\partial L\over\partial\dot q}={\partial
+      L\over\partial q}$ $2\ddot q=-6q\Rightarrow\ddot q=-3x$ בהצבת $x=2$ מתקבלת
+      התוצאה $-6$.
+  - id: Q-2.3-extra1
+    type: numeric
+    objectives:
+      - OBJ-2.3-1
+    prompt: נתון $L=2\dot x^2-8x^2$. מה התאוצה במקום שלוש?
+    answer: -12
+    unit: ""
+    hints:
+      - זהו את המסה מתוך הנגזרת לפי מהירות.
+    level: basic
+    correctFeedback: נכון. $p=4\dot x$ ו־$L_x=-16x$. חלוקה בארבע נותנת $\ddot x=-4x=-12$.
+    wrongFeedback: זהו את המסה מתוך הנגזרת לפי מהירות.
+    explanation: $p=4\dot x$ ו־$L_x=-16x$. חלוקה בארבע נותנת $\ddot x=-4x=-12$.
+  - id: Q-2.3-extra2
+    type: numeric
+    objectives:
+      - OBJ-2.3-1
+    prompt: אם $L=t\dot q^2/2$ בזמן חיובי, מה התאוצה בזמן שתיים כשהמהירות שש?
+    answer: -3
+    unit: ""
+    hints:
+      - גזרו את המכפלה שבתנע.
+    level: basic
+    correctFeedback: נכון. $t\ddot q+\dot q=0$ ולכן התאוצה היא $-6/2=-3$.
+    wrongFeedback: גזרו את המכפלה שבתנע.
+    explanation: $t\ddot q+\dot q=0$ ולכן התאוצה היא $-6/2=-3$.
   - id: Q-2.3-concept
     objectives: *a1
     type: mc
@@ -47,20 +88,6 @@ questions:
           השפה מתאפס בקצוות קבועים. מאחר שצורת ההפרעה בפנים חופשית, המקדם שלה
           חייב להתאפס בכל רגע.
   - type: numeric
-    id: Q-2.3-calc0
-    objectives: *a1
-    level: basic
-    prompt: נתון $L=\dot q^2-3q^2$. מה התאוצה בנקודה $q=x$? הציבו $x=2$.
-    answer: -6
-    unit: ""
-    hints:
-      - ${d\over dt}{\partial L\over\partial\dot q}={\partial L\over\partial q}$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $-6$.
-    wrongFeedback: בדקו את ההצבה בביטוי $2\ddot q=-6q\Rightarrow\ddot q=-3x$.
-    explanation: ${d\over dt}{\partial L\over\partial\dot q}={\partial
-      L\over\partial q}$ $2\ddot q=-6q\Rightarrow\ddot q=-3x$ בהצבת $x=2$ מתקבלת
-      התוצאה $-6$.
-  - type: numeric
     id: Q-2.3-calc1
     objectives: *a1
     level: mid
@@ -74,6 +101,19 @@ questions:
     explanation: ${d\over dt}{\partial L\over\partial\dot q}={\partial
       L\over\partial q}$ $2\ddot q=-6q\Rightarrow\ddot q=-3x$ בהצבת $x=5$ מתקבלת
       התוצאה $-15$.
+  - id: Q-2.3-extra3
+    type: numeric
+    objectives:
+      - OBJ-2.3-2
+    prompt: למתנד יחידה ומסלול $q=\cos(3t)$ חשבו $L_q-\dot p$ בזמן אפס.
+    answer: 8
+    unit: ""
+    hints:
+      - חשבו בנפרד את המקום והתאוצה.
+    level: mid
+    correctFeedback: נכון. $R=-1-(-9)=8$. הסרט נכשל בבדיקה.
+    wrongFeedback: חשבו בנפרד את המקום והתאוצה.
+    explanation: $R=-1-(-9)=8$. הסרט נכשל בבדיקה.
   - type: numeric
     id: Q-2.3-change
     objectives: *a1
@@ -86,3 +126,30 @@ questions:
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $2\ddot q=-6q\Rightarrow\ddot q=-3x$ הערך הסופי הוא $-18$
       וההתחלתי $-3$.
+  - id: Q-2.3-extra4
+    type: numeric
+    objectives:
+      - OBJ-2.3-2
+    prompt: עבור $L=q^2\dot q^2/2$ מצאו תאוצה כאשר $q=2,\dot q=4$.
+    answer: -8
+    unit: ""
+    hints:
+      - שימו לב ששני אגפי המשוואה כוללים איבר ריבועי.
+    level: bagrut
+    correctFeedback: נכון. $q^2\ddot q+2q\dot q^2=q\dot q^2$ ולכן $\ddot q=-16/2=-8$.
+    wrongFeedback: שימו לב ששני אגפי המשוואה כוללים איבר ריבועי.
+    explanation: $q^2\ddot q+2q\dot q^2=q\dot q^2$ ולכן $\ddot q=-16/2=-8$.
+  - id: Q-2.3-extra5
+    type: numeric
+    objectives:
+      - OBJ-2.3-2
+    prompt: בפתרון פנימי $p_2=5$ והקצה הראשון קבוע. חשבו וריאציה עבור $\eta_2=-2$.
+    answer: -10
+    unit: ""
+    hints:
+      - הישארו עם איבר השפה.
+    level: bagrut
+    correctFeedback: נכון. $[p\eta]_1^2=5(-2)=-10$. דרושה הגבלה נוספת כדי לאפשר תנע
+      כזה בקצה חופשי.
+    wrongFeedback: הישארו עם איבר השפה.
+    explanation: $[p\eta]_1^2=5(-2)=-10$. דרושה הגבלה נוספת כדי לאפשר תנע כזה בקצה חופשי.

@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-3.4-1
+      - OBJ-3.4-2
     qualitative: true
     prompt: עבור $L=\dot q^2/2-tq^2$ מה קצב שינוי האנרגיה כאשר $q=x$? איזו משוואה
       מתאימה כנקודת מוצא?
@@ -28,6 +29,45 @@ questions:
     explanation: גוזרים את פונקציית האנרגיה לאורך הפתרון. האיברים המכילים תאוצות
       מתבטלים לפי הגדרת התנע, והשאר לפי משוואות התנועה. נותר מינוס הנגזרת החלקית
       בזמן. לכן תלות מפורשת בזמן עשויה לשבור את השימור.
+  - type: numeric
+    id: Q-3.4-calc0
+    objectives: *a1
+    level: basic
+    prompt: עבור $L=\dot q^2/2-tq^2$ מה קצב שינוי האנרגיה כאשר $q=x$? הציבו $x=2$.
+    answer: 4
+    unit: ""
+    hints:
+      - $E=\sum_i p_i\dot q_i-L$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $4$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\dot E=-\partial_t L=q^2=x^2$.
+    explanation: $E=\sum_i p_i\dot q_i-L$ $\dot E=-\partial_t L=q^2=x^2$ בהצבת $x=2$
+      מתקבלת התוצאה $4$.
+  - id: Q-3.4-extra1
+    type: numeric
+    objectives:
+      - OBJ-3.4-1
+    prompt: עבור $L=2\dot q^2-3q^2$ מצאו אנרגיה כאשר המקום שתיים והמהירות שלוש.
+    answer: 30
+    unit: ""
+    hints:
+      - גזרו את האיבר הריבועי לפי מהירות.
+    level: basic
+    correctFeedback: נכון. $p=12$ ולכן $E=36-(18-12)=30$.
+    wrongFeedback: גזרו את האיבר הריבועי לפי מהירות.
+    explanation: $p=12$ ולכן $E=36-(18-12)=30$.
+  - id: Q-3.4-extra2
+    type: numeric
+    objectives:
+      - OBJ-3.4-1
+    prompt: קפיץ מתוח שתיים וקצב שינוי הקשיחות שלוש. מה קצב הוספת האנרגיה?
+    answer: 6
+    unit: ""
+    hints:
+      - החזיקו את ההתארכות קבועה בנגזרת החלקית.
+    level: basic
+    correctFeedback: נכון. $\dot E=3\cdot4/2=6$.
+    wrongFeedback: החזיקו את ההתארכות קבועה בנגזרת החלקית.
+    explanation: $\dot E=3\cdot4/2=6$.
   - id: Q-3.4-concept
     objectives: *a1
     type: mc
@@ -47,19 +87,6 @@ questions:
           משוואות התנועה. נותר מינוס הנגזרת החלקית בזמן. לכן תלות מפורשת בזמן
           עשויה לשבור את השימור.
   - type: numeric
-    id: Q-3.4-calc0
-    objectives: *a1
-    level: basic
-    prompt: עבור $L=\dot q^2/2-tq^2$ מה קצב שינוי האנרגיה כאשר $q=x$? הציבו $x=2$.
-    answer: 4
-    unit: ""
-    hints:
-      - $E=\sum_i p_i\dot q_i-L$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $4$.
-    wrongFeedback: בדקו את ההצבה בביטוי $\dot E=-\partial_t L=q^2=x^2$.
-    explanation: $E=\sum_i p_i\dot q_i-L$ $\dot E=-\partial_t L=q^2=x^2$ בהצבת $x=2$
-      מתקבלת התוצאה $4$.
-  - type: numeric
     id: Q-3.4-calc1
     objectives: *a1
     level: mid
@@ -72,6 +99,19 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $\dot E=-\partial_t L=q^2=x^2$.
     explanation: $E=\sum_i p_i\dot q_i-L$ $\dot E=-\partial_t L=q^2=x^2$ בהצבת $x=5$
       מתקבלת התוצאה $25$.
+  - id: Q-3.4-extra3
+    type: numeric
+    objectives:
+      - OBJ-3.4-2
+    prompt: עבור $L=\dot q^2/2+7\dot q-5$ חשבו אנרגיה במהירות ארבע.
+    answer: 13
+    unit: ""
+    hints:
+      - האיבר הליניארי מתבטל.
+    level: mid
+    correctFeedback: נכון. $E=\dot q^2/2+5=13$.
+    wrongFeedback: האיבר הליניארי מתבטל.
+    explanation: $E=\dot q^2/2+5=13$.
   - type: numeric
     id: Q-3.4-change
     objectives: *a1
@@ -83,3 +123,31 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $\dot E=-\partial_t L=q^2=x^2$ הערך הסופי הוא $36$ וההתחלתי $1$.
+  - id: Q-3.4-extra4
+    type: numeric
+    objectives:
+      - OBJ-3.4-2
+    prompt: מסה אחת ברדיוס שתיים ומהירות זוויתית שלוש. האנרגיה המצומצמת אחת. מה
+      האנרגיה במעבדה?
+    answer: 37
+    unit: ""
+    hints:
+      - הוסיפו את הפרש האנרגיות.
+    level: bagrut
+    correctFeedback: נכון. $T=1+3^2\cdot2^2=37$.
+    wrongFeedback: הוסיפו את הפרש האנרגיות.
+    explanation: $T=1+3^2\cdot2^2=37$.
+  - id: Q-3.4-extra5
+    type: numeric
+    objectives:
+      - OBJ-3.4-2
+    prompt: כוח מוכלל מינוס ארבע פועל במהירות שלוש ונתון $L_t=-5$. מה קצב שינוי
+      האנרגיה?
+    answer: -7
+    unit: ""
+    hints:
+      - חשבו את ההספק וחסרו את התלות המפורשת.
+    level: bagrut
+    correctFeedback: נכון. $\dot E=-12+5=-7$.
+    wrongFeedback: חשבו את ההספק וחסרו את התלות המפורשת.
+    explanation: $\dot E=-12+5=-7$.

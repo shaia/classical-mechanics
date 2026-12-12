@@ -3,15 +3,147 @@ practice:
   - id: W-2.6-01
     objectives:
       - OBJ-2.6-1
+    level: basic
+    prompt: נתון $m=2,e=-1,B=3,x=2,v_y=4$ בכיול הראשון. מה $p_y$?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: השאירו את סימן המטען.
+      - kind: result
+        text: $p_y=2\cdot4-3\cdot2=2$. החלק המכני גדול מהתנע הקנוני כאן.
+  - id: W-2.6-02
+    objectives:
+      - OBJ-2.6-1
+    level: basic
+    prompt: עבור מסה ומטען יחידה, שדה שתיים ומהירות שלוש ימינה, מה התאוצה האנכית?
+    answer: $-6$
+    solution:
+      - kind: reasoning
+        text: השתמשו ברכיב האנכי של המכפלה הווקטורית.
+      - kind: result
+        text: $a_y=-eBv_x/m=-6$.
+  - id: W-2.6-03
+    objectives:
+      - OBJ-2.6-2
     level: mid
-    prompt: מסה 2 ומטען 3 נעים במהירות 4 לאורך ציר שבו רכיב הפוטנציאל הווקטורי הוא
-      $x$. מה רכיב התנע הקנוני? פתחו ביטוי כללי והציבו $x=7$.
-    answer: $29$
+    prompt: מסה שלוש, גודל מטען שתיים, שדה ארבע ומהירות ניצבת שמונה. מה הרדיוס?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: השוו כוח מגנטי לגודל התאוצה המעגלית כפול המסה.
+      - kind: result
+        text: $R=mv/(\lvert e\rvert B)$ הוא שלוש.
+  - id: W-2.6-04
+    objectives:
+      - OBJ-2.6-2
+    level: bagrut
+    prompt: עבור מטען שתיים מוסיפים כיול $\chi=3x$. בכמה משתנה $p_x$?
+    answer: $6$
+    solution:
+      - kind: reasoning
+        text: גזרו את פונקציית הכיול לפי המקום.
+      - kind: result
+        text: $\Delta p_x=e\partial_x\chi=2\cdot3=6$. המהירות נשארת בעינה.
+  - id: W-2.6-05
+    objectives:
+      - OBJ-2.6-2
+    level: bagrut
+    prompt: נתון $A_x=4t,\phi=0$ ומטען שלוש במנוחה. מה הכוח האופקי?
+    answer: $-12$
+    solution:
+      - kind: reasoning
+        text: זכרו את הנגזרת המפורשת בזמן.
+      - kind: result
+        text: $E_x=-4$ ולכן $F_x=-12$.
+  - id: W-2.6-06
+    level: bagrut
+    objectives:
+      - OBJ-2.6-1
+      - OBJ-2.6-2
+    prompt: בכיול הראשון נתונים מסה ומטען יחידה, $B=2,p_y=4$ ומהירות כוללת שתיים.
+      מצאו את תחום המקומות האופקיים האפשריים. מצאו את מיקום מרכז התנודה האופקית
+      ואת התדירות.
+    answer: $1\le x\le3$. מרכז התנודה בשתיים והתדירות הזוויתית שתיים.
     solution:
       - kind: law
-        text: $L=\tfrac12 mv^2+e\mathbf A\cdot\mathbf v-e\phi$
+        text: המהירות האנכית $4-2x$ מוגבלת בין מינוס שתיים לשתיים.
       - kind: manipulation
-        text: $p=mv+eA=8+3x$
+        text: $1\le x\le3$. מציבים את המהירות האנכית במשוואה האופקית ומקבלים $\ddot
+          x=8-4x$.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $29$.
+        text: מרכז התנודה בשתיים והתדירות הזוויתית שתיים.
+  - prompt: חשבו הספק כאשר פועלים שני השדות יחד.
+    level: mid
+    answer: $\dot T=e\mathbf v\cdot\mathbf E$. רק הרכיב החשמלי המקביל למהירות תורם.
+    solution:
+      - kind: law
+        text: כפלו את הכוח סקלרית במהירות.
+      - kind: manipulation
+        text: המכפלה המשולשת $\mathbf v\cdot(\mathbf v\times\mathbf B)$ מכילה פעמיים
+          אותו וקטור ומתאפסת.
+      - kind: result
+        text: $\dot T=e\mathbf v\cdot\mathbf E$. רק הרכיב החשמלי המקביל למהירות תורם.
+    id: W-2.6-07
+    objectives:
+      - OBJ-2.6-1
+      - OBJ-2.6-2
+  - prompt: מצאו כיול שמעביר מ־$\mathbf A=(0,Bx,0)$ אל $\mathbf A'=(-By,0,0)$.
+    level: mid
+    answer: אפשר לבחור $\chi=-Bxy$. עכשיו דווקא הקואורדינטה האופקית נעדרת מהלגרנז׳יאן.
+    solution:
+      - kind: law
+        text: דרוש גרדיאנט שהוא הפרש שני הווקטורים.
+      - kind: manipulation
+        text: אינטגרציה של הרכיב הראשון לפי $x$ נותנת $\chi=-Bxy$ עד פונקציה של יתר
+          המשתנים. הנגזרת השנייה כבר מתאימה.
+      - kind: result
+        text: אפשר לבחור $\chi=-Bxy$. עכשיו דווקא הקואורדינטה האופקית נעדרת מהלגרנז׳יאן.
+    id: W-2.6-08
+    objectives:
+      - OBJ-2.6-1
+      - OBJ-2.6-2
+  - prompt: בכיול החלופי הראו שהתוצאה הקודמת $mv_y+eBx$ נשארת קבועה.
+    level: bagrut
+    answer: הסכום נשמר גם כשאינו התנע הקנוני בכיול הנוכחי.
+    solution:
+      - kind: law
+        text: משוואת התנועה האנכית היא $m\dot v_y=-eBv_x$.
+      - kind: manipulation
+        text: נגזרת האיבר הנוסף היא $eBv_x$.
+      - kind: result
+        text: הסכום נשמר גם כשאינו התנע הקנוני בכיול הנוכחי.
+    id: W-2.6-09
+    objectives:
+      - OBJ-2.6-1
+      - OBJ-2.6-2
+  - prompt: חשבו $\mathbf p\cdot\mathbf v-L$ עבור הפוטנציאלים הכלליים.
+    level: bagrut
+    answer: מתקבל $mv^2/2+e\phi$. בהיעדר תלות מפורשת בזמן גודל זה נשמר.
+    solution:
+      - kind: law
+        text: הציבו את התנע הקנוני כולו.
+      - kind: manipulation
+        text: האיבר הליניארי במהירות מופיע פעמיים בסימנים מנוגדים.
+      - kind: result
+        text: מתקבל $mv^2/2+e\phi$. בהיעדר תלות מפורשת בזמן גודל זה נשמר.
+    id: W-2.6-10
+    objectives:
+      - OBJ-2.6-1
+      - OBJ-2.6-2
+  - prompt: האם איבר $a(x)\dot x$ יכול לבדו לעקם את חוק התנועה בישר?
+    level: bagrut
+    answer: בקצוות קבועים התנועה אינה משתנה. במקרה הדו־ממדי הנגזרות המעורבות של
+      רכיבי הפוטנציאל לא התאימו לגרדיאנט.
+    solution:
+      - kind: law
+        text: מצאו פונקציה קדומה מקומית $F'=a$.
+      - kind: manipulation
+        text: התוספת היא $dF(x(t))/dt$.
+      - kind: result
+        text: בקצוות קבועים התנועה אינה משתנה. במקרה הדו־ממדי הנגזרות המעורבות של רכיבי
+          הפוטנציאל לא התאימו לגרדיאנט.
+    id: W-2.6-11
+    objectives:
+      - OBJ-2.6-1
+      - OBJ-2.6-2
 challenge: []

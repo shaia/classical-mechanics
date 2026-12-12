@@ -3,15 +3,148 @@ practice:
   - id: W-2.2-01
     objectives:
       - OBJ-2.2-1
+    level: basic
+    prompt: נתון $s(h)=7-3h+8h^2$. מצאו את הווריאציה הראשונה.
+    answer: $-3$
+    solution:
+      - kind: reasoning
+        text: חפשו את מקדם החזקה הראשונה.
+      - kind: result
+        text: $s'(h)=-3+16h$ ולכן $s'(0)=-3$. הפרעה חיובית קטנה תוריד את הפעולה.
+  - id: W-2.2-02
+    objectives:
+      - OBJ-2.2-1
+    level: basic
+    prompt: במתנד בתדירות זוויתית שתיים, חשבו את משך הסף הראשון ביחידות של $\pi$.
+    answer: $0.5$
+    solution:
+      - kind: reasoning
+        text: השוו את תדירות ההפרעה לתדירות הטבעית.
+      - kind: result
+        text: $\pi/\tau=2$ ולכן $\tau/\pi=1/2$.
+  - id: W-2.2-03
+    objectives:
+      - OBJ-2.2-2
     level: mid
-    prompt: עבור מסה 1 בזמן יחידה השוו את $q=t+x\sin(\pi t)$ למסלול $q=t$. מה התוספת
-      לפעולה החופשית? פתחו ביטוי כללי והציבו $x=7$.
-    answer: $120.903$
+    prompt: נתון $q=t+b t(1-t)$ במסה אחת ובזמן יחידה. חשבו $dS/db$ כאשר $b=3$.
+    answer: $1$
+    solution:
+      - kind: reasoning
+        text: השתמשו באינטגרל של $(1-2t)^2$.
+      - kind: result
+        text: האינטגרל של הריבוע הוא שליש ולכן $S=1/2+b^2/6$ ונגזרתו $b/3=1$.
+  - id: W-2.2-04
+    objectives:
+      - OBJ-2.2-2
+    level: bagrut
+    prompt: ערכי הפעולה במשרעות $0.02,-0.02$ הם $1.08,0.96$ בהתאמה. מה אומדן השיפוע
+      המרכזי?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: המרחק בין שתי המשרעות הוא ארבע מאיות.
+      - kind: result
+        text: $(1.08-0.96)/0.04=3$. זה אומדן בגודל צעד סופי.
+  - id: W-2.2-05
+    objectives:
+      - OBJ-2.2-2
+    level: bagrut
+    prompt: למתנד יחידה במשך $3.5\pi$, כמה אופני סינוס בודדים עם מספר חיובי של חצאי
+      גלים מורידים את הפעולה סביב המנוחה?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: נדרש $n\pi/\tau$ קטן מאחת.
+      - kind: result
+        text: המספרים השלמים החיוביים הקטנים מ־$3.5$ הם אחת, שתיים ושלוש.
+  - id: W-2.2-06
+    level: bagrut
+    objectives:
+      - OBJ-2.2-1
+      - OBJ-2.2-2
+    prompt: נתון $L=(\dot q^2-4q^2)/2$ במשך $\pi$ סביב מנוחה. פתחו את הפעולה עבור
+      $\epsilon\sin(nt)$. סווגו את הכיוונים הראשונים ואת המסלול.
+    answer: $\Delta S=\pi\epsilon^2(n^2-4)/4$. המנוחה היא אוכף סטציונרי בעל כיוון שטוח.
     solution:
       - kind: law
-        text: $\delta S=0$
+        text: לריבועי הסינוס והקוסינוס שטח $\pi/2$.
       - kind: manipulation
-        text: $\Delta S=\tfrac12\pi^2x^2\int_0^1\cos^2(\pi t)dt=\pi^2x^2/4$
+        text: $\Delta S=\pi\epsilon^2(n^2-4)/4$. עבור אחת המקדם שלילי, בשתיים הוא אפס
+          ובשלוש חיובי.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $120.903$.
+        text: המנוחה היא אוכף סטציונרי בעל כיוון שטוח.
+  - prompt: הוכיחו סטציונריות עבור $q=t$ במסה אחת לכל הפרעה השומרת על הקצוות.
+    level: mid
+    answer: המסלול סטציונרי וגם מינימום ממש, כי נגזרת אפס בכל מקום מחייבת הפרעה
+      קבועה ואז אפס בקצוות.
+    solution:
+      - kind: law
+        text: כתבו $\dot q_\epsilon=1+\epsilon\dot\eta$ ופתחו את הריבוע.
+      - kind: manipulation
+        text: התוספת מסדר ראשון היא $\epsilon[\eta(1)-\eta(0)]$. נותר
+          $\epsilon^2\int\dot\eta^2dt/2$.
+      - kind: result
+        text: המסלול סטציונרי וגם מינימום ממש, כי נגזרת אפס בכל מקום מחייבת הפרעה קבועה
+          ואז אפס בקצוות.
+    id: W-2.2-07
+    objectives:
+      - OBJ-2.2-1
+      - OBJ-2.2-2
+  - prompt: מדוע ההפרעה $\eta=t$ נותנת תשובה שונה עבור אותו מסלול?
+    level: mid
+    answer: שיפוע אחד אינו סותר את העיקרון כי שאלת הקצה השתנתה.
+    solution:
+      - kind: law
+        text: בדקו את התמונה האחרונה.
+      - kind: manipulation
+        text: $\eta(1)=1$. לכן $\int\dot\eta\,dt=1$ והמקום הסופי זז עם הפרמטר.
+      - kind: result
+        text: שיפוע אחד אינו סותר את העיקרון כי שאלת הקצה השתנתה.
+    id: W-2.2-08
+    objectives:
+      - OBJ-2.2-1
+      - OBJ-2.2-2
+  - prompt: נתון $s(h)=4-h^2$. האם השיפוע באפס מספיק לזיהוי מינימום?
+    level: bagrut
+    answer: בכיוון הנבדק מתקבל מקסימום. על כיוונים אחרים עדיין אין מידע.
+    solution:
+      - kind: law
+        text: בדקו גם את השינוי הסופי.
+      - kind: manipulation
+        text: השיפוע מתאפס אף שכל ערך סמוך קטן מארבע.
+      - kind: result
+        text: בכיוון הנבדק מתקבל מקסימום. על כיוונים אחרים עדיין אין מידע.
+    id: W-2.2-09
+    objectives:
+      - OBJ-2.2-1
+      - OBJ-2.2-2
+  - prompt: אילו תנאים נוספים חלים אם גם מקום המסה באמצע הסרט נמדד בדיוק?
+    level: bagrut
+    answer: צמצום קבוצת הסרטים עשוי להסתיר כיוון שהקטין את הפעולה.
+    solution:
+      - kind: law
+        text: דרשו שכל הסרטים יעברו בנקודה המצולמת.
+      - kind: manipulation
+        text: בשעה $\tau/2$ יש לדרוש $\eta(\tau/2)=0$. חצי גל ראשון נפסל ושני חצאי גלים
+          מותרים.
+      - kind: result
+        text: צמצום קבוצת הסרטים עשוי להסתיר כיוון שהקטין את הפעולה.
+    id: W-2.2-10
+    objectives:
+      - OBJ-2.2-1
+      - OBJ-2.2-2
+  - prompt: הראו מדוע השוואת שיפועים בצעדים $h,h/2$ מועילה אם $s(h)=a+bh+ch^2+dh^3$.
+    level: bagrut
+    answer: בחציית הצעד שגיאת הקירוב קטנה פי ארבעה, כל עוד שגיאות עיגול זניחות.
+    solution:
+      - kind: law
+        text: חשבו את ההפרש המרכזי.
+      - kind: manipulation
+        text: איברי החזקה הזוגית מתבטלים ומתקבל $D_h=b+dh^2$.
+      - kind: result
+        text: בחציית הצעד שגיאת הקירוב קטנה פי ארבעה, כל עוד שגיאות עיגול זניחות.
+    id: W-2.2-11
+    objectives:
+      - OBJ-2.2-1
+      - OBJ-2.2-2
 challenge: []

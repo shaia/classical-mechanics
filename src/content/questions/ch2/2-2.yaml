@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-2.2-1
+      - OBJ-2.2-2
     qualitative: true
     prompt: עבור מסה 1 בזמן יחידה השוו את $q=t+x\sin(\pi t)$ למסלול $q=t$. מה התוספת
       לפעולה החופשית? איזו משוואה מתאימה כנקודת מוצא?
@@ -28,6 +29,47 @@ questions:
     explanation: בין אירועי קצה קבועים מחפשים מסלול שבו השינוי מסדר ראשון מתאפס.
       חלקיק חופשי עובר בקו ישר במהירות קבועה. בהפרעה סביבו האיבר המעורב באינטגרל
       תלוי רק בערכי ההפרעה בקצוות ולכן נעלם.
+  - type: numeric
+    id: Q-2.2-calc0
+    objectives: *a1
+    level: basic
+    prompt: עבור מסה 1 בזמן יחידה השוו את $q=t+x\sin(\pi t)$ למסלול $q=t$. מה התוספת
+      לפעולה החופשית? הציבו $x=2$.
+    answer: 9.8696
+    unit: ""
+    hints:
+      - $\delta S=0$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $9.8696$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\Delta S=\tfrac12\pi^2x^2\int_0^1\cos^2(\pi
+      t)dt=\pi^2x^2/4$.
+    explanation: $\delta S=0$ $\Delta S=\tfrac12\pi^2x^2\int_0^1\cos^2(\pi
+      t)dt=\pi^2x^2/4$ בהצבת $x=2$ מתקבלת התוצאה $9.8696$.
+  - id: Q-2.2-extra1
+    type: numeric
+    objectives:
+      - OBJ-2.2-1
+    prompt: נתון $s(h)=7-3h+8h^2$. מצאו את הווריאציה הראשונה.
+    answer: -3
+    unit: ""
+    hints:
+      - חפשו את מקדם החזקה הראשונה.
+    level: basic
+    correctFeedback: נכון. $s'(h)=-3+16h$ ולכן $s'(0)=-3$. הפרעה חיובית קטנה תוריד את הפעולה.
+    wrongFeedback: חפשו את מקדם החזקה הראשונה.
+    explanation: $s'(h)=-3+16h$ ולכן $s'(0)=-3$. הפרעה חיובית קטנה תוריד את הפעולה.
+  - id: Q-2.2-extra2
+    type: numeric
+    objectives:
+      - OBJ-2.2-1
+    prompt: במתנד בתדירות זוויתית שתיים, חשבו את משך הסף הראשון ביחידות של $\pi$.
+    answer: 0.5
+    unit: ""
+    hints:
+      - השוו את תדירות ההפרעה לתדירות הטבעית.
+    level: basic
+    correctFeedback: נכון. $\pi/\tau=2$ ולכן $\tau/\pi=1/2$.
+    wrongFeedback: השוו את תדירות ההפרעה לתדירות הטבעית.
+    explanation: $\pi/\tau=2$ ולכן $\tau/\pi=1/2$.
   - id: Q-2.2-concept
     objectives: *a1
     type: mc
@@ -47,21 +89,6 @@ questions:
           בהפרעה סביבו האיבר המעורב באינטגרל תלוי רק בערכי ההפרעה בקצוות ולכן
           נעלם.
   - type: numeric
-    id: Q-2.2-calc0
-    objectives: *a1
-    level: basic
-    prompt: עבור מסה 1 בזמן יחידה השוו את $q=t+x\sin(\pi t)$ למסלול $q=t$. מה התוספת
-      לפעולה החופשית? הציבו $x=2$.
-    answer: 9.8696
-    unit: ""
-    hints:
-      - $\delta S=0$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $9.8696$.
-    wrongFeedback: בדקו את ההצבה בביטוי $\Delta S=\tfrac12\pi^2x^2\int_0^1\cos^2(\pi
-      t)dt=\pi^2x^2/4$.
-    explanation: $\delta S=0$ $\Delta S=\tfrac12\pi^2x^2\int_0^1\cos^2(\pi
-      t)dt=\pi^2x^2/4$ בהצבת $x=2$ מתקבלת התוצאה $9.8696$.
-  - type: numeric
     id: Q-2.2-calc1
     objectives: *a1
     level: mid
@@ -76,6 +103,19 @@ questions:
       t)dt=\pi^2x^2/4$.
     explanation: $\delta S=0$ $\Delta S=\tfrac12\pi^2x^2\int_0^1\cos^2(\pi
       t)dt=\pi^2x^2/4$ בהצבת $x=5$ מתקבלת התוצאה $61.685$.
+  - id: Q-2.2-extra3
+    type: numeric
+    objectives:
+      - OBJ-2.2-2
+    prompt: נתון $q=t+b t(1-t)$ במסה אחת ובזמן יחידה. חשבו $dS/db$ כאשר $b=3$.
+    answer: 1
+    unit: ""
+    hints:
+      - השתמשו באינטגרל של $(1-2t)^2$.
+    level: mid
+    correctFeedback: נכון. האינטגרל של הריבוע הוא שליש ולכן $S=1/2+b^2/6$ ונגזרתו $b/3=1$.
+    wrongFeedback: השתמשו באינטגרל של $(1-2t)^2$.
+    explanation: האינטגרל של הריבוע הוא שליש ולכן $S=1/2+b^2/6$ ונגזרתו $b/3=1$.
   - type: numeric
     id: Q-2.2-change
     objectives: *a1
@@ -89,3 +129,31 @@ questions:
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $\Delta S=\tfrac12\pi^2x^2\int_0^1\cos^2(\pi t)dt=\pi^2x^2/4$
       הערך הסופי הוא $88.8264$ וההתחלתי $2.4674$.
+  - id: Q-2.2-extra4
+    type: numeric
+    objectives:
+      - OBJ-2.2-2
+    prompt: ערכי הפעולה במשרעות $0.02,-0.02$ הם $1.08,0.96$ בהתאמה. מה אומדן השיפוע
+      המרכזי?
+    answer: 3
+    unit: ""
+    hints:
+      - המרחק בין שתי המשרעות הוא ארבע מאיות.
+    level: bagrut
+    correctFeedback: נכון. $(1.08-0.96)/0.04=3$. זה אומדן בגודל צעד סופי.
+    wrongFeedback: המרחק בין שתי המשרעות הוא ארבע מאיות.
+    explanation: $(1.08-0.96)/0.04=3$. זה אומדן בגודל צעד סופי.
+  - id: Q-2.2-extra5
+    type: numeric
+    objectives:
+      - OBJ-2.2-2
+    prompt: למתנד יחידה במשך $3.5\pi$, כמה אופני סינוס בודדים עם מספר חיובי של חצאי
+      גלים מורידים את הפעולה סביב המנוחה?
+    answer: 3
+    unit: ""
+    hints:
+      - נדרש $n\pi/\tau$ קטן מאחת.
+    level: bagrut
+    correctFeedback: נכון. המספרים השלמים החיוביים הקטנים מ־$3.5$ הם אחת, שתיים ושלוש.
+    wrongFeedback: נדרש $n\pi/\tau$ קטן מאחת.
+    explanation: המספרים השלמים החיוביים הקטנים מ־$3.5$ הם אחת, שתיים ושלוש.

@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-3.3-1
+      - OBJ-3.3-2
     qualitative: true
     prompt: מסה 2 נושאת תנע זוויתי 8. מה המהירות הזוויתית ברדיוס $x$? איזו משוואה
       מתאימה כנקודת מוצא?
@@ -26,6 +27,45 @@ questions:
           גודל שמור.
     explanation: בשדה מרכזי הזווית ציקלית. כשמרחק החלקיק מן המרכז קטן, המהירות
       הזוויתית חייבת לגדול כדי לשמר את התנע הזוויתי. קצב סריקת השטח נשאר קבוע.
+  - type: numeric
+    id: Q-3.3-calc0
+    objectives: *a1
+    level: basic
+    prompt: מסה 2 נושאת תנע זוויתי 8. מה המהירות הזוויתית ברדיוס $x$? הציבו $x=2$.
+    answer: 1
+    unit: ""
+    hints:
+      - $p_\phi=mr^2\dot\phi$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $1$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\dot\phi=8/(2x^2)=4/x^2$.
+    explanation: $p_\phi=mr^2\dot\phi$ $\dot\phi=8/(2x^2)=4/x^2$ בהצבת $x=2$ מתקבלת
+      התוצאה $1$.
+  - id: Q-3.3-extra1
+    type: numeric
+    objectives:
+      - OBJ-3.3-1
+    prompt: במישור $\mathbf r=(2,3)$ ו־$\mathbf p=(4,1)$. חשבו $J_z$.
+    answer: -10
+    unit: ""
+    hints:
+      - הסדר במכפלה הוא מקום ואז תנע.
+    level: basic
+    correctFeedback: נכון. $2\cdot1-3\cdot4=-10$. הסימן מציין את כיוון הסיבוב.
+    wrongFeedback: הסדר במכפלה הוא מקום ואז תנע.
+    explanation: $2\cdot1-3\cdot4=-10$. הסימן מציין את כיוון הסיבוב.
+  - id: Q-3.3-extra2
+    type: numeric
+    objectives:
+      - OBJ-3.3-1
+    prompt: מסה שתיים ותנע זוויתי שתים עשרה קבוע. מה השטח המכוון בחמש שניות?
+    answer: 15
+    unit: ""
+    hints:
+      - חלקו את התנע בפעמיים המסה.
+    level: basic
+    correctFeedback: נכון. קצב השטח שלוש ומשך המדידה חמש ולכן השטח חמש עשרה.
+    wrongFeedback: חלקו את התנע בפעמיים המסה.
+    explanation: קצב השטח שלוש ומשך המדידה חמש ולכן השטח חמש עשרה.
   - id: Q-3.3-concept
     objectives: *a1
     type: mc
@@ -44,19 +84,6 @@ questions:
           המהירות הזוויתית חייבת לגדול כדי לשמר את התנע הזוויתי. קצב סריקת השטח
           נשאר קבוע.
   - type: numeric
-    id: Q-3.3-calc0
-    objectives: *a1
-    level: basic
-    prompt: מסה 2 נושאת תנע זוויתי 8. מה המהירות הזוויתית ברדיוס $x$? הציבו $x=2$.
-    answer: 1
-    unit: ""
-    hints:
-      - $p_\phi=mr^2\dot\phi$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $1$.
-    wrongFeedback: בדקו את ההצבה בביטוי $\dot\phi=8/(2x^2)=4/x^2$.
-    explanation: $p_\phi=mr^2\dot\phi$ $\dot\phi=8/(2x^2)=4/x^2$ בהצבת $x=2$ מתקבלת
-      התוצאה $1$.
-  - type: numeric
     id: Q-3.3-calc1
     objectives: *a1
     level: mid
@@ -69,6 +96,20 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $\dot\phi=8/(2x^2)=4/x^2$.
     explanation: $p_\phi=mr^2\dot\phi$ $\dot\phi=8/(2x^2)=4/x^2$ בהצבת $x=5$ מתקבלת
       התוצאה $0.16$.
+  - id: Q-3.3-extra3
+    type: numeric
+    objectives:
+      - OBJ-3.3-2
+    prompt: מסה שלוש ברדיוס ארבע נעה במהירות רדיאלית חמש ומשיקית שתיים. מה גודל התנע
+      הזוויתי?
+    answer: 24
+    unit: ""
+    hints:
+      - הרכיב המקביל למקום נעלם מהמכפלה.
+    level: mid
+    correctFeedback: נכון. $J=3\cdot4\cdot2=24$.
+    wrongFeedback: הרכיב המקביל למקום נעלם מהמכפלה.
+    explanation: $J=3\cdot4\cdot2=24$.
   - type: numeric
     id: Q-3.3-change
     objectives: *a1
@@ -80,3 +121,30 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $\dot\phi=8/(2x^2)=4/x^2$ הערך הסופי הוא $0.111111$ וההתחלתי $4$.
+  - id: Q-3.3-extra4
+    type: numeric
+    objectives:
+      - OBJ-3.3-2
+    prompt: עבור $b=1.5$ וזווית $\pi/4$ באיור השני חשבו את קצב שינוי התנע.
+    answer: 3
+    unit: ""
+    hints:
+      - גזרו את הפוטנציאל עם סימן מינוס.
+    level: bagrut
+    correctFeedback: נכון. $2b\sin(\pi/2)=3$.
+    wrongFeedback: גזרו את הפוטנציאל עם סימן מינוס.
+    explanation: $2b\sin(\pi/2)=3$.
+  - id: Q-3.3-extra5
+    type: numeric
+    objectives:
+      - OBJ-3.3-2
+    prompt: מסה שתיים ואורך שתיים בזווית שלושים מעלות מן האנך, מהירות סביב האנך
+      ארבע. מה התנע סביב האנך?
+    answer: 8
+    unit: ""
+    hints:
+      - חשבו את המרחק מציר הסיבוב.
+    level: bagrut
+    correctFeedback: נכון. הרדיוס האופקי אחת ולכן $J_z=2\cdot1^2\cdot4=8$.
+    wrongFeedback: חשבו את המרחק מציר הסיבוב.
+    explanation: הרדיוס האופקי אחת ולכן $J_z=2\cdot1^2\cdot4=8$.

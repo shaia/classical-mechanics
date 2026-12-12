@@ -1,0 +1,49 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+
+export const units=new Map()
+export const review=[]
+export const vocabulary=[]
+for(const file of fs.readdirSync('scripts/mechanics').sort()){
+ if(!/^\d-\d\.md$/.test(file))continue
+ const slug=file.slice(0,3), id=slug.replace('-','.')
+ const [header,theory,experiment,extension,exercises,assessment,closing]=fs.readFileSync('scripts/mechanics/'+file,'utf8').trim().replace(/\r/g,'').split(/\n@@\n/)
+ const [meta,opening,vote,lab,term]=header.split('\n').map(s=>s.split('|'))
+ const [subtitle,...goals]=meta
+ const [name,definition]=term
+ vocabulary.push({id:'idea-'+slug,term:name,definition,lesson:id,en:''})
+ const [title,intro]=opening
+ const [prompt,correct,other,third,reason]=vote
+ const answer=(+slug[2]+Number(slug[0]))%3
+ const choices=[other,third]
+ choices.splice(answer,0,correct)
+ const rows=exercises.split('\n').map(line=>line.split('|'))
+ const exam=assessment.split('|')
+ for(const [a,n] of [[meta,3],[opening,2],[vote,5],[lab,2],[term,2],[rows,10],[exam,8],...rows.map(r=>[r,5])])assert.equal(a.length,n,id+' '+a[0])
+ review.push([id,...exam])
+ const questions=rows.slice(0,5).map(([, ...q])=>q)
+ const written=[id,exam[1]+' '+exam[2]+' '+exam[5],exam[4]+' '+exam[7],exam[3],exam[4]+' '+exam[6],exam[7]]
+ const advanced=rows.slice(5).map(([,prompt,law,work,result],i)=>({prompt,level:i<2?'mid':'bagrut',answer:result,
+  solution:[{kind:'law',text:law},{kind:'manipulation',text:work},{kind:'result',text:result}]}))
+ function example(i){
+  const [heading,task,a,b,c]=rows[i]
+  const steps=i<5?[b,c]:[a,b,c]
+  return ['<Example id="ex-'+slug+'-'+(i+1)+'" title="'+heading+'">',task,'<Solution>',...steps,'</Solution>','</Example>'].join('\n\n')
+ }
+ function figure(index){
+  return '<Spread fig="fig-'+slug+'-'+index+'" n="'+id+'אב'[index]+'" caption="'+lab[index]+'">\n<MechanicsPlot slot="figure" client:load model="'+id+'-'+index+'" />'
+ }
+ const section=[
+  "import MechanicsPlot from '~/sims/MechanicsPlot';",
+  figure(0),'<Hook title="'+title+'">',intro,'</Hook>',
+  '<Predict id="pred-'+slug+'" title="לפני הניסוי" prompt="'+prompt+'" choices={'+JSON.stringify(choices)+'} answer={'+answer+'}>',reason,'</Predict>',
+  '</Spread>','<Page>',theory,example(0),example(5),'</Page>',
+  figure(1),experiment,'</Spread>',
+  '<Page>',extension,example(3),example(6),'<Check ids={["Q-'+id+'-extra2","Q-'+id+'-concept"]} />',
+  fs.readFileSync('scripts/sections/'+slug+'.mdx','utf8').trim(),
+  '## תרגול מעמיק',example(7),example(8),example(9),'<Revisit id="pred-'+slug+'" />',
+  '<Check ids={["Q-'+id+'-extra5","Q-'+id+'-extra3"]} />',
+  '<Summary>','<Term id="idea-'+slug+'">'+name+'</Term> — '+definition,closing,'</Summary>','</Page>'
+ ].join('\n\n')
+ units.set(id,{section,goals,subtitle,questions,written,advanced})
+}

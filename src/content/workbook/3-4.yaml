@@ -3,15 +3,146 @@ practice:
   - id: W-3.4-01
     objectives:
       - OBJ-3.4-1
+    level: basic
+    prompt: עבור $L=2\dot q^2-3q^2$ מצאו אנרגיה כאשר המקום שתיים והמהירות שלוש.
+    answer: $30$
+    solution:
+      - kind: reasoning
+        text: גזרו את האיבר הריבועי לפי מהירות.
+      - kind: result
+        text: $p=12$ ולכן $E=36-(18-12)=30$.
+  - id: W-3.4-02
+    objectives:
+      - OBJ-3.4-1
+    level: basic
+    prompt: קפיץ מתוח שתיים וקצב שינוי הקשיחות שלוש. מה קצב הוספת האנרגיה?
+    answer: $6$
+    solution:
+      - kind: reasoning
+        text: החזיקו את ההתארכות קבועה בנגזרת החלקית.
+      - kind: result
+        text: $\dot E=3\cdot4/2=6$.
+  - id: W-3.4-03
+    objectives:
+      - OBJ-3.4-2
     level: mid
-    prompt: עבור $L=\dot q^2/2-tq^2$ מה קצב שינוי האנרגיה כאשר $q=x$? פתחו ביטוי
-      כללי והציבו $x=7$.
-    answer: $49$
+    prompt: עבור $L=\dot q^2/2+7\dot q-5$ חשבו אנרגיה במהירות ארבע.
+    answer: $13$
+    solution:
+      - kind: reasoning
+        text: האיבר הליניארי מתבטל.
+      - kind: result
+        text: $E=\dot q^2/2+5=13$.
+  - id: W-3.4-04
+    objectives:
+      - OBJ-3.4-2
+    level: bagrut
+    prompt: מסה אחת ברדיוס שתיים ומהירות זוויתית שלוש. האנרגיה המצומצמת אחת. מה
+      האנרגיה במעבדה?
+    answer: $37$
+    solution:
+      - kind: reasoning
+        text: הוסיפו את הפרש האנרגיות.
+      - kind: result
+        text: $T=1+3^2\cdot2^2=37$.
+  - id: W-3.4-05
+    objectives:
+      - OBJ-3.4-2
+    level: bagrut
+    prompt: כוח מוכלל מינוס ארבע פועל במהירות שלוש ונתון $L_t=-5$. מה קצב שינוי
+      האנרגיה?
+    answer: $-7$
+    solution:
+      - kind: reasoning
+        text: חשבו את ההספק וחסרו את התלות המפורשת.
+      - kind: result
+        text: $\dot E=-12+5=-7$.
+  - id: W-3.4-06
+    level: bagrut
+    objectives:
+      - OBJ-3.4-1
+      - OBJ-3.4-2
+    prompt: נתון $L=\dot x^2/2-(1+t)x^2$ וגם גרר $Q=-2\dot x$. מצאו אנרגיה ואת
+      הנגזרת שלה. השוו את קצב השינוי במצב $(x,\dot x)=(2,1)$ ובמצב $(0,1)$.
+    answer: $E=\dot x^2/2+(1+t)x^2$ ו־$\dot E=x^2-2\dot x^2$. הקצבים הם שתיים ומינוס
+      שתיים בהתאמה.
     solution:
       - kind: law
-        text: $E=\sum_i p_i\dot q_i-L$
+        text: התנע שווה למהירות והנגזרת החלקית בזמן היא מינוס ריבוע המקום.
       - kind: manipulation
-        text: $\dot E=-\partial_t L=q^2=x^2$
+        text: $E=\dot x^2/2+(1+t)x^2$ ו־$\dot E=x^2-2\dot x^2$. במצב הראשון המנוע מוסיף
+          ארבע יחידות הספק ובשני אפס.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $49$.
+        text: הקצבים הם שתיים ומינוס שתיים בהתאמה.
+  - prompt: חשבו את $L$ ואת $E$ למתנד יחידה $q=\cos t$.
+    level: mid
+    answer: $L=-\cos(2t)/2$ ו־$E=1/2$.
+    solution:
+      - kind: law
+        text: המהירות היא מינוס סינוס.
+      - kind: manipulation
+        text: ההפרש בין הריבועים משתנה עם הזמן והסכום קבוע.
+      - kind: result
+        text: $L=-\cos(2t)/2$ ו־$E=1/2$.
+    id: W-3.4-07
+    objectives:
+      - OBJ-3.4-1
+      - OBJ-3.4-2
+  - prompt: בדקו את פונקציית האנרגיה כאשר $L=m v^2/2+e\mathbf A\cdot\mathbf v$ עם
+      פוטנציאל וקטורי קבוע בזמן.
+    level: mid
+    answer: $E=mv^2/2$ נשמר אף שהחלקיק פונה.
+    solution:
+      - kind: law
+        text: השתמשו בתנע המכיל את $\mathbf A$.
+      - kind: manipulation
+        text: האיבר הווקטורי במכפלת התנע במהירות זהה לתוספת בלגרנז׳יאן.
+      - kind: result
+        text: $E=mv^2/2$ נשמר אף שהחלקיק פונה.
+    id: W-3.4-08
+    objectives:
+      - OBJ-3.4-1
+      - OBJ-3.4-2
+  - prompt: עבור $L=a(t)\dot q^2/2$ עם $a$ חיובי הראו כיצד אנרגיה משתנה בתנע קבוע.
+    level: bagrut
+    answer: כאשר המקדם גדל האנרגיה יורדת. התוצאה מסכימה עם $-L_t$.
+    solution:
+      - kind: law
+        text: $p=a\dot q$ קבוע כי המקום נעדר.
+      - kind: manipulation
+        text: $E=p^2/(2a)$. גזירה בזמן נותנת $-p^2\dot a/(2a^2)$.
+      - kind: result
+        text: כאשר המקדם גדל האנרגיה יורדת. התוצאה מסכימה עם $-L_t$.
+    id: W-3.4-09
+    objectives:
+      - OBJ-3.4-1
+      - OBJ-3.4-2
+  - prompt: מוסיפים $d(tq)/dt$ ללגרנז׳יאן חופשי. כיצד משחזרים את האנרגיה השמורה?
+    level: bagrut
+    answer: $E'=E-q$ ולכן $E'+q$ קבוע.
+    solution:
+      - kind: law
+        text: התוספת היא $q+t\dot q$.
+      - kind: manipulation
+        text: התנע גדל בזמן $t$ והאיבר הליניארי מתבטל באנרגיה החדשה.
+      - kind: result
+        text: $E'=E-q$ ולכן $E'+q$ קבוע.
+    id: W-3.4-10
+    objectives:
+      - OBJ-3.4-1
+      - OBJ-3.4-2
+  - prompt: עבור $L=a\dot q^4-V(q)$ מצאו את הגודל השמור אם $a$ קבוע.
+    level: bagrut
+    answer: $E=3a\dot q^4+V$. כלל הסכום הרגיל דורש אנרגיה קינטית ריבועית.
+    solution:
+      - kind: law
+        text: הנגזרת לפי מהירות היא $4a\dot q^3$.
+      - kind: manipulation
+        text: מכפלת התנע במהירות נותנת ארבע פעמים האיבר הראשון.
+      - kind: result
+        text: $E=3a\dot q^4+V$. כלל הסכום הרגיל דורש אנרגיה קינטית ריבועית.
+    id: W-3.4-11
+    objectives:
+      - OBJ-3.4-1
+      - OBJ-3.4-2
 challenge: []
