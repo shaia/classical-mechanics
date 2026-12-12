@@ -1,0 +1,17 @@
+lesson: "8.6"
+practice:
+  - id: W-8.6-01
+    objectives:
+      - OBJ-8.6-1
+    level: mid
+    prompt: עבור חלקיק חופשי ביחידת מסה ו־$f=q+2t$ חשבו נגזרת מלאה כאשר $p=x$. פתחו
+      ביטוי כללי והציבו $x=7$.
+    answer: $9$
+    solution:
+      - kind: law
+        text: $\dot f=\{f,H\}+\partial_t f$
+      - kind: manipulation
+        text: $\dot f=p+2=x+2$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $9$.
+challenge: []

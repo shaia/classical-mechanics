@@ -1,0 +1,17 @@
+lesson: "1.1"
+practice:
+  - id: W-1.1-01
+    objectives:
+      - OBJ-1.1-1
+    level: mid
+    prompt: יש $x$ חלקיקים במרחב, כל אחד נע על כדור קבוע משלו. כמה דרגות חופש יש
+      למערכת? פתחו ביטוי כללי והציבו $x=7$.
+    answer: $14$
+    solution:
+      - kind: law
+        text: $d=3N-k$
+      - kind: manipulation
+        text: $d=3x-x=2x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $14$.
+challenge: []

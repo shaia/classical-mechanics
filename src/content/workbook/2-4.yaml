@@ -1,0 +1,17 @@
+lesson: "2.4"
+practice:
+  - id: W-2.4-01
+    objectives:
+      - OBJ-2.4-1
+    level: mid
+    prompt: אורך המטוטלת $x$, תאוצת הכובד 10 והזווית שלושים מעלות. חשבו תאוצה
+      זוויתית. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $-0.714286$
+    solution:
+      - kind: law
+        text: $L=\tfrac12 m\ell^2\dot\theta^2+mg\ell\cos\theta$
+      - kind: manipulation
+        text: $m x^2\ddot\theta=-10mx\sin(\pi/6)\Rightarrow\ddot\theta=-5/x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $-0.714286$.
+challenge: []

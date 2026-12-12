@@ -1,0 +1,37 @@
+id: E-final-a-4
+type: bagrut
+title: סימטריית סיבוב
+prompt: נתון $H=(p_x^2+p_y^2)/2+V(x^2+y^2)$ ומגדירים $J=xp_y-yp_x$.
+parts:
+  - type: open
+    label: א
+    points: 12
+    objectives: &a1
+      - OBJ-8.5-1
+    prompt: חשבו את השינוי האינפיניטסימלי במיקום שמחולל הגודל הנתון.
+    solution:
+      - kind: manipulation
+        text: גוזרים את המחולל לפי התנעים. הנגזרות הן $-y,x$ בהתאמה.
+      - kind: result
+        text: $\delta x=-\epsilon y,\ \delta y=\epsilon x$, כלומר סיבוב קטן סביב הראשית.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 5
+  - type: open
+    label: ב
+    points: 13
+    objectives: *a1
+    prompt: הוכיחו שימור ובדקו מה משתנה עם תוספת $bx$ להמילטוניאן.
+    solution:
+      - kind: manipulation
+        text: גם התנעים מסתובבים באותה זווית ולכן שני סכומי הריבועים נשמרים. לחלק הנוסף
+          מתקיים $\{J,bx\}=-b\partial_{p_x}J$.
+      - kind: result
+        text: במקור $\dot J=0$. לאחר התוספת $\dot J=by$ ולכן אין שימור כללי.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 6

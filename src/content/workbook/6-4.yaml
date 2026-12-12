@@ -1,0 +1,17 @@
+lesson: "6.4"
+practice:
+  - id: W-6.4-01
+    objectives:
+      - OBJ-6.4-1
+    level: mid
+    prompt: מטריצת המסה היא היחידה. חשבו את ההיטל של $(x,2)$ על כיוון היחידה
+      הסימטרי. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $6.36396$
+    solution:
+      - kind: law
+        text: $Q_i=v_i^TM\eta$
+      - kind: manipulation
+        text: $Q=(x+2)/\sqrt2$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $6.36396$.
+challenge: []

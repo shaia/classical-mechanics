@@ -1,0 +1,17 @@
+lesson: "7.1"
+practice:
+  - id: W-7.1-01
+    objectives:
+      - OBJ-7.1-1
+    level: mid
+    prompt: מסובבים את $(x,2)$ ברבע סיבוב נגד כיוון השעון. מה הרכיב האנכי החדש? פתחו
+      ביטוי כללי והציבו $x=7$.
+    answer: $7$
+    solution:
+      - kind: law
+        text: $R^TR=I,\quad\det R=1$
+      - kind: manipulation
+        text: $R(x,2)^T=(-2,x)^T$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $7$.
+challenge: []

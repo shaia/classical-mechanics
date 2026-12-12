@@ -1,0 +1,17 @@
+lesson: "9.2"
+practice:
+  - id: W-9.2-01
+    objectives:
+      - OBJ-9.2-1
+    level: mid
+    prompt: עבור $Q=2q+p,\ P=xq+3p$ חשבו את הדטרמיננטה ובדקו מתי ההעתקה קנונית.
+      הזינו את הדטרמיננטה. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $-1$
+    solution:
+      - kind: law
+        text: $M^TJM=J$
+      - kind: manipulation
+        text: $D=2\cdot3-x=6-x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $-1$.
+challenge: []

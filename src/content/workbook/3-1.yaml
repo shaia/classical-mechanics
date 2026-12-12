@@ -1,0 +1,17 @@
+lesson: "3.1"
+practice:
+  - id: W-3.1-01
+    objectives:
+      - OBJ-3.1-1
+    level: mid
+    prompt: למערכת $L=x(t)\dot q^2/2$ תנע קבוע 6. מה המהירות כאשר המקדם הוא $x$?
+      פתחו ביטוי כללי והציבו $x=7$.
+    answer: $0.857143$
+    solution:
+      - kind: law
+        text: $\partial_q L=0\Rightarrow\dot p_q=0$
+      - kind: manipulation
+        text: $p=x\dot q=6\Rightarrow\dot q=6/x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $0.857143$.
+challenge: []

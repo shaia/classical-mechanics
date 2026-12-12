@@ -1,0 +1,332 @@
+[
+  {
+    "title": "הכנה מתמטית",
+    "id": "ch0",
+    "items": [
+      {
+        "label": "נגזרת מלאה",
+        "tex": "{\\mathrm d f\\over\\mathrm dt}=f_q\\dot q+f_t"
+      },
+      {
+        "label": "ערכים עצמיים ותבניות ריבועיות",
+        "tex": "Av=\\lambda v"
+      },
+      {
+        "label": "מערכות משוואות דיפרנציאליות",
+        "tex": "\\dot z=Az\\Rightarrow z(t)=e^{At}z(0)"
+      },
+      {
+        "label": "חשבון וריאציות",
+        "tex": "\\delta S={d\\over d\\epsilon}S[q+\\epsilon\\eta]\\big\\rvert_{\\epsilon=0}"
+      }
+    ]
+  },
+  {
+    "title": "קואורדינטות מוכללות ואילוצים",
+    "id": "ch1",
+    "items": [
+      {
+        "label": "דרגות חופש ומרחב הקונפיגורציות",
+        "tex": "d=3N-k"
+      },
+      {
+        "label": "מהירויות מוכללות",
+        "tex": "\\dot{\\mathbf r}=\\sum_i\\partial_{q_i}\\mathbf r\\,\\dot q_i+\\partial_t\\mathbf r"
+      },
+      {
+        "label": "אילוצים הולונומיים ולא־הולונומיים",
+        "tex": "\\sum_i a_i(q,t)\\dot q_i+b(q,t)=0"
+      },
+      {
+        "label": "עבודה וירטואלית",
+        "tex": "\\delta W=\\sum_i\\mathbf F_i\\cdot\\delta\\mathbf r_i"
+      },
+      {
+        "label": "עקרון ד׳אלמבר",
+        "tex": "\\sum_i(\\mathbf F_i-m_i\\mathbf a_i)\\cdot\\delta\\mathbf r_i=0"
+      }
+    ]
+  },
+  {
+    "title": "הפורמליזם הלגרנז׳יאני",
+    "id": "ch2",
+    "items": [
+      {
+        "label": "הלגרנז׳יאן והפעולה",
+        "tex": "S[q]=\\int_{t_1}^{t_2}(T-V)\\,dt"
+      },
+      {
+        "label": "עקרון הפעולה הסטציונרית",
+        "tex": "\\delta S=0"
+      },
+      {
+        "label": "משוואות אוילר־לגרנז׳",
+        "tex": "{d\\over dt}{\\partial L\\over\\partial\\dot q}={\\partial L\\over\\partial q}"
+      },
+      {
+        "label": "בניית לגרנז׳יאן למטוטלת",
+        "tex": "L=\\tfrac12 m\\ell^2\\dot\\theta^2+mg\\ell\\cos\\theta"
+      },
+      {
+        "label": "כוחות מוכללים",
+        "tex": "Q_j=\\sum_i\\mathbf F_i\\cdot\\partial_{q_j}\\mathbf r_i"
+      },
+      {
+        "label": "פוטנציאל תלוי מהירות",
+        "tex": "L=\\tfrac12 mv^2+e\\mathbf A\\cdot\\mathbf v-e\\phi"
+      },
+      {
+        "label": "כופלי לגרנז׳ וכוחות אילוץ",
+        "tex": "{d\\over dt}L_{\\dot q_i}-L_{q_i}=\\sum_a\\lambda_a a_{ai}"
+      }
+    ]
+  },
+  {
+    "title": "סימטריות וחוקי שימור",
+    "id": "ch3",
+    "items": [
+      {
+        "label": "קואורדינטה ציקלית",
+        "tex": "\\partial_q L=0\\Rightarrow\\dot p_q=0"
+      },
+      {
+        "label": "הזזות ושימור תנע",
+        "tex": "\\mathbf P=\\sum_i\\mathbf p_i"
+      },
+      {
+        "label": "סיבובים ושימור תנע זוויתי",
+        "tex": "p_\\phi=mr^2\\dot\\phi"
+      },
+      {
+        "label": "הזזות בזמן ואנרגיה",
+        "tex": "E=\\sum_i p_i\\dot q_i-L"
+      },
+      {
+        "label": "משפט נתר",
+        "tex": "J=\\sum_i p_i\\xi_i-B"
+      },
+      {
+        "label": "המשפט הוויריאלי",
+        "tex": "2\\langle T\\rangle=n\\langle V\\rangle"
+      }
+    ]
+  },
+  {
+    "title": "אינטגרציה של משוואות התנועה",
+    "id": "ch4",
+    "items": [
+      {
+        "label": "דרגת חופש אחת",
+        "tex": "\\dot q=\\pm\\sqrt{2(E-V)/m}"
+      },
+      {
+        "label": "זמן מעבר מאינטגרל האנרגיה",
+        "tex": "\\Delta t=\\int_a^b\\sqrt{\\frac{m}{2(E-V)}}\\,dq"
+      },
+      {
+        "label": "יציבות מקומית",
+        "tex": "\\omega^2=V''(q_0)/m"
+      },
+      {
+        "label": "דיוקן פאזה ומסלול מפריד",
+        "tex": "H=p^2/(2m)+V(q)"
+      },
+      {
+        "label": "מסה מצומצמת",
+        "tex": "\\mu=\\frac{m_1m_2}{m_1+m_2}"
+      }
+    ]
+  },
+  {
+    "title": "כוחות מרכזיים ופיזור",
+    "id": "ch5",
+    "items": [
+      {
+        "label": "פוטנציאל אפקטיבי",
+        "tex": "V_{\\rm eff}=V(r)+\\frac{\\ell^2}{2\\mu r^2}"
+      },
+      {
+        "label": "משוואת בינה",
+        "tex": "u''+u=-\\frac{\\mu F(1/u)}{\\ell^2u^2}"
+      },
+      {
+        "label": "מסלולי קפלר",
+        "tex": "r=\\frac{p}{1+e\\cos\\phi}"
+      },
+      {
+        "label": "יציבות מסלול מעגלי",
+        "tex": "\\omega_r^2=V_{\\rm eff}''(r_0)/\\mu"
+      },
+      {
+        "label": "פרמטר פגיעה",
+        "tex": "\\ell=\\mu v_\\infty b"
+      },
+      {
+        "label": "חתך פעולה ופיזור רתרפורד",
+        "tex": "\\frac{d\\sigma}{d\\Omega}=\\frac{b}{\\sin\\theta}\\lvert\\frac{db}{d\\theta}\\rvert"
+      }
+    ]
+  },
+  {
+    "title": "תנודות קטנות",
+    "id": "ch6",
+    "items": [
+      {
+        "label": "קירוב ריבועי",
+        "tex": "V(q_0+\\eta)\\simeq V(q_0)+\\tfrac12 V''(q_0)\\eta^2"
+      },
+      {
+        "label": "מטריצות מסה וקשיחות",
+        "tex": "M\\ddot\\eta+K\\eta=0"
+      },
+      {
+        "label": "בעיית ערכים עצמיים מוכללת",
+        "tex": "\\det(K-\\omega^2 M)=0"
+      },
+      {
+        "label": "קואורדינטות נורמליות",
+        "tex": "Q_i=v_i^TM\\eta"
+      },
+      {
+        "label": "מתנדים מצומדים",
+        "tex": "\\omega_-^2=(k+2k_c)/m"
+      },
+      {
+        "label": "תהודה פרמטרית",
+        "tex": "\\ddot q+\\omega_0^2[1+h\\cos(\\Omega t)]q=0"
+      },
+      {
+        "label": "תנודות אנהרמוניות",
+        "tex": "\\ddot q+\\omega_0^2q+\\alpha q^3=0"
+      }
+    ]
+  },
+  {
+    "title": "דינמיקה של גוף צפיד",
+    "id": "ch7",
+    "items": [
+      {
+        "label": "מטריצות סיבוב",
+        "tex": "R^TR=I,\\quad\\det R=1"
+      },
+      {
+        "label": "מהירות זוויתית",
+        "tex": "\\mathbf v=\\mathbf V_O+\\boldsymbol\\omega\\times\\mathbf r"
+      },
+      {
+        "label": "זוויות אוילר",
+        "tex": "\\omega_3=\\dot\\psi+\\dot\\phi\\cos\\theta"
+      },
+      {
+        "label": "טנזור ההתמד",
+        "tex": "\\mathbf L=I\\boldsymbol\\omega"
+      },
+      {
+        "label": "משוואות אוילר",
+        "tex": "I_1\\dot\\omega_1=(I_2-I_3)\\omega_2\\omega_3+\\tau_1"
+      },
+      {
+        "label": "סביבון סימטרי חופשי",
+        "tex": "\\Omega_b=(I_3-I_1)\\omega_3/I_1"
+      },
+      {
+        "label": "סביבון כבד",
+        "tex": "\\Omega_p\\simeq mgd/L_3"
+      }
+    ]
+  },
+  {
+    "title": "הפורמליזם ההמילטוניאני",
+    "id": "ch8",
+    "items": [
+      {
+        "label": "התמרת לז׳נדר",
+        "tex": "g(p)=pv-f(v),\\quad p=f'(v)"
+      },
+      {
+        "label": "בניית המילטוניאן",
+        "tex": "H=\\sum_i p_i\\dot q_i-L"
+      },
+      {
+        "label": "משוואות המילטון",
+        "tex": "\\dot q=H_p,\\quad\\dot p=-H_q"
+      },
+      {
+        "label": "זרימה במרחב הפאזה",
+        "tex": "X_H=(\\partial_pH,-\\partial_qH)"
+      },
+      {
+        "label": "סוגרי פואסון",
+        "tex": "\\{f,g\\}=f_qg_p-f_pg_q"
+      },
+      {
+        "label": "גדלים שמורים והתפתחות בזמן",
+        "tex": "\\dot f=\\{f,H\\}+\\partial_t f"
+      }
+    ]
+  },
+  {
+    "title": "טרנספורמציות קנוניות",
+    "id": "ch9",
+    "items": [
+      {
+        "label": "שינוי קנוני של קנה מידה",
+        "tex": "Q=aq,\\quad P=p/a"
+      },
+      {
+        "label": "המבנה הסימפלקטי",
+        "tex": "M^TJM=J"
+      },
+      {
+        "label": "פונקציות יוצרות",
+        "tex": "p=\\partial_q F_2,\\quad Q=\\partial_P F_2"
+      },
+      {
+        "label": "מחולל אינפיניטסימלי",
+        "tex": "\\delta f=\\epsilon\\{f,G\\}"
+      },
+      {
+        "label": "משפט ליוביל",
+        "tex": "\\partial_q\\dot q+\\partial_p\\dot p=H_{pq}-H_{qp}=0"
+      },
+      {
+        "label": "פתרון באמצעות שינוי קנוני",
+        "tex": "K(Q,P)=H(q(Q,P),p(Q,P))"
+      }
+    ]
+  },
+  {
+    "title": "תורת המילטון־יעקובי",
+    "id": "ch10",
+    "items": [
+      {
+        "label": "הפעולה הראשית",
+        "tex": "dS=p\\,dq-H\\,dt"
+      },
+      {
+        "label": "משוואת המילטון־יעקובי",
+        "tex": "S_t+H(q,S_q,t)=0"
+      },
+      {
+        "label": "הפרדת משתנים",
+        "tex": "S(q,t)=W(q)-Et"
+      },
+      {
+        "label": "הפרדה במתנד ובבעיית קפלר",
+        "tex": "W=\\ell\\phi+W_r(r)"
+      },
+      {
+        "label": "משתני פעולה־זווית",
+        "tex": "J=\\frac1{2\\pi}\\oint p\\,dq"
+      },
+      {
+        "label": "מערכות אינטגרביליות",
+        "tex": "\\dot\\theta_i=\\partial_{J_i}H,\\quad\\dot J_i=0"
+      },
+      {
+        "label": "אינווריאנטים אדיאבטיים",
+        "tex": "J\\simeq\\mathrm{const}"
+      }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+lesson: "9.5"
+practice:
+  - id: W-9.5-01
+    objectives:
+      - OBJ-9.5-1
+    level: mid
+    prompt: מלבן במישור הפאזה ששטחו 8 נמתח למלבן ברוחב $x$ בזרימה המילטוניאנית. חשבו
+      את הגובה החדש. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $1.14286$
+    solution:
+      - kind: law
+        text: $\partial_q\dot q+\partial_p\dot p=H_{pq}-H_{qp}=0$
+      - kind: manipulation
+        text: $xh=8\Rightarrow h=8/x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $1.14286$.
+challenge: []

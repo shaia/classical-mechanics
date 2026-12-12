@@ -1,0 +1,17 @@
+lesson: "2.5"
+practice:
+  - id: W-2.5-01
+    objectives:
+      - OBJ-2.5-1
+    level: mid
+    prompt: בולם מפעיל כוח משיק $-2v$ בקצה זרוע באורך $x$ המסתובבת במהירות זוויתית
+      3. חשבו את המומנט. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $-294$
+    solution:
+      - kind: law
+        text: $Q_j=\sum_i\mathbf F_i\cdot\partial_{q_j}\mathbf r_i$
+      - kind: manipulation
+        text: $Q_\theta=x(-2v)=-6x^2$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $-294$.
+challenge: []

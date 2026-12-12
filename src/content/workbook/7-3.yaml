@@ -1,0 +1,17 @@
+lesson: "7.3"
+practice:
+  - id: W-7.3-01
+    objectives:
+      - OBJ-7.3-1
+    level: mid
+    prompt: קצב הסחרור 3 וקצב הנקיפה $x$. הנטייה שישים מעלות. חשבו את רכיב המהירות
+      הזוויתית לאורך ציר הגוף. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $6.5$
+    solution:
+      - kind: law
+        text: $\omega_3=\dot\psi+\dot\phi\cos\theta$
+      - kind: manipulation
+        text: $\omega_3=3+x\cos(\pi/3)=3+x/2$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $6.5$.
+challenge: []

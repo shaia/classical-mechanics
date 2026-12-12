@@ -1,0 +1,16 @@
+lesson: "8.2"
+practice:
+  - id: W-8.2-01
+    objectives:
+      - OBJ-8.2-1
+    level: mid
+    prompt: עבור $L=v^2+2v$ חשבו המילטוניאן כאשר $p=x$. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $6.25$
+    solution:
+      - kind: law
+        text: $H=\sum_i p_i\dot q_i-L$
+      - kind: manipulation
+        text: $p=2v+2\Rightarrow H=(x-2)^2/4$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $6.25$.
+challenge: []

@@ -1,0 +1,17 @@
+lesson: "5.1"
+practice:
+  - id: W-5.1-01
+    objectives:
+      - OBJ-5.1-1
+    level: mid
+    prompt: עבור $V=-2/r$, מסה מצומצמת 1 ותנע זוויתי 2 חשבו את הפוטנציאל האפקטיבי
+      ברדיוס $x$. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $-0.244898$
+    solution:
+      - kind: law
+        text: $V_{\rm eff}=V(r)+\frac{\ell^2}{2\mu r^2}$
+      - kind: manipulation
+        text: $V_{\rm eff}(x)=-2/x+2/x^2$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $-0.244898$.
+challenge: []

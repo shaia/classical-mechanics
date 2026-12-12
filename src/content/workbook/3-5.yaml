@@ -1,0 +1,17 @@
+lesson: "3.5"
+practice:
+  - id: W-3.5-01
+    objectives:
+      - OBJ-3.5-1
+    level: mid
+    prompt: הלגרנז׳יאן אינו משתנה בהזזה בכיוון $(1,2)$. התנע הוא $(3,x)$. חשבו את
+      מטען נתר עבור איבר שפה אפס. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $17$
+    solution:
+      - kind: law
+        text: $J=\sum_i p_i\xi_i-B$
+      - kind: manipulation
+        text: $J=(3,x)\cdot(1,2)=3+2x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $17$.
+challenge: []

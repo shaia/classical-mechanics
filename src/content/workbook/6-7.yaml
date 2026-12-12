@@ -1,0 +1,17 @@
+lesson: "6.7"
+practice:
+  - id: W-6.7-01
+    objectives:
+      - OBJ-6.7-1
+    level: mid
+    prompt: עבור $\alpha=0.01$ ומשרעת $x$ חשבו את התיקון המוביל לריבוע התדירות בהנחה
+      שהוא קטן. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $0.3675$
+    solution:
+      - kind: law
+        text: $\ddot q+\omega_0^2q+\alpha q^3=0$
+      - kind: manipulation
+        text: $ \Delta\omega^2\simeq3\alpha x^2/4=0.0075x^2$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $0.3675$.
+challenge: []

@@ -1,0 +1,40 @@
+id: E-final-a-1
+type: bagrut
+title: מסילה פרבולית
+prompt: חרוז מסה $m$ מחליק ללא חיכוך על המסילה $y=aq^2$ כאשר $q$ אופקי והכובד
+  כלפי מטה. נניח $a>0$.
+parts:
+  - type: open
+    label: א
+    points: 12
+    objectives: &a1
+      - OBJ-2.3-1
+    prompt: בנו לגרנז׳יאן במשתנה יחיד.
+    solution:
+      - kind: manipulation
+        text: נגזור את האילוץ. מתקבל $\dot y=2aq\dot q$, ולכן ריבוע המהירות הוא
+          $(1+4a^2q^2)\dot q^2$.
+      - kind: result
+        text: $L=m(1+4a^2q^2)\dot q^2/2-mgaq^2$.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 5
+  - type: open
+    label: ב
+    points: 13
+    objectives: *a1
+    prompt: פתחו את משוואת התנועה ומצאו את תדירות התנודות הקטנות.
+    solution:
+      - kind: manipulation
+        text: נגזרת התנע חלקי המסה היא $(1+4a^2q^2)\ddot q+8a^2q\dot q^2$. מחסרים
+          $4a^2q\dot q^2-2gaq$ לפי משוואת אוילר־לגרנז׳.
+      - kind: result
+        text: מתקבל $(1+4a^2q^2)\ddot q+4a^2q\dot q^2+2gaq=0$. בסדר ראשון נותר $\ddot
+          q+2gaq=0$ ולכן $\omega=\sqrt{2ga}$.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 6

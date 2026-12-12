@@ -1,0 +1,17 @@
+lesson: "10.6"
+practice:
+  - id: W-10.6-01
+    objectives:
+      - OBJ-10.6-1
+    level: mid
+    prompt: נתון $H=J_1^2+3J_2$. חשבו את התדירות הראשונה כאשר $J_1=x$. פתחו ביטוי
+      כללי והציבו $x=7$.
+    answer: $14$
+    solution:
+      - kind: law
+        text: $\dot\theta_i=\partial_{J_i}H,\quad\dot J_i=0$
+      - kind: manipulation
+        text: $\omega_1=2J_1=2x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $14$.
+challenge: []

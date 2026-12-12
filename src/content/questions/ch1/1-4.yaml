@@ -1,0 +1,86 @@
+chapter: 1
+questions:
+  - id: Q-1.4-law
+    type: mc
+    objectives: &a1
+      - OBJ-1.4-1
+    qualitative: true
+    prompt: כוח $(3,4)$ פועל על חרוז במסילה אופקית. חשבו את מקדם העבודה עבור העתקה
+      $(x,0)\delta a$. איזו משוואה מתאימה כנקודת מוצא?
+    choices:
+      - text: $\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i$
+        correct: true
+        feedback: מקפיאים את הזמן ומשווים בין שתי תצורות סמוכות המותרות לפי האילוץ. על
+          משטח חלק כוח התגובה ניצב להעתקה המותרת ולכן אינו תורם לעבודה
+          הווירטואלית.
+      - text: $\sum_i(\mathbf F_i-m_i\mathbf a_i)\cdot\delta\mathbf r_i=0$
+        correct: false
+        feedback: המשוואה מתארת את הנושא עקרון ד׳אלמבר. מחסרים את מכפלת המסה בתאוצה
+          מהכוחות הנתונים. באילוצים אידאליים ההיטל של ההפרש על כל תנועה
+          וירטואלית מותרת מתאפס. בחירת כיוון משיק מסלקת את התגובה הנורמלית.
+      - text: $d=3N-k$
+        correct: false
+        feedback: המשוואה מתארת את הנושא דרגות חופש ומרחב הקונפיגורציות. כל אילוץ
+          גאומטרי בלתי תלוי מסיר מקומית כיוון אפשרי אחד. יש לספור את דרגת מטריצת
+          הנגזרות של האילוצים בנקודה רגולרית. משוואה החוזרת על אילוץ קיים אינה
+          מפחיתה ממד נוסף.
+    explanation: מקפיאים את הזמן ומשווים בין שתי תצורות סמוכות המותרות לפי האילוץ.
+      על משטח חלק כוח התגובה ניצב להעתקה המותרת ולכן אינו תורם לעבודה
+      הווירטואלית.
+  - id: Q-1.4-concept
+    objectives: *a1
+    type: mc
+    qualitative: true
+    level: mid
+    prompt: מה נשאר קבוע בהעתקה וירטואלית?
+    choices:
+      - text: הזמן
+        correct: true
+        feedback: מקפיאים את הזמן ומשווים בין שתי תצורות סמוכות המותרות לפי האילוץ. על
+          משטח חלק כוח התגובה ניצב להעתקה המותרת ולכן אינו תורם לעבודה
+          הווירטואלית.
+      - text: המהירות בהכרח
+        misconception: MC-1-4
+        feedback: הזמן. מקפיאים את הזמן ומשווים בין שתי תצורות סמוכות המותרות לפי
+          האילוץ. על משטח חלק כוח התגובה ניצב להעתקה המותרת ולכן אינו תורם
+          לעבודה הווירטואלית.
+  - type: numeric
+    id: Q-1.4-calc0
+    objectives: *a1
+    level: basic
+    prompt: כוח $(3,4)$ פועל על חרוז במסילה אופקית. חשבו את מקדם העבודה עבור העתקה
+      $(x,0)\delta a$. הציבו $x=2$.
+    answer: 6
+    unit: ""
+    hints:
+      - $\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $6$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\delta W/\delta a=3x+4\cdot0$.
+    explanation: $\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i$ $\delta W/\delta
+      a=3x+4\cdot0$ בהצבת $x=2$ מתקבלת התוצאה $6$.
+  - type: numeric
+    id: Q-1.4-calc1
+    objectives: *a1
+    level: mid
+    prompt: כוח $(3,4)$ פועל על חרוז במסילה אופקית. חשבו את מקדם העבודה עבור העתקה
+      $(x,0)\delta a$. הציבו $x=5$.
+    answer: 15
+    unit: ""
+    hints:
+      - $\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i$
+    correctFeedback: נכון. בהצבת $x=5$ מתקבלת התוצאה $15$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\delta W/\delta a=3x+4\cdot0$.
+    explanation: $\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i$ $\delta W/\delta
+      a=3x+4\cdot0$ בהצבת $x=5$ מתקבלת התוצאה $15$.
+  - type: numeric
+    id: Q-1.4-change
+    objectives: *a1
+    level: bagrut
+    prompt: כוח $(3,4)$ פועל על חרוז במסילה אופקית. חשבו את מקדם העבודה עבור העתקה
+      $(x,0)\delta a$. הזינו את ההפרש בין התוצאה עבור $x=6$ לתוצאה עבור $x=1$,
+      לפי סדר זה.
+    answer: 15
+    unit: ""
+    correctFeedback: נכון, חישבתם את השינוי עם הסימן.
+    wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
+    explanation: לפי $\delta W/\delta a=3x+4\cdot0$ הערך הסופי הוא $18$ וההתחלתי $3$.

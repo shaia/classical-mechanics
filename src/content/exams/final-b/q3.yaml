@@ -1,0 +1,38 @@
+id: E-final-b-3
+type: bagrut
+title: אי־יציבות ציר הביניים
+prompt: לגוף חופשי מומנטים ראשיים $I,2I,3I$. הוא מסתובב בקצב $\Omega>0$ סביב הציר השני.
+parts:
+  - type: open
+    label: א
+    points: 12
+    objectives: &a1
+      - OBJ-7.5-1
+    prompt: כתבו משוואות ליניאריות להפרעות $u,w$ ברכיבים הראשון והשלישי.
+    solution:
+      - kind: manipulation
+        text: במשוואות אוילר משאירים את הרכיב השני קבוע כי הנגזרת שלו היא מכפלת שתי
+          הפרעות. מציבים את הפרשי המומנטים.
+      - kind: result
+        text: $\dot u=-\Omega w,\quad\dot w=-\Omega u/3$.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 5
+  - type: open
+    label: ב
+    points: 13
+    objectives: *a1
+    prompt: חשבו קצב גידול וקבעו אם הסיבוב יציב.
+    solution:
+      - kind: manipulation
+        text: גוזרים את משוואת הרכיב הראשון ומציבים את נגזרת השלישי. מתקבל $\ddot
+          u=\Omega^2u/3$.
+      - kind: result
+        text: הפתרון מכיל אקספוננט גדל בקצב $\Omega/\sqrt3$, ולכן הסיבוב אינו יציב.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 6

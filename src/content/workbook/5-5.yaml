@@ -1,0 +1,17 @@
+lesson: "5.5"
+practice:
+  - id: W-5.5-01
+    objectives:
+      - OBJ-5.5-1
+    level: mid
+    prompt: מסה מצומצמת 2 מגיעה במהירות 3 עם פרמטר פגיעה $x$. מה גודל התנע הזוויתי?
+      פתחו ביטוי כללי והציבו $x=7$.
+    answer: $42$
+    solution:
+      - kind: law
+        text: $\ell=\mu v_\infty b$
+      - kind: manipulation
+        text: $\ell=2\cdot3x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $42$.
+challenge: []

@@ -1,0 +1,17 @@
+lesson: "7.4"
+practice:
+  - id: W-7.4-01
+    objectives:
+      - OBJ-7.4-1
+    level: mid
+    prompt: שתי מסות נקודתיות שוות 2 נמצאות במרחק $x$ כל אחת מן הציר. חשבו מומנט
+      התמד. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $196$
+    solution:
+      - kind: law
+        text: $\mathbf L=I\boldsymbol\omega$
+      - kind: manipulation
+        text: $I=\sum m_i r_{\perp i}^2=4x^2$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $196$.
+challenge: []

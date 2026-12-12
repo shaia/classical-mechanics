@@ -1,0 +1,17 @@
+lesson: "0.4"
+practice:
+  - id: W-0.4-01
+    objectives:
+      - OBJ-0.4-1
+    level: mid
+    prompt: עבור $S=\int_0^1 q^2dt$ והמסלול הקבוע $q=x$ חשבו את הווריאציה בכיוון
+      $\eta=t(1-t)$. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $2.33333$
+    solution:
+      - kind: law
+        text: $\delta S={d\over d\epsilon}S[q+\epsilon\eta]\big\rvert_{\epsilon=0}$
+      - kind: manipulation
+        text: $\delta S=2x\int_0^1(t-t^2)dt=x/3$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $2.33333$.
+challenge: []

@@ -1,0 +1,230 @@
+chapter: 9
+questions:
+  - id: Q-9-bagrut-1
+    type: bagrut
+    title: שינוי קנוני של קנה מידה
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: &a6
+          - OBJ-9.1-1
+        prompt: התנע המקורי 12. מותחים את המקום פי $x$. חשבו את התנע החדש. הציבו $x=8$
+          ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $Q=aq,\quad P=p/a$
+          - kind: manipulation
+            text: $P=12/x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $1.5$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a1
+          - OBJ-9.2-1
+        prompt: עבור $Q=2q+p,\ P=xq+3p$ חשבו את הדטרמיננטה ובדקו מתי ההעתקה קנונית.
+          הזינו את הדטרמיננטה. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $M^TJM=J$
+          - kind: manipulation
+            text: $D=2\cdot3-x=6-x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $-3$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-9-bagrut-2
+    type: bagrut
+    title: המבנה הסימפלקטי
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a1
+        prompt: עבור $Q=2q+p,\ P=xq+3p$ חשבו את הדטרמיננטה ובדקו מתי ההעתקה קנונית.
+          הזינו את הדטרמיננטה. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $M^TJM=J$
+          - kind: manipulation
+            text: $D=2\cdot3-x=6-x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $-2$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a2
+          - OBJ-9.3-1
+        prompt: עבור $F_2=qP+P^2$ חשבו את המקום החדש כאשר $q=1,P=x$. הציבו $x=9$ ונמקו
+          את החישוב.
+        solution:
+          - kind: law
+            text: $p=\partial_q F_2,\quad Q=\partial_P F_2$
+          - kind: manipulation
+            text: $Q=q+2P=1+2x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $19$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-9-bagrut-3
+    type: bagrut
+    title: פונקציות יוצרות
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a2
+        prompt: עבור $F_2=qP+P^2$ חשבו את המקום החדש כאשר $q=1,P=x$. הציבו $x=8$ ונמקו
+          את החישוב.
+        solution:
+          - kind: law
+            text: $p=\partial_q F_2,\quad Q=\partial_P F_2$
+          - kind: manipulation
+            text: $Q=q+2P=1+2x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $17$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a3
+          - OBJ-9.4-1
+        prompt: למחולל $G=p^2$ חשבו את מקדם השינוי במקום לכל יחידת פרמטר בנקודה $p=x$.
+          הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\delta f=\epsilon\{f,G\}$
+          - kind: manipulation
+            text: $\delta q/\epsilon=\partial_pG=2x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $18$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-9-bagrut-4
+    type: bagrut
+    title: מחולל אינפיניטסימלי
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a3
+        prompt: למחולל $G=p^2$ חשבו את מקדם השינוי במקום לכל יחידת פרמטר בנקודה $p=x$.
+          הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\delta f=\epsilon\{f,G\}$
+          - kind: manipulation
+            text: $\delta q/\epsilon=\partial_pG=2x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $16$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a4
+          - OBJ-9.5-1
+        prompt: מלבן במישור הפאזה ששטחו 8 נמתח למלבן ברוחב $x$ בזרימה המילטוניאנית. חשבו
+          את הגובה החדש. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\partial_q\dot q+\partial_p\dot p=H_{pq}-H_{qp}=0$
+          - kind: manipulation
+            text: $xh=8\Rightarrow h=8/x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $0.888889$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-9-bagrut-5
+    type: bagrut
+    title: משפט ליוביל
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a4
+        prompt: מלבן במישור הפאזה ששטחו 8 נמתח למלבן ברוחב $x$ בזרימה המילטוניאנית. חשבו
+          את הגובה החדש. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\partial_q\dot q+\partial_p\dot p=H_{pq}-H_{qp}=0$
+          - kind: manipulation
+            text: $xh=8\Rightarrow h=8/x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $1$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a5
+          - OBJ-9.6-1
+        prompt: נתון $V=q^2-2xq$. מה ערך הפוטנציאל המזערי לאחר ההזזה $Q=q-x$? הציבו
+          $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $K(Q,P)=H(q(Q,P),p(Q,P))$
+          - kind: manipulation
+            text: $V=Q^2-x^2\Rightarrow V_{\min}=-x^2$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $-81$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-9-bagrut-6
+    type: bagrut
+    title: פתרון באמצעות שינוי קנוני
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a5
+        prompt: נתון $V=q^2-2xq$. מה ערך הפוטנציאל המזערי לאחר ההזזה $Q=q-x$? הציבו
+          $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $K(Q,P)=H(q(Q,P),p(Q,P))$
+          - kind: manipulation
+            text: $V=Q^2-x^2\Rightarrow V_{\min}=-x^2$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $-64$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: *a6
+        prompt: התנע המקורי 12. מותחים את המקום פי $x$. חשבו את התנע החדש. הציבו $x=9$
+          ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $Q=aq,\quad P=p/a$
+          - kind: manipulation
+            text: $P=12/x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $1.33333$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה

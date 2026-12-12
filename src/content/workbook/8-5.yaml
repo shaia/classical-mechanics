@@ -1,0 +1,16 @@
+lesson: "8.5"
+practice:
+  - id: W-8.5-01
+    objectives:
+      - OBJ-8.5-1
+    level: mid
+    prompt: חשבו $\{q^2,p^2\}$ בנקודה $q=x,p=2$. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $56$
+    solution:
+      - kind: law
+        text: $\{f,g\}=f_qg_p-f_pg_q$
+      - kind: manipulation
+        text: $2q\cdot2p-0=8x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $56$.
+challenge: []

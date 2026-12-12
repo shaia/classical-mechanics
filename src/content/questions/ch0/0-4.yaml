@@ -1,0 +1,88 @@
+chapter: 0
+questions:
+  - id: Q-0.4-law
+    type: mc
+    objectives: &a1
+      - OBJ-0.4-1
+    qualitative: true
+    prompt: עבור $S=\int_0^1 q^2dt$ והמסלול הקבוע $q=x$ חשבו את הווריאציה בכיוון
+      $\eta=t(1-t)$. איזו משוואה מתאימה כנקודת מוצא?
+    choices:
+      - text: $\delta S={d\over d\epsilon}S[q+\epsilon\eta]\big\rvert_{\epsilon=0}$
+        correct: true
+        feedback: פונקציונל מקבל מסלול שלם ומחזיר מספר. כדי לגזור אותו בוחרים כיוון
+          שינוי של המסלול ומודדים את האיבר הליניארי בפרמטר ההפרעה. אם הקצוות
+          קבועים, ההפרעה חייבת להתאפס בשניהם.
+      - text: ${\mathrm d f\over\mathrm dt}=f_q\dot q+f_t$
+        correct: false
+        feedback: המשוואה מתארת את הנושא נגזרת מלאה. בנקודה קבועה מודדים רק את השינוי
+          המפורש בזמן. צופה הנע עם החלקיק חוצה גם קווי גובה של השדה. כדי לחשב מה
+          ימדוד, מוסיפים לשינוי המקומי את מכפלת השיפוע במהירות.
+      - text: $Av=\lambda v$
+        correct: false
+        feedback: המשוואה מתארת את הנושא ערכים עצמיים ותבניות ריבועיות. במטריצה סימטרית
+          ממשית אפשר לבחור בסיס אורתונורמלי של כיוונים עצמיים. בבסיס זה האיברים
+          המעורבים בתבנית הריבועית נעלמים. כך מזהים אילו כיוונים עולים באנרגיה.
+    explanation: פונקציונל מקבל מסלול שלם ומחזיר מספר. כדי לגזור אותו בוחרים כיוון
+      שינוי של המסלול ומודדים את האיבר הליניארי בפרמטר ההפרעה. אם הקצוות קבועים,
+      ההפרעה חייבת להתאפס בשניהם.
+  - id: Q-0.4-concept
+    objectives: *a1
+    type: mc
+    qualitative: true
+    level: mid
+    prompt: מה נדרש מהפרעה כאשר אירועי הקצה קבועים?
+    choices:
+      - text: ערכה מתאפס בשני הקצוות
+        correct: true
+        feedback: פונקציונל מקבל מסלול שלם ומחזיר מספר. כדי לגזור אותו בוחרים כיוון
+          שינוי של המסלול ומודדים את האיבר הליניארי בפרמטר ההפרעה. אם הקצוות
+          קבועים, ההפרעה חייבת להתאפס בשניהם.
+      - text: רק נגזרתה צריכה להתאפס בקצוות
+        misconception: MC-0-4
+        feedback: ערכה מתאפס בשני הקצוות. פונקציונל מקבל מסלול שלם ומחזיר מספר. כדי
+          לגזור אותו בוחרים כיוון שינוי של המסלול ומודדים את האיבר הליניארי
+          בפרמטר ההפרעה. אם הקצוות קבועים, ההפרעה חייבת להתאפס בשניהם.
+  - type: numeric
+    id: Q-0.4-calc0
+    objectives: *a1
+    level: basic
+    prompt: עבור $S=\int_0^1 q^2dt$ והמסלול הקבוע $q=x$ חשבו את הווריאציה בכיוון
+      $\eta=t(1-t)$. הציבו $x=2$.
+    answer: 0.666667
+    unit: ""
+    hints:
+      - $\delta S={d\over d\epsilon}S[q+\epsilon\eta]\big\rvert_{\epsilon=0}$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $0.666667$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\delta S=2x\int_0^1(t-t^2)dt=x/3$.
+    explanation: $\delta S={d\over
+      d\epsilon}S[q+\epsilon\eta]\big\rvert_{\epsilon=0}$ $\delta
+      S=2x\int_0^1(t-t^2)dt=x/3$ בהצבת $x=2$ מתקבלת התוצאה $0.666667$.
+  - type: numeric
+    id: Q-0.4-calc1
+    objectives: *a1
+    level: mid
+    prompt: עבור $S=\int_0^1 q^2dt$ והמסלול הקבוע $q=x$ חשבו את הווריאציה בכיוון
+      $\eta=t(1-t)$. הציבו $x=5$.
+    answer: 1.66667
+    unit: ""
+    hints:
+      - $\delta S={d\over d\epsilon}S[q+\epsilon\eta]\big\rvert_{\epsilon=0}$
+    correctFeedback: נכון. בהצבת $x=5$ מתקבלת התוצאה $1.66667$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\delta S=2x\int_0^1(t-t^2)dt=x/3$.
+    explanation: $\delta S={d\over
+      d\epsilon}S[q+\epsilon\eta]\big\rvert_{\epsilon=0}$ $\delta
+      S=2x\int_0^1(t-t^2)dt=x/3$ בהצבת $x=5$ מתקבלת התוצאה $1.66667$.
+  - type: numeric
+    id: Q-0.4-change
+    objectives: *a1
+    level: bagrut
+    prompt: עבור $S=\int_0^1 q^2dt$ והמסלול הקבוע $q=x$ חשבו את הווריאציה בכיוון
+      $\eta=t(1-t)$. הזינו את ההפרש בין התוצאה עבור $x=6$ לתוצאה עבור $x=1$, לפי
+      סדר זה.
+    answer: 1.66667
+    unit: ""
+    correctFeedback: נכון, חישבתם את השינוי עם הסימן.
+    wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
+    explanation: לפי $\delta S=2x\int_0^1(t-t^2)dt=x/3$ הערך הסופי הוא $2$ וההתחלתי
+      $0.333333$.

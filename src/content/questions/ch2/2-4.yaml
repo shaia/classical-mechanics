@@ -1,0 +1,91 @@
+chapter: 2
+questions:
+  - id: Q-2.4-law
+    type: mc
+    objectives: &a1
+      - OBJ-2.4-1
+    qualitative: true
+    prompt: אורך המטוטלת $x$, תאוצת הכובד 10 והזווית שלושים מעלות. חשבו תאוצה
+      זוויתית. איזו משוואה מתאימה כנקודת מוצא?
+    choices:
+      - text: $L=\tfrac12 m\ell^2\dot\theta^2+mg\ell\cos\theta$
+        correct: true
+        feedback: מודדים זווית מן האנך כלפי מטה. אורך הקשת הוא מכפלת האורך בזווית ולכן
+          המהירות פרופורציונית לאורך. הגובה ביחס לציר הוא מינוס היטל החוט על
+          האנך. גזירה מחזירה מומנט המכוון לנקודה הנמוכה.
+      - text: $Q_j=\sum_i\mathbf F_i\cdot\partial_{q_j}\mathbf r_i$
+        correct: false
+        feedback: המשוואה מתארת את הנושא כוחות מוכללים. מזהים את הכוח המוכלל כמקדם
+          ההעתקה הווירטואלית. כשמשתנה התצורה הוא זווית, המקדם מקבל יחידות מומנט.
+          כוח חיכוך צמיגי פועל נגד המהירות ויש לכלול אותו פעם אחת במשוואת
+          התנועה.
+      - text: $L=\tfrac12 mv^2+e\mathbf A\cdot\mathbf v-e\phi$
+        correct: false
+        feedback: המשוואה מתארת את הנושא פוטנציאל תלוי מהירות. האיבר הליניארי במהירות
+          משנה את התנע הקנוני. גזירתו לפי המהירות משאירה את הפוטנציאל הווקטורי.
+          לפיכך יש לדעת באיזה כיול משתמשים לפני שמסיקים מהירות מתנע קנוני.
+    explanation: מודדים זווית מן האנך כלפי מטה. אורך הקשת הוא מכפלת האורך בזווית
+      ולכן המהירות פרופורציונית לאורך. הגובה ביחס לציר הוא מינוס היטל החוט על
+      האנך. גזירה מחזירה מומנט המכוון לנקודה הנמוכה.
+  - id: Q-2.4-concept
+    objectives: *a1
+    type: mc
+    qualitative: true
+    level: mid
+    prompt: מה קורה לאנרגיה הקינטית של מטוטלת כשהאורך מוכפל במהירות זוויתית קבועה?
+    choices:
+      - text: גדלה פי ארבעה
+        correct: true
+        feedback: מודדים זווית מן האנך כלפי מטה. אורך הקשת הוא מכפלת האורך בזווית ולכן
+          המהירות פרופורציונית לאורך. הגובה ביחס לציר הוא מינוס היטל החוט על
+          האנך. גזירה מחזירה מומנט המכוון לנקודה הנמוכה.
+      - text: גדלה פי שניים
+        misconception: MC-2-4
+        feedback: גדלה פי ארבעה. מודדים זווית מן האנך כלפי מטה. אורך הקשת הוא מכפלת
+          האורך בזווית ולכן המהירות פרופורציונית לאורך. הגובה ביחס לציר הוא
+          מינוס היטל החוט על האנך. גזירה מחזירה מומנט המכוון לנקודה הנמוכה.
+  - type: numeric
+    id: Q-2.4-calc0
+    objectives: *a1
+    level: basic
+    prompt: אורך המטוטלת $x$, תאוצת הכובד 10 והזווית שלושים מעלות. חשבו תאוצה
+      זוויתית. הציבו $x=2$.
+    answer: -2.5
+    unit: ""
+    hints:
+      - $L=\tfrac12 m\ell^2\dot\theta^2+mg\ell\cos\theta$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $-2.5$.
+    wrongFeedback: בדקו את ההצבה בביטוי $m
+      x^2\ddot\theta=-10mx\sin(\pi/6)\Rightarrow\ddot\theta=-5/x$.
+    explanation: $L=\tfrac12 m\ell^2\dot\theta^2+mg\ell\cos\theta$ $m
+      x^2\ddot\theta=-10mx\sin(\pi/6)\Rightarrow\ddot\theta=-5/x$ בהצבת $x=2$
+      מתקבלת התוצאה $-2.5$.
+  - type: numeric
+    id: Q-2.4-calc1
+    objectives: *a1
+    level: mid
+    prompt: אורך המטוטלת $x$, תאוצת הכובד 10 והזווית שלושים מעלות. חשבו תאוצה
+      זוויתית. הציבו $x=5$.
+    answer: -1
+    unit: ""
+    hints:
+      - $L=\tfrac12 m\ell^2\dot\theta^2+mg\ell\cos\theta$
+    correctFeedback: נכון. בהצבת $x=5$ מתקבלת התוצאה $-1$.
+    wrongFeedback: בדקו את ההצבה בביטוי $m
+      x^2\ddot\theta=-10mx\sin(\pi/6)\Rightarrow\ddot\theta=-5/x$.
+    explanation: $L=\tfrac12 m\ell^2\dot\theta^2+mg\ell\cos\theta$ $m
+      x^2\ddot\theta=-10mx\sin(\pi/6)\Rightarrow\ddot\theta=-5/x$ בהצבת $x=5$
+      מתקבלת התוצאה $-1$.
+  - type: numeric
+    id: Q-2.4-change
+    objectives: *a1
+    level: bagrut
+    prompt: אורך המטוטלת $x$, תאוצת הכובד 10 והזווית שלושים מעלות. חשבו תאוצה
+      זוויתית. הזינו את ההפרש בין התוצאה עבור $x=6$ לתוצאה עבור $x=1$, לפי סדר
+      זה.
+    answer: 4.16667
+    unit: ""
+    correctFeedback: נכון, חישבתם את השינוי עם הסימן.
+    wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
+    explanation: לפי $m x^2\ddot\theta=-10mx\sin(\pi/6)\Rightarrow\ddot\theta=-5/x$
+      הערך הסופי הוא $-0.833333$ וההתחלתי $-5$.

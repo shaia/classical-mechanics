@@ -1,0 +1,17 @@
+lesson: "6.2"
+practice:
+  - id: W-6.2-01
+    objectives:
+      - OBJ-6.2-1
+    level: mid
+    prompt: עבור $V=x(q_1-q_2)^2/2$ חשבו את הרכיב המעורב של הקשיחות. פתחו ביטוי כללי
+      והציבו $x=7$.
+    answer: $-7$
+    solution:
+      - kind: law
+        text: $M\ddot\eta+K\eta=0$
+      - kind: manipulation
+        text: $K_{12}=\partial_2[x(q_1-q_2)]=-x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $-7$.
+challenge: []

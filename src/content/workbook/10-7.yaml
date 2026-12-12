@@ -1,0 +1,17 @@
+lesson: "10.7"
+practice:
+  - id: W-10.7-01
+    objectives:
+      - OBJ-10.7-1
+    level: mid
+    prompt: אנרגיית מתנד בתחילה 6 ותדירותו הזוויתית 2. התדירות משתנה באיטיות לערך
+      $x$. העריכו את האנרגיה הסופית. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $21$
+    solution:
+      - kind: law
+        text: $J\simeq\mathrm{const}$
+      - kind: manipulation
+        text: $E_f/x\simeq6/2\Rightarrow E_f\simeq3x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $21$.
+challenge: []

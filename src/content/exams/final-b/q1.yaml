@@ -1,0 +1,38 @@
+id: E-final-b-1
+type: bagrut
+title: איבר מהירות וגבולות
+prompt: נתון $L=m\dot q^2/2-kq^2/2+bq\dot q$ עם מקדמים קבועים וחיוביים.
+parts:
+  - type: open
+    label: א
+    points: 12
+    objectives: &a1
+      - OBJ-2.6-1
+    prompt: חשבו תנע קנוני והראו שהאיבר הנוסף אינו משנה את התנועה.
+    solution:
+      - kind: manipulation
+        text: התנע הוא $p=m\dot q+bq$. נגזרתו שווה ל־$-kq+b\dot q$. איברי המהירות
+          מתבטלים.
+      - kind: result
+        text: $m\ddot q=-kq$. האיבר הנוסף הוא הנגזרת בזמן של $bq^2/2$ ולכן משנה רק את
+          ערכי השפה בפעולה.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 5
+  - type: open
+    label: ב
+    points: 13
+    objectives: *a1
+    prompt: בנו המילטוניאן ואמתו את משוואת המקום.
+    solution:
+      - kind: manipulation
+        text: נפתור $\dot q=(p-bq)/m$ ונציב בהפרש בין מכפלת התנע במהירות ללגרנז׳יאן.
+      - kind: result
+        text: $H=(p-bq)^2/(2m)+kq^2/2$ ולכן $H_p=(p-bq)/m$ כנדרש.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 6

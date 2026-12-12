@@ -1,0 +1,17 @@
+lesson: "4.3"
+practice:
+  - id: W-4.3-01
+    objectives:
+      - OBJ-4.3-1
+    level: mid
+    prompt: עבור מסה 2 ופוטנציאל $V=xq^2+q^4$ חשבו תדירות זוויתית בתנודות קטנות סביב
+      האפס. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $2.64575$
+    solution:
+      - kind: law
+        text: $\omega^2=V''(q_0)/m$
+      - kind: manipulation
+        text: $\omega=\sqrt{2x/2}$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $2.64575$.
+challenge: []

@@ -1,0 +1,17 @@
+lesson: "9.6"
+practice:
+  - id: W-9.6-01
+    objectives:
+      - OBJ-9.6-1
+    level: mid
+    prompt: נתון $V=q^2-2xq$. מה ערך הפוטנציאל המזערי לאחר ההזזה $Q=q-x$? פתחו ביטוי
+      כללי והציבו $x=7$.
+    answer: $-49$
+    solution:
+      - kind: law
+        text: $K(Q,P)=H(q(Q,P),p(Q,P))$
+      - kind: manipulation
+        text: $V=Q^2-x^2\Rightarrow V_{\min}=-x^2$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $-49$.
+challenge: []

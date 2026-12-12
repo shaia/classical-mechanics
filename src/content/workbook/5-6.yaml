@@ -1,0 +1,17 @@
+lesson: "5.6"
+practice:
+  - id: W-5.6-01
+    objectives:
+      - OBJ-5.6-1
+    level: mid
+    prompt: עבור $b=x\cot(\theta/2)$ חשבו חתך פעולה דיפרנציאלי בזווית ישרה. פתחו
+      ביטוי כללי והציבו $x=7$.
+    answer: $49$
+    solution:
+      - kind: law
+        text: $\frac{d\sigma}{d\Omega}=\frac{b}{\sin\theta}\lvert\frac{db}{d\theta}\rvert$
+      - kind: manipulation
+        text: $b=x,\quad -db/d\theta=x\Rightarrow d\sigma/d\Omega=x^2$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $49$.
+challenge: []

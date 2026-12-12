@@ -1,0 +1,87 @@
+chapter: 1
+questions:
+  - id: Q-1.5-law
+    type: mc
+    objectives: &a1
+      - OBJ-1.5-1
+    qualitative: true
+    prompt: מסה $x$ נעה על מסילה חלקה. רכיב הכוח המשיק הוא 12. מה התאוצה המשיקית?
+      איזו משוואה מתאימה כנקודת מוצא?
+    choices:
+      - text: $\sum_i(\mathbf F_i-m_i\mathbf a_i)\cdot\delta\mathbf r_i=0$
+        correct: true
+        feedback: מחסרים את מכפלת המסה בתאוצה מהכוחות הנתונים. באילוצים אידאליים ההיטל
+          של ההפרש על כל תנועה וירטואלית מותרת מתאפס. בחירת כיוון משיק מסלקת את
+          התגובה הנורמלית.
+      - text: $d=3N-k$
+        correct: false
+        feedback: המשוואה מתארת את הנושא דרגות חופש ומרחב הקונפיגורציות. כל אילוץ
+          גאומטרי בלתי תלוי מסיר מקומית כיוון אפשרי אחד. יש לספור את דרגת מטריצת
+          הנגזרות של האילוצים בנקודה רגולרית. משוואה החוזרת על אילוץ קיים אינה
+          מפחיתה ממד נוסף.
+      - text: $\dot{\mathbf r}=\sum_i\partial_{q_i}\mathbf r\,\dot q_i+\partial_t\mathbf
+          r$
+        correct: false
+        feedback: המשוואה מתארת את הנושא מהירויות מוכללות. גם כשהקואורדינטה קבועה,
+          המסילה יכולה לנוע. במערכת קוטבית נגזרת וקטור היחידה הרדיאלי פונה
+          בכיוון המשיק ולכן מופיע רכיב מהירות נוסף.
+    explanation: מחסרים את מכפלת המסה בתאוצה מהכוחות הנתונים. באילוצים אידאליים
+      ההיטל של ההפרש על כל תנועה וירטואלית מותרת מתאפס. בחירת כיוון משיק מסלקת
+      את התגובה הנורמלית.
+  - id: Q-1.5-concept
+    objectives: *a1
+    type: mc
+    qualitative: true
+    level: mid
+    prompt: מדוע מותר להשמיט תגובות אילוץ אידאליות בעקרון ד׳אלמבר?
+    choices:
+      - text: העבודה הווירטואלית הכוללת שלהן מתאפסת
+        correct: true
+        feedback: מחסרים את מכפלת המסה בתאוצה מהכוחות הנתונים. באילוצים אידאליים ההיטל
+          של ההפרש על כל תנועה וירטואלית מותרת מתאפס. בחירת כיוון משיק מסלקת את
+          התגובה הנורמלית.
+      - text: כוחות התגובה עצמם תמיד אפס
+        misconception: MC-1-5
+        feedback: העבודה הווירטואלית הכוללת שלהן מתאפסת. מחסרים את מכפלת המסה בתאוצה
+          מהכוחות הנתונים. באילוצים אידאליים ההיטל של ההפרש על כל תנועה
+          וירטואלית מותרת מתאפס. בחירת כיוון משיק מסלקת את התגובה הנורמלית.
+  - type: numeric
+    id: Q-1.5-calc0
+    objectives: *a1
+    level: basic
+    prompt: מסה $x$ נעה על מסילה חלקה. רכיב הכוח המשיק הוא 12. מה התאוצה המשיקית?
+      הציבו $x=2$.
+    answer: 6
+    unit: ""
+    hints:
+      - $\sum_i(\mathbf F_i-m_i\mathbf a_i)\cdot\delta\mathbf r_i=0$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $6$.
+    wrongFeedback: בדקו את ההצבה בביטוי $(12-xa_t)\delta s=0\Rightarrow a_t=12/x$.
+    explanation: $\sum_i(\mathbf F_i-m_i\mathbf a_i)\cdot\delta\mathbf r_i=0$
+      $(12-xa_t)\delta s=0\Rightarrow a_t=12/x$ בהצבת $x=2$ מתקבלת התוצאה $6$.
+  - type: numeric
+    id: Q-1.5-calc1
+    objectives: *a1
+    level: mid
+    prompt: מסה $x$ נעה על מסילה חלקה. רכיב הכוח המשיק הוא 12. מה התאוצה המשיקית?
+      הציבו $x=5$.
+    answer: 2.4
+    unit: ""
+    hints:
+      - $\sum_i(\mathbf F_i-m_i\mathbf a_i)\cdot\delta\mathbf r_i=0$
+    correctFeedback: נכון. בהצבת $x=5$ מתקבלת התוצאה $2.4$.
+    wrongFeedback: בדקו את ההצבה בביטוי $(12-xa_t)\delta s=0\Rightarrow a_t=12/x$.
+    explanation: $\sum_i(\mathbf F_i-m_i\mathbf a_i)\cdot\delta\mathbf r_i=0$
+      $(12-xa_t)\delta s=0\Rightarrow a_t=12/x$ בהצבת $x=5$ מתקבלת התוצאה $2.4$.
+  - type: numeric
+    id: Q-1.5-change
+    objectives: *a1
+    level: bagrut
+    prompt: מסה $x$ נעה על מסילה חלקה. רכיב הכוח המשיק הוא 12. מה התאוצה המשיקית?
+      הזינו את ההפרש בין התוצאה עבור $x=6$ לתוצאה עבור $x=1$, לפי סדר זה.
+    answer: -10
+    unit: ""
+    correctFeedback: נכון, חישבתם את השינוי עם הסימן.
+    wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
+    explanation: לפי $(12-xa_t)\delta s=0\Rightarrow a_t=12/x$ הערך הסופי הוא $2$
+      וההתחלתי $12$.

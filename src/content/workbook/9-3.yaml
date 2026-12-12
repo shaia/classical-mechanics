@@ -1,0 +1,17 @@
+lesson: "9.3"
+practice:
+  - id: W-9.3-01
+    objectives:
+      - OBJ-9.3-1
+    level: mid
+    prompt: עבור $F_2=qP+P^2$ חשבו את המקום החדש כאשר $q=1,P=x$. פתחו ביטוי כללי
+      והציבו $x=7$.
+    answer: $15$
+    solution:
+      - kind: law
+        text: $p=\partial_q F_2,\quad Q=\partial_P F_2$
+      - kind: manipulation
+        text: $Q=q+2P=1+2x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $15$.
+challenge: []

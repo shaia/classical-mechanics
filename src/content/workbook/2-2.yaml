@@ -1,0 +1,17 @@
+lesson: "2.2"
+practice:
+  - id: W-2.2-01
+    objectives:
+      - OBJ-2.2-1
+    level: mid
+    prompt: עבור מסה 1 בזמן יחידה השוו את $q=t+x\sin(\pi t)$ למסלול $q=t$. מה התוספת
+      לפעולה החופשית? פתחו ביטוי כללי והציבו $x=7$.
+    answer: $120.903$
+    solution:
+      - kind: law
+        text: $\delta S=0$
+      - kind: manipulation
+        text: $\Delta S=\tfrac12\pi^2x^2\int_0^1\cos^2(\pi t)dt=\pi^2x^2/4$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $120.903$.
+challenge: []

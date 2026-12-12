@@ -1,0 +1,17 @@
+lesson: "3.3"
+practice:
+  - id: W-3.3-01
+    objectives:
+      - OBJ-3.3-1
+    level: mid
+    prompt: מסה 2 נושאת תנע זוויתי 8. מה המהירות הזוויתית ברדיוס $x$? פתחו ביטוי
+      כללי והציבו $x=7$.
+    answer: $0.0816327$
+    solution:
+      - kind: law
+        text: $p_\phi=mr^2\dot\phi$
+      - kind: manipulation
+        text: $\dot\phi=8/(2x^2)=4/x^2$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $0.0816327$.
+challenge: []

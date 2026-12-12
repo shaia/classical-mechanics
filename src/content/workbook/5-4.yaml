@@ -1,0 +1,17 @@
+lesson: "5.4"
+practice:
+  - id: W-5.4-01
+    objectives:
+      - OBJ-5.4-1
+    level: mid
+    prompt: ביחידות מסה אחת עבור $V=-x/r$ ורדיוס מעגלי 1 חשבו תדירות רדיאלית. תנאי
+      המעגל נותן $\ell^2=x$. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $2.64575$
+    solution:
+      - kind: law
+        text: $\omega_r^2=V_{\rm eff}''(r_0)/\mu$
+      - kind: manipulation
+        text: $\omega_r=\sqrt{-2x+3\ell^2}=\sqrt{x}$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $2.64575$.
+challenge: []

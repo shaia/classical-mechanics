@@ -1,0 +1,192 @@
+chapter: 4
+questions:
+  - id: Q-4-bagrut-1
+    type: bagrut
+    title: דרגת חופש אחת
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: &a5
+          - OBJ-4.1-1
+        prompt: מסה 2 נעה ימינה והאנרגיה מעל הפוטנציאל המקומי היא $x$. חשבו מהירות.
+          הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\dot q=\pm\sqrt{2(E-V)/m}$
+          - kind: manipulation
+            text: $\dot q=+\sqrt{2x/2}$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $2.82843$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a1
+          - OBJ-4.2-1
+        prompt: מסה 2 חוצה קטע באורך 6 שבו הפרש האנרגיה והפוטנציאל קבוע ושווה $x$. מה
+          זמן המעבר? הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\Delta t=\int_a^b\sqrt{\frac{m}{2(E-V)}}\,dq$
+          - kind: manipulation
+            text: $\Delta t=\int_0^6dq/\sqrt{x}=6/\sqrt{x}$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $2$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-4-bagrut-2
+    type: bagrut
+    title: זמן מעבר מאינטגרל האנרגיה
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a1
+        prompt: מסה 2 חוצה קטע באורך 6 שבו הפרש האנרגיה והפוטנציאל קבוע ושווה $x$. מה
+          זמן המעבר? הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\Delta t=\int_a^b\sqrt{\frac{m}{2(E-V)}}\,dq$
+          - kind: manipulation
+            text: $\Delta t=\int_0^6dq/\sqrt{x}=6/\sqrt{x}$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $2.12132$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a2
+          - OBJ-4.3-1
+        prompt: עבור מסה 2 ופוטנציאל $V=xq^2+q^4$ חשבו תדירות זוויתית בתנודות קטנות סביב
+          האפס. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\omega^2=V''(q_0)/m$
+          - kind: manipulation
+            text: $\omega=\sqrt{2x/2}$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $3$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-4-bagrut-3
+    type: bagrut
+    title: יציבות מקומית
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a2
+        prompt: עבור מסה 2 ופוטנציאל $V=xq^2+q^4$ חשבו תדירות זוויתית בתנודות קטנות סביב
+          האפס. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\omega^2=V''(q_0)/m$
+          - kind: manipulation
+            text: $\omega=\sqrt{2x/2}$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $2.82843$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a3
+          - OBJ-4.4-1
+        prompt: עבור $H=p^2/2+x(1-\cos q)$ מה התנע החיובי בתחתית על המסלול המפריד? הציבו
+          $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $H=p^2/(2m)+V(q)$
+          - kind: manipulation
+            text: $p^2/2=2x\Rightarrow p=2\sqrt{x}$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $6$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-4-bagrut-4
+    type: bagrut
+    title: דיוקן פאזה ומסלול מפריד
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a3
+        prompt: עבור $H=p^2/2+x(1-\cos q)$ מה התנע החיובי בתחתית על המסלול המפריד? הציבו
+          $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $H=p^2/(2m)+V(q)$
+          - kind: manipulation
+            text: $p^2/2=2x\Rightarrow p=2\sqrt{x}$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $5.65685$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a4
+          - OBJ-4.5-1
+        prompt: חשבו מסה מצומצמת עבור מסות 3 ו־$x$. בדקו אם היא קטנה משתיהן. הציבו $x=9$
+          ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\mu=\frac{m_1m_2}{m_1+m_2}$
+          - kind: manipulation
+            text: $\mu^{-1}=1/3+1/x\Rightarrow\mu=3x/(3+x)$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $2.25$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-4-bagrut-5
+    type: bagrut
+    title: מסה מצומצמת
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a4
+        prompt: חשבו מסה מצומצמת עבור מסות 3 ו־$x$. בדקו אם היא קטנה משתיהן. הציבו $x=8$
+          ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\mu=\frac{m_1m_2}{m_1+m_2}$
+          - kind: manipulation
+            text: $\mu^{-1}=1/3+1/x\Rightarrow\mu=3x/(3+x)$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $2.18182$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: *a5
+        prompt: מסה 2 נעה ימינה והאנרגיה מעל הפוטנציאל המקומי היא $x$. חשבו מהירות.
+          הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\dot q=\pm\sqrt{2(E-V)/m}$
+          - kind: manipulation
+            text: $\dot q=+\sqrt{2x/2}$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $3$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה

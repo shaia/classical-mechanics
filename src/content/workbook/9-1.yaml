@@ -1,0 +1,17 @@
+lesson: "9.1"
+practice:
+  - id: W-9.1-01
+    objectives:
+      - OBJ-9.1-1
+    level: mid
+    prompt: התנע המקורי 12. מותחים את המקום פי $x$. חשבו את התנע החדש. פתחו ביטוי
+      כללי והציבו $x=7$.
+    answer: $1.71429$
+    solution:
+      - kind: law
+        text: $Q=aq,\quad P=p/a$
+      - kind: manipulation
+        text: $P=12/x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $1.71429$.
+challenge: []

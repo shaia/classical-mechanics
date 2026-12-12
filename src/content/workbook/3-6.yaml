@@ -1,0 +1,17 @@
+lesson: "3.6"
+practice:
+  - id: W-3.6-01
+    objectives:
+      - OBJ-3.6-1
+    level: mid
+    prompt: במסלול כבידתי קשור ממוצע הפוטנציאל הוא $-x$. מה ממוצע האנרגיה הקינטית?
+      פתחו ביטוי כללי והציבו $x=7$.
+    answer: $3.5$
+    solution:
+      - kind: law
+        text: $2\langle T\rangle=n\langle V\rangle$
+      - kind: manipulation
+        text: $n=-1\Rightarrow\langle T\rangle=(-1)(-x)/2$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $3.5$.
+challenge: []

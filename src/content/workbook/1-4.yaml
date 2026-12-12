@@ -1,0 +1,17 @@
+lesson: "1.4"
+practice:
+  - id: W-1.4-01
+    objectives:
+      - OBJ-1.4-1
+    level: mid
+    prompt: כוח $(3,4)$ פועל על חרוז במסילה אופקית. חשבו את מקדם העבודה עבור העתקה
+      $(x,0)\delta a$. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $21$
+    solution:
+      - kind: law
+        text: $\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i$
+      - kind: manipulation
+        text: $\delta W/\delta a=3x+4\cdot0$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $21$.
+challenge: []

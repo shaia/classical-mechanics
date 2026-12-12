@@ -1,0 +1,230 @@
+chapter: 3
+questions:
+  - id: Q-3-bagrut-1
+    type: bagrut
+    title: קואורדינטה ציקלית
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: &a6
+          - OBJ-3.1-1
+        prompt: למערכת $L=x(t)\dot q^2/2$ תנע קבוע 6. מה המהירות כאשר המקדם הוא $x$?
+          הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\partial_q L=0\Rightarrow\dot p_q=0$
+          - kind: manipulation
+            text: $p=x\dot q=6\Rightarrow\dot q=6/x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $0.75$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a1
+          - OBJ-3.2-1
+        prompt: שתי מסות 2 ו־3 נעות בקו במהירויות $x$ ומינוס 1. מה התנע הכולל? הציבו
+          $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\mathbf P=\sum_i\mathbf p_i$
+          - kind: manipulation
+            text: $P=2x+3(-1)$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $15$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-3-bagrut-2
+    type: bagrut
+    title: הזזות ושימור תנע
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a1
+        prompt: שתי מסות 2 ו־3 נעות בקו במהירויות $x$ ומינוס 1. מה התנע הכולל? הציבו
+          $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\mathbf P=\sum_i\mathbf p_i$
+          - kind: manipulation
+            text: $P=2x+3(-1)$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $13$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a2
+          - OBJ-3.3-1
+        prompt: מסה 2 נושאת תנע זוויתי 8. מה המהירות הזוויתית ברדיוס $x$? הציבו $x=9$
+          ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $p_\phi=mr^2\dot\phi$
+          - kind: manipulation
+            text: $\dot\phi=8/(2x^2)=4/x^2$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $0.0493827$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-3-bagrut-3
+    type: bagrut
+    title: סיבובים ושימור תנע זוויתי
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a2
+        prompt: מסה 2 נושאת תנע זוויתי 8. מה המהירות הזוויתית ברדיוס $x$? הציבו $x=8$
+          ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $p_\phi=mr^2\dot\phi$
+          - kind: manipulation
+            text: $\dot\phi=8/(2x^2)=4/x^2$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $0.0625$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a3
+          - OBJ-3.4-1
+        prompt: עבור $L=\dot q^2/2-tq^2$ מה קצב שינוי האנרגיה כאשר $q=x$? הציבו $x=9$
+          ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $E=\sum_i p_i\dot q_i-L$
+          - kind: manipulation
+            text: $\dot E=-\partial_t L=q^2=x^2$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $81$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-3-bagrut-4
+    type: bagrut
+    title: הזזות בזמן ואנרגיה
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a3
+        prompt: עבור $L=\dot q^2/2-tq^2$ מה קצב שינוי האנרגיה כאשר $q=x$? הציבו $x=8$
+          ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $E=\sum_i p_i\dot q_i-L$
+          - kind: manipulation
+            text: $\dot E=-\partial_t L=q^2=x^2$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $64$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a4
+          - OBJ-3.5-1
+        prompt: הלגרנז׳יאן אינו משתנה בהזזה בכיוון $(1,2)$. התנע הוא $(3,x)$. חשבו את
+          מטען נתר עבור איבר שפה אפס. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $J=\sum_i p_i\xi_i-B$
+          - kind: manipulation
+            text: $J=(3,x)\cdot(1,2)=3+2x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $21$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-3-bagrut-5
+    type: bagrut
+    title: משפט נתר
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a4
+        prompt: הלגרנז׳יאן אינו משתנה בהזזה בכיוון $(1,2)$. התנע הוא $(3,x)$. חשבו את
+          מטען נתר עבור איבר שפה אפס. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $J=\sum_i p_i\xi_i-B$
+          - kind: manipulation
+            text: $J=(3,x)\cdot(1,2)=3+2x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $19$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a5
+          - OBJ-3.6-1
+        prompt: במסלול כבידתי קשור ממוצע הפוטנציאל הוא $-x$. מה ממוצע האנרגיה הקינטית?
+          הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $2\langle T\rangle=n\langle V\rangle$
+          - kind: manipulation
+            text: $n=-1\Rightarrow\langle T\rangle=(-1)(-x)/2$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $4.5$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-3-bagrut-6
+    type: bagrut
+    title: המשפט הוויריאלי
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a5
+        prompt: במסלול כבידתי קשור ממוצע הפוטנציאל הוא $-x$. מה ממוצע האנרגיה הקינטית?
+          הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $2\langle T\rangle=n\langle V\rangle$
+          - kind: manipulation
+            text: $n=-1\Rightarrow\langle T\rangle=(-1)(-x)/2$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $4$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: *a6
+        prompt: למערכת $L=x(t)\dot q^2/2$ תנע קבוע 6. מה המהירות כאשר המקדם הוא $x$?
+          הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\partial_q L=0\Rightarrow\dot p_q=0$
+          - kind: manipulation
+            text: $p=x\dot q=6\Rightarrow\dot q=6/x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $0.666667$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה

@@ -1,0 +1,38 @@
+id: E-final-a-5
+type: bagrut
+title: פעולת מתנד
+prompt: מתנד בעל מסה $m$ ותדירות זוויתית $\omega$ נע באנרגיה $E$.
+parts:
+  - type: open
+    label: א
+    points: 12
+    objectives: &a1
+      - OBJ-10.5-1
+    prompt: חשבו את הפעולה מתוך גאומטריית המסלול.
+    solution:
+      - kind: manipulation
+        text: חצאי הצירים הם $\sqrt{2E/(m\omega^2)}$ ו־$\sqrt{2mE}$. שטח האליפסה הוא
+          מכפלתם כפול פאי.
+      - kind: result
+        text: $J=E/\omega$ ומכאן $H=\omega J$.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 5
+  - type: open
+    label: ב
+    points: 13
+    objectives: *a1
+    prompt: התדירות מוכפלת באיטיות והמסה קבועה. מצאו את יחסי האנרגיות והמשרעות.
+    solution:
+      - kind: manipulation
+        text: הפעולה נשמרת בקירוב, ולכן $E_f/E_i=\omega_f/\omega_i$. המשרעת פרופורציונית
+          לשורש האנרגיה חלקי התדירות.
+      - kind: result
+        text: האנרגיה גדלה פי שניים והמשרעת קטנה פי $\sqrt2$ בקירוב.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 6

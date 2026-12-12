@@ -1,0 +1,268 @@
+chapter: 6
+questions:
+  - id: Q-6-bagrut-1
+    type: bagrut
+    title: קירוב ריבועי
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: &a7
+          - OBJ-6.1-1
+        prompt: לפוטנציאל $V=xq^2+q^4$ מצאו את תוספת האנרגיה בקירוב ריבועי בהעתק עשירית
+          מן האפס. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $V(q_0+\eta)\simeq V(q_0)+\tfrac12 V''(q_0)\eta^2$
+          - kind: manipulation
+            text: $\Delta V\simeq x(0.1)^2=x/100$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $0.08$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a1
+          - OBJ-6.2-1
+        prompt: עבור $V=x(q_1-q_2)^2/2$ חשבו את הרכיב המעורב של הקשיחות. הציבו $x=9$
+          ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $M\ddot\eta+K\eta=0$
+          - kind: manipulation
+            text: $K_{12}=\partial_2[x(q_1-q_2)]=-x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $-9$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-6-bagrut-2
+    type: bagrut
+    title: מטריצות מסה וקשיחות
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a1
+        prompt: עבור $V=x(q_1-q_2)^2/2$ חשבו את הרכיב המעורב של הקשיחות. הציבו $x=8$
+          ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $M\ddot\eta+K\eta=0$
+          - kind: manipulation
+            text: $K_{12}=\partial_2[x(q_1-q_2)]=-x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $-8$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a2
+          - OBJ-6.3-1
+        prompt: בכיוון עצמי נתון $Kv=8v,\ Mv=xv$. חשבו תדירות זוויתית חיובית. הציבו
+          $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\det(K-\omega^2 M)=0$
+          - kind: manipulation
+            text: $8-x\omega^2=0\Rightarrow\omega=\sqrt{8/x}$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $0.942809$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-6-bagrut-3
+    type: bagrut
+    title: בעיית ערכים עצמיים מוכללת
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a2
+        prompt: בכיוון עצמי נתון $Kv=8v,\ Mv=xv$. חשבו תדירות זוויתית חיובית. הציבו
+          $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\det(K-\omega^2 M)=0$
+          - kind: manipulation
+            text: $8-x\omega^2=0\Rightarrow\omega=\sqrt{8/x}$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $1$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a3
+          - OBJ-6.4-1
+        prompt: מטריצת המסה היא היחידה. חשבו את ההיטל של $(x,2)$ על כיוון היחידה
+          הסימטרי. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $Q_i=v_i^TM\eta$
+          - kind: manipulation
+            text: $Q=(x+2)/\sqrt2$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $7.77817$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-6-bagrut-4
+    type: bagrut
+    title: קואורדינטות נורמליות
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a3
+        prompt: מטריצת המסה היא היחידה. חשבו את ההיטל של $(x,2)$ על כיוון היחידה
+          הסימטרי. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $Q_i=v_i^TM\eta$
+          - kind: manipulation
+            text: $Q=(x+2)/\sqrt2$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $7.07107$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a4
+          - OBJ-6.5-1
+        prompt: שתי מסות יחידה קשורות כל אחת לקיר בקבוע 4 וביניהן קפיץ בקבוע $x$. חשבו
+          את תדירות האופן האנטי־סימטרי. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\omega_-^2=(k+2k_c)/m$
+          - kind: manipulation
+            text: $\omega_-=\sqrt{4+2x}$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $4.69042$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-6-bagrut-5
+    type: bagrut
+    title: מתנדים מצומדים
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a4
+        prompt: שתי מסות יחידה קשורות כל אחת לקיר בקבוע 4 וביניהן קפיץ בקבוע $x$. חשבו
+          את תדירות האופן האנטי־סימטרי. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\omega_-^2=(k+2k_c)/m$
+          - kind: manipulation
+            text: $\omega_-=\sqrt{4+2x}$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $4.47214$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a5
+          - OBJ-6.6-1
+        prompt: התדירות הזוויתית הטבעית היא $x$. העריכו את מרכז תחום התהודה הראשי. הציבו
+          $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\ddot q+\omega_0^2[1+h\cos(\Omega t)]q=0$
+          - kind: manipulation
+            text: $\Omega\simeq 2\omega_0=2x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $18$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-6-bagrut-6
+    type: bagrut
+    title: תהודה פרמטרית
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a5
+        prompt: התדירות הזוויתית הטבעית היא $x$. העריכו את מרכז תחום התהודה הראשי. הציבו
+          $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\ddot q+\omega_0^2[1+h\cos(\Omega t)]q=0$
+          - kind: manipulation
+            text: $\Omega\simeq 2\omega_0=2x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $16$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a6
+          - OBJ-6.7-1
+        prompt: עבור $\alpha=0.01$ ומשרעת $x$ חשבו את התיקון המוביל לריבוע התדירות בהנחה
+          שהוא קטן. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\ddot q+\omega_0^2q+\alpha q^3=0$
+          - kind: manipulation
+            text: $ \Delta\omega^2\simeq3\alpha x^2/4=0.0075x^2$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $0.6075$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-6-bagrut-7
+    type: bagrut
+    title: תנודות אנהרמוניות
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a6
+        prompt: עבור $\alpha=0.01$ ומשרעת $x$ חשבו את התיקון המוביל לריבוע התדירות בהנחה
+          שהוא קטן. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\ddot q+\omega_0^2q+\alpha q^3=0$
+          - kind: manipulation
+            text: $ \Delta\omega^2\simeq3\alpha x^2/4=0.0075x^2$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $0.48$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: *a7
+        prompt: לפוטנציאל $V=xq^2+q^4$ מצאו את תוספת האנרגיה בקירוב ריבועי בהעתק עשירית
+          מן האפס. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $V(q_0+\eta)\simeq V(q_0)+\tfrac12 V''(q_0)\eta^2$
+          - kind: manipulation
+            text: $\Delta V\simeq x(0.1)^2=x/100$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $0.09$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה

@@ -1,0 +1,17 @@
+lesson: "4.2"
+practice:
+  - id: W-4.2-01
+    objectives:
+      - OBJ-4.2-1
+    level: mid
+    prompt: מסה 2 חוצה קטע באורך 6 שבו הפרש האנרגיה והפוטנציאל קבוע ושווה $x$. מה
+      זמן המעבר? פתחו ביטוי כללי והציבו $x=7$.
+    answer: $2.26779$
+    solution:
+      - kind: law
+        text: $\Delta t=\int_a^b\sqrt{\frac{m}{2(E-V)}}\,dq$
+      - kind: manipulation
+        text: $\Delta t=\int_0^6dq/\sqrt{x}=6/\sqrt{x}$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $2.26779$.
+challenge: []

@@ -1,0 +1,17 @@
+lesson: "8.1"
+practice:
+  - id: W-8.1-01
+    objectives:
+      - OBJ-8.1-1
+    level: mid
+    prompt: התמירו את $f(v)=v^2$ וחשבו את ערך ההתמרה עבור $p=x$. פתחו ביטוי כללי
+      והציבו $x=7$.
+    answer: $12.25$
+    solution:
+      - kind: law
+        text: $g(p)=pv-f(v),\quad p=f'(v)$
+      - kind: manipulation
+        text: $v=p/2\Rightarrow g=p^2/2-p^2/4=x^2/4$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $12.25$.
+challenge: []

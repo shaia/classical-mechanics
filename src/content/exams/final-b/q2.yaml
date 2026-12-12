@@ -1,0 +1,39 @@
+id: E-final-b-2
+type: bagrut
+title: פוטנציאל רבעי
+prompt: חלקיק מסה $m$ נע בתנועה מחזורית בפוטנציאל $V=aq^4$ עם $a>0$.
+parts:
+  - type: open
+    label: א
+    points: 12
+    objectives: &a1
+      - OBJ-3.6-1
+    prompt: בטאו את ממוצעי האנרגיות באמצעות האנרגיה הכוללת.
+    solution:
+      - kind: manipulation
+        text: ממוצע נגזרת $qp$ מתאפס במחזור. לכן $2\langle T\rangle=4\langle V\rangle$.
+          נשתמש גם בשימור האנרגיה.
+      - kind: result
+        text: $\langle V\rangle=E/3,\ \langle T\rangle=2E/3$.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 5
+  - type: open
+    label: ב
+    points: 13
+    objectives: *a1
+    prompt: הסיקו מאינטגרל הזמן כיצד משתנה המחזור כאשר המשרעת מוכפלת.
+    solution:
+      - kind: manipulation
+        text: מציבים $q=Au$ ברבע מחזור. מקבלים
+          $T/4=\sqrt{m/(2a)}A^{-1}\int_0^1du/\sqrt{1-u^4}$ כאשר כאן האות $T$
+          מציינת זמן מחזור.
+      - kind: result
+        text: האינטגרל חסר ממד וקבוע. הכפלת המשרעת מקצרת את המחזור לחצי.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 6

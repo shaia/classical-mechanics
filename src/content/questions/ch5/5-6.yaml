@@ -1,0 +1,89 @@
+chapter: 5
+questions:
+  - id: Q-5.6-law
+    type: mc
+    objectives: &a1
+      - OBJ-5.6-1
+    qualitative: true
+    prompt: עבור $b=x\cot(\theta/2)$ חשבו חתך פעולה דיפרנציאלי בזווית ישרה. איזו
+      משוואה מתאימה כנקודת מוצא?
+    choices:
+      - text: $\frac{d\sigma}{d\Omega}=\frac{b}{\sin\theta}\lvert\frac{db}{d\theta}\rvert$
+        correct: true
+        feedback: משווים טבעת של פרמטרי פגיעה לטבעת כיווני יציאה. בפיזור קולוני פרמטר
+          הפגיעה פרופורציוני לקוטנגנס של חצי הזווית. לכן חתך הפעולה גדול במיוחד
+          בפיזור קדימה.
+      - text: $V_{\rm eff}=V(r)+\frac{\ell^2}{2\mu r^2}$
+        correct: false
+        feedback: המשוואה מתארת את הנושא פוטנציאל אפקטיבי. שימור התנע הזוויתי מאפשר
+          להחליף את המהירות הזוויתית בביטוי רדיאלי באנרגיה. כך תנועת הרדיוס
+          נראית כתנועה בממד אחד עם מחסום הצומח במרחקים קטנים.
+      - text: $u''+u=-\frac{\mu F(1/u)}{\ell^2u^2}$
+        correct: false
+        feedback: המשוואה מתארת את הנושא משוואת בינה. מגדירים רדיוס הופכי ומחליפים את
+          הזמן בזווית באמצעות שימור התנע הזוויתי שאינו אפס. הנגזרות כעת לפי
+          הזווית. בכוח ריבועי הופכי התלות ברדיוס מתבטלת באגף ימין.
+    explanation: משווים טבעת של פרמטרי פגיעה לטבעת כיווני יציאה. בפיזור קולוני פרמטר
+      הפגיעה פרופורציוני לקוטנגנס של חצי הזווית. לכן חתך הפעולה גדול במיוחד
+      בפיזור קדימה.
+  - id: Q-5.6-concept
+    objectives: *a1
+    type: mc
+    qualitative: true
+    level: mid
+    prompt: מדוע נדרש ערך מוחלט בנגזרת בחישוב חתך הפעולה?
+    choices:
+      - text: שטח הטבעת חיובי גם כשהזווית פוחתת
+        correct: true
+        feedback: משווים טבעת של פרמטרי פגיעה לטבעת כיווני יציאה. בפיזור קולוני פרמטר
+          הפגיעה פרופורציוני לקוטנגנס של חצי הזווית. לכן חתך הפעולה גדול במיוחד
+          בפיזור קדימה.
+      - text: כי פרמטר הפגיעה תמיד גדל עם הזווית
+        misconception: MC-5-6
+        feedback: שטח הטבעת חיובי גם כשהזווית פוחתת. משווים טבעת של פרמטרי פגיעה לטבעת
+          כיווני יציאה. בפיזור קולוני פרמטר הפגיעה פרופורציוני לקוטנגנס של חצי
+          הזווית. לכן חתך הפעולה גדול במיוחד בפיזור קדימה.
+  - type: numeric
+    id: Q-5.6-calc0
+    objectives: *a1
+    level: basic
+    prompt: עבור $b=x\cot(\theta/2)$ חשבו חתך פעולה דיפרנציאלי בזווית ישרה. הציבו
+      $x=2$.
+    answer: 4
+    unit: ""
+    hints:
+      - $\frac{d\sigma}{d\Omega}=\frac{b}{\sin\theta}\lvert\frac{db}{d\theta}\rvert$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $4$.
+    wrongFeedback: בדקו את ההצבה בביטוי $b=x,\quad -db/d\theta=x\Rightarrow
+      d\sigma/d\Omega=x^2$.
+    explanation: $\frac{d\sigma}{d\Omega}=\frac{b}{\sin\theta}\lvert\frac{db}{d\theta}\rvert$
+      $b=x,\quad -db/d\theta=x\Rightarrow d\sigma/d\Omega=x^2$ בהצבת $x=2$
+      מתקבלת התוצאה $4$.
+  - type: numeric
+    id: Q-5.6-calc1
+    objectives: *a1
+    level: mid
+    prompt: עבור $b=x\cot(\theta/2)$ חשבו חתך פעולה דיפרנציאלי בזווית ישרה. הציבו
+      $x=5$.
+    answer: 25
+    unit: ""
+    hints:
+      - $\frac{d\sigma}{d\Omega}=\frac{b}{\sin\theta}\lvert\frac{db}{d\theta}\rvert$
+    correctFeedback: נכון. בהצבת $x=5$ מתקבלת התוצאה $25$.
+    wrongFeedback: בדקו את ההצבה בביטוי $b=x,\quad -db/d\theta=x\Rightarrow
+      d\sigma/d\Omega=x^2$.
+    explanation: $\frac{d\sigma}{d\Omega}=\frac{b}{\sin\theta}\lvert\frac{db}{d\theta}\rvert$
+      $b=x,\quad -db/d\theta=x\Rightarrow d\sigma/d\Omega=x^2$ בהצבת $x=5$
+      מתקבלת התוצאה $25$.
+  - type: numeric
+    id: Q-5.6-change
+    objectives: *a1
+    level: bagrut
+    prompt: עבור $b=x\cot(\theta/2)$ חשבו חתך פעולה דיפרנציאלי בזווית ישרה. הזינו את
+      ההפרש בין התוצאה עבור $x=6$ לתוצאה עבור $x=1$, לפי סדר זה.
+    answer: 35
+    unit: ""
+    correctFeedback: נכון, חישבתם את השינוי עם הסימן.
+    wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
+    explanation: לפי $b=x,\quad -db/d\theta=x\Rightarrow d\sigma/d\Omega=x^2$ הערך
+      הסופי הוא $36$ וההתחלתי $1$.

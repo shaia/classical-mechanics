@@ -1,0 +1,17 @@
+lesson: "6.1"
+practice:
+  - id: W-6.1-01
+    objectives:
+      - OBJ-6.1-1
+    level: mid
+    prompt: לפוטנציאל $V=xq^2+q^4$ מצאו את תוספת האנרגיה בקירוב ריבועי בהעתק עשירית
+      מן האפס. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $0.07$
+    solution:
+      - kind: law
+        text: $V(q_0+\eta)\simeq V(q_0)+\tfrac12 V''(q_0)\eta^2$
+      - kind: manipulation
+        text: $\Delta V\simeq x(0.1)^2=x/100$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $0.07$.
+challenge: []

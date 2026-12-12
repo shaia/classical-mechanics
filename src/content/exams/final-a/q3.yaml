@@ -1,0 +1,41 @@
+id: E-final-a-3
+type: bagrut
+title: שתי מסות וקפיץ צימוד
+prompt: שתי מסות זהות $m$ נעות על ישר. כל אחת קשורה לקיר בקפיץ $k$ וביניהן קפיץ
+  $c$. כל הקבועים חיוביים.
+parts:
+  - type: open
+    label: א
+    points: 12
+    objectives: &a1
+      - OBJ-6.5-1
+    prompt: מצאו את האופנים והתדירויות.
+    solution:
+      - kind: manipulation
+        text: הכוח על הראשונה הוא $-kq_1-c(q_1-q_2)$ ועל השנייה מתקבל בהחלפת האינדקסים.
+          חיבור וחיסור מפרידים את המשוואות.
+      - kind: result
+        text: בכיוון $(1,1)$ מתקבל $\omega_s^2=k/m$. בכיוון $(1,-1)$ מתקבל
+          $\omega_a^2=(k+2c)/m$.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 5
+  - type: open
+    label: ב
+    points: 13
+    objectives: *a1
+    prompt: משחררים ממנוחה מהעתקים $(A,0)$. מצאו את שתי התנועות.
+    solution:
+      - kind: manipulation
+        text: המצב ההתחלתי הוא סכום שני האופנים במשקל $A/2$ כל אחד. אין רכיבי סינוס כי
+          המהירויות מתאפסות.
+      - kind: result
+        text: $q_1=A(\cos\omega_s t+\cos\omega_a t)/2$ וכן $q_2=A(\cos\omega_s
+          t-\cos\omega_a t)/2$.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 6

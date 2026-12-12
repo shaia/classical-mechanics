@@ -1,0 +1,17 @@
+lesson: "8.4"
+practice:
+  - id: W-8.4-01
+    objectives:
+      - OBJ-8.4-1
+    level: mid
+    prompt: נתון $H=(p^2+q^2)/2$. מה רדיוס עקומת האנרגיה $x$? פתחו ביטוי כללי והציבו
+      $x=7$.
+    answer: $3.74166$
+    solution:
+      - kind: law
+        text: $X_H=(\partial_pH,-\partial_qH)$
+      - kind: manipulation
+        text: $p^2+q^2=2x\Rightarrow R=\sqrt{2x}$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $3.74166$.
+challenge: []

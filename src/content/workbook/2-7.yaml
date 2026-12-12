@@ -1,0 +1,17 @@
+lesson: "2.7"
+practice:
+  - id: W-2.7-01
+    objectives:
+      - OBJ-2.7-1
+    level: mid
+    prompt: חרוז מסה 2 נע על מעגל ברדיוס 4 במהירות $x$. אין כוח אחר בכיוון הרדיאלי.
+      מה גודל התגובה? פתחו ביטוי כללי והציבו $x=7$.
+    answer: $24.5$
+    solution:
+      - kind: law
+        text: ${d\over dt}L_{\dot q_i}-L_{q_i}=\sum_a\lambda_a a_{ai}$
+      - kind: manipulation
+        text: $F=mv^2/R=x^2/2$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $24.5$.
+challenge: []

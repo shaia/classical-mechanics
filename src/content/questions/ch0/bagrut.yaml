@@ -1,0 +1,225 @@
+chapter: 0
+questions:
+  - id: Q-0-bagrut-1
+    type: bagrut
+    title: נגזרת מלאה
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: &a4
+          - OBJ-0.1-1
+        prompt: נתון $f=q^2+t$ ברגע שבו $q=2$ והמהירות היא $x$. חשבו את קצב השינוי לאורך
+          המסלול. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: ${\mathrm d f\over\mathrm dt}=f_q\dot q+f_t$
+          - kind: manipulation
+            text: $2q\dot q+1=4x+1$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $33$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a1
+          - OBJ-0.2-1
+        prompt: למטריצה מסדר שני איברי אלכסון $x$ ושני איברים מחוץ לאלכסון השווים
+          ליחידה. מצאו את הערך העצמי בכיוון $(1,1)$. הציבו $x=9$ ונמקו את
+          החישוב.
+        solution:
+          - kind: law
+            text: $Av=\lambda v$
+          - kind: manipulation
+            text: $A(1,1)^T=(x+1)(1,1)^T$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $10$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-0-bagrut-2
+    type: bagrut
+    title: ערכים עצמיים ותבניות ריבועיות
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a1
+        prompt: למטריצה מסדר שני איברי אלכסון $x$ ושני איברים מחוץ לאלכסון השווים
+          ליחידה. מצאו את הערך העצמי בכיוון $(1,1)$. הציבו $x=8$ ונמקו את
+          החישוב.
+        solution:
+          - kind: law
+            text: $Av=\lambda v$
+          - kind: manipulation
+            text: $A(1,1)^T=(x+1)(1,1)^T$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $9$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a2
+          - OBJ-0.3-1
+        prompt: נתון $\dot q=v,\ \dot v=-4q$. ברגע השחרור $q=x,v=0$. מהי התאוצה באותו
+          רגע? הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\dot z=Az\Rightarrow z(t)=e^{At}z(0)$
+          - kind: manipulation
+            text: $\ddot q=\dot v=-4x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $-36$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-0-bagrut-3
+    type: bagrut
+    title: מערכות משוואות דיפרנציאליות
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a2
+        prompt: נתון $\dot q=v,\ \dot v=-4q$. ברגע השחרור $q=x,v=0$. מהי התאוצה באותו
+          רגע? הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\dot z=Az\Rightarrow z(t)=e^{At}z(0)$
+          - kind: manipulation
+            text: $\ddot q=\dot v=-4x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $-32$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a3
+          - OBJ-0.4-1
+        prompt: עבור $S=\int_0^1 q^2dt$ והמסלול הקבוע $q=x$ חשבו את הווריאציה בכיוון
+          $\eta=t(1-t)$. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\delta S={d\over d\epsilon}S[q+\epsilon\eta]\big\rvert_{\epsilon=0}$
+          - kind: manipulation
+            text: $\delta S=2x\int_0^1(t-t^2)dt=x/3$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $3$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-0-bagrut-4
+    type: bagrut
+    title: חשבון וריאציות
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a3
+        prompt: עבור $S=\int_0^1 q^2dt$ והמסלול הקבוע $q=x$ חשבו את הווריאציה בכיוון
+          $\eta=t(1-t)$. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\delta S={d\over d\epsilon}S[q+\epsilon\eta]\big\rvert_{\epsilon=0}$
+          - kind: manipulation
+            text: $\delta S=2x\int_0^1(t-t^2)dt=x/3$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $2.66667$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: *a4
+        prompt: נתון $f=q^2+t$ ברגע שבו $q=2$ והמהירות היא $x$. חשבו את קצב השינוי לאורך
+          המסלול. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: ${\mathrm d f\over\mathrm dt}=f_q\dot q+f_t$
+          - kind: manipulation
+            text: $2q\dot q+1=4x+1$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $37$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-0-bagrut-5
+    type: bagrut
+    title: בדיקת טענות
+    prompt: נמקו כל תשובה לפני הבחירה.
+    parts:
+      - type: mc
+        objectives: *a4
+        points: 5
+        label: א
+        prompt: האם הטענה נכונה? כן, נגזרת חלקית אפס מבטיחה קריאה קבועה
+        choices:
+          - text: כן
+            correct: false
+            feedback: בנקודה קבועה מודדים רק את השינוי המפורש בזמן. צופה הנע עם החלקיק חוצה
+              גם קווי גובה של השדה. כדי לחשב מה ימדוד, מוסיפים לשינוי המקומי את
+              מכפלת השיפוע במהירות.
+          - text: לא
+            correct: true
+            feedback: בנקודה קבועה מודדים רק את השינוי המפורש בזמן. צופה הנע עם החלקיק חוצה
+              גם קווי גובה של השדה. כדי לחשב מה ימדוד, מוסיפים לשינוי המקומי את
+              מכפלת השיפוע במהירות.
+      - type: mc
+        objectives: *a1
+        points: 5
+        label: ב
+        prompt: האם הטענה נכונה? בחירת בסיס אורתונורמלי של וקטורים עצמיים
+        choices:
+          - text: כן
+            correct: true
+            feedback: במטריצה סימטרית ממשית אפשר לבחור בסיס אורתונורמלי של כיוונים עצמיים.
+              בבסיס זה האיברים המעורבים בתבנית הריבועית נעלמים. כך מזהים אילו
+              כיוונים עולים באנרגיה.
+          - text: לא
+            correct: false
+            feedback: במטריצה סימטרית ממשית אפשר לבחור בסיס אורתונורמלי של כיוונים עצמיים.
+              בבסיס זה האיברים המעורבים בתבנית הריבועית נעלמים. כך מזהים אילו
+              כיוונים עולים באנרגיה.
+      - type: mc
+        objectives: *a2
+        points: 5
+        label: ג
+        prompt: האם הטענה נכונה? מספיק לדעת את המיקום ההתחלתי
+        choices:
+          - text: כן
+            correct: false
+            feedback: מיקום לבדו אינו קובע את העתיד של מתנד. מצרפים את המהירות וכך מחליפים
+              משוואה מסדר שני בשתי משוואות מסדר ראשון. לאורך כיוון עצמי כל רכיבי
+              המצב משתנים באותו גורם.
+          - text: לא
+            correct: true
+            feedback: מיקום לבדו אינו קובע את העתיד של מתנד. מצרפים את המהירות וכך מחליפים
+              משוואה מסדר שני בשתי משוואות מסדר ראשון. לאורך כיוון עצמי כל רכיבי
+              המצב משתנים באותו גורם.
+      - type: mc
+        objectives: *a3
+        points: 5
+        label: ד
+        prompt: האם הטענה נכונה? ערכה מתאפס בשני הקצוות
+        choices:
+          - text: כן
+            correct: true
+            feedback: פונקציונל מקבל מסלול שלם ומחזיר מספר. כדי לגזור אותו בוחרים כיוון
+              שינוי של המסלול ומודדים את האיבר הליניארי בפרמטר ההפרעה. אם הקצוות
+              קבועים, ההפרעה חייבת להתאפס בשניהם.
+          - text: לא
+            correct: false
+            feedback: פונקציונל מקבל מסלול שלם ומחזיר מספר. כדי לגזור אותו בוחרים כיוון
+              שינוי של המסלול ומודדים את האיבר הליניארי בפרמטר ההפרעה. אם הקצוות
+              קבועים, ההפרעה חייבת להתאפס בשניהם.

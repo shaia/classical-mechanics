@@ -1,0 +1,18 @@
+lesson: "1.2"
+practice:
+  - id: W-1.2-01
+    objectives:
+      - OBJ-1.2-1
+    level: mid
+    prompt: חרוז במרחק $x$ מהראשית מחליק במהירות רדיאלית 3 על מוט המסתובב במהירות
+      זוויתית 2. חשבו את גודל מהירותו. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $14.3178$
+    solution:
+      - kind: law
+        text: $\dot{\mathbf r}=\sum_i\partial_{q_i}\mathbf r\,\dot q_i+\partial_t\mathbf
+          r$
+      - kind: manipulation
+        text: $v=\sqrt{3^2+(2x)^2}$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $14.3178$.
+challenge: []

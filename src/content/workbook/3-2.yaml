@@ -1,0 +1,17 @@
+lesson: "3.2"
+practice:
+  - id: W-3.2-01
+    objectives:
+      - OBJ-3.2-1
+    level: mid
+    prompt: שתי מסות 2 ו־3 נעות בקו במהירויות $x$ ומינוס 1. מה התנע הכולל? פתחו
+      ביטוי כללי והציבו $x=7$.
+    answer: $11$
+    solution:
+      - kind: law
+        text: $\mathbf P=\sum_i\mathbf p_i$
+      - kind: manipulation
+        text: $P=2x+3(-1)$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $11$.
+challenge: []

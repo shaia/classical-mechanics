@@ -1,0 +1,81 @@
+chapter: 7
+questions:
+  - id: Q-7.2-law
+    type: mc
+    objectives: &a1
+      - OBJ-7.2-1
+    qualitative: true
+    prompt: ציר קבוע מסתובב במהירות זוויתית 4. מה מהירות נקודה במרחק ניצב $x$? איזו
+      משוואה מתאימה כנקודת מוצא?
+    choices:
+      - text: $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$
+        correct: true
+        feedback: מפרידים בין תרגום נקודת ייחוס לבין סיבוב סביבה. רק המרחק הניצב לציר
+          תורם למהירות הסיבובית. מכאן נובע שגם וקטור קבוע בגוף משתנה במעבדה.
+      - text: $\omega_3=\dot\psi+\dot\phi\cos\theta$
+        correct: false
+        feedback: המשוואה מתארת את הנושא זוויות אוילר. בסדר הסיבובים המקובל לסביבון,
+          נקיפה סביב האנך תורמת לסיבוב סביב ציר הגוף דרך ההיטל שלה. שינוי זווית
+          הנטייה מתרחש סביב ציר מאונך לציר הגוף ולכן אינו תורם לרכיב זה.
+      - text: $\mathbf L=I\boldsymbol\omega$
+        correct: false
+        feedback: המשוואה מתארת את הנושא טנזור ההתמד. ביחס למרכז המסה טנזור ההתמד מסכם
+          את השפעת התפלגות המסה על התנע הזוויתי. לכסון הטנזור נותן את הצירים
+          הראשיים. בסיבוב סביב אחד מהם התנע מקביל למהירות הזוויתית.
+    explanation: מפרידים בין תרגום נקודת ייחוס לבין סיבוב סביבה. רק המרחק הניצב לציר
+      תורם למהירות הסיבובית. מכאן נובע שגם וקטור קבוע בגוף משתנה במעבדה.
+  - id: Q-7.2-concept
+    objectives: *a1
+    type: mc
+    qualitative: true
+    level: mid
+    prompt: איזה מרחק קובע את מהירות הסיבוב של נקודה?
+    choices:
+      - text: המרחק הניצב לציר
+        correct: true
+        feedback: מפרידים בין תרגום נקודת ייחוס לבין סיבוב סביבה. רק המרחק הניצב לציר
+          תורם למהירות הסיבובית. מכאן נובע שגם וקטור קבוע בגוף משתנה במעבדה.
+      - text: המרחק מכל ראשית שנבחר על הציר
+        misconception: MC-7-2
+        feedback: המרחק הניצב לציר. מפרידים בין תרגום נקודת ייחוס לבין סיבוב סביבה. רק
+          המרחק הניצב לציר תורם למהירות הסיבובית. מכאן נובע שגם וקטור קבוע בגוף
+          משתנה במעבדה.
+  - type: numeric
+    id: Q-7.2-calc0
+    objectives: *a1
+    level: basic
+    prompt: ציר קבוע מסתובב במהירות זוויתית 4. מה מהירות נקודה במרחק ניצב $x$? הציבו
+      $x=2$.
+    answer: 8
+    unit: ""
+    hints:
+      - $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $8$.
+    wrongFeedback: בדקו את ההצבה בביטוי $v=\omega r_\perp=4x$.
+    explanation: $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$ $v=\omega
+      r_\perp=4x$ בהצבת $x=2$ מתקבלת התוצאה $8$.
+  - type: numeric
+    id: Q-7.2-calc1
+    objectives: *a1
+    level: mid
+    prompt: ציר קבוע מסתובב במהירות זוויתית 4. מה מהירות נקודה במרחק ניצב $x$? הציבו
+      $x=5$.
+    answer: 20
+    unit: ""
+    hints:
+      - $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$
+    correctFeedback: נכון. בהצבת $x=5$ מתקבלת התוצאה $20$.
+    wrongFeedback: בדקו את ההצבה בביטוי $v=\omega r_\perp=4x$.
+    explanation: $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$ $v=\omega
+      r_\perp=4x$ בהצבת $x=5$ מתקבלת התוצאה $20$.
+  - type: numeric
+    id: Q-7.2-change
+    objectives: *a1
+    level: bagrut
+    prompt: ציר קבוע מסתובב במהירות זוויתית 4. מה מהירות נקודה במרחק ניצב $x$? הזינו
+      את ההפרש בין התוצאה עבור $x=6$ לתוצאה עבור $x=1$, לפי סדר זה.
+    answer: 20
+    unit: ""
+    correctFeedback: נכון, חישבתם את השינוי עם הסימן.
+    wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
+    explanation: לפי $v=\omega r_\perp=4x$ הערך הסופי הוא $24$ וההתחלתי $4$.

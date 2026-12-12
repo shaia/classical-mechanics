@@ -1,0 +1,17 @@
+lesson: "7.2"
+practice:
+  - id: W-7.2-01
+    objectives:
+      - OBJ-7.2-1
+    level: mid
+    prompt: ציר קבוע מסתובב במהירות זוויתית 4. מה מהירות נקודה במרחק ניצב $x$? פתחו
+      ביטוי כללי והציבו $x=7$.
+    answer: $28$
+    solution:
+      - kind: law
+        text: $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$
+      - kind: manipulation
+        text: $v=\omega r_\perp=4x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $28$.
+challenge: []

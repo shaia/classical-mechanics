@@ -1,0 +1,17 @@
+lesson: "10.1"
+practice:
+  - id: W-10.1-01
+    objectives:
+      - OBJ-10.1-1
+    level: mid
+    prompt: למסה חופשית 2 היוצאת מהראשית ומגיעה למקום $x$ בזמן 4 חשבו את נגזרת
+      הפעולה לפי מיקום הקצה. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $3.5$
+    solution:
+      - kind: law
+        text: $dS=p\,dq-H\,dt$
+      - kind: manipulation
+        text: $S=x^2/4\Rightarrow S_x=x/2$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $3.5$.
+challenge: []

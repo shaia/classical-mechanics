@@ -1,0 +1,270 @@
+chapter: 7
+questions:
+  - id: Q-7-bagrut-1
+    type: bagrut
+    title: מטריצות סיבוב
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: &a7
+          - OBJ-7.1-1
+        prompt: מסובבים את $(x,2)$ ברבע סיבוב נגד כיוון השעון. מה הרכיב האנכי החדש?
+          הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $R^TR=I,\quad\det R=1$
+          - kind: manipulation
+            text: $R(x,2)^T=(-2,x)^T$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $8$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a1
+          - OBJ-7.2-1
+        prompt: ציר קבוע מסתובב במהירות זוויתית 4. מה מהירות נקודה במרחק ניצב $x$? הציבו
+          $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$
+          - kind: manipulation
+            text: $v=\omega r_\perp=4x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $36$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-7-bagrut-2
+    type: bagrut
+    title: מהירות זוויתית
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a1
+        prompt: ציר קבוע מסתובב במהירות זוויתית 4. מה מהירות נקודה במרחק ניצב $x$? הציבו
+          $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$
+          - kind: manipulation
+            text: $v=\omega r_\perp=4x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $32$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a2
+          - OBJ-7.3-1
+        prompt: קצב הסחרור 3 וקצב הנקיפה $x$. הנטייה שישים מעלות. חשבו את רכיב המהירות
+          הזוויתית לאורך ציר הגוף. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\omega_3=\dot\psi+\dot\phi\cos\theta$
+          - kind: manipulation
+            text: $\omega_3=3+x\cos(\pi/3)=3+x/2$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $7.5$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-7-bagrut-3
+    type: bagrut
+    title: זוויות אוילר
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a2
+        prompt: קצב הסחרור 3 וקצב הנקיפה $x$. הנטייה שישים מעלות. חשבו את רכיב המהירות
+          הזוויתית לאורך ציר הגוף. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\omega_3=\dot\psi+\dot\phi\cos\theta$
+          - kind: manipulation
+            text: $\omega_3=3+x\cos(\pi/3)=3+x/2$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $7$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a3
+          - OBJ-7.4-1
+        prompt: שתי מסות נקודתיות שוות 2 נמצאות במרחק $x$ כל אחת מן הציר. חשבו מומנט
+          התמד. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\mathbf L=I\boldsymbol\omega$
+          - kind: manipulation
+            text: $I=\sum m_i r_{\perp i}^2=4x^2$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $324$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-7-bagrut-4
+    type: bagrut
+    title: טנזור ההתמד
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a3
+        prompt: שתי מסות נקודתיות שוות 2 נמצאות במרחק $x$ כל אחת מן הציר. חשבו מומנט
+          התמד. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\mathbf L=I\boldsymbol\omega$
+          - kind: manipulation
+            text: $I=\sum m_i r_{\perp i}^2=4x^2$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $256$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a4
+          - OBJ-7.5-1
+        prompt: המומנטים הראשיים הם 2, 3, 4 לפי הסדר. ללא מומנט חיצוני ועם
+          $\omega_2=x,\omega_3=2$ חשבו את נגזרת הרכיב הראשון. הציבו $x=9$ ונמקו
+          את החישוב.
+        solution:
+          - kind: law
+            text: $I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3+\tau_1$
+          - kind: manipulation
+            text: $\dot\omega_1=(3-4)2x/2=-x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $-9$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-7-bagrut-5
+    type: bagrut
+    title: משוואות אוילר
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a4
+        prompt: המומנטים הראשיים הם 2, 3, 4 לפי הסדר. ללא מומנט חיצוני ועם
+          $\omega_2=x,\omega_3=2$ חשבו את נגזרת הרכיב הראשון. הציבו $x=8$ ונמקו
+          את החישוב.
+        solution:
+          - kind: law
+            text: $I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3+\tau_1$
+          - kind: manipulation
+            text: $\dot\omega_1=(3-4)2x/2=-x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $-8$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a5
+          - OBJ-7.6-1
+        prompt: עבור $I_1=I_2=2,I_3=5$ והרכיב השלישי $x$ חשבו קצב סיבוב במערכת הגוף.
+          הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\Omega_b=(I_3-I_1)\omega_3/I_1$
+          - kind: manipulation
+            text: $\Omega_b=(5-2)x/2$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $13.5$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-7-bagrut-6
+    type: bagrut
+    title: סביבון סימטרי חופשי
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a5
+        prompt: עבור $I_1=I_2=2,I_3=5$ והרכיב השלישי $x$ חשבו קצב סיבוב במערכת הגוף.
+          הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\Omega_b=(I_3-I_1)\omega_3/I_1$
+          - kind: manipulation
+            text: $\Omega_b=(5-2)x/2$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $12$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a6
+          - OBJ-7.7-1
+        prompt: נתון $mgd=2$ ותנע צירי $100x$. העריכו את קצב הנקיפה האיטית. הציבו $x=9$
+          ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\Omega_p\simeq mgd/L_3$
+          - kind: manipulation
+            text: $\Omega_p\simeq2/(100x)$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $0.00222222$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-7-bagrut-7
+    type: bagrut
+    title: סביבון כבד
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a6
+        prompt: נתון $mgd=2$ ותנע צירי $100x$. העריכו את קצב הנקיפה האיטית. הציבו $x=8$
+          ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\Omega_p\simeq mgd/L_3$
+          - kind: manipulation
+            text: $\Omega_p\simeq2/(100x)$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $0.0025$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: *a7
+        prompt: מסובבים את $(x,2)$ ברבע סיבוב נגד כיוון השעון. מה הרכיב האנכי החדש?
+          הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $R^TR=I,\quad\det R=1$
+          - kind: manipulation
+            text: $R(x,2)^T=(-2,x)^T$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $9$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה

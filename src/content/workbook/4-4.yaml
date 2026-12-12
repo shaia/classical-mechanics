@@ -1,0 +1,17 @@
+lesson: "4.4"
+practice:
+  - id: W-4.4-01
+    objectives:
+      - OBJ-4.4-1
+    level: mid
+    prompt: עבור $H=p^2/2+x(1-\cos q)$ מה התנע החיובי בתחתית על המסלול המפריד? פתחו
+      ביטוי כללי והציבו $x=7$.
+    answer: $5.2915$
+    solution:
+      - kind: law
+        text: $H=p^2/(2m)+V(q)$
+      - kind: manipulation
+        text: $p^2/2=2x\Rightarrow p=2\sqrt{x}$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $5.2915$.
+challenge: []

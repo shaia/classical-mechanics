@@ -1,0 +1,36 @@
+id: E-final-b-4
+type: bagrut
+title: גזירה במרחב הפאזה
+prompt: נתונה פונקציה יוצרת $F_2=qP+aP^2/2$ עבור חלקיק חופשי במסה $m$. הפרמטר קבוע.
+parts:
+  - type: open
+    label: א
+    points: 12
+    objectives: &a1
+      - OBJ-9.3-1
+    prompt: מצאו את השינוי ואמתו קנוניות.
+    solution:
+      - kind: manipulation
+        text: גזירה לפי המקום הישן נותנת $p=P$ וגזירה לפי התנע החדש נותנת $Q=q+aP$.
+      - kind: result
+        text: $\{Q,P\}=1$ כי $\{q,p\}=1$ ו־$\{p,p\}=0$.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 5
+  - type: open
+    label: ב
+    points: 13
+    objectives: *a1
+    prompt: פתרו במשתנים החדשים וחזרו למקום המקורי.
+    solution:
+      - kind: manipulation
+        text: $K=P^2/(2m)$, לכן $P=p_0$ וגם $Q=q_0+ap_0+p_0t/m$.
+      - kind: result
+        text: בחיסור $aP$ מתקבל $q=q_0+p_0t/m$. השינוי בקואורדינטות אינו משנה את התנועה.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 6

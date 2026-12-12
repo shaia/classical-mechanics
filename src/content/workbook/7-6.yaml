@@ -1,0 +1,17 @@
+lesson: "7.6"
+practice:
+  - id: W-7.6-01
+    objectives:
+      - OBJ-7.6-1
+    level: mid
+    prompt: עבור $I_1=I_2=2,I_3=5$ והרכיב השלישי $x$ חשבו קצב סיבוב במערכת הגוף.
+      פתחו ביטוי כללי והציבו $x=7$.
+    answer: $10.5$
+    solution:
+      - kind: law
+        text: $\Omega_b=(I_3-I_1)\omega_3/I_1$
+      - kind: manipulation
+        text: $\Omega_b=(5-2)x/2$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $10.5$.
+challenge: []

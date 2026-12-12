@@ -1,0 +1,17 @@
+lesson: "3.4"
+practice:
+  - id: W-3.4-01
+    objectives:
+      - OBJ-3.4-1
+    level: mid
+    prompt: עבור $L=\dot q^2/2-tq^2$ מה קצב שינוי האנרגיה כאשר $q=x$? פתחו ביטוי
+      כללי והציבו $x=7$.
+    answer: $49$
+    solution:
+      - kind: law
+        text: $E=\sum_i p_i\dot q_i-L$
+      - kind: manipulation
+        text: $\dot E=-\partial_t L=q^2=x^2$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $49$.
+challenge: []

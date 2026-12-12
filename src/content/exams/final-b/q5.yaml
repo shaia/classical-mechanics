@@ -1,0 +1,37 @@
+id: E-final-b-5
+type: bagrut
+title: הפרדת משתנים בנפילה
+prompt: נתון $H=p^2/(2m)+mgq$ עם ציר חיובי כלפי מעלה. בחרו בענף העולה.
+parts:
+  - type: open
+    label: א
+    points: 12
+    objectives: &a1
+      - OBJ-10.3-1
+    prompt: מצאו את הפעולה המקוצרת עד כדי קבוע.
+    solution:
+      - kind: manipulation
+        text: נבחר $S=W-Et$. מתקבל $W'=\sqrt{2m(E-mgq)}$. מבצעים אינטגרציה לפי המקום.
+      - kind: result
+        text: $W=-2\sqrt{2m}(E-mgq)^{3/2}/(3mg)$ בתחום המותר.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 5
+  - type: open
+    label: ב
+    points: 13
+    objectives: *a1
+    prompt: השתמשו בקביעות הנגזרת של הפעולה לפי האנרגיה למציאת המסלול כאשר זמן השיא
+      הוא $t_0$.
+    solution:
+      - kind: manipulation
+        text: גזירה נותנת $\partial_E S=-p/(mg)-t$. בשיא התנע אפס ולכן הקבוע הוא $-t_0$.
+      - kind: result
+        text: מתקבל $p=mg(t_0-t)$ ולפי האנרגיה $q=E/(mg)-g(t_0-t)^2/2$ כאשר $t\le t_0$.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 6

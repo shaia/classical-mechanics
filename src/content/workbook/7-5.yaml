@@ -1,0 +1,18 @@
+lesson: "7.5"
+practice:
+  - id: W-7.5-01
+    objectives:
+      - OBJ-7.5-1
+    level: mid
+    prompt: המומנטים הראשיים הם 2, 3, 4 לפי הסדר. ללא מומנט חיצוני ועם
+      $\omega_2=x,\omega_3=2$ חשבו את נגזרת הרכיב הראשון. פתחו ביטוי כללי והציבו
+      $x=7$.
+    answer: $-7$
+    solution:
+      - kind: law
+        text: $I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3+\tau_1$
+      - kind: manipulation
+        text: $\dot\omega_1=(3-4)2x/2=-x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $-7$.
+challenge: []

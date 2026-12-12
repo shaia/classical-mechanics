@@ -1,0 +1,38 @@
+id: E-final-a-2
+type: bagrut
+title: מסלול מעגלי בשדה לוגריתמי
+prompt: חלקיק מסה $m$ נע במישור בפוטנציאל $V=k\ln(r/a)$ עם $k,a>0$ ותנע זוויתי
+  חיובי $\ell$.
+parts:
+  - type: open
+    label: א
+    points: 12
+    objectives: &a1
+      - OBJ-5.4-1
+    prompt: מצאו את רדיוס המעגל ואת המהירות הזוויתית.
+    solution:
+      - kind: manipulation
+        text: גוזרים את הפוטנציאל האפקטיבי ומשווים לאפס. מתקבל $k/r-\ell^2/(mr^3)=0$.
+      - kind: result
+        text: $r_0=\ell/\sqrt{mk}$ וכן $\Omega=\ell/(mr_0^2)=k/\ell$.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 5
+  - type: open
+    label: ב
+    points: 13
+    objectives: *a1
+    prompt: הכריעו אם המעגל יציב וחשבו את היחס בין התדירויות הרדיאלית והזוויתית.
+    solution:
+      - kind: manipulation
+        text: העקמומיות היא $-k/r_0^2+3\ell^2/(mr_0^4)=2k/r_0^2$. היא חיובית ולכן המעגל
+          יציב.
+      - kind: result
+        text: מחלוקה במסה מתקבל $\omega_r^2=2k/(mr_0^2)=2\Omega^2$. היחס הוא $\sqrt2$.
+    rubric:
+      - text: הנימוק והפיתוח תואמים את הפתרון
+        weight: 7
+      - text: הביטוי הסופי נכון כולל הסימנים
+        weight: 6

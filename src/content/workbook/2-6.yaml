@@ -1,0 +1,17 @@
+lesson: "2.6"
+practice:
+  - id: W-2.6-01
+    objectives:
+      - OBJ-2.6-1
+    level: mid
+    prompt: מסה 2 ומטען 3 נעים במהירות 4 לאורך ציר שבו רכיב הפוטנציאל הווקטורי הוא
+      $x$. מה רכיב התנע הקנוני? פתחו ביטוי כללי והציבו $x=7$.
+    answer: $29$
+    solution:
+      - kind: law
+        text: $L=\tfrac12 mv^2+e\mathbf A\cdot\mathbf v-e\phi$
+      - kind: manipulation
+        text: $p=mv+eA=8+3x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $29$.
+challenge: []

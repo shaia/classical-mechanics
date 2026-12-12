@@ -1,0 +1,83 @@
+chapter: 8
+questions:
+  - id: Q-8.4-law
+    type: mc
+    objectives: &a1
+      - OBJ-8.4-1
+    qualitative: true
+    prompt: נתון $H=(p^2+q^2)/2$. מה רדיוס עקומת האנרגיה $x$? איזו משוואה מתאימה
+      כנקודת מוצא?
+    choices:
+      - text: $X_H=(\partial_pH,-\partial_qH)$
+        correct: true
+        feedback: שדה המהירויות מתקבל מסיבוב גרדיאנט ההמילטוניאן ברבע סיבוב. לכן במערכת
+          אוטונומית התנועה משיקה לעקומות האנרגיה. למתנד ביחידות טבעיות עקומות
+          אלה הן מעגלים.
+      - text: $\{f,g\}=f_qg_p-f_pg_q$
+        correct: false
+        feedback: המשוואה מתארת את הנושא סוגרי פואסון. מבצעים שתי גזירות צולבות ומחסרים.
+          החלפת סדר הפונקציות מחליפה סימן. סוגר של פונקציה עם עצמה מתאפס ולכן
+          ההמילטוניאן אינו משנה את עצמו דרך הזרימה.
+      - text: $\dot f=\{f,H\}+\partial_t f$
+        correct: false
+        feedback: המשוואה מתארת את הנושא גדלים שמורים והתפתחות בזמן. לגודל יש שני מקורות
+          שינוי. נקודת המצב זזה במרחב הפאזה וגם ההגדרה עצמה יכולה להשתנות בזמן.
+          גודל נשמר כאשר הסכום מתאפס, גם אם כל תרומה בנפרד שונה מאפס.
+    explanation: שדה המהירויות מתקבל מסיבוב גרדיאנט ההמילטוניאן ברבע סיבוב. לכן
+      במערכת אוטונומית התנועה משיקה לעקומות האנרגיה. למתנד ביחידות טבעיות עקומות
+      אלה הן מעגלים.
+  - id: Q-8.4-concept
+    objectives: *a1
+    type: mc
+    qualitative: true
+    level: mid
+    prompt: כיצד מכוונת הזרימה ההמילטוניאנית ביחס לקו אנרגיה רגולרי במישור אוטונומי?
+    choices:
+      - text: משיקה לקו
+        correct: true
+        feedback: שדה המהירויות מתקבל מסיבוב גרדיאנט ההמילטוניאן ברבע סיבוב. לכן במערכת
+          אוטונומית התנועה משיקה לעקומות האנרגיה. למתנד ביחידות טבעיות עקומות
+          אלה הן מעגלים.
+      - text: ניצבת לקו
+        misconception: MC-8-4
+        feedback: משיקה לקו. שדה המהירויות מתקבל מסיבוב גרדיאנט ההמילטוניאן ברבע סיבוב.
+          לכן במערכת אוטונומית התנועה משיקה לעקומות האנרגיה. למתנד ביחידות
+          טבעיות עקומות אלה הן מעגלים.
+  - type: numeric
+    id: Q-8.4-calc0
+    objectives: *a1
+    level: basic
+    prompt: נתון $H=(p^2+q^2)/2$. מה רדיוס עקומת האנרגיה $x$? הציבו $x=2$.
+    answer: 2
+    unit: ""
+    hints:
+      - $X_H=(\partial_pH,-\partial_qH)$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $2$.
+    wrongFeedback: בדקו את ההצבה בביטוי $p^2+q^2=2x\Rightarrow R=\sqrt{2x}$.
+    explanation: $X_H=(\partial_pH,-\partial_qH)$ $p^2+q^2=2x\Rightarrow
+      R=\sqrt{2x}$ בהצבת $x=2$ מתקבלת התוצאה $2$.
+  - type: numeric
+    id: Q-8.4-calc1
+    objectives: *a1
+    level: mid
+    prompt: נתון $H=(p^2+q^2)/2$. מה רדיוס עקומת האנרגיה $x$? הציבו $x=5$.
+    answer: 3.16228
+    unit: ""
+    hints:
+      - $X_H=(\partial_pH,-\partial_qH)$
+    correctFeedback: נכון. בהצבת $x=5$ מתקבלת התוצאה $3.16228$.
+    wrongFeedback: בדקו את ההצבה בביטוי $p^2+q^2=2x\Rightarrow R=\sqrt{2x}$.
+    explanation: $X_H=(\partial_pH,-\partial_qH)$ $p^2+q^2=2x\Rightarrow
+      R=\sqrt{2x}$ בהצבת $x=5$ מתקבלת התוצאה $3.16228$.
+  - type: numeric
+    id: Q-8.4-change
+    objectives: *a1
+    level: bagrut
+    prompt: נתון $H=(p^2+q^2)/2$. מה רדיוס עקומת האנרגיה $x$? הזינו את ההפרש בין
+      התוצאה עבור $x=6$ לתוצאה עבור $x=1$, לפי סדר זה.
+    answer: 2.04989
+    unit: ""
+    correctFeedback: נכון, חישבתם את השינוי עם הסימן.
+    wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
+    explanation: לפי $p^2+q^2=2x\Rightarrow R=\sqrt{2x}$ הערך הסופי הוא $3.4641$
+      וההתחלתי $1.41421$.

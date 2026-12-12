@@ -1,0 +1,17 @@
+lesson: "7.7"
+practice:
+  - id: W-7.7-01
+    objectives:
+      - OBJ-7.7-1
+    level: mid
+    prompt: נתון $mgd=2$ ותנע צירי $100x$. העריכו את קצב הנקיפה האיטית. פתחו ביטוי
+      כללי והציבו $x=7$.
+    answer: $0.00285714$
+    solution:
+      - kind: law
+        text: $\Omega_p\simeq mgd/L_3$
+      - kind: manipulation
+        text: $\Omega_p\simeq2/(100x)$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $0.00285714$.
+challenge: []

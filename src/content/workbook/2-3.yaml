@@ -1,0 +1,17 @@
+lesson: "2.3"
+practice:
+  - id: W-2.3-01
+    objectives:
+      - OBJ-2.3-1
+    level: mid
+    prompt: נתון $L=\dot q^2-3q^2$. מה התאוצה בנקודה $q=x$? פתחו ביטוי כללי והציבו
+      $x=7$.
+    answer: $-21$
+    solution:
+      - kind: law
+        text: ${d\over dt}{\partial L\over\partial\dot q}={\partial L\over\partial q}$
+      - kind: manipulation
+        text: $2\ddot q=-6q\Rightarrow\ddot q=-3x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $-21$.
+challenge: []

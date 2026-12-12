@@ -1,0 +1,226 @@
+chapter: 8
+questions:
+  - id: Q-8-bagrut-1
+    type: bagrut
+    title: התמרת לז׳נדר
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: &a6
+          - OBJ-8.1-1
+        prompt: התמירו את $f(v)=v^2$ וחשבו את ערך ההתמרה עבור $p=x$. הציבו $x=8$ ונמקו
+          את החישוב.
+        solution:
+          - kind: law
+            text: $g(p)=pv-f(v),\quad p=f'(v)$
+          - kind: manipulation
+            text: $v=p/2\Rightarrow g=p^2/2-p^2/4=x^2/4$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $16$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a1
+          - OBJ-8.2-1
+        prompt: עבור $L=v^2+2v$ חשבו המילטוניאן כאשר $p=x$. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $H=\sum_i p_i\dot q_i-L$
+          - kind: manipulation
+            text: $p=2v+2\Rightarrow H=(x-2)^2/4$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $12.25$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-8-bagrut-2
+    type: bagrut
+    title: בניית המילטוניאן
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a1
+        prompt: עבור $L=v^2+2v$ חשבו המילטוניאן כאשר $p=x$. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $H=\sum_i p_i\dot q_i-L$
+          - kind: manipulation
+            text: $p=2v+2\Rightarrow H=(x-2)^2/4$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $9$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a2
+          - OBJ-8.3-1
+        prompt: עבור $H=p^2/4+3q^2$ חשבו את קצב שינוי התנע כאשר $q=x$. הציבו $x=9$ ונמקו
+          את החישוב.
+        solution:
+          - kind: law
+            text: $\dot q=H_p,\quad\dot p=-H_q$
+          - kind: manipulation
+            text: $\dot p=-\partial_q(3q^2)=-6x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $-54$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-8-bagrut-3
+    type: bagrut
+    title: משוואות המילטון
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a2
+        prompt: עבור $H=p^2/4+3q^2$ חשבו את קצב שינוי התנע כאשר $q=x$. הציבו $x=8$ ונמקו
+          את החישוב.
+        solution:
+          - kind: law
+            text: $\dot q=H_p,\quad\dot p=-H_q$
+          - kind: manipulation
+            text: $\dot p=-\partial_q(3q^2)=-6x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $-48$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a3
+          - OBJ-8.4-1
+        prompt: נתון $H=(p^2+q^2)/2$. מה רדיוס עקומת האנרגיה $x$? הציבו $x=9$ ונמקו את
+          החישוב.
+        solution:
+          - kind: law
+            text: $X_H=(\partial_pH,-\partial_qH)$
+          - kind: manipulation
+            text: $p^2+q^2=2x\Rightarrow R=\sqrt{2x}$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $4.24264$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-8-bagrut-4
+    type: bagrut
+    title: זרימה במרחב הפאזה
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a3
+        prompt: נתון $H=(p^2+q^2)/2$. מה רדיוס עקומת האנרגיה $x$? הציבו $x=8$ ונמקו את
+          החישוב.
+        solution:
+          - kind: law
+            text: $X_H=(\partial_pH,-\partial_qH)$
+          - kind: manipulation
+            text: $p^2+q^2=2x\Rightarrow R=\sqrt{2x}$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $4$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a4
+          - OBJ-8.5-1
+        prompt: חשבו $\{q^2,p^2\}$ בנקודה $q=x,p=2$. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\{f,g\}=f_qg_p-f_pg_q$
+          - kind: manipulation
+            text: $2q\cdot2p-0=8x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $72$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-8-bagrut-5
+    type: bagrut
+    title: סוגרי פואסון
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a4
+        prompt: חשבו $\{q^2,p^2\}$ בנקודה $q=x,p=2$. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\{f,g\}=f_qg_p-f_pg_q$
+          - kind: manipulation
+            text: $2q\cdot2p-0=8x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $64$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a5
+          - OBJ-8.6-1
+        prompt: עבור חלקיק חופשי ביחידת מסה ו־$f=q+2t$ חשבו נגזרת מלאה כאשר $p=x$. הציבו
+          $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\dot f=\{f,H\}+\partial_t f$
+          - kind: manipulation
+            text: $\dot f=p+2=x+2$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $11$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-8-bagrut-6
+    type: bagrut
+    title: גדלים שמורים והתפתחות בזמן
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a5
+        prompt: עבור חלקיק חופשי ביחידת מסה ו־$f=q+2t$ חשבו נגזרת מלאה כאשר $p=x$. הציבו
+          $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\dot f=\{f,H\}+\partial_t f$
+          - kind: manipulation
+            text: $\dot f=p+2=x+2$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $10$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: *a6
+        prompt: התמירו את $f(v)=v^2$ וחשבו את ערך ההתמרה עבור $p=x$. הציבו $x=9$ ונמקו
+          את החישוב.
+        solution:
+          - kind: law
+            text: $g(p)=pv-f(v),\quad p=f'(v)$
+          - kind: manipulation
+            text: $v=p/2\Rightarrow g=p^2/2-p^2/4=x^2/4$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $20.25$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה

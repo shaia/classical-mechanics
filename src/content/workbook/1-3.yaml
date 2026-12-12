@@ -1,0 +1,17 @@
+lesson: "1.3"
+practice:
+  - id: W-1.3-01
+    objectives:
+      - OBJ-1.3-1
+    level: mid
+    prompt: גלגל ברדיוס 2 התגלגל בקו ישר בזווית $x$ רדיאנים בכיוון ההתקדמות. מה
+      המרחק שעבר? פתחו ביטוי כללי והציבו $x=7$.
+    answer: $14$
+    solution:
+      - kind: law
+        text: $\sum_i a_i(q,t)\dot q_i+b(q,t)=0$
+      - kind: manipulation
+        text: $ds=2d\theta\Rightarrow s=2x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $14$.
+challenge: []

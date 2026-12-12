@@ -1,0 +1,17 @@
+lesson: "4.1"
+practice:
+  - id: W-4.1-01
+    objectives:
+      - OBJ-4.1-1
+    level: mid
+    prompt: מסה 2 נעה ימינה והאנרגיה מעל הפוטנציאל המקומי היא $x$. חשבו מהירות. פתחו
+      ביטוי כללי והציבו $x=7$.
+    answer: $2.64575$
+    solution:
+      - kind: law
+        text: $\dot q=\pm\sqrt{2(E-V)/m}$
+      - kind: manipulation
+        text: $\dot q=+\sqrt{2x/2}$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $2.64575$.
+challenge: []

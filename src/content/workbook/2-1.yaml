@@ -1,0 +1,17 @@
+lesson: "2.1"
+practice:
+  - id: W-2.1-01
+    objectives:
+      - OBJ-2.1-1
+    level: mid
+    prompt: לאורך מסלול ניסיון האנרגיה הקינטית 8 והפוטנציאלית 3. מה הפעולה במשך זמן
+      $x$? פתחו ביטוי כללי והציבו $x=7$.
+    answer: $35$
+    solution:
+      - kind: law
+        text: $S[q]=\int_{t_1}^{t_2}(T-V)\,dt$
+      - kind: manipulation
+        text: $S=(8-3)x=5x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $35$.
+challenge: []

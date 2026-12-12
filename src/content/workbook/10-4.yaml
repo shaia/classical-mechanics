@@ -1,0 +1,17 @@
+lesson: "10.4"
+practice:
+  - id: W-10.4-01
+    objectives:
+      - OBJ-10.4-1
+    level: mid
+    prompt: ביחידות מסה אחת ובשדה $V=-1/r$ נתונים $r=1,\ell=1,E=x$. מצאו תנע רדיאלי
+      יוצא. פתחו ביטוי כללי והציבו $x=7$.
+    answer: $3.87298$
+    solution:
+      - kind: law
+        text: $W=\ell\phi+W_r(r)$
+      - kind: manipulation
+        text: $p_r=\sqrt{2(E+1/r)-\ell^2/r^2}=\sqrt{2x+1}$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $3.87298$.
+challenge: []

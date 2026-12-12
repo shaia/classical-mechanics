@@ -1,0 +1,17 @@
+lesson: "1.5"
+practice:
+  - id: W-1.5-01
+    objectives:
+      - OBJ-1.5-1
+    level: mid
+    prompt: מסה $x$ נעה על מסילה חלקה. רכיב הכוח המשיק הוא 12. מה התאוצה המשיקית?
+      פתחו ביטוי כללי והציבו $x=7$.
+    answer: $1.71429$
+    solution:
+      - kind: law
+        text: $\sum_i(\mathbf F_i-m_i\mathbf a_i)\cdot\delta\mathbf r_i=0$
+      - kind: manipulation
+        text: $(12-xa_t)\delta s=0\Rightarrow a_t=12/x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $1.71429$.
+challenge: []

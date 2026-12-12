@@ -1,0 +1,268 @@
+chapter: 10
+questions:
+  - id: Q-10-bagrut-1
+    type: bagrut
+    title: הפעולה הראשית
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: &a7
+          - OBJ-10.1-1
+        prompt: למסה חופשית 2 היוצאת מהראשית ומגיעה למקום $x$ בזמן 4 חשבו את נגזרת
+          הפעולה לפי מיקום הקצה. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $dS=p\,dq-H\,dt$
+          - kind: manipulation
+            text: $S=x^2/4\Rightarrow S_x=x/2$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $4$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a1
+          - OBJ-10.2-1
+        prompt: עבור $H=p^2/2$ ופתרון בעל שיפוע מרחבי $x$ חשבו את הנגזרת החלקית בזמן.
+          הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $S_t+H(q,S_q,t)=0$
+          - kind: manipulation
+            text: $S_t=-H=-x^2/2$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $-40.5$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-10-bagrut-2
+    type: bagrut
+    title: משוואת המילטון־יעקובי
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a1
+        prompt: עבור $H=p^2/2$ ופתרון בעל שיפוע מרחבי $x$ חשבו את הנגזרת החלקית בזמן.
+          הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $S_t+H(q,S_q,t)=0$
+          - kind: manipulation
+            text: $S_t=-H=-x^2/2$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $-32$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a2
+          - OBJ-10.3-1
+        prompt: במסה 2 ובאזור שבו $E-V=x$ חשבו את נגזרת הפעולה המקוצרת בענף המתקדם.
+          הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $S(q,t)=W(q)-Et$
+          - kind: manipulation
+            text: $(W')^2/4=x\Rightarrow W'=2\sqrt{x}$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $6$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-10-bagrut-3
+    type: bagrut
+    title: הפרדת משתנים
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a2
+        prompt: במסה 2 ובאזור שבו $E-V=x$ חשבו את נגזרת הפעולה המקוצרת בענף המתקדם.
+          הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $S(q,t)=W(q)-Et$
+          - kind: manipulation
+            text: $(W')^2/4=x\Rightarrow W'=2\sqrt{x}$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $5.65685$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a3
+          - OBJ-10.4-1
+        prompt: ביחידות מסה אחת ובשדה $V=-1/r$ נתונים $r=1,\ell=1,E=x$. מצאו תנע רדיאלי
+          יוצא. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $W=\ell\phi+W_r(r)$
+          - kind: manipulation
+            text: $p_r=\sqrt{2(E+1/r)-\ell^2/r^2}=\sqrt{2x+1}$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $4.3589$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-10-bagrut-4
+    type: bagrut
+    title: הפרדה במתנד ובבעיית קפלר
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a3
+        prompt: ביחידות מסה אחת ובשדה $V=-1/r$ נתונים $r=1,\ell=1,E=x$. מצאו תנע רדיאלי
+          יוצא. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $W=\ell\phi+W_r(r)$
+          - kind: manipulation
+            text: $p_r=\sqrt{2(E+1/r)-\ell^2/r^2}=\sqrt{2x+1}$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $4.12311$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a4
+          - OBJ-10.5-1
+        prompt: למתנד אנרגיה 12 ותדירות זוויתית $x$. מה הפעולה? הציבו $x=9$ ונמקו את
+          החישוב.
+        solution:
+          - kind: law
+            text: $J=\frac1{2\pi}\oint p\,dq$
+          - kind: manipulation
+            text: $J=\frac{\pi q_{\max}p_{\max}}{2\pi}=E/\omega=12/x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $1.33333$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-10-bagrut-5
+    type: bagrut
+    title: משתני פעולה־זווית
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a4
+        prompt: למתנד אנרגיה 12 ותדירות זוויתית $x$. מה הפעולה? הציבו $x=8$ ונמקו את
+          החישוב.
+        solution:
+          - kind: law
+            text: $J=\frac1{2\pi}\oint p\,dq$
+          - kind: manipulation
+            text: $J=\frac{\pi q_{\max}p_{\max}}{2\pi}=E/\omega=12/x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $1.5$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a5
+          - OBJ-10.6-1
+        prompt: נתון $H=J_1^2+3J_2$. חשבו את התדירות הראשונה כאשר $J_1=x$. הציבו $x=9$
+          ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\dot\theta_i=\partial_{J_i}H,\quad\dot J_i=0$
+          - kind: manipulation
+            text: $\omega_1=2J_1=2x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $18$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-10-bagrut-6
+    type: bagrut
+    title: מערכות אינטגרביליות
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a5
+        prompt: נתון $H=J_1^2+3J_2$. חשבו את התדירות הראשונה כאשר $J_1=x$. הציבו $x=8$
+          ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\dot\theta_i=\partial_{J_i}H,\quad\dot J_i=0$
+          - kind: manipulation
+            text: $\omega_1=2J_1=2x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $16$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a6
+          - OBJ-10.7-1
+        prompt: אנרגיית מתנד בתחילה 6 ותדירותו הזוויתית 2. התדירות משתנה באיטיות לערך
+          $x$. העריכו את האנרגיה הסופית. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $J\simeq\mathrm{const}$
+          - kind: manipulation
+            text: $E_f/x\simeq6/2\Rightarrow E_f\simeq3x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $27$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-10-bagrut-7
+    type: bagrut
+    title: אינווריאנטים אדיאבטיים
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a6
+        prompt: אנרגיית מתנד בתחילה 6 ותדירותו הזוויתית 2. התדירות משתנה באיטיות לערך
+          $x$. העריכו את האנרגיה הסופית. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $J\simeq\mathrm{const}$
+          - kind: manipulation
+            text: $E_f/x\simeq6/2\Rightarrow E_f\simeq3x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $24$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: *a7
+        prompt: למסה חופשית 2 היוצאת מהראשית ומגיעה למקום $x$ בזמן 4 חשבו את נגזרת
+          הפעולה לפי מיקום הקצה. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $dS=p\,dq-H\,dt$
+          - kind: manipulation
+            text: $S=x^2/4\Rightarrow S_x=x/2$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $4.5$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה

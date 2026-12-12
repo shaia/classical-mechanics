@@ -1,0 +1,17 @@
+lesson: "10.5"
+practice:
+  - id: W-10.5-01
+    objectives:
+      - OBJ-10.5-1
+    level: mid
+    prompt: למתנד אנרגיה 12 ותדירות זוויתית $x$. מה הפעולה? פתחו ביטוי כללי והציבו
+      $x=7$.
+    answer: $1.71429$
+    solution:
+      - kind: law
+        text: $J=\frac1{2\pi}\oint p\,dq$
+      - kind: manipulation
+        text: $J=\frac{\pi q_{\max}p_{\max}}{2\pi}=E/\omega=12/x$
+      - kind: result
+        text: בהצבת $x=7$ מתקבלת התוצאה $1.71429$.
+challenge: []

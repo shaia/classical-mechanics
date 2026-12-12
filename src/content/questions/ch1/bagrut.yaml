@@ -1,0 +1,194 @@
+chapter: 1
+questions:
+  - id: Q-1-bagrut-1
+    type: bagrut
+    title: דרגות חופש ומרחב הקונפיגורציות
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: &a5
+          - OBJ-1.1-1
+        prompt: יש $x$ חלקיקים במרחב, כל אחד נע על כדור קבוע משלו. כמה דרגות חופש יש
+          למערכת? הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $d=3N-k$
+          - kind: manipulation
+            text: $d=3x-x=2x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $16$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a1
+          - OBJ-1.2-1
+        prompt: חרוז במרחק $x$ מהראשית מחליק במהירות רדיאלית 3 על מוט המסתובב במהירות
+          זוויתית 2. חשבו את גודל מהירותו. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\dot{\mathbf r}=\sum_i\partial_{q_i}\mathbf r\,\dot q_i+\partial_t\mathbf
+              r$
+          - kind: manipulation
+            text: $v=\sqrt{3^2+(2x)^2}$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $18.2483$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-1-bagrut-2
+    type: bagrut
+    title: מהירויות מוכללות
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a1
+        prompt: חרוז במרחק $x$ מהראשית מחליק במהירות רדיאלית 3 על מוט המסתובב במהירות
+          זוויתית 2. חשבו את גודל מהירותו. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\dot{\mathbf r}=\sum_i\partial_{q_i}\mathbf r\,\dot q_i+\partial_t\mathbf
+              r$
+          - kind: manipulation
+            text: $v=\sqrt{3^2+(2x)^2}$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $16.2788$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a2
+          - OBJ-1.3-1
+        prompt: גלגל ברדיוס 2 התגלגל בקו ישר בזווית $x$ רדיאנים בכיוון ההתקדמות. מה
+          המרחק שעבר? הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\sum_i a_i(q,t)\dot q_i+b(q,t)=0$
+          - kind: manipulation
+            text: $ds=2d\theta\Rightarrow s=2x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $18$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-1-bagrut-3
+    type: bagrut
+    title: אילוצים הולונומיים ולא־הולונומיים
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a2
+        prompt: גלגל ברדיוס 2 התגלגל בקו ישר בזווית $x$ רדיאנים בכיוון ההתקדמות. מה
+          המרחק שעבר? הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\sum_i a_i(q,t)\dot q_i+b(q,t)=0$
+          - kind: manipulation
+            text: $ds=2d\theta\Rightarrow s=2x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $16$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a3
+          - OBJ-1.4-1
+        prompt: כוח $(3,4)$ פועל על חרוז במסילה אופקית. חשבו את מקדם העבודה עבור העתקה
+          $(x,0)\delta a$. הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i$
+          - kind: manipulation
+            text: $\delta W/\delta a=3x+4\cdot0$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $27$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-1-bagrut-4
+    type: bagrut
+    title: עבודה וירטואלית
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a3
+        prompt: כוח $(3,4)$ פועל על חרוז במסילה אופקית. חשבו את מקדם העבודה עבור העתקה
+          $(x,0)\delta a$. הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i$
+          - kind: manipulation
+            text: $\delta W/\delta a=3x+4\cdot0$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $24$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: &a4
+          - OBJ-1.5-1
+        prompt: מסה $x$ נעה על מסילה חלקה. רכיב הכוח המשיק הוא 12. מה התאוצה המשיקית?
+          הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\sum_i(\mathbf F_i-m_i\mathbf a_i)\cdot\delta\mathbf r_i=0$
+          - kind: manipulation
+            text: $(12-xa_t)\delta s=0\Rightarrow a_t=12/x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $1.33333$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+  - id: Q-1-bagrut-5
+    type: bagrut
+    title: עקרון ד׳אלמבר
+    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    parts:
+      - type: open
+        label: א
+        points: 10
+        objectives: *a4
+        prompt: מסה $x$ נעה על מסילה חלקה. רכיב הכוח המשיק הוא 12. מה התאוצה המשיקית?
+          הציבו $x=8$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $\sum_i(\mathbf F_i-m_i\mathbf a_i)\cdot\delta\mathbf r_i=0$
+          - kind: manipulation
+            text: $(12-xa_t)\delta s=0\Rightarrow a_t=12/x$
+          - kind: result
+            text: בהצבת $x=8$ מתקבלת התוצאה $1.5$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
+      - type: open
+        label: ב
+        points: 10
+        objectives: *a5
+        prompt: יש $x$ חלקיקים במרחב, כל אחד נע על כדור קבוע משלו. כמה דרגות חופש יש
+          למערכת? הציבו $x=9$ ונמקו את החישוב.
+        solution:
+          - kind: law
+            text: $d=3N-k$
+          - kind: manipulation
+            text: $d=3x-x=2x$
+          - kind: result
+            text: בהצבת $x=9$ מתקבלת התוצאה $18$.
+        rubric:
+          - text: בחירת המשוואה המתאימה והסבר ההנחות
+          - text: פיתוח הביטוי והצבה נכונה
