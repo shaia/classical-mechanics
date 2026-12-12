@@ -1,4 +1,4 @@
-﻿/**
+/**
  * The step bus: text steps drive the live figure beside them (scrollytelling).
  *
  * A <Step fig="fig-1-5" state={{...}}> in the text page becomes an element with data
@@ -68,6 +68,12 @@ export function initStepObserver() {
   steps.forEach((s) => {
     io.observe(s);
     s.addEventListener('click', () => activate(s, true));
+    s.addEventListener('keydown', event => {
+      if (event.target === s && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        activate(s, true);
+      }
+    });
   });
 }
 

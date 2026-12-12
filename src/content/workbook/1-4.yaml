@@ -77,4 +77,210 @@ practice:
       - kind: result
         text: העבודה חייבת להתאפס לכל שינוי זווית מותר ולכן המומנטים המנוגדים שווים
           בגודלם.
+  - level: basic
+    prompt: מצאו בכופלי לגרנז׳ את הערך הגדול ביותר ואת הקטן ביותר של $f(x,y)=x+y$ על
+      האליפסה $x^2+4y^2=4$, ובאילו נקודות הם מתקבלים.
+    answer: המקסימום $f=\sqrt5$ ב-$\left(\frac{4}{\sqrt5},\frac{1}{\sqrt5}\right)$,
+      והמינימום $f=-\sqrt5$ בנקודה הנגדית.
+    solution:
+      - kind: reasoning
+        text: האליפסה סגורה וחסומה, ולכן יש מקסימום ומינימום, והם בין הפתרונות של מערכת
+          לגרנז׳. מבטאים את $x$ ואת $y$ בעזרת $\lambda$ ומציבים באילוץ.
+      - kind: manipulation
+        text: "$\\nabla f=(1,1)$, $\\nabla g=(2x,8y)$ עם $g=x^2+4y^2-4$. $\\nabla
+          g=\\vec0$ רק בראשית, שאינה על האליפסה. המערכת: $1=2\\lambda x$,
+          $1=8\\lambda y$, $x^2+4y^2=4$."
+      - kind: reasoning
+        text: "מהמשוואה הראשונה $\\lambda\\ne0$, ולכן מותר לחלק בו:
+          $x=\\frac{1}{2\\lambda}$, $y=\\frac{1}{8\\lambda}$."
+      - kind: manipulation
+        text: "באילוץ:
+          $\\frac{1}{4\\lambda^2}+\\frac{4}{64\\lambda^2}=\\frac{5}{16\\lambda^\
+          2}=4$, כלומר $\\lambda^2=\\frac{5}{64}$,
+          $\\lambda=\\pm\\frac{\\sqrt5}{8}$."
+      - kind: manipulation
+        text: "עם $\\lambda=\\frac{\\sqrt5}{8}$: $x=\\frac{4}{\\sqrt5}$,
+          $y=\\frac{1}{\\sqrt5}$, ו-$f=\\frac{5}{\\sqrt5}=\\sqrt5\\approx2.236$.
+          עם $\\lambda=-\\frac{\\sqrt5}{8}$ הנקודה הנגדית, ו-$f=-\\sqrt5$."
+      - kind: reasoning
+        text: "הנקודה על האליפסה: $\\frac{16}{5}+\\frac45=4$ ✓. ועם $X=x$, $Y=2y$ (אז
+          $X^2+Y^2=4$):
+          $x+y=(1,\\tfrac12)\\cdot(X,Y)\\le\\sqrt{1+\\frac14}\\cdot2=\\sqrt5$
+          ✓."
+      - kind: result
+        text: המקסימום $f=\sqrt5$ ב-$\left(\frac{4}{\sqrt5},\frac{1}{\sqrt5}\right)$;
+          המינימום $f=-\sqrt5$
+          ב-$\left(-\frac{4}{\sqrt5},-\frac{1}{\sqrt5}\right)$.
+    id: W-1.4-07
+    objectives:
+      - OBJ-1.4-1
+      - OBJ-1.4-2
+  - level: mid
+    qualitative: true
+    prompt: 'סטודנטית חיפשה את המקסימום ואת המינימום של $f(x,y)=x^2+3y^2$ על המעגל
+      $x^2+y^2=4$. היא כתבה: "$2x=2\lambda x$, ולכן $\lambda=1$. מהמשוואה
+      השנייה, $6y=2y$, כלומר $y=0$, והנקודות $(\pm2,0)$. בשתיהן $f=4$, ולכן $f$
+      קבועה על המעגל, והמקסימום והמינימום שניהם 4." מצאו את הטעות, ופתרו נכון.'
+    answer: היא חילקה ב-$x$ ואיבדה את המקרה $x=0$. המקסימום 12 ב-$(0,\pm2)$,
+      והמינימום 4 ב-$(\pm2,0)$.
+    solution:
+      - kind: reasoning
+        text: לא מחלקים במשתנה שעשוי להתאפס. מעבירים אגף ומפרקים לגורמים, ובודקים כל
+          גורם לחוד.
+      - kind: reasoning
+        text: "הטעות: מ-$2x=2\\lambda x$ היא חילקה ב-$x$. זה מותר רק כש-$x\\ne0$, והמקרה
+          $x=0$ אבד."
+      - kind: manipulation
+        text: "נכון: $2x=2\\lambda x$ שקולה ל-$x(1-\\lambda)=0$, ו-$6y=2\\lambda y$
+          שקולה ל-$y(3-\\lambda)=0$."
+      - kind: manipulation
+        text: "אם $x=0$: מהאילוץ $y=\\pm2$, ואז $\\lambda=3$. $f(0,\\pm2)=12$. אם
+          $x\\ne0$: $\\lambda=1$, ואז $y\\cdot2=0$, $y=0$, $x=\\pm2$.
+          $f(\\pm2,0)=4$."
+      - kind: reasoning
+        text: המעגל סגור וחסום, ולכן המקסימום הוא 12, ב-$(0,\pm2)$, והמינימום 4,
+          ב-$(\pm2,0)$. $f$ אינה קבועה.
+      - kind: reasoning
+        text: "על המעגל $x^2=4-y^2$, ולכן $f=4+2y^2$, עם $y^2$ בין 0 ל-4: בין 4 ל-12 ✓."
+      - kind: result
+        text: "הטעות: חלוקה ב-$x$. המקסימום 12 ב-$(0,\\pm2)$, המינימום 4 ב-$(\\pm2,0)$."
+    id: W-1.4-08
+    objectives:
+      - OBJ-1.4-1
+      - OBJ-1.4-2
+  - level: mid
+    prompt: מצאו את הנקודות של האליפסה $x^2+xy+y^2=3$ הקרובות ביותר לראשית ואת
+      הרחוקות ביותר ממנה, ואת המרחקים.
+    answer: הקרובות $\pm(1,1)$, במרחק $\sqrt2$; הרחוקות
+      $\pm\left(\sqrt3,-\sqrt3\right)$, במרחק $\sqrt6$.
+    solution:
+      - kind: reasoning
+        text: ממזערים וממקסמים את ריבוע המרחק $f=x^2+y^2$, ובסוף מוציאים שורש. את
+          $\lambda$ מסלקים בכפל בהצלבה, בלי לחלק.
+      - kind: manipulation
+        text: "$\\nabla f=(2x,2y)$, $\\nabla g=(2x+y,\\ x+2y)$. המערכת:
+          $2x=\\lambda(2x+y)$, $2y=\\lambda(x+2y)$, $x^2+xy+y^2=3$."
+      - kind: manipulation
+        text: "הגרדיאנטים מקבילים כש-$f_xg_y-f_yg_x=0$: $2x(x+2y)-2y(2x+y)=2x^2-2y^2=0$,
+          כלומר $y=\\pm x$. ($\\nabla g=\\vec0$ רק בראשית, שאינה על העקום.)"
+      - kind: manipulation
+        text: "$y=x$: $3x^2=3$, הנקודות $\\pm(1,1)$, עם $f=2$ ו-$\\lambda=\\frac23$.
+          $y=-x$: $x^2=3$, הנקודות $\\pm\\left(\\sqrt3,-\\sqrt3\\right)$, עם
+          $f=6$ ו-$\\lambda=2$."
+      - kind: reasoning
+        text: "האליפסה סגורה וחסומה, ולכן הקטן מבין הערכים, $f=2$, הוא המינימום, והגדול,
+          $f=6$, הוא המקסימום. המרחקים: $\\sqrt2$ ו-$\\sqrt6$."
+      - kind: reasoning
+        text: "בקואורדינטות קוטביות: $r^2\\left(1+\\cos\\theta\\sin\\theta\\right)=3$,
+          כלומר $r^2=\\frac{3}{1+\\frac12\\sin2\\theta}$, שנע בין
+          $\\frac{3}{3/2}=2$ ל-$\\frac{3}{1/2}=6$ ✓."
+      - kind: result
+        text: הקרובות ביותר $\pm(1,1)$, במרחק $\sqrt2$; הרחוקות ביותר
+          $\pm\left(\sqrt3,-\sqrt3\right)$, במרחק $\sqrt6$.
+    id: W-1.4-09
+    objectives:
+      - OBJ-1.4-1
+      - OBJ-1.4-2
+  - level: bagrut
+    qualitative: true
+    prompt: >-
+      אור עובר מהנקודה $A=(0,a)$, באוויר, אל הנקודה $B=(L,-b)$, במים,
+      כש-$a,b,L>0$ וציר $x$ הוא פני המים. המהירות באוויר $v_1$ ובמים $v_2$. האור
+      חוצה את פני המים בנקודה $(p,0)$, ונסמן $q=L-p$. לפי עיקרון פרמה, האור בוחר
+      את המסלול שזמן המעבר בו קטן ביותר:
+
+      $$T=\frac{\sqrt{a^2+p^2}}{v_1}+\frac{\sqrt{b^2+q^2}}{v_2} ,\qquad p+q=L
+      .$$
+
+
+      (א) כתבו את מערכת לגרנז׳ ל-$T(p,q)$ תחת האילוץ $p+q=L$.
+
+
+      (ב) נסמן ב-$\theta_1$ וב-$\theta_2$ את הזוויות של שני קטעי המסלול עם האנך
+      לפני המים. הראו שבפתרון
+      $\frac{\sin\theta_1}{v_1}=\frac{\sin\theta_2}{v_2}$ (חוק סנל).
+
+
+      (ג) מה יוצא כש-$v_1=v_2$?
+    answer: "(א) $\\frac{p}{v_1\\sqrt{a^2+p^2}}=\\lambda$,
+      $\\frac{q}{v_2\\sqrt{b^2+q^2}}=\\lambda$, $p+q=L$. (ב)
+      $\\sin\\theta_1=\\frac{p}{\\sqrt{a^2+p^2}}$
+      ו-$\\sin\\theta_2=\\frac{q}{\\sqrt{b^2+q^2}}$. (ג) $\\theta_1=\\theta_2$:
+      קו ישר."
+    solution:
+      - kind: reasoning
+        text: שני משתנים, $p$ ו-$q$, ואילוץ לינארי. $\nabla g=(1,1)$, ולכן התנאי של
+          לגרנז׳ אומר ששתי הנגזרות החלקיות של $T$ שוות (לאותו $\lambda$).
+      - kind: manipulation
+        text: "(א) $T_p=\\frac{p}{v_1\\sqrt{a^2+p^2}}$
+          ו-$T_q=\\frac{q}{v_2\\sqrt{b^2+q^2}}$ (כלל השרשרת על השורש). המערכת:
+          $T_p=\\lambda$, $T_q=\\lambda$, $p+q=L$."
+      - kind: reasoning
+        text: (ב) בקטע מ-$A$ אל $(p,0)$ ההתקדמות האופקית $p$ והאורך $\sqrt{a^2+p^2}$.
+          הזווית עם האנך היא $\theta_1$, ולכן במשולש ישר הזווית
+          $\sin\theta_1=\frac{p}{\sqrt{a^2+p^2}}$. באותו אופן
+          $\sin\theta_2=\frac{q}{\sqrt{b^2+q^2}}$.
+      - kind: reasoning
+        text: "לכן $T_p=\\frac{\\sin\\theta_1}{v_1}$
+          ו-$T_q=\\frac{\\sin\\theta_2}{v_2}$, ומהמערכת שניהם $\\lambda$:
+          $\\frac{\\sin\\theta_1}{v_1}=\\frac{\\sin\\theta_2}{v_2}$."
+      - kind: reasoning
+        text: "למה זה מינימום: על האילוץ $q=L-p$,
+          ו-$\\frac{dT}{dp}=\\frac{\\sin\\theta_1}{v_1}-\\frac{\\sin\\theta_2}{\
+          v_2}$. הנגזרת של $\\sin\\theta_1=\\frac{p}{\\sqrt{a^2+p^2}}$ לפי $p$
+          היא $\\frac{a^2}{\\left(a^2+p^2\\right)^{3/2}}>0$, ולכן
+          $\\sin\\theta_1$ עולה עם $p$. באותו אופן $\\sin\\theta_2$ עולה עם
+          $q=L-p$, כלומר יורדת כש-$p$ גדל. לכן $\\frac{dT}{dp}$ עולה: ב-$p=0$
+          היא $-\\frac{\\sin\\theta_2}{v_2}<0$, ב-$p=L$ היא
+          $\\frac{\\sin\\theta_1}{v_1}>0$, והיא מתאפסת פעם אחת. שם המינימום."
+      - kind: manipulation
+        text: "(ג) אם $v_1=v_2$, אז $\\sin\\theta_1=\\sin\\theta_2$, וכששתי הזוויות חדות
+          $\\theta_1=\\theta_2$: האור לא נשבר, והמסלול קו ישר מ-$A$ אל $B$."
+      - kind: reasoning
+        text: "(ג) בקו הישר מ-$(0,a)$ אל $(L,-b)$ נקודת החצייה היא $p=\\frac{aL}{a+b}$,
+          ושם $\\frac{p}{a}=\\frac{q}{b}=\\frac{L}{a+b}$, כלומר
+          $\\tan\\theta_1=\\tan\\theta_2$ ✓: אותה זווית. ובמים האור איטי יותר
+          ($v_2<v_1$), ולכן $\\sin\\theta_2<\\sin\\theta_1$: הקרן נשברת אל האנך,
+          כמו שרואים בכוס מים."
+      - kind: result
+        text: $T_p=T_q=\lambda$, כלומר
+          $\frac{\sin\theta_1}{v_1}=\frac{\sin\theta_2}{v_2}$; כש-$v_1=v_2$
+          המסלול ישר.
+    id: W-1.4-10
+    objectives:
+      - OBJ-1.4-1
+      - OBJ-1.4-2
+  - level: bagrut
+    prompt: מצאו את המקסימום ואת המינימום של $f(x,y)=2x^2+y^2-y$ בעיגול
+      $x^2+y^2\le1$. את השפה טפלו בכופלי לגרנז׳.
+    answer: המקסימום $f=\frac94$ ב-$\left(\pm\frac{\sqrt3}{2},-\frac12\right)$;
+      המינימום $f=-\frac14$ ב-$\left(0,\frac12\right)$.
+    solution:
+      - kind: reasoning
+        text: "מועמדים לקיצון: נקודות קריטיות בפנים, הקיצון על השפה (כאן בכופלי לגרנז׳),
+          והשוואה של כל המועמדים. העיגול סגור וחסום, ולכן המקסימום והמינימום
+          קיימים."
+      - kind: manipulation
+        text: "בפנים: $f_x=4x=0$, $f_y=2y-1=0$, הנקודה $\\left(0,\\frac12\\right)$, בתוך
+          העיגול, עם $f=\\frac14-\\frac12=-\\frac14$."
+      - kind: manipulation
+        text: "השפה $g=x^2+y^2-1=0$: $4x=2\\lambda x$ ו-$2y-1=2\\lambda y$. הראשונה
+          שקולה ל-$x(2-\\lambda)=0$."
+      - kind: manipulation
+        text: "אם $x=0$: $y=\\pm1$, עם $f(0,1)=0$ ו-$f(0,-1)=2$. אם $\\lambda=2$:
+          $2y-1=4y$, כלומר $y=-\\frac12$, ו-$x=\\pm\\frac{\\sqrt3}{2}$, עם
+          $f=2\\cdot\\frac34+\\frac14+\\frac12=\\frac94$."
+      - kind: reasoning
+        text: "ערכי $f$ במועמדים: $f=-\\frac14$, $f=0$, $f=2$ ו-$f=\\frac94$. המקסימום
+          $f=\\frac94$ והמינימום $f=-\\frac14$."
+      - kind: reasoning
+        text: "על השפה $x^2=1-y^2$, ולכן $f=2-y^2-y$ עם $y\\in[-1,1]$: פרבולה עם קודקוד
+          ב-$y=-\\frac12$, שבו $\\frac94$, ובקצוות $2$ ו-$0$ ✓."
+      - kind: result
+        text: המקסימום $f=\frac94$ ב-$\left(\pm\frac{\sqrt3}{2},-\frac12\right)$,
+          המינימום $f=-\frac14$ ב-$\left(0,\frac12\right)$.
+    id: W-1.4-11
+    objectives:
+      - OBJ-1.4-1
+      - OBJ-1.4-2
 challenge: []

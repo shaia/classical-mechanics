@@ -24,7 +24,7 @@ export default function Revisit({ id }: { id: string }) {
   if (!data) return <div class="revisit" aria-hidden="true" />;
   const saved = progress.value.predictions[id];
   if (!saved) {
-    return <p class="revisit hand">בתחילת השיעור לא נרשם חיזוי. אפשר לחזור למעלה ולנסות, גם עכשיו.</p>;
+    return <p class="revisit hand">עדיין לא נרשם חיזוי. אפשר לחזור למעלה ולנסות, גם עכשיו.</p>;
   }
   const mine = Number(saved.choice);
   const right = mine === data.answer;

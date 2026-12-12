@@ -65,7 +65,7 @@ const { id, title, prev, next } = Astro.props;
       const li = document.createElement('li');
       const a = document.createElement('a');
       a.href = `#${b.id}`;
-      a.title = KICK[b.dataset.block ?? ''] ?? '';
+      a.title = b.querySelector('h2')?.textContent ?? KICK[b.dataset.block ?? ''] ?? '';
       a.setAttribute('aria-label', a.title);
       li.append(a);
       dots.append(li);

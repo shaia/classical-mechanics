@@ -75,4 +75,241 @@ practice:
       - kind: result
         text: נגזרת הבסיס המסתובב נותנת $-r b^2$ בכיוון הרדיאלי ו־$2ab$ בכיוון המשיקי.
           לכן התאוצה אינה אפס.
+  - level: basic
+    qualitative: true
+    prompt: >-
+      מכונית נוסעת על מסלול מעגלי סביב הנקודה O, נגד כיוון השעון, והנהג בולם, כך
+      שגודל המהירות קטן. O היא הראשית.
+
+      א. אילו מארבעת האיברים של התאוצה הקוטבית, $\ddot r$, $(-r\dot\theta^2)$,
+      $r\ddot\theta$ ו-$2\dot r\dot\theta$, שונים מאפס?
+
+      ב. מה הסימן של כל אחד מהם, ומה כל אחד עושה למהירות?
+    answer: >-
+      א. רק $(-r\dot\theta^2)$ ו-$r\ddot\theta$.
+
+      ב. $(-r\dot\theta^2) \lt 0$: אל O, מסובב את המהירות. $r\ddot\theta \lt 0$:
+      נגד התנועה, מקטין את גודל המהירות.
+    solution:
+      - kind: law
+        text: $\vec a = (\ddot r - r\dot\theta^2)\hat r + (r\ddot\theta + 2\dot
+          r\dot\theta)\hat\theta$.
+      - kind: reasoning
+        text: >-
+          א. $r$ קבוע, ולכן $\dot r = \ddot r = 0$, ואיתם $2\dot r\dot\theta =
+          0$. המכונית מסתובבת, $\dot\theta \gt 0$, ולכן $(-r\dot\theta^2) \ne
+          0$. היא מאטה, ולכן $\dot\theta$ קטן: $\ddot\theta \lt 0$,
+          ו-$r\ddot\theta \ne 0$.
+
+          ב. $(-r\dot\theta^2)$ שלילי: לאורך $(-\hat r)$, אל O. הוא ניצב למהירות
+          ומשנה רק את הכיוון שלה. $r\ddot\theta$ שלילי: לאורך $(-\hat\theta)$,
+          נגד כיוון התנועה. במעגל $\hat\theta$ משיק למסלול, ולכן זה הרכיב שמקטין
+          את גודל המהירות.
+      - kind: limit
+        text: כשהנהג מפסיק לבלום, $\ddot\theta = 0$, ונשארת רק התאוצה הצנטריפטלית של
+          תנועה מעגלית אחידה.
+      - kind: units
+        text: $r\dot\theta^2$ ו-$r\ddot\theta$ שניהם $\text{m}\cdot\text{1/s}^2 =
+          \text{m/s}^2$.
+      - kind: result
+        text: א. $(-r\dot\theta^2)$ ו-$r\ddot\theta$. ב. הראשון אל O ומסובב את המהירות;
+          השני נגד התנועה ומקטין את גודלה.
+    id: W-1.2-07
+    objectives:
+      - OBJ-1.2-1
+      - OBJ-1.2-2
+  - level: mid
+    qualitative: true
+    prompt: >-
+      ילדה הולכת **פנימה**, מהשפה אל המרכז, לאורך קו רדיאלי על קרוסלה, במהירות
+      קבועה ביחס לקרוסלה. הקרוסלה מסתובבת נגד כיוון השעון (במבט מלמעלה) במהירות
+      זוויתית קבועה. קבעו ונמקו:
+
+      א. האם הרכיב המשיקי של התאוצה שלה, כפי שהיא נמדדת מהקרקע, פונה בכיוון
+      הסיבוב או נגדו?
+
+      ב. האם גודל המהירות שלה, כפי שהוא נמדד מהקרקע, גדל, קטן או נשאר קבוע?
+    answer: |-
+      א. נגד כיוון הסיבוב.
+      ב. קטן.
+    solution:
+      - kind: law
+        text: $a_\theta = r\ddot\theta + 2\dot r\dot\theta$ ו-$|\vec v|^2 = \dot r^2 +
+          r^2\dot\theta^2$.
+      - kind: reasoning
+        text: >-
+          א. $\dot\theta = \omega \gt 0$ קבוע, ולכן $r\ddot\theta = 0$. היא
+          הולכת פנימה, ולכן $\dot r \lt 0$, ו-$a_\theta = 2\dot r\omega \lt 0$:
+          לאורך $(-\hat\theta)$, נגד הסיבוב. שתי התרומות של איבר קוריוליס
+          מתהפכות: המהירות הרדיאלית שלה פונה עכשיו פנימה, והרכיב המשיקי
+          $r\omega$ קטן כש-$r$ קטן.
+
+          ב. $\dot r$ קבוע, ו-$r^2\omega^2$ קטן כש-$r$ קטן, ולכן $|\vec v|$ קטן.
+          למשל, עם $0.5\,\text{m/s}$ ו-$1.0\,\text{rad/s}$: מ-$3.04\,\text{m/s}$
+          ב-$r = 3\,\text{m}$ ל-$1.12\,\text{m/s}$ ב-$r = 1\,\text{m}$.
+      - kind: limit
+        text: "כשהיא עומדת במקום על הקרוסלה, $\\dot r = 0$, ו-$a_\\theta = 0$: נשארת רק
+          התאוצה הצנטריפטלית. וכשהיא מגיעה למרכז, $r = 0$, וגודל המהירות שלה הוא
+          רק $|\\dot r|$."
+      - kind: units
+        text: $\dot r\omega$ הוא $\text{m/s}\cdot\text{1/s} = \text{m/s}^2$.
+      - kind: result
+        text: "א. נגד הסיבוב: $a_\\theta = 2\\dot r\\omega \\lt 0$. ב. גודל המהירות
+          קטן."
+    id: W-1.2-08
+    objectives:
+      - OBJ-1.2-1
+      - OBJ-1.2-2
+  - level: mid
+    prompt: מוט מתחיל להסתובב ממנוחה במישור אופקי סביב אחד מקצותיו, בתאוצה זוויתית
+      קבועה $\alpha = 2.0\,\text{rad/s}^2$, כך ש-$\theta = \tfrac12\alpha t^2$.
+      ברגע $t = 0$ טבעת קטנה יוצאת מהציר ומחליקה לאורך המוט החוצה במהירות קבועה
+      $u = 0.30\,\text{m/s}$ ביחס למוט. מצאו את ארבעת האיברים של התאוצה של
+      הטבעת, את $a_r$ ואת $a_\theta$, ואת גודל התאוצה ברגע $t = 1.0\,\text{s}$.
+    answer: $\ddot r = 0$, $(-r\dot\theta^2) = -1.2$, $r\ddot\theta = 0.60$, $2\dot
+      r\dot\theta = 1.2$ (ב-$\text{m/s}^2$); $a_r = -1.2\,\text{m/s}^2$,
+      $a_\theta = 1.8\,\text{m/s}^2$, $|\vec a| = 2.16\,\text{m/s}^2$.
+    solution:
+      - kind: given
+        text: $r = ut$, $\dot r = u$, $\ddot r = 0$; $\dot\theta = \alpha t$,
+          $\ddot\theta = \alpha$. הראשית בציר, $\theta$ בכיוון הסיבוב.
+      - kind: law
+        text: $a_r = \ddot r - r\dot\theta^2$ ו-$a_\theta = r\ddot\theta + 2\dot
+          r\dot\theta$.
+      - kind: manipulation
+        text: $a_r = -ut\cdot\alpha^2t^2 = -u\alpha^2t^3$ ו-$a_\theta = ut\alpha +
+          2u\alpha t = 3u\alpha t$.
+      - kind: limit
+        text: כש-$u = 0$ הטבעת נשארת בציר, ושני הרכיבים אפס, כמו שצריך. ב-$a_\theta$
+          איבר קוריוליס גדול פי 2 מהאיבר $r\ddot\theta$ בכל רגע, כי
+          $2u\cdot\alpha t$ לעומת $ut\cdot\alpha$.
+      - kind: units
+        text: $u\alpha t$ הוא $\text{m/s}\cdot\text{rad/s}^2\cdot\text{s} =
+          \text{m/s}^2$; $u\alpha^2t^3$ הוא
+          $\text{m/s}\cdot\text{1/s}^4\cdot\text{s}^3 = \text{m/s}^2$.
+      - kind: substitution
+        text: "ב-$t = 1.0\\,\\text{s}$: $r = 0.30\\,\\text{m}$, $\\dot\\theta =
+          2.0\\,\\text{rad/s}$. $(-r\\dot\\theta^2) = -0.30\\cdot4.0 =
+          -1.2\\,\\text{m/s}^2$, $r\\ddot\\theta = 0.30\\cdot2.0 =
+          0.60\\,\\text{m/s}^2$, $2\\dot r\\dot\\theta = 2\\cdot0.30\\cdot2.0 =
+          1.2\\,\\text{m/s}^2$. לכן $a_r = -1.2\\,\\text{m/s}^2$, $a_\\theta =
+          1.8\\,\\text{m/s}^2$ ו-$|\\vec a| = \\sqrt{1.2^2 + 1.8^2} =
+          2.16\\,\\text{m/s}^2$."
+      - kind: result
+        text: $a_r = -1.2\,\text{m/s}^2$, $a_\theta = 1.8\,\text{m/s}^2$, $|\vec a| =
+          2.16\,\text{m/s}^2$.
+    id: W-1.2-09
+    objectives:
+      - OBJ-1.2-1
+      - OBJ-1.2-2
+  - level: bagrut
+    prompt: >-
+      נקודה נעה על הספירלה הלוגריתמית $r = A\,e^{k\theta}$ ($A$ ו-$k$ קבועים
+      חיוביים), והזווית שלה גדלה בקצב קבוע, $\dot\theta = \omega$.
+
+      א. מצאו את $v_r$ ואת $v_\theta$, והראו שהזווית בין המהירות לבין $\hat r$
+      זהה בכל נקודה של המסלול.
+
+      ב. מצאו את $a_r$ ואת $a_\theta$, והראו ש-$|\vec a| = \omega^2 r\left(1 +
+      k^2\right)$.
+
+      ג. בדקו את התוצאות בגבול $k \to 0$.
+    answer: >-
+      א. $v_r = k\omega r$, $v_\theta = \omega r$; $\tan\beta = 1/k$, קבוע.
+
+      ב. $a_r = \omega^2 r\left(k^2 - 1\right)$, $a_\theta = 2k\omega^2 r$,
+      $|\vec a| = \omega^2 r(1 + k^2)$.
+
+      ג. מעגל: $v = \omega r$ לאורך $\hat\theta$, $|\vec a| = \omega^2 r$ אל
+      המרכז.
+    solution:
+      - kind: law
+        text: $\vec v = \dot r\,\hat r + r\dot\theta\,\hat\theta$, $\vec a = (\ddot r -
+          r\dot\theta^2)\hat r + (r\ddot\theta + 2\dot r\dot\theta)\hat\theta$,
+          וכלל השרשרת.
+      - kind: manipulation
+        text: >-
+          א. $\dot r = Ak e^{k\theta}\dot\theta = k\omega r$, ולכן $v_r =
+          k\omega r$ ו-$v_\theta = \omega r$. הזווית $\beta$ בין $\vec v$ לבין
+          $\hat r$ מקיימת $\tan\beta = v_\theta/v_r = 1/k$, שלא תלוי ב-$r$ או
+          ב-$\theta$.
+
+          ב. $\ddot r = k\omega\dot r = k^2\omega^2 r$ ו-$\ddot\theta = 0$. לכן
+          $a_r = k^2\omega^2 r - \omega^2 r = \omega^2 r(k^2 - 1)$ ו-$a_\theta =
+          2\cdot k\omega r\cdot\omega = 2k\omega^2 r$. ואז $|\vec a|^2 =
+          \omega^4r^2\left[(k^2 - 1)^2 + 4k^2\right] = \omega^4 r^2(k^2 + 1)^2$.
+      - kind: limit
+        text: "ג. כש-$k \\to 0$: $r = A$ קבוע, $v_r = 0$, $v_\\theta = \\omega A$
+          ($\\beta = 90^\\circ$, המהירות משיקה למעגל), $a_r = -\\omega^2 A$,
+          $a_\\theta = 0$: תנועה מעגלית אחידה. ובדיקה מספרית ב-$k = 0.20$:
+          $\\beta = \\arctan 5 = 78.7^\\circ$."
+      - kind: units
+        text: $k$ חסר ממדים (כי $k\theta$ במעריך), ולכן $\omega r$ ב-$\text{m/s}$
+          ו-$\omega^2 r$ ב-$\text{m/s}^2$.
+      - kind: result
+        text: א. $v_r = k\omega r$, $v_\theta = \omega r$, $\tan\beta = 1/k$. ב. $a_r =
+          \omega^2r(k^2 - 1)$, $a_\theta = 2k\omega^2 r$, $|\vec a| = \omega^2
+          r(1 + k^2)$. ג. מעגל אחיד.
+    id: W-1.2-10
+    objectives:
+      - OBJ-1.2-1
+      - OBJ-1.2-2
+  - level: bagrut
+    prompt: >-
+      מכ"ם על פסגת הר, בנקודה O, עוקב אחרי מטוס שטס במישור אופקי בגובה של הפסגה,
+      כך ש-$r$ ו-$\theta$ מתארים את התנועה במישור הזה. ברגע מסוים הוא מודד: $r =
+      8.0\,\text{km}$, $\dot r = 0$, $\dot\theta = 0.025\,\text{rad/s}$, $\ddot
+      r = 5.0\,\text{m/s}^2$ ו-$\ddot\theta = 0$.
+
+      א. מה המהירות של המטוס (גודל וכיוון ביחס לקו אל המכ"ם)?
+
+      ב. מה התאוצה של המטוס? מה אפשר להסיק על המסלול שלו?
+
+      ג. מתמחה טוען: "$\ddot r \ne 0$, ולכן המטוס מאיץ". מה הטעות שלו? מה היה
+      $\ddot r$ אילו המטוס היה מקיף את המכ"ם במעגל, באותה מהירות?
+    answer: >-
+      א. $200\,\text{m/s}$, ניצב לקו אל המכ"ם.
+
+      ב. $\vec a = 0$: ברגע הזה זה תואם טיסה בקו ישר במהירות קבועה, והמטוס
+      בנקודה הקרובה ביותר למכ"ם.
+
+      ג. $\ddot r$ אינו הרכיב הרדיאלי של התאוצה, שהוא $\ddot r - r\dot\theta^2 =
+      0$. במעגל היה $\ddot r = 0$.
+    solution:
+      - kind: law
+        text: $\vec v = \dot r\,\hat r + r\dot\theta\,\hat\theta$ ו-$\vec a = (\ddot r -
+          r\dot\theta^2)\hat r + (r\ddot\theta + 2\dot r\dot\theta)\hat\theta$.
+      - kind: manipulation
+        text: >-
+          א. $v_r = 0$ ו-$v_\theta = r\dot\theta$: המהירות כולה בכיוון
+          $\hat\theta$, ניצבת לקו אל המכ"ם.
+
+          ב. $a_r = \ddot r - r\dot\theta^2$ ו-$a_\theta = 0 +
+          2\cdot0\cdot\dot\theta = 0$. בהצבה $r\dot\theta^2 =
+          8.0\cdot10^3\cdot(0.025)^2 = 5.0\,\text{m/s}^2$, בדיוק $\ddot r$, ולכן
+          $a_r = 0$. $\dot r = 0$ אומר שהמרחק מינימלי (או מקסימלי) ברגע הזה,
+          ו-$\ddot r \gt 0$ אומר שהוא מינימום.
+      - kind: reasoning
+        text: ג. $\ddot r$ מתאר איך המרחק מהמכ"ם משתנה, לא את התאוצה. במטוס שעובר ליד
+          המכ"ם בקו ישר המרחק $\sqrt{d^2 + v^2t^2}$ אינו קווי בזמן, ולכן $\ddot
+          r \gt 0$ גם בלי שום תאוצה. במעגל סביב המכ"ם $r$ קבוע, ולכן $\ddot r =
+          0$, והתאוצה דווקא $r\dot\theta^2 = 5.0\,\text{m/s}^2$ אל המכ"ם.
+      - kind: limit
+        text: "בדיקה: אחרי $10\\,\\text{s}$ בקו ישר, המטוס $2.0\\,\\text{km}$ מהנקודה
+          הקרובה, והמרחק $\\sqrt{8.0^2 + 2.0^2} = 8.25\\,\\text{km}$. הקירוב $r
+          \\approx r_0 + \\tfrac12\\ddot r\\,t^2 = 8.0 + 0.25 =
+          8.25\\,\\text{km}$ נותן אותו מספר, כמו שצריך לקירוב מסדר שני."
+      - kind: units
+        text: $r\dot\theta$ ב-$\text{m/s}$, $r\dot\theta^2$ ב-$\text{m/s}^2$.
+      - kind: substitution
+        text: $|\vec v| = 8.0\cdot10^3\cdot0.025 = 200\,\text{m/s}$; $a_r = 5.0 - 5.0 =
+          0$, $a_\theta = 0$.
+      - kind: result
+        text: א. $200\,\text{m/s}$, ניצב לקו אל המכ"ם. ב. $\vec a = 0$, בהתאם לקו ישר
+          במהירות קבועה. ג. הוא בילבל בין $\ddot r$ לבין $a_r$; במעגל $\ddot r =
+          0$.
+    id: W-1.2-11
+    objectives:
+      - OBJ-1.2-1
+      - OBJ-1.2-2
 challenge: []

@@ -74,4 +74,185 @@ practice:
       - kind: result
         text: המכפלה חיובית תמיד ולכן במסלול רציף מהמצב הנתון $x$ נשאר חיובי ואפשר להציב
           $y=(t^2+2)/x$.
+  - level: basic
+    prompt: כדור מלא ואחיד מתגלגל בלי החלקה ממנוחה במורד מסלול, ויורד בגובה
+      $1.2\,\text{m}$. מה מהירותו בתחתית? והשוו לגוש שמחליק בלי חיכוך מאותו
+      גובה.
+    answer: $4.10\,\text{m/s}$; הגוש $4.85\,\text{m/s}$.
+    solution:
+      - kind: given
+        text: כדור מלא, $\beta = \tfrac25$; $h = 1.2\,\text{m}$; ממנוחה, בלי החלקה.
+      - kind: law
+        text: "החיכוך הסטטי לא עושה עבודה, ולכן האנרגיה המכנית נשמרת: $mgh =
+          \\tfrac12mv^2 + \\tfrac12I_{cm}\\omega^2$, עם $\\omega = v/R$."
+      - kind: manipulation
+        text: $mgh = \tfrac12(1 + \beta)mv^2$, ולכן $v = \sqrt{\dfrac{2gh}{1 + \beta}}$.
+          לגוש $\beta = 0$.
+      - kind: limit
+        text: כש-$\beta \to 0$ חוזרים ל-$\sqrt{2gh}$ של הגוש. התוצאה לא תלויה בצורת
+          המסלול, רק בגובה.
+      - kind: units
+        text: $\sqrt{gh}$ ב-$\sqrt{\text{m}^2/\text{s}^2} = \text{m/s}$.
+      - kind: substitution
+        text: $2gh = 23.5\,\text{m}^2/\text{s}^2$, ולכן $v = \sqrt{23.5/1.4} =
+          4.10\,\text{m/s}$; הגוש $\sqrt{23.5} = 4.85\,\text{m/s}$.
+      - kind: result
+        text: $4.10\,\text{m/s}$, כ-$0.845$ ממהירות הגוש, $4.85\,\text{m/s}$.
+    id: W-1.3-07
+    objectives:
+      - OBJ-1.3-1
+      - OBJ-1.3-2
+  - level: mid
+    prompt: כדורסל (קליפה כדורית דקה, $I = \tfrac23mR^2$) במסה $0.60\,\text{kg}$
+      מתגלגל בלי החלקה ממנוחה במורד מדרון בזווית $25^\circ$ ובאורך
+      $4.0\,\text{m}$. מצאו את תאוצת המרכז, את זמן הירידה, את המהירות בתחתית, את
+      כוח החיכוך הסטטי ואת מקדם החיכוך הסטטי המינימלי.
+    answer: $a = 2.48\,\text{m/s}^2$, $t = 1.79\,\text{s}$, $v = 4.46\,\text{m/s}$,
+      $f = 0.994\,\text{N}$ במעלה המדרון, $\mu_s \ge 0.187$.
+    solution:
+      - kind: given
+        text: $\beta = \tfrac23$, $m = 0.60\,\text{kg}$, $\theta = 25^\circ$, $L =
+          4.0\,\text{m}$. ציר $x$ במורד, הסיבוב חיובי בכיוון הגלגול במורד.
+      - kind: law
+        text: $mg\sin\theta - f = ma$; סביב המרכז $fR = \beta mR^2\alpha$; $a = \alpha
+          R$; $f \le \mu_smg\cos\theta$.
+      - kind: manipulation
+        text: $f = \beta ma$, ולכן $a = \dfrac{g\sin\theta}{1 + \beta} =
+          \tfrac35g\sin\theta$ ו-$f = \tfrac25mg\sin\theta$. $t = \sqrt{2L/a}$,
+          $v = at$, $\mu_s \ge \dfrac{f}{mg\cos\theta} = \tfrac25\tan\theta$.
+      - kind: limit
+        text: כש-$\theta \to 0$, $a \to 0$ ו-$f \to 0$. וכשהקליפה מתחלפת בגוש ($\beta =
+          0$), $f = 0$ ו-$a = g\sin\theta$.
+      - kind: units
+        text: $\tfrac25mg\sin\theta$ בניוטון; $\tan\theta$ חסר ממדים, כמו $\mu_s$.
+      - kind: substitution
+        text: "$\\sin25^\\circ = 0.423$: $a = 0.6\\cdot9.8\\cdot0.423 =
+          2.48\\,\\text{m/s}^2$; $t = \\sqrt{8.0/2.48} = 1.79\\,\\text{s}$; $v =
+          4.46\\,\\text{m/s}$; $f = \\tfrac25\\cdot5.88\\cdot0.423 =
+          0.994\\,\\text{N}$; $\\mu_s \\ge 0.4\\cdot0.466 = 0.187$."
+      - kind: result
+        text: $2.48\,\text{m/s}^2$, $1.79\,\text{s}$, $4.46\,\text{m/s}$,
+          $0.994\,\text{N}$ במעלה המדרון, $\mu_s \ge 0.187$.
+    id: W-1.3-08
+    objectives:
+      - OBJ-1.3-1
+      - OBJ-1.3-2
+  - level: mid
+    prompt: כדור כדורסל (קליפה כדורית דקה, $I = \tfrac23mR^2$) נזרק על רצפת אולם כך
+      שהוא נוחת במהירות $5.0\,\text{m/s}$ בלי סיבוב, ומקדם החיכוך הקינטי $0.10$.
+      מה מהירותו כשהוא מתחיל להתגלגל בלי החלקה? אחרי כמה זמן, ואחרי איזה מרחק?
+      איזה חלק מהאנרגיה הקינטית שלו נשאר?
+    answer: $3.00\,\text{m/s}$, אחרי $2.04\,\text{s}$ ו-$8.16\,\text{m}$; נשארים
+      $\tfrac35$ מהאנרגיה.
+    solution:
+      - kind: given
+        text: $\beta = \tfrac23$, $v_0 = 5.0\,\text{m/s}$, $\omega_0 = 0$, $\mu_k =
+          0.10$. ציר $x$ קדימה, $\omega$ בכיוון הגלגול.
+      - kind: law
+        text: "התנע הזוויתי סביב נקודה על הרצפה נשמר: $mR(v + \\beta\\omega R)$. בזמן
+          ההחלקה $\\dot v = -\\mu_kg$ ו-$\\dot u = -\\mu_kg(1 +
+          \\beta)/\\beta$."
+      - kind: manipulation
+        text: $v_0 = v(1 + \beta)$, ולכן $v = \dfrac{v_0}{1 + \beta}$. $t = \dfrac{\beta
+          v_0}{\mu_kg(1 + \beta)}$, והמרחק $v_0t - \tfrac12\mu_kgt^2$. האנרגיה
+          בסוף $\tfrac12(1 + \beta)mv^2 = \dfrac{\tfrac12mv_0^2}{1 + \beta}$.
+      - kind: limit
+        text: כש-$\mu_k \to \infty$ הזמן והמרחק שואפים לאפס, אבל $v$ ואיבוד האנרגיה לא
+          משתנים.
+      - kind: units
+        text: $v_0/(\mu_kg)$ ב-$\text{s}$; $v_0^2/(\mu_kg)$ ב-$\text{m}$.
+      - kind: substitution
+        text: "$v = 5.0/(5/3) = 3.00\\,\\text{m/s}$. $\\mu_kg = 0.98\\,\\text{m/s}^2$,
+          ולכן $t = 2.00/0.98 = 2.04\\,\\text{s}$ (המהירות ירדה
+          ב-$2.00\\,\\text{m/s}$). המרחק: המהירות הממוצעת, $4.0\\,\\text{m/s}$,
+          כפול $t$: $8.16\\,\\text{m}$."
+      - kind: result
+        text: $3.00\,\text{m/s}$, אחרי $2.04\,\text{s}$ ו-$8.16\,\text{m}$; האנרגיה
+          שנשארת $\tfrac35$, ו-$\tfrac25$ הפכו לחום.
+    id: W-1.3-09
+    objectives:
+      - OBJ-1.3-1
+      - OBJ-1.3-2
+  - level: bagrut
+    prompt: כדור מלא קטן מתגלגל בלי החלקה במסלול שמסתיים בלולאה אנכית ברדיוס $r =
+      0.50\,\text{m}$. רדיוס הכדור זניח לעומת $r$. מאיזה גובה מינימלי מעל תחתית
+      הלולאה צריך לשחרר את הכדור ממנוחה כדי שיעבור את הלולאה בלי להתנתק ממנה?
+      השוו לחלקיק שמחליק בלי חיכוך.
+    answer: $h = 2.7r = 1.35\,\text{m}$; לחלקיק $2.5r = 1.25\,\text{m}$.
+    solution:
+      - kind: given
+        text: $\beta = \tfrac25$, $r = 0.50\,\text{m}$, רדיוס הכדור זניח, כך שמרכז הכדור
+          נע על מעגל ברדיוס $r$. הגובה $h$ נמדד מתחתית הלולאה.
+      - kind: law
+        text: "בנקודה העליונה הכוח השקול כלפי המרכז הוא הכובד ועוד הכוח הנורמלי, והוא
+          שווה ל-$mv^2/r$; בסף הניתוק הכוח הנורמלי אפס. ושימור אנרגיה בגלגול בלי
+          החלקה: $mgh = mg\\cdot2r + \\tfrac12(1 + \\beta)mv^2$."
+      - kind: manipulation
+        text: "בסף: $mg = mv^2/r$, כלומר $v^2 = gr$. מציבים: $gh = 2gr + \\tfrac12(1 +
+          \\beta)gr$."
+      - kind: manipulation
+        text: $h_{\min} = \left(2 + \dfrac{1 + \beta}{2}\right)r = 2.7r$.
+      - kind: limit
+        text: כש-$\beta \to 0$ מקבלים $2.5r$, התוצאה המוכרת לחלקיק מחליק. טבעת ($\beta =
+          1$) הייתה צריכה $3r$.
+      - kind: units
+        text: $h$ ביחידות של $r$, מטרים.
+      - kind: substitution
+        text: $h_{\min} = 2.7\cdot0.50 = 1.35\,\text{m}$; לחלקיק $1.25\,\text{m}$.
+          בנקודה העליונה $v = \sqrt{9.8\cdot0.50} = 2.21\,\text{m/s}$.
+      - kind: result
+        text: "$1.35\\,\\text{m}$, גבוה ב-$0.10\\,\\text{m}$ מחלקיק מחליק: האנרגיה
+          הסיבובית לא עוזרת לטפס."
+    id: W-1.3-10
+    objectives:
+      - OBJ-1.3-1
+      - OBJ-1.3-2
+  - level: bagrut
+    qualitative: true
+    prompt: >-
+      דסקה (גליל מלא) במסה $2.0\,\text{kg}$ מונחת על שולחן אופקי. חוט קשור לציר
+      שבמרכזה, עובר אופקית מעל גלגלת חסרת מסה בקצה השולחן, ובקצהו השני תלויה
+      משקולת במסה $0.50\,\text{kg}$. הדסקה מתגלגלת בלי החלקה.
+
+      א. קבעו ונמקו, בלי חישוב: לאן פונה החיכוך שהשולחן מפעיל על הדסקה?
+
+      ב. מצאו את התאוצה, את המתיחות ואת מקדם החיכוך הסטטי המינימלי.
+    answer: א. אחורה, נגד המשיכה. ב. $a = 1.40\,\text{m/s}^2$, $T = 4.20\,\text{N}$,
+      $f = 1.40\,\text{N}$, $\mu_s \ge 0.0714$.
+    solution:
+      - kind: given
+        text: "דסקה: $m_1 = 2.0\\,\\text{kg}$, $\\beta = \\tfrac12$. משקולת: $m_2 =
+          0.50\\,\\text{kg}$. ציר $x$ בכיוון המשיכה (לדסקה) ולמטה (למשקולת),
+          החוט לא נמתח, כך שלשתיהן אותה תאוצה $a$. הסיבוב חיובי בכיוון הגלגול
+          קדימה."
+      - kind: reasoning
+        text: א. החוט מושך במרכז, ולכן אין לו מומנט סביב המרכז. מה שמסובב את הדסקה הוא
+          רק החיכוך, והסיבוב צריך לגדול בכיוון הגלגול קדימה. חיכוך בנקודת המגע
+          מתחת למרכז מסובב בכיוון הזה רק כשהוא פונה **אחורה**.
+      - kind: law
+        text: "משקולת: $m_2g - T = m_2a$. דסקה: $T - f = m_1a$; סביב המרכז $fR = \\beta
+          m_1R^2\\alpha$; $a = \\alpha R$."
+      - kind: manipulation
+        text: "$f = \\beta m_1a$. מחברים את שתי משוואות התנועה: $m_2g = (m_2 + (1 +
+          \\beta)m_1)a$. ומקדם החיכוך: $f \\le \\mu_sm_1g$."
+      - kind: manipulation
+        text: $a = \dfrac{m_2g}{m_2 + (1 + \beta)m_1}$, $T = m_2(g - a)$, $\mu_s \ge
+          \dfrac{\beta a}{g}$.
+      - kind: limit
+        text: כש-$\beta \to 0$ (גוש בלי חיכוך) $a = m_2g/(m_1 + m_2)$, מכונת אטווד על
+          שולחן. כש-$m_2 \to \infty$, $a \to g$.
+      - kind: units
+        text: "$m_2g$ חלקי מסה: $\\text{m/s}^2$."
+      - kind: substitution
+        text: "$a = 4.90/3.50 = 1.40\\,\\text{m/s}^2$; $T = 0.50\\cdot8.4 =
+          4.20\\,\\text{N}$; $f = 0.5\\cdot2.0\\cdot1.40 = 1.40\\,\\text{N}$
+          (ובדיקה: $T - f = 2.80\\,\\text{N} = m_1a$); $\\mu_s \\ge 1.40/19.6 =
+          0.0714$."
+      - kind: result
+        text: א. אחורה. ב. $a = 1.40\,\text{m/s}^2$, $T = 4.20\,\text{N}$, $\mu_s \ge
+          0.0714$ (גוש שמחליק בלי חיכוך היה מאיץ ב-$1.96\,\text{m/s}^2$).
+    id: W-1.3-11
+    objectives:
+      - OBJ-1.3-1
+      - OBJ-1.3-2
 challenge: []

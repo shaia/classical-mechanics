@@ -24,7 +24,7 @@ if (answer < 0 || answer >= choices.length) throw new Error(`${where}: answer ${
 ---
 
 <Block kind="predict" title={title}>
-  <PredictIsland client:visible id={id} prompt={promptHtml} choices={choicesHtml}>
+  <PredictIsland client:load id={id} prompt={promptHtml} choices={choicesHtml}>
     <slot />
   </PredictIsland>
   <script type="application/json" data-predict={id} set:html={JSON.stringify({ choices: choicesHtml, answer })} />

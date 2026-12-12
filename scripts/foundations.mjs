@@ -1,8 +1,9 @@
 import fs from 'node:fs'
-import { stringify } from 'yaml'
+import { parse, stringify } from 'yaml'
 
 const source=name=>fs.readFileSync('scripts/'+name,'utf8').replace(/^\uFEFF/,'').trim()
 const lines=name=>source(name+'.txt').split(/\r?\n/).map(line=>line.split('|'))
+const problems=parse(source('worked.yaml'))
 const lessons=new Map()
 let lesson
 for(const row of lines('foundations')){
@@ -22,8 +23,15 @@ export function writeLesson(save,fields,questions){
  const data=lessons.get(id)
  if(!data)return false
  const slug=id.replace('.','-')
- const body=source('sections/'+slug+'.mdx')
- const metadata={...fields,subtitle:data.subtitle,minutes:[14,18,16,18,15,17,16,16,20][Array.from(lessons.keys()).indexOf(id)]}
+ const section=source('sections/'+slug+'.mdx')
+ const items=Array.from(section.matchAll(/<Example id="([^"]+)" title="([^"]+)">/g),
+  ([,anchor,title])=>'<li><a href="#'+anchor+'">'+title+'</a></li>')
+ const index=['<details class="sheet worked-index">',
+  '<summary>דוגמאות פתורות בשיעור ('+items.length+')</summary>',
+  '<ol>',...items,'</ol>','</details>'].join('\n')
+ const body=section.replace('<Spread',()=>index+'\n\n<Spread')
+ const metadata={...fields,subtitle:data.subtitle,minutes:[80,90,90,70,85,90,85,80,85][Array.from(lessons.keys()).indexOf(id)],
+  figures:Array.from(body.matchAll(/<Spread\s+fig="([^"]+)"/g),m=>m[1])}
  save('content/lessons/ch'+chapter+'/'+slug+'.mdx','---\n'+stringify(metadata)+'---\n\n'+body+'\n')
  const practice=[]
  for(const [i,[prompt,value,hint,explanation]] of data.questions.entries()){
@@ -40,6 +48,9 @@ export function writeLesson(save,fields,questions){
  const [,prompt,answer,law,work,result]=lines('written').find(row=>row[0]===id)
  practice.push({id:'W-'+id+'-06',level:'bagrut',objectives:objectives.map(o=>o.id),prompt,answer,
   solution:[{kind:'law',text:law},{kind:'manipulation',text:work},{kind:'result',text:result}]})
+ for (const [i,problem] of problems[id].entries()) {
+  practice.push({...problem,id:'W-'+id+'-'+String(7+i).padStart(2,'0'),objectives:objectives.map(o=>o.id)})
+ }
  save('content/questions/ch'+chapter+'/'+slug+'.yaml',{chapter,questions})
  save('content/workbook/'+slug+'.yaml',{lesson:id,practice,challenge:[]})
  return true

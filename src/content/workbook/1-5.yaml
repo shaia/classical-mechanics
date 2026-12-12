@@ -75,4 +75,190 @@ practice:
       - kind: result
         text: מאפסים את מקדם ההעתק ומקבלים את התאוצה. בגבול $I=0$ חוזרים לגלגלת
           האידאלית.
+  - level: basic
+    prompt: במכונת אטווד תלויים $m_1 = 1.2\,\text{kg}$ ו-$m_2 = 1.8\,\text{kg}$ על
+      חוט חסר מסה מעל גלגלת חסרת מסה וחסרת חיכוך. משחררים ממנוחה. מצאו את
+      התאוצה, את המתיחות ואת המהירות של המשקולות אחרי שכל אחת זזה
+      $1.0\,\text{m}$.
+    answer: $a = 1.96\,\text{m/s}^2$, $T = 14.1\,\text{N}$, $v = 1.98\,\text{m/s}$.
+    solution:
+      - kind: given
+        text: עומקים מתחת לגלגלת, חיובי כלפי מטה; $m_1 = 1.2\,\text{kg}$, $m_2 =
+          1.8\,\text{kg}$, $d = 1.0\,\text{m}$.
+      - kind: law
+        text: "האילוץ $y_1 + y_2 = \\text{const}$ נותן $a_1 = -a_2$. החוק השני: $m_2a =
+          m_2g - T$ ו-$m_1(-a) = m_1g - T$, כאשר $a = a_2$."
+      - kind: manipulation
+        text: "מחסירים: $(m_1 + m_2)a = (m_2 - m_1)g$. מציבים חזרה: $T = m_2(g - a) =
+          \\dfrac{2m_1m_2}{m_1 + m_2}\\,g$. ממנוחה בתאוצה קבועה, $v^2 = 2ad$."
+      - kind: limit
+        text: כש-$m_1 = m_2$, $a = 0$ ו-$T = m_1g$. כש-$m_1 \to 0$, $a \to g$ ו-$T \to
+          0$.
+      - kind: units
+        text: $\sqrt{ad}$ ב-$\sqrt{\text{m/s}^2\cdot\text{m}} = \text{m/s}$.
+      - kind: substitution
+        text: $a = \dfrac{0.6}{3.0}\cdot9.8 = 1.96\,\text{m/s}^2$, $T =
+          \dfrac{2\cdot1.2\cdot1.8}{3.0}\cdot9.8 = 14.1\,\text{N}$, $v =
+          \sqrt{2\cdot1.96\cdot1.0} = 1.98\,\text{m/s}$.
+      - kind: result
+        text: $a = 1.96\,\text{m/s}^2$ ($m_2$ יורדת), $T = 14.1\,\text{N}$, ואחרי
+          $1.0\,\text{m}$ המהירות $1.98\,\text{m/s}$.
+    id: W-1.5-07
+    objectives:
+      - OBJ-1.5-1
+      - OBJ-1.5-2
+  - level: basic
+    prompt: >-
+      משא של $25\,\text{kg}$ תלוי על גלגלת נעה חסרת מסה. החבל קשור לתקרה, יורד
+      אל הגלגלת, עוקף אותה ועולה אל היד שלכם, ושני הקטעים אנכיים.
+
+      א. באיזה כוח צריך למשוך כדי להחזיק את המשא במנוחה?
+
+      ב. באיזה כוח צריך למשוך כדי שהמשא יעלה בתאוצה של $0.50\,\text{m/s}^2$?
+      ובאיזו תאוצה עולה אז היד?
+    answer: א. $122.5\,\text{N}$. ב. $129\,\text{N}$; היד עולה ב-$1.0\,\text{m/s}^2$.
+    solution:
+      - kind: given
+        text: $m = 25\,\text{kg}$, ציר כלפי מעלה חיובי למשא, $a = 0.50\,\text{m/s}^2$.
+      - kind: law
+        text: "החוק השני למשא עם הגלגלת: $2T - mg = ma$. האילוץ: $\\ell_{\\text{hand}} +
+          2y = \\text{const}$, ולכן היד נעה מהר פי 2 מהמשא."
+      - kind: manipulation
+        text: "$T = \\tfrac12m(g + a)$; במנוחה $T = \\tfrac12mg$. היד: $a_{\\text{hand}}
+          = 2a$."
+      - kind: limit
+        text: "כש-$a \\to 0$ חוזרים לכוח ההחזקה; כש-$a = -g$ (המשא נופל חופשית) $T = 0$:
+          החבל רפוי."
+      - kind: units
+        text: $m(g + a)$ ב-$\text{kg}\cdot\text{m/s}^2 = \text{N}$.
+      - kind: substitution
+        text: "במנוחה $T = 25\\cdot9.8/2 = 122.5\\,\\text{N}$. בתאוצה $T =
+          25\\cdot10.3/2 = 128.75\\,\\text{N}$, כ-$129\\,\\text{N}$. היד:
+          $2\\cdot0.50 = 1.0\\,\\text{m/s}^2$."
+      - kind: result
+        text: א. $122.5\,\text{N}$. ב. $129\,\text{N}$, והיד עולה ב-$1.0\,\text{m/s}^2$.
+    id: W-1.5-08
+    objectives:
+      - OBJ-1.5-1
+      - OBJ-1.5-2
+  - level: mid
+    prompt: גוש של $0.50\,\text{kg}$ מחליק על פאה חלקה של טריז בעל מסה
+      $2.0\,\text{kg}$ וזווית $40^\circ$, והטריז על רצפה חלקה. מצאו את התאוצה של
+      הטריז, את הכוח הנורמלי, את התאוצה של הגוש ביחס לטריז ואת הזווית של המסלול
+      של הגוש ביחס לרצפה.
+    answer: $A = 1.09\,\text{m/s}^2$ (הטריז נסוג), $N = 3.40\,\text{N}$,
+      $a_{\text{rel}} = 7.14\,\text{m/s}^2$, $\varphi = 46.4^\circ$.
+    solution:
+      - kind: given
+        text: $x$ ימינה, $y$ כלפי מעלה, במערכת הרצפה; הפאה יורדת ימינה. $m =
+          0.50\,\text{kg}$, $M = 2.0\,\text{kg}$, $\theta = 40^\circ$.
+      - kind: law
+        text: $ma_x = N\sin\theta$, $ma_y = N\cos\theta - mg$, $MA = -N\sin\theta$,
+          והאילוץ $a_y = -(a_x - A)\tan\theta$.
+      - kind: manipulation
+        text: "הפתרון של השיעור: $N = \\dfrac{mMg\\cos\\theta}{M + m\\sin^2\\theta}$, $A
+          = -\\dfrac{N\\sin\\theta}{M}$, $a_{\\text{rel}} = \\dfrac{(M +
+          m)g\\sin\\theta}{M + m\\sin^2\\theta}$, $\\tan\\varphi = (1 +
+          m/M)\\tan\\theta$."
+      - kind: limit
+        text: "כש-$M \\to \\infty$ חוזרים לטריז מקובע: $N = mg\\cos\\theta =
+          3.75\\,\\text{N}$ ו-$\\varphi = \\theta$."
+      - kind: units
+        text: $N$ בניוטון; $A$ ו-$a_{\text{rel}}$ ב-$\text{m/s}^2$.
+      - kind: substitution
+        text: "$\\sin^240^\\circ = 0.413$, המכנה $2.21\\,\\text{kg}$. $N =
+          3.40\\,\\text{N}$, $A = -1.09\\,\\text{m/s}^2$, $\\vec a = (4.37,\\
+          -4.59)\\,\\text{m/s}^2$, $a_{\\text{rel}} = 7.14\\,\\text{m/s}^2$,
+          $\\tan\\varphi = 1.25\\cdot0.839$, $\\varphi = 46.4^\\circ$. בדיקה:
+          $0.50\\cdot4.37 + 2.0\\cdot(-1.09) \\approx 0$."
+      - kind: result
+        text: הטריז מאיץ ב-$1.09\,\text{m/s}^2$ שמאלה; $N = 3.40\,\text{N}$;
+          $a_{\text{rel}} = 7.14\,\text{m/s}^2$; המסלול $46.4^\circ$ מתחת לאופק.
+    id: W-1.5-09
+    objectives:
+      - OBJ-1.5-1
+      - OBJ-1.5-2
+  - level: mid
+    qualitative: true
+    prompt: "גוש מחליק על פאה חלקה של טריז, והטריז חופשי על רצפה חלקה. קבעו ונמקו:
+      האם הרצפה דוחפת את הטריז כלפי מעלה בכוח גדול מ-$(M + m)g$, שווה לו או קטן
+      ממנו?"
+    answer: "קטן ממנו: $N_f = (M + m)g + ma_y$, ו-$a_y \\lt 0$ כי הגוש מאיץ כלפי מטה."
+    solution:
+      - kind: law
+        text: "החוק השני למערכת גוש וטריז, ברכיב $y$ (כלפי מעלה). הכוחות החיצוניים
+          האנכיים: $N_f$ מהרצפה, והכובד $(M + m)g$. הכוח הנורמלי בין הגוש לטריז
+          הוא פנימי, והוא ובן הזוג שלו מתבטלים."
+      - kind: reasoning
+        text: "הטריז לא נע באנך, והגוש מאיץ ב-$a_y \\lt 0$ (הוא יורד בתאוצה). לכן $N_f -
+          (M + m)g = m a_y \\lt 0$. בעברית: כשחלק מהמערכת מאיץ כלפי מטה, הרצפה
+          מחזיקה פחות מהמשקל הכולל, כמו מאזניים שקוראים פחות כשמישהו עליהם מתחיל
+          לרדת."
+      - kind: limit
+        text: כש-$\theta \to 0$ הגוש לא מאיץ באנך, ו-$N_f = (M + m)g$. כש-$\theta \to
+          90^\circ$ הגוש נופל חופשית, $a_y = -g$, ו-$N_f = Mg$.
+      - kind: units
+        text: $ma_y$ ו-$(M + m)g$ שניהם בניוטון.
+      - kind: substitution
+        text: "לדוגמה, $m = 1.0\\,\\text{kg}$, $M = 4.0\\,\\text{kg}$, $\\theta =
+          30^\\circ$: $a_y = -2.88\\,\\text{m/s}^2$, ו-$N_f = 46.1\\,\\text{N}$
+          לעומת $49\\,\\text{N}$."
+      - kind: result
+        text: קטן מ-$(M + m)g$, בדיוק ב-$m|a_y|$.
+    id: W-1.5-10
+    objectives:
+      - OBJ-1.5-1
+      - OBJ-1.5-2
+  - level: bagrut
+    prompt: >-
+      גוש של $1.0\,\text{kg}$ משתחרר ממנוחה בראש פאה חלקה באורך $0.80\,\text{m}$
+      של טריז בעל מסה $3.0\,\text{kg}$ וזווית $30^\circ$, על רצפה חלקה.
+
+      א. אחרי כמה זמן הגוש מגיע לתחתית הפאה, וכמה זז הטריז עד אז?
+
+      ב. מה גודל המהירות של הגוש ושל הטריז באותו רגע? השוו את המהירות של הגוש
+      למהירות שהייתה לו על טריז מקובע.
+    answer: >-
+      א. $0.515\,\text{s}$; הטריז זז $0.173\,\text{m}$ לאחור.
+
+      ב. הגוש $2.55\,\text{m/s}$, הטריז $0.673\,\text{m/s}$; על טריז מקובע
+      $2.80\,\text{m/s}$.
+    solution:
+      - kind: given
+        text: $x$ ימינה, $y$ כלפי מעלה, במערכת הרצפה; הפאה יורדת ימינה. $m =
+          1.0\,\text{kg}$, $M = 3.0\,\text{kg}$, $\theta = 30^\circ$, $L =
+          0.80\,\text{m}$.
+      - kind: law
+        text: "התאוצות של השיעור: $A = -\\dfrac{mg\\sin\\theta\\cos\\theta}{M +
+          m\\sin^2\\theta}$, $a_{\\text{rel}} = \\dfrac{(M + m)g\\sin\\theta}{M
+          + m\\sin^2\\theta}$, $a_x = -MA/m$, $a_y = -(a_x - A)\\tan\\theta$.
+          כולן קבועות."
+      - kind: manipulation
+        text: "$L = \\tfrac12a_{\\text{rel}}t^2$, ולכן $t = \\sqrt{2L/a_{\\text{rel}}}$.
+          תזוזת הטריז: $\\Delta X = -\\dfrac{mL\\cos\\theta}{m + M}$. המהירויות:
+          $\\vec v = \\vec a\\,t$, $V = At$."
+      - kind: limit
+        text: "כש-$M \\to \\infty$: $\\Delta X \\to 0$ ו-$v \\to
+          \\sqrt{2gL\\sin\\theta}$, המהירות על טריז מקובע."
+      - kind: units
+        text: $\sqrt{L/a}$ בשניות; $at$ ב-$\text{m/s}$.
+      - kind: substitution
+        text: $a_{\text{rel}} = 6.03\,\text{m/s}^2$, $t = 0.515\,\text{s}$, $\Delta X =
+          -0.173\,\text{m}$. $\vec a = (3.92,\ -3.02)\,\text{m/s}^2$, $A =
+          -1.31\,\text{m/s}^2$, ולכן $\vec v = (2.02,\ -1.55)\,\text{m/s}$,
+          $|\vec v| = 2.55\,\text{m/s}$, $V = -0.673\,\text{m/s}$. על טריז מקובע
+          $\sqrt{2\cdot9.8\cdot0.40} = 2.80\,\text{m/s}$.
+      - kind: reasoning
+        text: "בדיקה (לקראת פרק 3): האנרגיה הקינטית של שניהם,
+          $\\tfrac12\\cdot1.0\\cdot2.55^2 + \\tfrac12\\cdot3.0\\cdot0.673^2 =
+          3.92\\,\\text{J}$, שווה ל-$mgh = 1.0\\cdot9.8\\cdot0.40$. חלק מהאנרגיה
+          עובר לטריז, ולכן הגוש איטי יותר מאשר על טריז מקובע."
+      - kind: result
+        text: א. $0.515\,\text{s}$; הטריז זז $0.173\,\text{m}$ לאחור. ב.
+          $2.55\,\text{m/s}$ לגוש ו-$0.673\,\text{m/s}$ לטריז, לעומת
+          $2.80\,\text{m/s}$ על טריז מקובע.
+    id: W-1.5-11
+    objectives:
+      - OBJ-1.5-1
+      - OBJ-1.5-2
 challenge: []

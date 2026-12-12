@@ -72,4 +72,211 @@ practice:
         text: אינטגרציה בחלקים נותנת איבר שפה אפס ואת הנגזרת של $t\dot q$ בתוך האינטגרל.
       - kind: result
         text: עבור $q=t$ והפרעה $t(1-t)$ מתקבל $-1/3$. דוגמה נגדית אחת מספיקה.
+  - level: basic
+    prompt: במרחב $(C[0,1],\|\cdot\|_\infty)$ יהי $\Psi_3(u)=\int_0^1u(x)^3\,dx$.
+      הוכיחו שלכל $u,w\in C[0,1]$ הנגזרת של $\Psi_3$ ב-$u$ לאורך $w$ קיימת,
+      ומצאו אותה. חשבו אותה עבור $u(x)=x$ ו-$w\equiv1$, ועבור $u(x)=x$
+      ו-$w(x)=x$.
+    answer: "$D_w\\Psi_3(u)=3\\int_0^1u^2w$; עבור $u=x$: $1$ (כש-$w\\equiv1$)
+      ו-$\\frac34$ (כש-$w=x$)."
+    solution:
+      - kind: reasoning
+        text: "מפתחים את $(u+tw)^3$ בכל נקודה $x$: המנה היא פולינום ב-$t$, והגבול שלו
+          ב-0 הוא המקדם החופשי."
+      - kind: manipulation
+        text: "**1.** לכל $x$: $(u+tw)^3=u^3+3t\\,u^2w+3t^2\\,uw^2+t^3w^3$. לפי
+          הלינאריות של האינטגרל, ל-$t\\ne0$:
+          $$\\frac{\\Psi_3(u+tw)-\\Psi_3(u)}{t}=3\\int_0^1u^2w+t\\cdot3\\int_0^\
+          1uw^2+t^2\\int_0^1w^3 .$$"
+      - kind: reasoning
+        text: "**2.** שלושת האינטגרלים הם מספרים קבועים (אינטגרלים של פונקציות רציפות על
+          $[0,1]$), ולכן כש-$t\\to0$ המנה שואפת ל-$3\\int_0^1u^2w$."
+      - kind: manipulation
+        text: "**3.** עם $u=x$, $w\\equiv1$: $3\\int_0^1x^2\\,dx=1$. עם $u=x$, $w=x$:
+          $3\\int_0^1x^3\\,dx=\\frac34$."
+      - kind: reasoning
+        text: "ישירות: $\\Psi_3(x+t)=\\int_0^1(x+t)^3\\,dx=\\frac{(1+t)^4-t^4}4$,
+          שהנגזרת שלו ב-0 היא $\\frac{4}{4}=1$.
+          ו-$\\Psi_3((1+t)x)=\\frac{(1+t)^3}4$, שהנגזרת שלו ב-0 היא $\\frac34$."
+      - kind: result
+        text: $D_w\Psi_3(u)=3\int_0^1u^2w$; הערכים $1$ ו-$\frac34$.
+    id: W-0.4-07
+    objectives:
+      - OBJ-0.4-1
+      - OBJ-0.4-2
+  - level: basic
+    qualitative: true
+    prompt: >-
+      על $(C[0,1],\|\cdot\|_\infty)$ יהי $f(u)=u\big(\tfrac12\big)^2$.
+
+      (א) הוכיחו מההגדרה ש-$f$ דיפרנציאבילית בכל $u$, ומצאו את $Df(u)$.
+
+      (ב) תלמיד כתב "$Df(u)=2u(\frac12)$". מה נכון ומה חסר בתשובה? חשבו את
+      $Df(u)h$ עבור $u(x)=x$ ו-$h(x)=x^2$.
+    answer: "(א) $Df(u)h=2u(\\tfrac12)\\,h(\\tfrac12)$. (ב) $2u(\\frac12)$ הוא מספר;
+      הדיפרנציאל הוא הפונקציונל $h\\mapsto2u(\\frac12)h(\\frac12)$. עבור $u=x$,
+      $h=x^2$: $\\frac14$."
+    solution:
+      - kind: reasoning
+        text: "פותחים את הריבוע: החלק הלינארי ב-$h$ הוא המועמד, והשארית $h(\\frac12)^2$
+          חסומה ב-$\\|h\\|_\\infty^2$."
+      - kind: manipulation
+        text: "**1.**
+          $f(u+h)-f(u)=\\big(u(\\tfrac12)+h(\\tfrac12)\\big)^2-u(\\tfrac12)^2=2\
+          u(\\tfrac12)h(\\tfrac12)+h(\\tfrac12)^2$."
+      - kind: reasoning
+        text: "**2.** $Th=2u(\\frac12)h(\\frac12)$ לינארית ב-$h$, וחסומה:
+          $|Th|\\le2|u(\\frac12)|\\,\\|h\\|_\\infty$ (הגדרה 1.8.1). השארית
+          מקיימת $0\\le h(\\frac12)^2\\le\\|h\\|_\\infty^2$, ולכן המנה של הגדרה
+          5.2.1 קטנה מ-$\\|h\\|_\\infty$ או שווה לו, ושואפת ל-0. לפי הגדרת
+          הדיפרנציאל, $Df(u)=T$."
+      - kind: reasoning
+        text: "**3.** (ב) $2u(\\frac12)$ הוא מספר, ו-$Df(u)$ צריך להיות איבר של
+          $\\mathcal{L}(C[0,1],\\mathbb{R})$: הפונקציונל
+          $h\\mapsto2u(\\frac12)h(\\frac12)$, כלומר
+          $2u(\\frac12)\\cdot\\operatorname{ev}_{1/2}$. המספר הוא המקדם, לא
+          הדיפרנציאל."
+      - kind: manipulation
+        text: "**4.** עם $u=x$: $2u(\\frac12)=1$, ו-$Df(u)h=h(\\frac12)=\\frac14$ עבור
+          $h=x^2$."
+      - kind: reasoning
+        text: "לפי הנגזרת הכיוונית: $f(x+tx^2)=\\big(\\frac12+\\frac t4\\big)^2$,
+          שהנגזרת שלו ב-0 היא $2\\cdot\\frac12\\cdot\\frac14=\\frac14$."
+      - kind: result
+        text: $Df(u)h=2u(\tfrac12)h(\tfrac12)$, פונקציונל לינארי חסום;
+          $Df(x)(x^2)=\frac14$.
+    id: W-0.4-08
+    objectives:
+      - OBJ-0.4-1
+      - OBJ-0.4-2
+  - level: basic
+    prompt: על $(C[0,1],\|\cdot\|_\infty)$ יהיו $\Phi(u)=\int_0^1u^2$
+      ו-$G(u)=e^{\Phi(u)}$. בעזרת כלל השרשרת מצאו את $DG(u)$, וחשבו את $DG(u)h$
+      עבור $u(x)=x$ ו-$h\equiv1$.
+    answer: "$DG(u)h=2e^{\\Phi(u)}\\int_0^1uh$; עבור $u=x$, $h\\equiv1$:
+      $e^{1/3}\\approx1.3956$."
+    solution:
+      - kind: reasoning
+        text: "$G=\\exp\\circ\\Phi$: הפנימית היא $\\Phi$ (טענה א בשיעור), והחיצונית
+          $\\exp:\\mathbb{R}\\to\\mathbb{R}$, שגוזרים אותה בנקודה $\\Phi(u)$."
+      - kind: law
+        text: $\exp$ גזירה בכל נקודה, ולכן (במשתנה אחד, גזירת הפונקציה המעריכית)
+          דיפרנציאבילית עם $D\exp(s)\sigma=e^s\sigma$. לפי כלל השרשרת, $G$
+          דיפרנציאבילית בכל $u$, ו-
+          $$DG(u)h=D\exp\big(\Phi(u)\big)\big(D\Phi(u)h\big)=e^{\Phi(u)}\cdot2\int_0^1uh
+          .$$
+      - kind: manipulation
+        text: "עם $u=x$: $\\Phi(u)=\\frac13$, ו-$D\\Phi(u)1=2\\int_0^1x\\,dx=1$. לכן
+          $DG(u)1=e^{1/3}\\approx1.3956$."
+      - kind: reasoning
+        text: "ישירות: $G(x+t)=e^{\\frac13+t+t^2}$, שהנגזרת שלו ב-$t=0$ היא
+          $e^{1/3}\\cdot1$. הנקודה של הפונקציה החיצונית היא $\\Phi(u)=\\frac13$,
+          ולא $u$ עצמה (ש-$\\exp$ אינה מוגדרת עליה כפונקציונל)."
+      - kind: result
+        text: $DG(u)h=2e^{\Phi(u)}\int_0^1uh$, ו-$DG(x)(1)=e^{1/3}$.
+    id: W-0.4-09
+    objectives:
+      - OBJ-0.4-1
+      - OBJ-0.4-2
+  - level: mid
+    prompt: >-
+      על $(C[0,1],\|\cdot\|_\infty)$ יהי $L(u)=\int_0^1x\,u(x)^2\,dx$.
+
+      (א) מצאו את המועמד לדיפרנציאל בעזרת הנגזרת הכיוונית, והוכיחו ש-$L$
+      דיפרנציאבילית בכל $u$.
+
+      (ב) הוכיחו $\|DL(u)\|_{\mathrm{op}}\le\|u\|_\infty$, ושב-$u\equiv1$ יש
+      שוויון.
+    answer: (א) $DL(u)h=2\int_0^1x\,u\,h$, עם $0\le r(h)\le\frac12\|h\|_\infty^2$.
+      (ב)
+      $|DL(u)h|\le2\|u\|_\infty\|h\|_\infty\int_0^1x=\|u\|_\infty\|h\|_\infty$;
+      ב-$u\equiv1$, $DL(1)1=1$.
+    solution:
+      - kind: reasoning
+        text: 'כמו $\Phi$, עם "משקל" $x$ בתוך האינטגרל: הגרעין של הדיפרנציאל הוא $2xu$.'
+      - kind: manipulation
+        text: "**1.** (א) $x(u+th)^2=xu^2+2t\\,xuh+t^2xh^2$, ולכן
+          $\\frac{L(u+th)-L(u)}t=2\\int_0^1xuh+t\\int_0^1xh^2\\to2\\int_0^1xuh$.
+          לפי הנגזרת הכיוונית זה המועמד היחיד: $Th=2\\int_0^1xuh$."
+      - kind: reasoning
+        text: "**2.** $T$ לינארית,
+          ו-$|Th|\\le2\\int_0^1x|u||h|\\le2\\|u\\|_\\infty\\|h\\|_\\infty\\int_\
+          0^1x\\,dx=\\|u\\|_\\infty\\|h\\|_\\infty$. השארית היא
+          $r(h)=\\int_0^1xh^2$, ו-$0\\le xh(x)^2\\le x\\|h\\|_\\infty^2$ נותן
+          $0\\le r(h)\\le\\frac12\\|h\\|_\\infty^2$. לכן המנה קטנה
+          מ-$\\frac12\\|h\\|_\\infty$ ושואפת ל-0: $DL(u)=T$."
+      - kind: reasoning
+        text: "**3.** (ב) משלב 2 ומהגדרת נורמת האופרטור,
+          $\\|DL(u)\\|_{\\mathrm{op}}\\le\\|u\\|_\\infty$. ב-$u\\equiv1$, עם
+          $h\\equiv1$ ($\\|h\\|_\\infty=1$):
+          $DL(1)1=2\\int_0^1x\\,dx=1=\\|u\\|_\\infty$. לכן הסופרמום בהגדרה 1.8.3
+          לפחות 1, ו-$\\|DL(1)\\|_{\\mathrm{op}}=1$."
+      - kind: reasoning
+        text: "ישירות: $L(1+t)=(1+t)^2\\int_0^1x\\,dx=\\frac{(1+t)^2}2$, שהנגזרת שלו ב-0
+          היא 1."
+      - kind: result
+        text: $DL(u)h=2\int_0^1xuh$; $\|DL(u)\|_{\mathrm{op}}\le\|u\|_\infty$, עם שוויון
+          ב-$u\equiv1$.
+    id: W-0.4-10
+    objectives:
+      - OBJ-0.4-1
+      - OBJ-0.4-2
+  - level: bagrut
+    prompt: >-
+      לכל $t\in\mathbb{R}$ תהי $c(t)\in C[0,1]$ הפונקציה $c(t)(x)=e^{tx}$. כך
+      $c$ היא מסילה $\mathbb{R}\to(C[0,1],\|\cdot\|_\infty)$.
+
+      (א) הוכיחו ש-$c$ דיפרנציאבילית בכל $t$, עם $Dc(t)\tau=\tau\,g_t$, כאשר
+      $g_t(x)=x\,e^{tx}$.
+
+      (ב) תהי $\Phi(u)=\int_0^1u^2$. חשבו בעזרת כלל השרשרת את הנגזרת של
+      $t\mapsto\Phi(c(t))$ ב-$t=1$.
+
+      (ג) בדקו את התשובה בחישוב ישיר של $\Phi(c(t))$.
+    answer: (א) השארית חסומה ב-$\frac12\tau^2e^{|t|+|\tau|}$. (ב)
+      $2\int_0^1xe^{2x}\,dx=\frac{e^2+1}2\approx4.1945$. (ג)
+      $\Phi(c(t))=\frac{e^{2t}-1}{2t}$.
+    solution:
+      - kind: reasoning
+        text: "(א) \"נגזרת של עקומה במרחב פונקציות\": גוזרים לפי $t$ בכל $x$, וחוסמים את
+          השגיאה **במידה שווה** ב-$x$ בעזרת שארית לגרנז'. (ב) $\\Phi\\circ c$
+          היא פונקציה ממשית של $t$, ולפי כלל השרשרת הנגזרת שלה היא
+          $D\\Phi(c(t))\\big(Dc(t)1\\big)$."
+      - kind: reasoning
+        text: "**1.** (א) $\\tau\\mapsto\\tau g_t$ לינארית מ-$\\mathbb{R}$ ל-$C[0,1]$,
+          וחסומה: $\\|\\tau g_t\\|_\\infty=|\\tau|\\,\\|g_t\\|_\\infty$."
+      - kind: manipulation
+        text: "**2.** נקבע $x\\in[0,1]$ ונסמן $s=\\tau x$. לפי משפט טיילור עם שארית
+          לגרנז' (אינפי 1) יש $\\xi$ בין 0 ל-$s$ עם
+          $e^s-1-s=\\frac{e^\\xi}2s^2$. לכן
+          $$\\begin{aligned}\\big|e^{(t+\\tau)x}-e^{tx}-\\tau
+          xe^{tx}\\big|&=e^{tx}\\big|e^{s}-1-s\\big|\\\\&\\le
+          e^{|t|}\\cdot\\tfrac12e^{|\\tau|}\\tau^2 ,\\end{aligned}$$ כי
+          $|s|\\le|\\tau|$ ו-$x\\le1$."
+      - kind: reasoning
+        text: "**3.** החסם אינו תלוי ב-$x$, ולכן $\\|c(t+\\tau)-c(t)-\\tau
+          g_t\\|_\\infty\\le\\frac12e^{|t|+|\\tau|}\\tau^2$, והמנה של הגדרה
+          5.2.1 קטנה מ-$\\frac12e^{|t|+|\\tau|}|\\tau|\\to0$. לכן
+          $Dc(t)\\tau=\\tau g_t$."
+      - kind: law
+        text: "**4.** (ב) לפי כלל השרשרת, $\\Phi\\circ c$ דיפרנציאבילית,
+          ו-$D(\\Phi\\circ c)(t)\\tau=D\\Phi(c(t))(\\tau
+          g_t)=2\\tau\\int_0^1e^{tx}\\cdot xe^{tx}\\,dx$. פונקציה
+          $\\mathbb{R}\\to\\mathbb{R}$ דיפרנציאבילית בדיוק כשהיא גזירה, והנגזרת
+          היא הדיפרנציאל ב-$\\tau=1$ (גזירת הפונקציה המעריכית)."
+      - kind: manipulation
+        text: "**5.** ב-$t=1$:
+          $2\\int_0^1xe^{2x}\\,dx=\\big[xe^{2x}\\big]_0^1-\\int_0^1e^{2x}\\,dx=\
+          e^2-\\frac{e^2-1}2=\\frac{e^2+1}2\\approx4.1945$."
+      - kind: reasoning
+        text: (ג) $\Phi(c(t))=\int_0^1e^{2tx}\,dx=\frac{e^{2t}-1}{2t}$ ל-$t\ne0$,
+          והנגזרת שלה ב-$t=1$ היא $\frac{4e^2-2(e^2-1)}{4}=\frac{e^2+1}2$. אותו
+          מספר.
+      - kind: result
+        text: $Dc(t)\tau=\tau\,xe^{tx}$,
+          ו-$\frac{d}{dt}\Phi(c(t))\big|_{t=1}=\frac{e^2+1}2$.
+    id: W-0.4-11
+    objectives:
+      - OBJ-0.4-1
+      - OBJ-0.4-2
 challenge: []

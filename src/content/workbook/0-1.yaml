@@ -74,4 +74,245 @@ practice:
       - kind: result
         text: בשיא הסינוס מתאפס ולכן הנגזרת הרגעית אפס לכל מהירות. קביעות לאורך זמן
           מתקבלת רק במהירות 3.
+  - level: mid
+    prompt: >-
+      הטמפרטורה על לוח היא $T(x,y)=30-x^2-3y^2$ (מעלות; $x,y$ בסנטימטרים).
+      חיפושית נמצאת ברגע מסוים בנקודה $(2,1)$ ומהירותה $\vec v=(-3,4)$ סנטימטרים
+      לשנייה.
+
+
+      (א) באיזה קצב משתנה הטמפרטורה שהחיפושית מרגישה, במעלות לשנייה?
+
+
+      (ב) מה הנגזרת הכיוונית של $T$ בכיוון התנועה, ומה הקשר בינה לבין (א)?
+
+
+      (ג) לאן צריכה החיפושית ללכת, באותו גודל מהירות, כדי שהטמפרטורה לא תשתנה
+      באותו רגע?
+    answer: "(א) $\\frac{dT}{dt}=-12$ מעלות לשנייה. (ב) $D_{\\hat u}T=-2.4$ מעלות
+      לסנטימטר; $\\frac{dT}{dt}=5\\cdot(-2.4)$. (ג) בכיוון ניצב ל-$\\nabla
+      T=(-4,-6)$: $\\vec v=\\pm\\frac{5}{\\sqrt{13}}(3,-2)$."
+    solution:
+      - kind: reasoning
+        text: הקצב בזמן הוא $\frac{dT}{dt}=\nabla T\cdot\vec v$; הנגזרת הכיוונית היא
+          $\nabla T\cdot\hat u$, שינוי ליחידת מרחק.
+      - kind: manipulation
+        text: "$\\nabla T=(-2x,-6y)$, ובנקודה $(2,1)$: $\\nabla T=(-4,-6)$."
+      - kind: manipulation
+        text: (א) $\frac{dT}{dt}=(-4,-6)\cdot(-3,4)=12-24=-12$ מעלות לשנייה.
+      - kind: manipulation
+        text: "(ב) $|\\vec v|=5$, $\\hat u=\\frac{(-3,4)}{5}$, ולכן $D_{\\hat
+          u}T=\\frac{-12}{5}=-2.4$ מעלות לסנטימטר. הקשר: $\\frac{dT}{dt}=|\\vec
+          v|\\,D_{\\hat u}T=5\\cdot(-2.4)$."
+      - kind: reasoning
+        text: "(ג) $\\frac{dT}{dt}=0$ כש-$\\vec v\\perp\\nabla T$, כלומר לאורך קו הגובה.
+          וקטור ניצב ל-$(-4,-6)$ הוא $(3,-2)$, שאורכו $\\sqrt{13}$. באורך 5:
+          $\\vec v=\\pm\\frac{5}{\\sqrt{13}}(3,-2)\\approx\\pm(4.16,\\ -2.77)$."
+      - kind: reasoning
+        text: $(-4,-6)\cdot(3,-2)=-12+12=0$ ✓. וגם $|D_{\hat u}T|=2.4$ אינו עולה על
+          $|\nabla T|=2\sqrt{13}\approx7.21$ ✓.
+      - kind: result
+        text: "$\\frac{dT}{dt}=-12$; $D_{\\hat u}T=-2.4$; כיוון התנועה ללא שינוי:
+          $\\pm\\frac{5}{\\sqrt{13}}(3,-2)$."
+    id: W-0.1-07
+    objectives:
+      - OBJ-0.1-1
+      - OBJ-0.1-2
+  - level: mid
+    prompt: >-
+      (א) הראו שבמעבר לקוטביות $f_\theta=x\,f_y-y\,f_x$, לכל $f$ דיפרנציאבילית.
+
+
+      (ב) תהי $f(x,y)=g\left(\sqrt{x^2+y^2}\right)$ עם $g$ גזירה, כלומר $f$
+      תלויה רק במרחק מהראשית. חשבו את $f_x$ ואת $f_y$ (מחוץ לראשית), והראו
+      ש-$x\,f_y-y\,f_x=0$. מה המשמעות?
+
+
+      (ג) בדקו את (ב) על $f=e^{-\left(x^2+y^2\right)}$.
+    answer: "(א)
+      $f_\\theta=-f_x\\,r\\sin\\theta+f_y\\,r\\cos\\theta=-y\\,f_x+x\\,f_y$. (ב)
+      $f_x=g'(\\rho)\\frac{x}{\\rho}$, $f_y=g'(\\rho)\\frac{y}{\\rho}$;
+      $f_\\theta=0$: בסיבוב סביב הראשית $f$ לא משתנה. (ג)
+      $f_x=-2xe^{-(x^2+y^2)}$, $f_y=-2ye^{-(x^2+y^2)}$, ו-$x f_y-y f_x=0$."
+    solution:
+      - kind: reasoning
+        text: ב-$f_\theta$ מופיעים $r\sin\theta$ ו-$r\cos\theta$, שהם בדיוק $y$ ו-$x$.
+          ובפונקציה שתלויה רק ב-$\rho$, כלל השרשרת במשתנה אחד נותן את הנגזרות
+          החלקיות.
+      - kind: manipulation
+        text: (א) $f_\theta=f_x\cdot(-r\sin\theta)+f_y\cdot r\cos\theta=-y\,f_x+x\,f_y$.
+      - kind: manipulation
+        text: (ב) נסמן $\rho=\sqrt{x^2+y^2}$. אז $\rho_x=\frac{x}{\rho}$, ולכן
+          $f_x=g'(\rho)\,\frac{x}{\rho}$, ובאותו אופן
+          $f_y=g'(\rho)\,\frac{y}{\rho}$.
+      - kind: manipulation
+        text: "$x\\,f_y-y\\,f_x=g'(\\rho)\\,\\frac{xy-yx}{\\rho}=0$. לפי (א) זה
+          $f_\\theta=0$: לאורך כל מעגל סביב הראשית $f$ קבועה, כצפוי מפונקציה
+          שתלויה רק במרחק. והגרדיאנט $g'(\\rho)\\frac{(x,y)}{\\rho}$ מצביע
+          מהראשית החוצה (או פנימה)."
+      - kind: reasoning
+        text: "(ג) $g(\\rho)=e^{-\\rho^2}$. $f_x=-2xe^{-(x^2+y^2)}$,
+          $f_y=-2ye^{-(x^2+y^2)}$, ו-$x f_y-y f_x=(-2xy+2xy)e^{-(x^2+y^2)}=0$ ✓.
+          ובנוסחה של (ב): $g'(\\rho)=-2\\rho e^{-\\rho^2}$,
+          ו-$g'(\\rho)\\frac{x}{\\rho}=-2xe^{-\\rho^2}$ ✓."
+      - kind: result
+        text: $f_\theta=x\,f_y-y\,f_x$; לפונקציה של המרחק בלבד
+          $f_x=g'(\rho)\frac{x}{\rho}$, $f_y=g'(\rho)\frac{y}{\rho}$,
+          ו-$f_\theta=0$.
+    id: W-0.1-08
+    objectives:
+      - OBJ-0.1-1
+      - OBJ-0.1-2
+  - level: mid
+    prompt: >-
+      $u=xy+z^2$, כש-$x=s+t$, $y=s-t$, $z=st$.
+
+
+      (א) שרטטו את עץ התלויות וכתבו את $\frac{\partial u}{\partial s}$ ואת
+      $\frac{\partial u}{\partial t}$.
+
+
+      (ב) חשבו אותן כנוסחה ב-$s$, $t$, ואת ערכן ב-$(s,t)=(1,2)$.
+    answer: "(ב) $u_s=2s+2st^2$, $u_t=2s^2t-2t$; ב-$(1,2)$: $u_s=10$, $u_t=0$."
+    solution:
+      - kind: reasoning
+        text: "כל אחד משלושת משתני הביניים תלוי גם ב-$s$ וגם ב-$t$: שלושה מסלולים לכל
+          משתנה סופי."
+      - kind: reasoning
+        text: (א) $u_s=u_x\,x_s+u_y\,y_s+u_z\,z_s$ ו-$u_t=u_x\,x_t+u_y\,y_t+u_z\,z_t$.
+      - kind: manipulation
+        text: $u_x=y$, $u_y=x$, $u_z=2z$; $x_s=1$, $y_s=1$, $z_s=t$; $x_t=1$, $y_t=-1$,
+          $z_t=s$.
+      - kind: manipulation
+        text: (ב) $u_s=y+x+2z\,t=(s-t)+(s+t)+2st\cdot t=2s+2st^2$.
+      - kind: manipulation
+        text: $u_t=y-x+2z\,s=(s-t)-(s+t)+2st\cdot s=2s^2t-2t$.
+      - kind: manipulation
+        text: "ב-$(s,t)=(1,2)$: $u_s=2+8=10$ ו-$u_t=4-4=0$."
+      - kind: reasoning
+        text: "מציבים ישר: $u=(s+t)(s-t)+s^2t^2=s^2-t^2+s^2t^2$, ולכן $u_s=2s+2st^2$
+          ו-$u_t=-2t+2s^2t$ ✓."
+      - kind: result
+        text: "$u_s=2s+2st^2$, $u_t=2s^2t-2t$; ב-$(1,2)$: $10$ ו-$0$."
+    id: W-0.1-09
+    objectives:
+      - OBJ-0.1-1
+      - OBJ-0.1-2
+  - level: bagrut
+    prompt: |-
+      מגדלור נמצא בראשית. סירה שטה לאורך הישר $y=3$ במהירות $\vec v=(2,0)$ (קילומטרים לדקה).
+
+      (א) כשהסירה בנקודה $(4,3)$: באיזה קצב משתנה המרחק $\rho$ שלה מהמגדלור, ובאיזה קצב משתנה הזווית $\theta$ של קרן האור שמכוונת אליה? (ליד הנקודה $\theta=\arctan\frac{y}{x}$.)
+
+      (ב) בדקו ש-$\left(\frac{d\rho}{dt}\right)^2+\rho^2\left(\frac{d\theta}{dt}\right)^2$ שווה לריבוע גודל המהירות, והסבירו למה.
+
+      (ג) באיזו נקודה על הישר קרן האור צריכה להסתובב הכי מהר, ובאיזה קצב?
+    answer: (א) $\frac{d\rho}{dt}=\frac{8}{5}$, $\frac{d\theta}{dt}=-\frac{6}{25}$
+      רדיאן לדקה. (ב) $\frac{64}{25}+25\cdot\frac{36}{625}=4=|\vec v|^2$. (ג)
+      בנקודה $(0,3)$, בקצב $\frac23$ רדיאן לדקה (עם כיוון השעון).
+    solution:
+      - kind: reasoning
+        text: "לכל אחד מהגדלים $\\rho(x,y)$ ו-$\\theta(x,y)$ כלל השרשרת לאורך התנועה:
+          גרדיאנט כפול מהירות."
+      - kind: manipulation
+        text: (א) $\rho_x=\frac{x}{\rho}$, $\rho_y=\frac{y}{\rho}$, ולכן
+          $\frac{d\rho}{dt}=\frac{x\,x'+y\,y'}{\rho}=\frac{4\cdot2+3\cdot0}{5}=\frac85$.
+      - kind: manipulation
+        text: "$\\theta=\\arctan\\frac yx$: לפי כלל השרשרת במשתנה אחד,
+          $\\theta_x=\\frac{1}{1+y^2/x^2}\\cdot\\left(-\\frac{y}{x^2}\\right)=-\
+          \\frac{y}{x^2+y^2}$ ו-$\\theta_y=\\frac{x}{x^2+y^2}$. לכן
+          $\\frac{d\\theta}{dt}=\\frac{x\\,y'-y\\,x'}{x^2+y^2}=\\frac{0-3\\cdot\
+          2}{25}=-\\frac{6}{25}$."
+      - kind: reasoning
+        text: "(ב)
+          $\\left(\\frac85\\right)^2+25\\left(\\frac{6}{25}\\right)^2=\\frac{64\
+          }{25}+\\frac{36}{25}=4=2^2$. הסיבה: המהירות מתפרקת לרכיב מהראשית
+          החוצה, $\\frac{d\\rho}{dt}$, ולרכיב ניצב לו, בכיוון הסיבוב, שגודלו
+          $\\rho\\,\\frac{d\\theta}{dt}$ (זווית $d\\theta$ היא דרך
+          $\\rho\\,d\\theta$). לפי פיתגורס סכום הריבועים הוא $|\\vec v|^2$."
+      - kind: manipulation
+        text: "(ג) בכל נקודה $(x,3)$ על הישר: $\\frac{d\\theta}{dt}=\\frac{-6}{x^2+9}$.
+          ב-$x=0$ הנוסחה $\\theta=\\arctan\\frac yx$ לא מוגדרת, אבל שם
+          (כש-$y>0$) $\\theta=\\frac\\pi2-\\arctan\\frac xy$, וגזירה של הנוסחה
+          הזו נותנת אותן נגזרות חלקיות, $\\theta_x=-\\frac{y}{x^2+y^2}$
+          ו-$\\theta_y=\\frac{x}{x^2+y^2}$, ולכן אותה נוסחה לכל $x$. הערך המוחלט
+          הגדול ביותר כש-$x^2$ הכי קטן, כלומר ב-$x=0$:
+          $\\left|\\frac{d\\theta}{dt}\\right|=\\frac69=\\frac23$ רדיאן לדקה."
+      - kind: reasoning
+        text: "ב-$(0,3)$ הסירה עוברת הכי קרוב למגדלור, ותנועתה כולה ניצבת לקרן:
+          $\\frac{d\\rho}{dt}=0$,
+          ו-$\\rho\\left|\\frac{d\\theta}{dt}\\right|=3\\cdot\\frac23=2=|\\vec
+          v|$ ✓. והסימן השלילי: הסירה נעה ימינה מעל המגדלור, והקרן מסתובבת עם
+          כיוון השעון ✓."
+      - kind: result
+        text: $\frac{d\rho}{dt}=\frac85$, $\frac{d\theta}{dt}=-\frac{6}{25}$; הסיבוב
+          המהיר ביותר ב-$(0,3)$, $\frac23$ רדיאן לדקה.
+    id: W-0.1-10
+    objectives:
+      - OBJ-0.1-1
+      - OBJ-0.1-2
+  - level: bagrut
+    prompt: >-
+      רחפן מודד טמפרטורה $T(x,y,t)$. ברגע מסוים, בנקודה שבה הוא נמצא, נמדד:
+      $T_x=0.3$, $T_y=-0.2$ (מעלות למטר), $T_t=-0.05$ (מעלות לשנייה). מהירות
+      הרחפן $\vec v=(4,3)$ מטרים לשנייה.
+
+
+      (א) שרטטו את עץ התלויות של $T\big(x(t),y(t),t\big)$, וחשבו את קצב השינוי
+      שהמדחום מראה.
+
+
+      (ב) בגודל מהירות 5 מטרים לשנייה, מה הקצב הגדול ביותר והקטן ביותר שהמדחום
+      יכול להראות, ובאיזה כיוון טסים לשם כך?
+
+
+      (ג) האם יש כיוון, בגודל מהירות 5, שבו המדחום לא משתנה? כמה כיוונים כאלה?
+    answer: "(א) $\\frac{dT}{dt}=0.55$ מעלות לשנייה. (ב)
+      $\\frac{\\sqrt{13}}{2}-0.05\\approx1.75$ בכיוון $\\nabla T=(0.3,-0.2)$,
+      והמינימום $\\frac{dT}{dt}=-\\frac{\\sqrt{13}}{2}-0.05\\approx-1.85$ בכיוון
+      ההפוך. (ג) כן, שני כיוונים: אלה שבהם $\\nabla T\\cdot\\vec v=0.05$."
+    solution:
+      - kind: reasoning
+        text: "שלושה מסלולים בעץ: דרך $x$, דרך $y$, וישירות.
+          $\\frac{dT}{dt}=T_x\\,x'+T_y\\,y'+T_t=\\nabla T\\cdot\\vec v+T_t$,
+          כש-$\\nabla T=(T_x,T_y)$ הגרדיאנט במקום בלבד."
+      - kind: manipulation
+        text: (א) $\frac{dT}{dt}=0.3\cdot4+(-0.2)\cdot3-0.05=1.2-0.6-0.05=0.55$ מעלות
+          לשנייה.
+      - kind: manipulation
+        text: "(ב) $T_t$ לא תלוי בכיוון. $\\nabla T\\cdot\\vec v=|\\nabla T|\\,|\\vec
+          v|\\cos\\alpha$, ו-$|\\nabla
+          T|=\\sqrt{0.09+0.04}=\\frac{\\sqrt{13}}{10}\\approx0.361$. המקסימום
+          ב-$\\alpha=0$, בכיוון $\\nabla T$:
+          $5\\cdot\\frac{\\sqrt{13}}{10}-0.05=\\frac{\\sqrt{13}}{2}-0.05\\appro\
+          x1.753$. המינימום בכיוון ההפוך:
+          $\\frac{dT}{dt}=-\\frac{\\sqrt{13}}{2}-0.05\\approx-1.853$."
+      - kind: reasoning
+        text: "(ג) צריך $\\nabla T\\cdot\\vec v+T_t=0$, כלומר $\\nabla T\\cdot\\vec
+          v=0.05$. כש-$\\alpha$ עובר על כל הזוויות, $\\nabla T\\cdot\\vec v$
+          עובר ברציפות על כל הערכים בקטע $[-1.80,\\ 1.80]$ בערך, ו-$0.05$
+          ביניהם. כל ערך פנימי כזה מתקבל בשתי זוויות, אחת מכל צד של $\\nabla T$:
+          שני כיוונים."
+      - kind: reasoning
+        text: "המקסימום של (ב) גדול מ-(א), $1.753>0.55$, כמו שצריך: $(4,3)$ אינו בכיוון
+          הגרדיאנט. וב-(ג) אפשר למצוא את שני הכיוונים במפורש: עם $\\vec
+          v=5(\\cos\\beta,\\sin\\beta)$ התנאי הוא
+          $1.5\\cos\\beta-\\sin\\beta=0.05$. כותבים
+          $1.5\\cos\\beta-\\sin\\beta=R\\cos(\\beta+\\beta_0)$, עם
+          $R=\\sqrt{1.5^2+1^2}=\\frac{\\sqrt{13}}{2}\\approx1.803$
+          ו-$\\tan\\beta_0=\\frac{1}{1.5}$, כלומר $\\beta_0\\approx33.7^\\circ$
+          (פיתוח של $\\cos(\\beta+\\beta_0)$). אז
+          $\\cos(\\beta+\\beta_0)=\\frac{0.05}{1.803}\\approx0.0277$, כלומר
+          $\\beta+\\beta_0\\approx\\pm88.4^\\circ$,
+          ו-$\\beta\\approx54.7^\\circ$ או $\\beta\\approx-122.1^\\circ$: שני
+          כיוונים ✓."
+      - kind: result
+        text: (א) $0.55$ מעלות לשנייה. (ב) $\frac{dT}{dt}$ בין
+          $\frac{\sqrt{13}}{2}-0.05$ (בכיוון $\nabla T$) לבין
+          $\frac{dT}{dt}=-\frac{\sqrt{13}}{2}-0.05$ (בכיוון ההפוך). (ג) שני
+          כיוונים.
+    id: W-0.1-11
+    objectives:
+      - OBJ-0.1-1
+      - OBJ-0.1-2
 challenge: []

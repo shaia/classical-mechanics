@@ -1,0 +1,945 @@
+"0.1":
+  - level: mid
+    prompt: |-
+      הטמפרטורה על לוח היא $T(x,y)=30-x^2-3y^2$ (מעלות; $x,y$ בסנטימטרים). חיפושית נמצאת ברגע מסוים בנקודה $(2,1)$ ומהירותה $\vec v=(-3,4)$ סנטימטרים לשנייה.
+
+      (א) באיזה קצב משתנה הטמפרטורה שהחיפושית מרגישה, במעלות לשנייה?
+
+      (ב) מה הנגזרת הכיוונית של $T$ בכיוון התנועה, ומה הקשר בינה לבין (א)?
+
+      (ג) לאן צריכה החיפושית ללכת, באותו גודל מהירות, כדי שהטמפרטורה לא תשתנה באותו רגע?
+    answer: "(א) $\\frac{dT}{dt}=-12$ מעלות לשנייה. (ב) $D_{\\hat u}T=-2.4$ מעלות לסנטימטר; $\\frac{dT}{dt}=5\\cdot(-2.4)$. (ג) בכיוון ניצב ל-$\\nabla T=(-4,-6)$: $\\vec v=\\pm\\frac{5}{\\sqrt{13}}(3,-2)$."
+    solution:
+      - kind: reasoning
+        text: הקצב בזמן הוא $\frac{dT}{dt}=\nabla T\cdot\vec v$; הנגזרת הכיוונית היא $\nabla T\cdot\hat u$, שינוי ליחידת מרחק.
+      - kind: manipulation
+        text: "$\\nabla T=(-2x,-6y)$, ובנקודה $(2,1)$: $\\nabla T=(-4,-6)$."
+      - kind: manipulation
+        text: (א) $\frac{dT}{dt}=(-4,-6)\cdot(-3,4)=12-24=-12$ מעלות לשנייה.
+      - kind: manipulation
+        text: "(ב) $|\\vec v|=5$, $\\hat u=\\frac{(-3,4)}{5}$, ולכן $D_{\\hat u}T=\\frac{-12}{5}=-2.4$ מעלות לסנטימטר. הקשר: $\\frac{dT}{dt}=|\\vec v|\\,D_{\\hat u}T=5\\cdot(-2.4)$."
+      - kind: reasoning
+        text: "(ג) $\\frac{dT}{dt}=0$ כש-$\\vec v\\perp\\nabla T$, כלומר לאורך קו הגובה. וקטור ניצב ל-$(-4,-6)$ הוא $(3,-2)$, שאורכו $\\sqrt{13}$. באורך 5: $\\vec v=\\pm\\frac{5}{\\sqrt{13}}(3,-2)\\approx\\pm(4.16,\\ -2.77)$."
+      - kind: reasoning
+        text: $(-4,-6)\cdot(3,-2)=-12+12=0$ ✓. וגם $|D_{\hat u}T|=2.4$ אינו עולה על $|\nabla T|=2\sqrt{13}\approx7.21$ ✓.
+      - kind: result
+        text: "$\\frac{dT}{dt}=-12$; $D_{\\hat u}T=-2.4$; כיוון התנועה ללא שינוי: $\\pm\\frac{5}{\\sqrt{13}}(3,-2)$."
+  - level: mid
+    prompt: |-
+      (א) הראו שבמעבר לקוטביות $f_\theta=x\,f_y-y\,f_x$, לכל $f$ דיפרנציאבילית.
+
+      (ב) תהי $f(x,y)=g\left(\sqrt{x^2+y^2}\right)$ עם $g$ גזירה, כלומר $f$ תלויה רק במרחק מהראשית. חשבו את $f_x$ ואת $f_y$ (מחוץ לראשית), והראו ש-$x\,f_y-y\,f_x=0$. מה המשמעות?
+
+      (ג) בדקו את (ב) על $f=e^{-\left(x^2+y^2\right)}$.
+    answer: "(א) $f_\\theta=-f_x\\,r\\sin\\theta+f_y\\,r\\cos\\theta=-y\\,f_x+x\\,f_y$. (ב) $f_x=g'(\\rho)\\frac{x}{\\rho}$, $f_y=g'(\\rho)\\frac{y}{\\rho}$; $f_\\theta=0$: בסיבוב סביב הראשית $f$ לא משתנה. (ג) $f_x=-2xe^{-(x^2+y^2)}$, $f_y=-2ye^{-(x^2+y^2)}$, ו-$x f_y-y f_x=0$."
+    solution:
+      - kind: reasoning
+        text: ב-$f_\theta$ מופיעים $r\sin\theta$ ו-$r\cos\theta$, שהם בדיוק $y$ ו-$x$. ובפונקציה שתלויה רק ב-$\rho$, כלל השרשרת במשתנה אחד נותן את הנגזרות החלקיות.
+      - kind: manipulation
+        text: (א) $f_\theta=f_x\cdot(-r\sin\theta)+f_y\cdot r\cos\theta=-y\,f_x+x\,f_y$.
+      - kind: manipulation
+        text: (ב) נסמן $\rho=\sqrt{x^2+y^2}$. אז $\rho_x=\frac{x}{\rho}$, ולכן $f_x=g'(\rho)\,\frac{x}{\rho}$, ובאותו אופן $f_y=g'(\rho)\,\frac{y}{\rho}$.
+      - kind: manipulation
+        text: "$x\\,f_y-y\\,f_x=g'(\\rho)\\,\\frac{xy-yx}{\\rho}=0$. לפי (א) זה $f_\\theta=0$: לאורך כל מעגל סביב הראשית $f$ קבועה, כצפוי מפונקציה שתלויה רק במרחק. והגרדיאנט $g'(\\rho)\\frac{(x,y)}{\\rho}$ מצביע מהראשית החוצה (או פנימה)."
+      - kind: reasoning
+        text: "(ג) $g(\\rho)=e^{-\\rho^2}$. $f_x=-2xe^{-(x^2+y^2)}$, $f_y=-2ye^{-(x^2+y^2)}$, ו-$x f_y-y f_x=(-2xy+2xy)e^{-(x^2+y^2)}=0$ ✓. ובנוסחה של (ב): $g'(\\rho)=-2\\rho e^{-\\rho^2}$, ו-$g'(\\rho)\\frac{x}{\\rho}=-2xe^{-\\rho^2}$ ✓."
+      - kind: result
+        text: $f_\theta=x\,f_y-y\,f_x$; לפונקציה של המרחק בלבד $f_x=g'(\rho)\frac{x}{\rho}$, $f_y=g'(\rho)\frac{y}{\rho}$, ו-$f_\theta=0$.
+  - level: mid
+    prompt: |-
+      $u=xy+z^2$, כש-$x=s+t$, $y=s-t$, $z=st$.
+
+      (א) שרטטו את עץ התלויות וכתבו את $\frac{\partial u}{\partial s}$ ואת $\frac{\partial u}{\partial t}$.
+
+      (ב) חשבו אותן כנוסחה ב-$s$, $t$, ואת ערכן ב-$(s,t)=(1,2)$.
+    answer: "(ב) $u_s=2s+2st^2$, $u_t=2s^2t-2t$; ב-$(1,2)$: $u_s=10$, $u_t=0$."
+    solution:
+      - kind: reasoning
+        text: "כל אחד משלושת משתני הביניים תלוי גם ב-$s$ וגם ב-$t$: שלושה מסלולים לכל משתנה סופי."
+      - kind: reasoning
+        text: (א) $u_s=u_x\,x_s+u_y\,y_s+u_z\,z_s$ ו-$u_t=u_x\,x_t+u_y\,y_t+u_z\,z_t$.
+      - kind: manipulation
+        text: $u_x=y$, $u_y=x$, $u_z=2z$; $x_s=1$, $y_s=1$, $z_s=t$; $x_t=1$, $y_t=-1$, $z_t=s$.
+      - kind: manipulation
+        text: (ב) $u_s=y+x+2z\,t=(s-t)+(s+t)+2st\cdot t=2s+2st^2$.
+      - kind: manipulation
+        text: $u_t=y-x+2z\,s=(s-t)-(s+t)+2st\cdot s=2s^2t-2t$.
+      - kind: manipulation
+        text: "ב-$(s,t)=(1,2)$: $u_s=2+8=10$ ו-$u_t=4-4=0$."
+      - kind: reasoning
+        text: "מציבים ישר: $u=(s+t)(s-t)+s^2t^2=s^2-t^2+s^2t^2$, ולכן $u_s=2s+2st^2$ ו-$u_t=-2t+2s^2t$ ✓."
+      - kind: result
+        text: "$u_s=2s+2st^2$, $u_t=2s^2t-2t$; ב-$(1,2)$: $10$ ו-$0$."
+  - level: bagrut
+    prompt: |-
+      מגדלור נמצא בראשית. סירה שטה לאורך הישר $y=3$ במהירות $\vec v=(2,0)$ (קילומטרים לדקה).
+
+      (א) כשהסירה בנקודה $(4,3)$: באיזה קצב משתנה המרחק $\rho$ שלה מהמגדלור, ובאיזה קצב משתנה הזווית $\theta$ של קרן האור שמכוונת אליה? (ליד הנקודה $\theta=\arctan\frac{y}{x}$.)
+
+      (ב) בדקו ש-$\left(\frac{d\rho}{dt}\right)^2+\rho^2\left(\frac{d\theta}{dt}\right)^2$ שווה לריבוע גודל המהירות, והסבירו למה.
+
+      (ג) באיזו נקודה על הישר קרן האור צריכה להסתובב הכי מהר, ובאיזה קצב?
+    answer: (א) $\frac{d\rho}{dt}=\frac{8}{5}$, $\frac{d\theta}{dt}=-\frac{6}{25}$ רדיאן לדקה. (ב) $\frac{64}{25}+25\cdot\frac{36}{625}=4=|\vec v|^2$. (ג) בנקודה $(0,3)$, בקצב $\frac23$ רדיאן לדקה (עם כיוון השעון).
+    solution:
+      - kind: reasoning
+        text: "לכל אחד מהגדלים $\\rho(x,y)$ ו-$\\theta(x,y)$ כלל השרשרת לאורך התנועה: גרדיאנט כפול מהירות."
+      - kind: manipulation
+        text: (א) $\rho_x=\frac{x}{\rho}$, $\rho_y=\frac{y}{\rho}$, ולכן $\frac{d\rho}{dt}=\frac{x\,x'+y\,y'}{\rho}=\frac{4\cdot2+3\cdot0}{5}=\frac85$.
+      - kind: manipulation
+        text: "$\\theta=\\arctan\\frac yx$: לפי כלל השרשרת במשתנה אחד, $\\theta_x=\\frac{1}{1+y^2/x^2}\\cdot\\left(-\\frac{y}{x^2}\\right)=-\\frac{y}{x^2+y^2}$ ו-$\\theta_y=\\frac{x}{x^2+y^2}$. לכן $\\frac{d\\theta}{dt}=\\frac{x\\,y'-y\\,x'}{x^2+y^2}=\\frac{0-3\\cdot2}{25}=-\\frac{6}{25}$."
+      - kind: reasoning
+        text: "(ב) $\\left(\\frac85\\right)^2+25\\left(\\frac{6}{25}\\right)^2=\\frac{64}{25}+\\frac{36}{25}=4=2^2$. הסיבה: המהירות מתפרקת לרכיב מהראשית החוצה, $\\frac{d\\rho}{dt}$, ולרכיב ניצב לו, בכיוון הסיבוב, שגודלו $\\rho\\,\\frac{d\\theta}{dt}$ (זווית $d\\theta$ היא דרך $\\rho\\,d\\theta$). לפי פיתגורס סכום הריבועים הוא $|\\vec v|^2$."
+      - kind: manipulation
+        text: "(ג) בכל נקודה $(x,3)$ על הישר: $\\frac{d\\theta}{dt}=\\frac{-6}{x^2+9}$. ב-$x=0$ הנוסחה $\\theta=\\arctan\\frac yx$ לא מוגדרת, אבל שם (כש-$y>0$) $\\theta=\\frac\\pi2-\\arctan\\frac xy$, וגזירה של הנוסחה הזו נותנת אותן נגזרות חלקיות, $\\theta_x=-\\frac{y}{x^2+y^2}$ ו-$\\theta_y=\\frac{x}{x^2+y^2}$, ולכן אותה נוסחה לכל $x$. הערך המוחלט הגדול ביותר כש-$x^2$ הכי קטן, כלומר ב-$x=0$: $\\left|\\frac{d\\theta}{dt}\\right|=\\frac69=\\frac23$ רדיאן לדקה."
+      - kind: reasoning
+        text: "ב-$(0,3)$ הסירה עוברת הכי קרוב למגדלור, ותנועתה כולה ניצבת לקרן: $\\frac{d\\rho}{dt}=0$, ו-$\\rho\\left|\\frac{d\\theta}{dt}\\right|=3\\cdot\\frac23=2=|\\vec v|$ ✓. והסימן השלילי: הסירה נעה ימינה מעל המגדלור, והקרן מסתובבת עם כיוון השעון ✓."
+      - kind: result
+        text: $\frac{d\rho}{dt}=\frac85$, $\frac{d\theta}{dt}=-\frac{6}{25}$; הסיבוב המהיר ביותר ב-$(0,3)$, $\frac23$ רדיאן לדקה.
+  - level: bagrut
+    prompt: |-
+      רחפן מודד טמפרטורה $T(x,y,t)$. ברגע מסוים, בנקודה שבה הוא נמצא, נמדד: $T_x=0.3$, $T_y=-0.2$ (מעלות למטר), $T_t=-0.05$ (מעלות לשנייה). מהירות הרחפן $\vec v=(4,3)$ מטרים לשנייה.
+
+      (א) שרטטו את עץ התלויות של $T\big(x(t),y(t),t\big)$, וחשבו את קצב השינוי שהמדחום מראה.
+
+      (ב) בגודל מהירות 5 מטרים לשנייה, מה הקצב הגדול ביותר והקטן ביותר שהמדחום יכול להראות, ובאיזה כיוון טסים לשם כך?
+
+      (ג) האם יש כיוון, בגודל מהירות 5, שבו המדחום לא משתנה? כמה כיוונים כאלה?
+    answer: "(א) $\\frac{dT}{dt}=0.55$ מעלות לשנייה. (ב) $\\frac{\\sqrt{13}}{2}-0.05\\approx1.75$ בכיוון $\\nabla T=(0.3,-0.2)$, והמינימום $\\frac{dT}{dt}=-\\frac{\\sqrt{13}}{2}-0.05\\approx-1.85$ בכיוון ההפוך. (ג) כן, שני כיוונים: אלה שבהם $\\nabla T\\cdot\\vec v=0.05$."
+    solution:
+      - kind: reasoning
+        text: "שלושה מסלולים בעץ: דרך $x$, דרך $y$, וישירות. $\\frac{dT}{dt}=T_x\\,x'+T_y\\,y'+T_t=\\nabla T\\cdot\\vec v+T_t$, כש-$\\nabla T=(T_x,T_y)$ הגרדיאנט במקום בלבד."
+      - kind: manipulation
+        text: (א) $\frac{dT}{dt}=0.3\cdot4+(-0.2)\cdot3-0.05=1.2-0.6-0.05=0.55$ מעלות לשנייה.
+      - kind: manipulation
+        text: "(ב) $T_t$ לא תלוי בכיוון. $\\nabla T\\cdot\\vec v=|\\nabla T|\\,|\\vec v|\\cos\\alpha$, ו-$|\\nabla T|=\\sqrt{0.09+0.04}=\\frac{\\sqrt{13}}{10}\\approx0.361$. המקסימום ב-$\\alpha=0$, בכיוון $\\nabla T$: $5\\cdot\\frac{\\sqrt{13}}{10}-0.05=\\frac{\\sqrt{13}}{2}-0.05\\approx1.753$. המינימום בכיוון ההפוך: $\\frac{dT}{dt}=-\\frac{\\sqrt{13}}{2}-0.05\\approx-1.853$."
+      - kind: reasoning
+        text: "(ג) צריך $\\nabla T\\cdot\\vec v+T_t=0$, כלומר $\\nabla T\\cdot\\vec v=0.05$. כש-$\\alpha$ עובר על כל הזוויות, $\\nabla T\\cdot\\vec v$ עובר ברציפות על כל הערכים בקטע $[-1.80,\\ 1.80]$ בערך, ו-$0.05$ ביניהם. כל ערך פנימי כזה מתקבל בשתי זוויות, אחת מכל צד של $\\nabla T$: שני כיוונים."
+      - kind: reasoning
+        text: "המקסימום של (ב) גדול מ-(א), $1.753>0.55$, כמו שצריך: $(4,3)$ אינו בכיוון הגרדיאנט. וב-(ג) אפשר למצוא את שני הכיוונים במפורש: עם $\\vec v=5(\\cos\\beta,\\sin\\beta)$ התנאי הוא $1.5\\cos\\beta-\\sin\\beta=0.05$. כותבים $1.5\\cos\\beta-\\sin\\beta=R\\cos(\\beta+\\beta_0)$, עם $R=\\sqrt{1.5^2+1^2}=\\frac{\\sqrt{13}}{2}\\approx1.803$ ו-$\\tan\\beta_0=\\frac{1}{1.5}$, כלומר $\\beta_0\\approx33.7^\\circ$ (פיתוח של $\\cos(\\beta+\\beta_0)$). אז $\\cos(\\beta+\\beta_0)=\\frac{0.05}{1.803}\\approx0.0277$, כלומר $\\beta+\\beta_0\\approx\\pm88.4^\\circ$, ו-$\\beta\\approx54.7^\\circ$ או $\\beta\\approx-122.1^\\circ$: שני כיוונים ✓."
+      - kind: result
+        text: (א) $0.55$ מעלות לשנייה. (ב) $\frac{dT}{dt}$ בין $\frac{\sqrt{13}}{2}-0.05$ (בכיוון $\nabla T$) לבין $\frac{dT}{dt}=-\frac{\sqrt{13}}{2}-0.05$ (בכיוון ההפוך). (ג) שני כיוונים.
+"0.2":
+  - level: basic
+    prompt: שתי מטוטלות זהות, כל אחת משקולת בעלת מסה $0.40\,\text{kg}$ על חוט באורך $0.80\,\text{m}$, תלויות זו לצד זו, וקפיץ רך $k_c = 0.30\,\text{N/m}$ מחבר את המשקולות. הקפיץ רפוי כששתיהן במנוחה. בזוויות קטנות כל מטוטלת לבדה מתנהגת כגוף על קפיץ בקבוע $mg/L$. מצאו את התדירויות הזוויתיות ואת זמני המחזור של שני אופני התנודה.
+    answer: "יחד: $\\omega_1 = 3.50\\,\\text{rad/s}$, $T_1 = 1.80\\,\\text{s}$. הפוך: $\\omega_2 = 3.71\\,\\text{rad/s}$, $T_2 = 1.69\\,\\text{s}$."
+    solution:
+      - kind: given
+        text: $m = 0.40\,\text{kg}$, $L = 0.80\,\text{m}$, $k_c = 0.30\,\text{N/m}$; $x_1$, $x_2$ ההעתקים האופקיים של המשקולות, חיוביים ימינה.
+      - kind: law
+        text: 'שני גופים זהים עם "קפיץ חיצוני" $k = mg/L$ וקפיץ צימוד: $\omega_1^2 = k/m$ באופן $(1, 1)$ ו-$\omega_2^2 = (k + 2k_c)/m$ באופן $(1, -1)$.'
+      - kind: manipulation
+        text: $\omega_1^2 = g/L$ ו-$\omega_2^2 = g/L + 2k_c/m$.
+      - kind: limit
+        text: כש-$k_c \to 0$ שתי התדירויות שוות ל-$\sqrt{g/L}$, כל מטוטלת לבדה. באופן המשותף הקפיץ לא נמתח, ולכן $\omega_1$ לא תלויה בו בכלל.
+      - kind: units
+        text: $g/L$ ו-$k_c/m$ ב-$\text{s}^{-2}$.
+      - kind: substitution
+        text: "$g/L = 9.8/0.80 = 12.25\\,\\text{s}^{-2}$, $\\omega_1 = 3.50\\,\\text{rad/s}$; $\\omega_2^2 = 12.25 + 2\\cdot0.30/0.40 = 13.75\\,\\text{s}^{-2}$, $\\omega_2 = 3.71\\,\\text{rad/s}$. $T = 2\\pi/\\omega$: $1.80\\,\\text{s}$ ו-$1.69\\,\\text{s}$."
+      - kind: result
+        text: $\omega_1 = 3.50\,\text{rad/s}$ ($T_1 = 1.80\,\text{s}$) ו-$\omega_2 = 3.71\,\text{rad/s}$ ($T_2 = 1.69\,\text{s}$).
+  - level: mid
+    prompt: שני גופים זהים, קפיץ $k = 25\,\text{N/m}$ מכל גוף לקיר שלידו, וקפיץ צימוד $k_c$ ביניהם. מודדים שהתדירות של האופן שבו הגופים נעים הפוך גדולה פי $1.20$ מהתדירות של האופן שבו הם נעים יחד. מה $k_c$?
+    answer: $k_c = 5.50\,\text{N/m}$.
+    solution:
+      - kind: given
+        text: $\omega_2/\omega_1 = 1.20$, $k = 25\,\text{N/m}$, גופים זהים.
+      - kind: law
+        text: $\omega_1^2 = k/m$, $\omega_2^2 = (k + 2k_c)/m$.
+      - kind: manipulation
+        text: "מחלקים: $\\left(\\omega_2/\\omega_1\\right)^2 = 1 + 2k_c/k$, ולכן $k_c = \\tfrac12k\\left[\\left(\\omega_2/\\omega_1\\right)^2 - 1\\right]$. המסה לא נחוצה."
+      - kind: limit
+        text: "כש-$\\omega_2/\\omega_1 \\to 1$, $k_c \\to 0$. מי שמחליף את הריבוע ביחס עצמו מקבל $\\tfrac12k\\cdot0.20 = 2.50\\,\\text{N/m}$, טעות: הקבועים מתחברים כמו ריבועי התדירויות."
+      - kind: units
+        text: היחס בלי יחידות, ו-$k_c$ ביחידות של $k$, $\text{N/m}$.
+      - kind: substitution
+        text: $k_c = \tfrac12\cdot25\cdot\left(1.44 - 1\right) = 5.50\,\text{N/m}$.
+      - kind: result
+        text: $k_c = 5.50\,\text{N/m}$, כלומר $0.220k$.
+  - level: mid
+    prompt: שתי מטוטלות זהות, משקולות בעלות מסה $0.30\,\text{kg}$ על חוטים באורך $0.90\,\text{m}$, מחוברות בקפיץ רך שרפוי כשהן במנוחה. מה צריך להיות קבוע הקפיץ כדי שזמן המחזור של האופן שבו המטוטלות נעות הפוך יהיה קצר ב-$10\%$ מזמן המחזור של האופן שבו הן נעות יחד?
+    answer: $k_c = 0.383\,\text{N/m}$.
+    solution:
+      - kind: given
+        text: $m = 0.30\,\text{kg}$, $L = 0.90\,\text{m}$, $T_2 = 0.90\,T_1$. בזוויות קטנות כל מטוטלת היא גוף על "קפיץ" $mg/L$.
+      - kind: law
+        text: $\omega_1^2 = g/L$, $\omega_2^2 = g/L + 2k_c/m$, ו-$T \propto 1/\omega$.
+      - kind: manipulation
+        text: $\omega_2/\omega_1 = T_1/T_2 = 1/0.90$, ולכן $1 + \dfrac{2k_cL}{mg} = \dfrac{1}{0.81}$ ו-$k_c = \dfrac{mg}{2L}\left(\dfrac{1}{0.81} - 1\right)$.
+      - kind: limit
+        text: 'כש-$T_2 \to T_1$, $k_c \to 0$. וכש-$L \to \infty$ (מטוטלת "רכה" מאוד) גם $k_c$ הדרוש שואף לאפס: קפיץ קטן כבר משנה הרבה.'
+      - kind: units
+        text: $mg/L$ ב-$\text{N/m}$.
+      - kind: substitution
+        text: $mg/L = 0.30\cdot9.8/0.90 = 3.27\,\text{N/m}$, $k_c = \tfrac12\cdot3.27\cdot\left(1.2346 - 1\right) = 0.383\,\text{N/m}$.
+      - kind: result
+        text: $k_c = 0.383\,\text{N/m}$ (מי שמשתמש ב-$1/0.90$ במקום בריבוע שלו מקבל $0.181\,\text{N/m}$, טעות).
+  - level: bagrut
+    prompt: |-
+      קפיץ $k = 20\,\text{N/m}$ תלוי מהתקרה, ובקצה שלו גוף בעל מסה $2m$. מתחת לגוף תלוי קפיץ זהה, ובקצהו גוף בעל מסה $m$, עם $m = 0.25\,\text{kg}$. הגופים נעים רק לאורך הקו האנכי.
+      א. הראו שהכובד רק מזיז את נקודות שיווי המשקל ולא משנה את משוואות התנועה של ההעתקים מהן.
+      ב. מצאו את התדירויות העצמיות ואת הצורות של שני אופני התנודה.
+    answer: "ב. $\\omega^2 = \\left(1 \\mp \\tfrac{1}{\\sqrt2}\\right)\\dfrac km$: $4.84$ ו-$11.7\\,\\text{rad/s}$; $a_2/a_1 = \\sqrt2$ באופן הנמוך ו-$(-\\sqrt2)$ בגבוה."
+    solution:
+      - kind: given
+        text: הציר כלפי מטה; $y_1$, $y_2$ ההעתקים מנקודות שיווי המשקל. $m_1 = 2m$, $m_2 = m$, $k_1 = k_c = k$, $k_2 = 0$ (לגוף התחתון אין קפיץ נוסף).
+      - kind: law
+        text: החוק השני לכל גוף; ניחוש $y_i = a_i\cos\omega t$ ואיפוס הדטרמיננטה.
+      - kind: manipulation
+        text: "א: בשיווי המשקל הקפיץ העליון מתוח ב-$3mg/k$ והתחתון ב-$mg/k$. כשמוסיפים העתקים, הכובד ($2mg$, $mg$) מתבטל בדיוק עם המתיחות האלה, ונשאר $2m\\ddot y_1 = -ky_1 + k\\left(y_2 - y_1\\right)$ ו-$m\\ddot y_2 = -k\\left(y_2 - y_1\\right)$. ב: עם $\\lambda = m\\omega^2/k$: $\\left(2 - 2\\lambda\\right)a_1 = a_2$ ו-$a_1 = \\left(1 - \\lambda\\right)a_2$. מציבים: $2\\left(1 - \\lambda\\right)^2 = 1$, ולכן $\\lambda = 1 \\mp 1/\\sqrt2$, ו-$a_2/a_1 = 2\\left(1 - \\lambda\\right) = \\pm\\sqrt2$."
+      - kind: limit
+        text: "בדיקת הסכום: $\\lambda_1 + \\lambda_2 = 2$, ואכן $\\tfrac{k_1 + k_c}{m_1} + \\tfrac{k_2 + k_c}{m_2} = \\tfrac{2k}{2m} + \\tfrac km = 2\\tfrac km$. ובגבול שבו הגוף התחתון קל מאוד: הוא כמעט לא משפיע על העליון, והאופן הנמוך שואף ל-$\\omega^2 = k/(2m)$, גוף $2m$ על קפיץ אחד."
+      - kind: units
+        text: $k/m$ ב-$\text{s}^{-2}$, $\lambda$ בלי יחידות.
+      - kind: substitution
+        text: "$k/m = 80\\,\\text{s}^{-2}$; $\\lambda = 0.293$ ו-$1.71$; $\\omega = \\sqrt{23.4} = 4.84\\,\\text{rad/s}$ ו-$\\sqrt{137} = 11.7\\,\\text{rad/s}$. המתיחות הסטטיות: $0.368\\,\\text{m}$ ו-$0.123\\,\\text{m}$."
+      - kind: result
+        text: $4.84\,\text{rad/s}$ עם $(1, \sqrt2)$, שני הגופים לאותו כיוון; $11.7\,\text{rad/s}$ עם $(1, -\sqrt2)$, הפוך.
+  - level: bagrut
+    prompt: |-
+      שתי מטוטלות באותו אורך, $L = 0.60\,\text{m}$, אבל במסות שונות: $m_1 = 0.20\,\text{kg}$ ו-$m_2 = 0.40\,\text{kg}$. קפיץ $k_c = 0.40\,\text{N/m}$ מחבר את המשקולות, והוא רפוי כשהן במנוחה. זוויות קטנות.
+      א. הראו בלי חישוב דטרמיננטה שהאופן שבו המשקולות נעות יחד, $(1, 1)$, הוא אופן תנודה, ומצאו את התדירות שלו.
+      ב. מצאו את האופן השני ואת התדירות שלו.
+      ג. מסיטים רק את משקולת 1 למרחק $a$ ומשחררים ממנוחה. האם האנרגיה עוברת כולה למשקולת 2? נמקו.
+    answer: "א. $\\omega_1 = \\sqrt{g/L} = 4.04\\,\\text{rad/s}$. ב. $(1, -\\tfrac12)$, $\\omega_2 = \\sqrt{g/L + 3k_c/(2m_1)} = 4.40\\,\\text{rad/s}$. ג. לא: $x_1 = \\tfrac a3\\cos\\omega_1t + \\tfrac{2a}{3}\\cos\\omega_2t$, ומשקולת 1 לא יורדת מתחת ל-$a/3$."
+    solution:
+      - kind: given
+        text: הציר $x$ ימינה; לכל מטוטלת "קפיץ" $m_ig/L$. $m_1\ddot x_1 = -\tfrac{m_1g}{L}x_1 + k_c\left(x_2 - x_1\right)$, $m_2\ddot x_2 = -\tfrac{m_2g}{L}x_2 - k_c\left(x_2 - x_1\right)$.
+      - kind: law
+        text: "אופן תנודה: אותה תדירות לשני הגופים ויחס קבוע. כל תנועה היא סופרפוזיציה של האופנים; החלק של כל אופן נקבע מתנאי ההתחלה."
+      - kind: manipulation
+        text: "א: ב-$x_1 = x_2$ הקפיץ לא נמתח, וכל משוואה היא $\\ddot x_i = -(g/L)x_i$, אותה תדירות לשתיהן: אופן, עם $\\omega_1^2 = g/L$. ב: מנחשים $(1, b)$ בתדירות $\\omega$. מהמשוואה הראשונה $m_1\\omega^2 = m_1g/L + k_c(1 - b)$, ומהשנייה $m_2b\\,\\omega^2 = m_2bg/L + k_c(b - 1)$. מחסירים $g/L$: $m_1\\left(\\omega^2 - g/L\\right) = k_c(1 - b)$ ו-$m_2b\\left(\\omega^2 - g/L\\right) = -k_c(1 - b)$. מחלקים (כש-$b \\ne 1$): $m_2b/m_1 = -1$, כלומר $b = -m_1/m_2 = -\\tfrac12$, ו-$\\omega_2^2 = g/L + \\tfrac{3k_c}{2m_1}$. ג: $(a, 0) = c_1(1, 1) + c_2(1, -\\tfrac12)$: $c_1 + c_2 = a$, $c_1 - \\tfrac12c_2 = 0$, ולכן $c_1 = a/3$, $c_2 = 2a/3$."
+      - kind: limit
+        text: "כש-$m_2 \\to m_1$: $b \\to -1$ ו-$\\omega_2^2 \\to g/L + 2k_c/m$, המקרה הסימטרי, ואז $c_1 = c_2 = a/2$ וההעברה מלאה. כש-$m_2 \\to \\infty$: $b \\to 0$, משקולת 2 היא קיר, ו-$\\omega_2^2 \\to g/L + k_c/m_1$."
+      - kind: units
+        text: $k_c/m_1$ ב-$\text{s}^{-2}$, כמו $g/L$.
+      - kind: substitution
+        text: "$g/L = 16.3\\,\\text{s}^{-2}$, $\\omega_1 = 4.04\\,\\text{rad/s}$; $3k_c/(2m_1) = 3.0\\,\\text{s}^{-2}$, $\\omega_2 = \\sqrt{19.3} = 4.40\\,\\text{rad/s}$. ב-ג: המעטפת של $x_1$ בין $a/3$ ל-$a$, ושל $x_2$ ($\\tfrac a3\\cos\\omega_1t - \\tfrac a3\\cos\\omega_2t$) עד $2a/3$; משקולת 2 מגיעה לכל היותר ל-$86\\%$ מהאנרגיה."
+      - kind: result
+        text: "א. $4.04\\,\\text{rad/s}$. ב. $(1, -\\tfrac12)$ ב-$4.40\\,\\text{rad/s}$. ג. לא: מרכז המסה של האופן השני לא זז, ולכן המשקולת הקלה נעה פי שניים, והאופנים לא מתבטלים במשקולת 1."
+"0.3":
+  - level: basic
+    qualitative: true
+    prompt: |-
+      שלושה גופים על קפיצים, כל אחד עם בולם אחר. קבעו ונמקו, לכל אחד, אם השורשים של המשוואה האופיינית $s^2 + \gamma s + \omega_0^2 = 0$ ממשיים ושונים, ממשיים ושווים או מרוכבים, ואם החלק הממשי שלהם שלילי.
+      א. אחרי מכה, הגוף עובר את שיווי המשקל שוב ושוב, וכל מעבר בתנופה קטנה מקודמו.
+      ב. הגוף משוחרר ממנוחה, זוחל לשיווי המשקל בלי לעבור אותו, וכל בולם חלש יותר כבר היה גורם לו לעבור את שיווי המשקל.
+      ג. הגוף משוחרר ממנוחה וזוחל לשיווי המשקל, אבל עם בולם חלש יותר הוא היה חוזר מהר יותר, עדיין בלי לעבור.
+      ד. בדקו את מה שקבעתם בשלוש המשוואות $s^2 + 2s + 10 = 0$, $s^2 + 6s + 9 = 0$ ו-$s^2 + 8s + 7 = 0$ (הזמן בשניות): איזו מתאימה לאיזה תיאור?
+    answer: א. מרוכבים, חלק ממשי שלילי (תת-ריסון). ב. ממשיים ושווים, שליליים (ריסון קריטי). ג. ממשיים ושונים, שליליים (על-ריסון). ד. $-1 \pm 3i$ ל-א, $-3$ כפול ל-ב, $-1$ ו-$-7$ ל-ג.
+    solution:
+      - kind: law
+        text: "$x \\propto e^{st}$: חלק מדומה שונה מאפס נותן תנודה, וחלק ממשי שלילי נותן דעיכה. שורש כפול הוא הגבול בין השניים."
+      - kind: reasoning
+        text: "א: מעברים חוזרים דורשים קוסינוס, כלומר חלק מדומה; התנופה קטנה, ולכן החלק הממשי שלילי. ב: בלי מעבר, ובכל ריסון חלש יותר כבר יש מעבר: זה הגבול, ריסון קריטי, שורש כפול. ג: בלי מעבר, ויש ריסון חלש יותר שעדיין בלי מעבר: על-ריסון, ושני שורשים ממשיים שליליים שונים."
+      - kind: manipulation
+        text: "$s = -\\gamma/2 \\pm \\sqrt{\\gamma^2/4 - \\omega_0^2}$: ב-$s^2 + 2s + 10$, $1 - 10 = -9$ ו-$s = -1 \\pm 3i$; ב-$s^2 + 6s + 9$, $9 - 9 = 0$ ו-$s = -3$; ב-$s^2 + 8s + 7$, $16 - 7 = 9$ ו-$s = -4 \\pm 3$."
+      - kind: limit
+        text: "אם $\\gamma = 0$, השורשים $\\pm i\\omega_0$, על הציר המדומה: תנודה שלא דועכת. זה הקצה של א."
+      - kind: units
+        text: $s$ ב-$\text{s}^{-1}$, כמו $\gamma$ ו-$\omega_0$.
+      - kind: result
+        text: "א: מרוכבים ($-1 \\pm 3i$). ב: כפול ($-3$). ג: ממשיים שונים ($-1$, $-7$). בכל המקרים החלק הממשי שלילי."
+  - level: basic
+    prompt: למתנד מרוסן $\omega_0 = 50\,\text{rad/s}$ ו-$\gamma = 0.50\,\text{s}^{-1}$. מה מקדם האיכות שלו? אחרי כמה זמן יורדת האנרגיה שלו לחצי, ואחרי כמה זמן יורדת האמפליטודה לחצי? כמה תנודות הוא מבצע בזמן השני?
+    answer: $Q = 100$; האנרגיה לחצי אחרי $1.39\,\text{s}$, האמפליטודה לחצי אחרי $2.77\,\text{s}$, כ-$22$ תנודות.
+    solution:
+      - kind: given
+        text: $\omega_0 = 50\,\text{rad/s}$, $\gamma = 0.50\,\text{s}^{-1}$.
+      - kind: law
+        text: $Q = \omega_0/\gamma$; $E \approx E_0e^{-\gamma t}$; $A = A_0e^{-\gamma t/2}$.
+      - kind: manipulation
+        text: $e^{-\gamma t} = \tfrac12$ נותן $t_E = \ln2/\gamma$; $e^{-\gamma t/2} = \tfrac12$ נותן $t_A = 2\ln2/\gamma$. מספר התנודות $\omega_dt_A/(2\pi)$, ו-$\omega_d \approx \omega_0$.
+      - kind: limit
+        text: כש-$\gamma \to 0$ שני הזמנים שואפים לאין-סוף, ו-$Q \to \infty$. בכל $\gamma$, $t_A = 2t_E$.
+      - kind: units
+        text: $\ln2/\gamma$ בשניות; $Q$ חסר ממדים.
+      - kind: substitution
+        text: $Q = 50/0.50 = 100$. $t_E = 0.693/0.50 = 1.39\,\text{s}$, $t_A = 2.77\,\text{s}$, ו-$50\cdot2.77/(2\pi) = 22.1$ תנודות.
+      - kind: result
+        text: $Q = 100$; $1.39\,\text{s}$ לאנרגיה, $2.77\,\text{s}$ לאמפליטודה, כ-$22$ תנודות.
+  - level: mid
+    qualitative: true
+    prompt: 'מחזיר דלת עובד כמתנד על-מרוסן מאוד ($\gamma \gg \omega_0$). טכנאי מכפיל את הצמיגות של השמן בבוכנה, ובכך מכפיל את $b$. סטודנט אומר: "הדלת תיסגר מהר פי שניים, כי הבולם חזק פי שניים". קבעו ונמקו אם הוא צודק, והעריכו פי כמה ישתנה זמן הסגירה. בדקו את ההערכה עבור $\omega_0 = 2.0\,\text{rad/s}$ ו-$\gamma$ שעולה מ-$20$ ל-$40\,\text{s}^{-1}$.'
+    answer: "לא: זמן הסגירה **מוכפל**, כי הקצב של השורש האיטי $|s_1| \\approx \\omega_0^2/\\gamma = k/b$. בדוגמה $|s_1|$ יורד מ-$0.202$ ל-$0.100\\,\\text{s}^{-1}$, פי $2.02$."
+    solution:
+      - kind: law
+        text: $s_{1,2} = -\gamma/2 \pm \sqrt{\gamma^2/4 - \omega_0^2}$; החזרה נקבעת בשורש האיטי, $s_1$.
+      - kind: manipulation
+        text: "כופלים ומחלקים בצמוד: $s_1 = -\\omega_0^2\\big/\\left(\\gamma/2 + \\sqrt{\\gamma^2/4 - \\omega_0^2}\\right) \\approx -\\omega_0^2/\\gamma = -k/b$ כש-$\\gamma \\gg \\omega_0$."
+      - kind: reasoning
+        text: "הבולם חזק פי שניים מתנגד פי שניים לכל מהירות, גם למהירות **אל** שיווי המשקל. הקפיץ דוחף בכוח $-kx$ נגד $b\\dot x$, ולכן $\\dot x \\approx -kx/b$: פי שניים $b$, חצי מהירות, פי שניים זמן. האינרציה לא משחקת תפקיד."
+      - kind: limit
+        text: "כש-$b \\to \\infty$ הדלת לא נסגרת בכלל. וכש-$\\gamma$ יורד אל $2\\omega_0$, הקירוב נשבר: הקצב המדויק שם $\\omega_0$, לא $\\omega_0/2$."
+      - kind: units
+        text: $\omega_0^2/\gamma$ ב-$\text{s}^{-2}/\text{s}^{-1} = \text{s}^{-1}$.
+      - kind: substitution
+        text: "$\\gamma = 20\\,\\text{s}^{-1}$: $s_1 = -10 + \\sqrt{100 - 4} = -0.202\\,\\text{s}^{-1}$. $\\gamma = 40\\,\\text{s}^{-1}$: $s_1 = -20 + \\sqrt{400 - 4} = -0.100\\,\\text{s}^{-1}$. היחס $2.02$."
+      - kind: result
+        text: "הסטודנט טועה: הסגירה איטית פי שניים בערך (כאן פי $2.02$)."
+  - level: mid
+    prompt: מקישים על כוס זכוכית, והיא מצלצלת בתדירות $660\,\text{Hz}$. עוצמת הצליל פרופורציונית לאנרגיית התנודה של הכוס, והיא יורדת פי $10^{6}$ תוך $2.5\,\text{s}$. נניח שהכוס היא מתנד מרוסן. מה מקדם האיכות שלה?
+    answer: $Q = 750$.
+    solution:
+      - kind: given
+        text: $f = 660\,\text{Hz}$; $E$ יורדת פי $10^6$ ב-$t = 2.5\,\text{s}$.
+      - kind: law
+        text: $E \approx E_0e^{-\gamma t}$; $Q = \omega_0/\gamma$ עם $\omega_0 = 2\pi f$ (בריסון חלש $\omega_d \approx \omega_0$).
+      - kind: manipulation
+        text: $\gamma = \ln(10^6)/t$, ולכן $Q = 2\pi ft/\ln(10^6)$.
+      - kind: limit
+        text: "אם הצליל נמשך יותר ($t \\to \\infty$), $Q \\to \\infty$. ואם היינו משתמשים בחוק של האמפליטודה, $e^{-\\gamma t/2}$, היינו מקבלים $Q$ גדול פי 2: אותה טעות כמו לבלבל אנרגיה עם אמפליטודה."
+      - kind: units
+        text: $ft$ חסר ממדים (מספר תנודות), וכך גם $Q$.
+      - kind: substitution
+        text: $\ln(10^6) = 13.8$; $\gamma = 13.8/2.5 = 5.53\,\text{s}^{-1}$; $Q = 2\pi\cdot660/5.53 = 750$.
+      - kind: result
+        text: "$Q = 750$: הכוס מבצעת $1650$ תנודות עד שהצליל כמעט נדם."
+  - level: bagrut
+    qualitative: true
+    prompt: |-
+      גוף על קפיץ עם $k$ מוסט ל-$x_0$ ומשוחרר ממנוחה, ופועל עליו ריסון ליניארי כלשהו.
+      א. הראו שהעבודה הכוללת של כוח הריסון, מהשחרור ועד שהגוף נח, היא $-\tfrac12kx_0^2$, בכל סוג ריסון. למה היא לא תלויה ב-$b$?
+      ב. במתנד עם $Q = 5$, איזה חלק מהאנרגיה (הממוצעת) אובד במחזור המרוסן הראשון? השוו לקירוב $2\pi/Q$ והסבירו את הפער.
+    answer: "א. $W = \\Delta E = 0 - \\tfrac12kx_0^2$. ב. $0.717$, לעומת $2\\pi/Q = 1.26$: הקירוב תקף רק כש-$2\\pi/Q \\ll 1$."
+    solution:
+      - kind: law
+        text: $W_{\text{nc}} = \Delta E$, ו-$dE/dt = -b\dot x^2$. במחזור אחד הממוצע של האנרגיה יורד פי $e^{\gamma T_d}$.
+      - kind: reasoning
+        text: "א: בהתחלה $E = \\tfrac12kx_0^2$ (ממנוחה), ובסוף הגוף נח בשיווי המשקל, $E = 0$. רק כוח הריסון אינו משמר, ולכן העבודה שלו $\\Delta E$. $b$ קובע **כמה מהר** האנרגיה מתפזרת, לא כמה: בסוף כולה מתפזרת."
+      - kind: manipulation
+        text: "ב: $\\gamma = \\omega_0/Q$, $\\omega_d = \\omega_0\\sqrt{1 - 1/(4Q^2)}$, ולכן $\\gamma T_d = \\dfrac{2\\pi}{Q\\sqrt{1 - 1/(4Q^2)}}$, והחלק שאובד $1 - e^{-\\gamma T_d}$."
+      - kind: limit
+        text: "כש-$Q \\gg 1$, $\\gamma T_d \\to 2\\pi/Q$ ו-$1 - e^{-y} \\approx y$: חוזרים לקירוב. כש-$Q$ קטן, $y$ כבר לא קטן, והקירוב הליניארי של האקספוננט נותן יותר מכל האנרגיה."
+      - kind: units
+        text: $\tfrac12kx_0^2$ ב-$\text{J}$; $\gamma T_d$ חסר ממדים.
+      - kind: substitution
+        text: "$Q = 5$: $\\gamma T_d = 2\\pi/(5\\cdot0.995) = 1.26$, $1 - e^{-1.26} = 0.717$; $2\\pi/5 = 1.26$."
+      - kind: result
+        text: א. $-\tfrac12kx_0^2$, בלי תלות ב-$b$. ב. $71.7\%$ אובד במחזור הראשון; הקירוב $2\pi/Q$ נותן $1.26$, חסר משמעות כש-$Q$ קטן.
+"0.4":
+  - level: basic
+    prompt: במרחב $(C[0,1],\|\cdot\|_\infty)$ יהי $\Psi_3(u)=\int_0^1u(x)^3\,dx$. הוכיחו שלכל $u,w\in C[0,1]$ הנגזרת של $\Psi_3$ ב-$u$ לאורך $w$ קיימת, ומצאו אותה. חשבו אותה עבור $u(x)=x$ ו-$w\equiv1$, ועבור $u(x)=x$ ו-$w(x)=x$.
+    answer: "$D_w\\Psi_3(u)=3\\int_0^1u^2w$; עבור $u=x$: $1$ (כש-$w\\equiv1$) ו-$\\frac34$ (כש-$w=x$)."
+    solution:
+      - kind: reasoning
+        text: "מפתחים את $(u+tw)^3$ בכל נקודה $x$: המנה היא פולינום ב-$t$, והגבול שלו ב-0 הוא המקדם החופשי."
+      - kind: manipulation
+        text: "**1.** לכל $x$: $(u+tw)^3=u^3+3t\\,u^2w+3t^2\\,uw^2+t^3w^3$. לפי הלינאריות של האינטגרל, ל-$t\\ne0$: $$\\frac{\\Psi_3(u+tw)-\\Psi_3(u)}{t}=3\\int_0^1u^2w+t\\cdot3\\int_0^1uw^2+t^2\\int_0^1w^3 .$$"
+      - kind: reasoning
+        text: "**2.** שלושת האינטגרלים הם מספרים קבועים (אינטגרלים של פונקציות רציפות על $[0,1]$), ולכן כש-$t\\to0$ המנה שואפת ל-$3\\int_0^1u^2w$."
+      - kind: manipulation
+        text: "**3.** עם $u=x$, $w\\equiv1$: $3\\int_0^1x^2\\,dx=1$. עם $u=x$, $w=x$: $3\\int_0^1x^3\\,dx=\\frac34$."
+      - kind: reasoning
+        text: "ישירות: $\\Psi_3(x+t)=\\int_0^1(x+t)^3\\,dx=\\frac{(1+t)^4-t^4}4$, שהנגזרת שלו ב-0 היא $\\frac{4}{4}=1$. ו-$\\Psi_3((1+t)x)=\\frac{(1+t)^3}4$, שהנגזרת שלו ב-0 היא $\\frac34$."
+      - kind: result
+        text: $D_w\Psi_3(u)=3\int_0^1u^2w$; הערכים $1$ ו-$\frac34$.
+  - level: basic
+    qualitative: true
+    prompt: |-
+      על $(C[0,1],\|\cdot\|_\infty)$ יהי $f(u)=u\big(\tfrac12\big)^2$.
+      (א) הוכיחו מההגדרה ש-$f$ דיפרנציאבילית בכל $u$, ומצאו את $Df(u)$.
+      (ב) תלמיד כתב "$Df(u)=2u(\frac12)$". מה נכון ומה חסר בתשובה? חשבו את $Df(u)h$ עבור $u(x)=x$ ו-$h(x)=x^2$.
+    answer: "(א) $Df(u)h=2u(\\tfrac12)\\,h(\\tfrac12)$. (ב) $2u(\\frac12)$ הוא מספר; הדיפרנציאל הוא הפונקציונל $h\\mapsto2u(\\frac12)h(\\frac12)$. עבור $u=x$, $h=x^2$: $\\frac14$."
+    solution:
+      - kind: reasoning
+        text: "פותחים את הריבוע: החלק הלינארי ב-$h$ הוא המועמד, והשארית $h(\\frac12)^2$ חסומה ב-$\\|h\\|_\\infty^2$."
+      - kind: manipulation
+        text: "**1.** $f(u+h)-f(u)=\\big(u(\\tfrac12)+h(\\tfrac12)\\big)^2-u(\\tfrac12)^2=2u(\\tfrac12)h(\\tfrac12)+h(\\tfrac12)^2$."
+      - kind: reasoning
+        text: "**2.** $Th=2u(\\frac12)h(\\frac12)$ לינארית ב-$h$, וחסומה: $|Th|\\le2|u(\\frac12)|\\,\\|h\\|_\\infty$ (הגדרה 1.8.1). השארית מקיימת $0\\le h(\\frac12)^2\\le\\|h\\|_\\infty^2$, ולכן המנה של הגדרה 5.2.1 קטנה מ-$\\|h\\|_\\infty$ או שווה לו, ושואפת ל-0. לפי הגדרת הדיפרנציאל, $Df(u)=T$."
+      - kind: reasoning
+        text: "**3.** (ב) $2u(\\frac12)$ הוא מספר, ו-$Df(u)$ צריך להיות איבר של $\\mathcal{L}(C[0,1],\\mathbb{R})$: הפונקציונל $h\\mapsto2u(\\frac12)h(\\frac12)$, כלומר $2u(\\frac12)\\cdot\\operatorname{ev}_{1/2}$. המספר הוא המקדם, לא הדיפרנציאל."
+      - kind: manipulation
+        text: "**4.** עם $u=x$: $2u(\\frac12)=1$, ו-$Df(u)h=h(\\frac12)=\\frac14$ עבור $h=x^2$."
+      - kind: reasoning
+        text: "לפי הנגזרת הכיוונית: $f(x+tx^2)=\\big(\\frac12+\\frac t4\\big)^2$, שהנגזרת שלו ב-0 היא $2\\cdot\\frac12\\cdot\\frac14=\\frac14$."
+      - kind: result
+        text: $Df(u)h=2u(\tfrac12)h(\tfrac12)$, פונקציונל לינארי חסום; $Df(x)(x^2)=\frac14$.
+  - level: basic
+    prompt: על $(C[0,1],\|\cdot\|_\infty)$ יהיו $\Phi(u)=\int_0^1u^2$ ו-$G(u)=e^{\Phi(u)}$. בעזרת כלל השרשרת מצאו את $DG(u)$, וחשבו את $DG(u)h$ עבור $u(x)=x$ ו-$h\equiv1$.
+    answer: "$DG(u)h=2e^{\\Phi(u)}\\int_0^1uh$; עבור $u=x$, $h\\equiv1$: $e^{1/3}\\approx1.3956$."
+    solution:
+      - kind: reasoning
+        text: "$G=\\exp\\circ\\Phi$: הפנימית היא $\\Phi$ (טענה א בשיעור), והחיצונית $\\exp:\\mathbb{R}\\to\\mathbb{R}$, שגוזרים אותה בנקודה $\\Phi(u)$."
+      - kind: law
+        text: $\exp$ גזירה בכל נקודה, ולכן (במשתנה אחד, גזירת הפונקציה המעריכית) דיפרנציאבילית עם $D\exp(s)\sigma=e^s\sigma$. לפי כלל השרשרת, $G$ דיפרנציאבילית בכל $u$, ו- $$DG(u)h=D\exp\big(\Phi(u)\big)\big(D\Phi(u)h\big)=e^{\Phi(u)}\cdot2\int_0^1uh .$$
+      - kind: manipulation
+        text: "עם $u=x$: $\\Phi(u)=\\frac13$, ו-$D\\Phi(u)1=2\\int_0^1x\\,dx=1$. לכן $DG(u)1=e^{1/3}\\approx1.3956$."
+      - kind: reasoning
+        text: "ישירות: $G(x+t)=e^{\\frac13+t+t^2}$, שהנגזרת שלו ב-$t=0$ היא $e^{1/3}\\cdot1$. הנקודה של הפונקציה החיצונית היא $\\Phi(u)=\\frac13$, ולא $u$ עצמה (ש-$\\exp$ אינה מוגדרת עליה כפונקציונל)."
+      - kind: result
+        text: $DG(u)h=2e^{\Phi(u)}\int_0^1uh$, ו-$DG(x)(1)=e^{1/3}$.
+  - level: mid
+    prompt: |-
+      על $(C[0,1],\|\cdot\|_\infty)$ יהי $L(u)=\int_0^1x\,u(x)^2\,dx$.
+      (א) מצאו את המועמד לדיפרנציאל בעזרת הנגזרת הכיוונית, והוכיחו ש-$L$ דיפרנציאבילית בכל $u$.
+      (ב) הוכיחו $\|DL(u)\|_{\mathrm{op}}\le\|u\|_\infty$, ושב-$u\equiv1$ יש שוויון.
+    answer: (א) $DL(u)h=2\int_0^1x\,u\,h$, עם $0\le r(h)\le\frac12\|h\|_\infty^2$. (ב) $|DL(u)h|\le2\|u\|_\infty\|h\|_\infty\int_0^1x=\|u\|_\infty\|h\|_\infty$; ב-$u\equiv1$, $DL(1)1=1$.
+    solution:
+      - kind: reasoning
+        text: 'כמו $\Phi$, עם "משקל" $x$ בתוך האינטגרל: הגרעין של הדיפרנציאל הוא $2xu$.'
+      - kind: manipulation
+        text: "**1.** (א) $x(u+th)^2=xu^2+2t\\,xuh+t^2xh^2$, ולכן $\\frac{L(u+th)-L(u)}t=2\\int_0^1xuh+t\\int_0^1xh^2\\to2\\int_0^1xuh$. לפי הנגזרת הכיוונית זה המועמד היחיד: $Th=2\\int_0^1xuh$."
+      - kind: reasoning
+        text: "**2.** $T$ לינארית, ו-$|Th|\\le2\\int_0^1x|u||h|\\le2\\|u\\|_\\infty\\|h\\|_\\infty\\int_0^1x\\,dx=\\|u\\|_\\infty\\|h\\|_\\infty$. השארית היא $r(h)=\\int_0^1xh^2$, ו-$0\\le xh(x)^2\\le x\\|h\\|_\\infty^2$ נותן $0\\le r(h)\\le\\frac12\\|h\\|_\\infty^2$. לכן המנה קטנה מ-$\\frac12\\|h\\|_\\infty$ ושואפת ל-0: $DL(u)=T$."
+      - kind: reasoning
+        text: "**3.** (ב) משלב 2 ומהגדרת נורמת האופרטור, $\\|DL(u)\\|_{\\mathrm{op}}\\le\\|u\\|_\\infty$. ב-$u\\equiv1$, עם $h\\equiv1$ ($\\|h\\|_\\infty=1$): $DL(1)1=2\\int_0^1x\\,dx=1=\\|u\\|_\\infty$. לכן הסופרמום בהגדרה 1.8.3 לפחות 1, ו-$\\|DL(1)\\|_{\\mathrm{op}}=1$."
+      - kind: reasoning
+        text: "ישירות: $L(1+t)=(1+t)^2\\int_0^1x\\,dx=\\frac{(1+t)^2}2$, שהנגזרת שלו ב-0 היא 1."
+      - kind: result
+        text: $DL(u)h=2\int_0^1xuh$; $\|DL(u)\|_{\mathrm{op}}\le\|u\|_\infty$, עם שוויון ב-$u\equiv1$.
+  - level: bagrut
+    prompt: |-
+      לכל $t\in\mathbb{R}$ תהי $c(t)\in C[0,1]$ הפונקציה $c(t)(x)=e^{tx}$. כך $c$ היא מסילה $\mathbb{R}\to(C[0,1],\|\cdot\|_\infty)$.
+      (א) הוכיחו ש-$c$ דיפרנציאבילית בכל $t$, עם $Dc(t)\tau=\tau\,g_t$, כאשר $g_t(x)=x\,e^{tx}$.
+      (ב) תהי $\Phi(u)=\int_0^1u^2$. חשבו בעזרת כלל השרשרת את הנגזרת של $t\mapsto\Phi(c(t))$ ב-$t=1$.
+      (ג) בדקו את התשובה בחישוב ישיר של $\Phi(c(t))$.
+    answer: (א) השארית חסומה ב-$\frac12\tau^2e^{|t|+|\tau|}$. (ב) $2\int_0^1xe^{2x}\,dx=\frac{e^2+1}2\approx4.1945$. (ג) $\Phi(c(t))=\frac{e^{2t}-1}{2t}$.
+    solution:
+      - kind: reasoning
+        text: "(א) \"נגזרת של עקומה במרחב פונקציות\": גוזרים לפי $t$ בכל $x$, וחוסמים את השגיאה **במידה שווה** ב-$x$ בעזרת שארית לגרנז'. (ב) $\\Phi\\circ c$ היא פונקציה ממשית של $t$, ולפי כלל השרשרת הנגזרת שלה היא $D\\Phi(c(t))\\big(Dc(t)1\\big)$."
+      - kind: reasoning
+        text: "**1.** (א) $\\tau\\mapsto\\tau g_t$ לינארית מ-$\\mathbb{R}$ ל-$C[0,1]$, וחסומה: $\\|\\tau g_t\\|_\\infty=|\\tau|\\,\\|g_t\\|_\\infty$."
+      - kind: manipulation
+        text: "**2.** נקבע $x\\in[0,1]$ ונסמן $s=\\tau x$. לפי משפט טיילור עם שארית לגרנז' (אינפי 1) יש $\\xi$ בין 0 ל-$s$ עם $e^s-1-s=\\frac{e^\\xi}2s^2$. לכן $$\\begin{aligned}\\big|e^{(t+\\tau)x}-e^{tx}-\\tau xe^{tx}\\big|&=e^{tx}\\big|e^{s}-1-s\\big|\\\\&\\le e^{|t|}\\cdot\\tfrac12e^{|\\tau|}\\tau^2 ,\\end{aligned}$$ כי $|s|\\le|\\tau|$ ו-$x\\le1$."
+      - kind: reasoning
+        text: "**3.** החסם אינו תלוי ב-$x$, ולכן $\\|c(t+\\tau)-c(t)-\\tau g_t\\|_\\infty\\le\\frac12e^{|t|+|\\tau|}\\tau^2$, והמנה של הגדרה 5.2.1 קטנה מ-$\\frac12e^{|t|+|\\tau|}|\\tau|\\to0$. לכן $Dc(t)\\tau=\\tau g_t$."
+      - kind: law
+        text: "**4.** (ב) לפי כלל השרשרת, $\\Phi\\circ c$ דיפרנציאבילית, ו-$D(\\Phi\\circ c)(t)\\tau=D\\Phi(c(t))(\\tau g_t)=2\\tau\\int_0^1e^{tx}\\cdot xe^{tx}\\,dx$. פונקציה $\\mathbb{R}\\to\\mathbb{R}$ דיפרנציאבילית בדיוק כשהיא גזירה, והנגזרת היא הדיפרנציאל ב-$\\tau=1$ (גזירת הפונקציה המעריכית)."
+      - kind: manipulation
+        text: "**5.** ב-$t=1$: $2\\int_0^1xe^{2x}\\,dx=\\big[xe^{2x}\\big]_0^1-\\int_0^1e^{2x}\\,dx=e^2-\\frac{e^2-1}2=\\frac{e^2+1}2\\approx4.1945$."
+      - kind: reasoning
+        text: (ג) $\Phi(c(t))=\int_0^1e^{2tx}\,dx=\frac{e^{2t}-1}{2t}$ ל-$t\ne0$, והנגזרת שלה ב-$t=1$ היא $\frac{4e^2-2(e^2-1)}{4}=\frac{e^2+1}2$. אותו מספר.
+      - kind: result
+        text: $Dc(t)\tau=\tau\,xe^{tx}$, ו-$\frac{d}{dt}\Phi(c(t))\big|_{t=1}=\frac{e^2+1}2$.
+"1.1":
+  - level: basic
+    prompt: |-
+      המשוואה $z^3+xz+y=3$ מגדירה את $z$ כפונקציה של $x$ ושל $y$ ליד הנקודה $(1,1,1)$.
+
+      (א) כתבו את $z_x$ ואת $z_y$ כנוסחאות ב-$x$, $y$, $z$.
+
+      (ב) חשבו אותן בנקודה.
+    answer: (א) $z_x=-\frac{z}{3z^2+x}$, $z_y=-\frac{1}{3z^2+x}$. (ב) שתיהן $-\frac14$.
+    solution:
+      - kind: reasoning
+        text: "עם $F=z^3+xz+y-3$: $z_x=-\\frac{F_x}{F_z}$ ו-$z_y=-\\frac{F_y}{F_z}$. במכנה תמיד $F_z$, הנגזרת לפי המשתנה התלוי."
+      - kind: manipulation
+        text: (א) $F_x=z$ (כש-$y,z$ קבועים), $F_y=1$, $F_z=3z^2+x$. לכן $z_x=-\frac{z}{3z^2+x}$ ו-$z_y=-\frac{1}{3z^2+x}$.
+      - kind: manipulation
+        text: "(ב) הנקודה על המשטח: $1+1+1=3$. שם $F_z=3+1=4\\ne0$, ולכן $z_x=-\\frac14$ ו-$z_y=-\\frac14$."
+      - kind: reasoning
+        text: "את $z_y$ אפשר לבדוק ישירות: $y=3-z^3-xz$ הוא פונקציה מפורשת של $z$ (כש-$x$ קבוע), ו-$\\frac{\\partial y}{\\partial z}=-3z^2-x=-4$ בנקודה. ההופכי, $-\\frac14$, הוא $z_y$ ✓."
+      - kind: result
+        text: $z_x=-\frac{z}{3z^2+x}$, $z_y=-\frac{1}{3z^2+x}$; בנקודה שתיהן $-\frac14$.
+  - level: mid
+    qualitative: true
+    prompt: |-
+      העקום $y^3-3y-x=0$, כלומר $x=y^3-3y$.
+
+      (א) כמה נקודות יש לעקום על הישר $x=0$, ומה השיפוע $\frac{dy}{dx}$ בכל אחת מהן?
+
+      (ב) ליד אילו נקודות של העקום אי אפשר לכתוב את $y$ כפונקציה של $x$? מה קורה שם?
+
+      (ג) האם $x$ היא פונקציה של $y$ לאורך כל העקום?
+    answer: "(א) שלוש: $(0,0)$ בשיפוע $-\\frac13$, ו-$\\left(0,\\pm\\sqrt3\\right)$ בשיפוע $\\frac16$. (ב) ליד $(-2,1)$ ו-$(2,-1)$: משיק אנכי. (ג) כן."
+    solution:
+      - kind: reasoning
+        text: $F=y^3-3y-x$, $F_x=-1$, $F_y=3y^2-3$. ליד נקודה שבה $F_y\ne0$ יש $y(x)$ עם $y'=-\frac{F_x}{F_y}=\frac{1}{3y^2-3}$; איפה ש-$F_y=0$ בודקים את העקום.
+      - kind: manipulation
+        text: "(א) $x=0$: $y^3-3y=y\\left(y^2-3\\right)=0$, כלומר $y=0$ או $y=\\pm\\sqrt3$. השיפועים: ב-$y=0$, $\\frac{1}{-3}=-\\frac13$; ב-$y=\\pm\\sqrt3$, $\\frac{1}{9-3}=\\frac16$."
+      - kind: reasoning
+        text: כלומר העקום כולו אינו גרף של פונקציה $y(x)$ (מעל $x=0$ שלוש נקודות), אבל ליד כל אחת מהשלוש החתיכה הקרובה היא גרף, עם שיפוע משלה.
+      - kind: manipulation
+        text: "(ב) $F_y=0$ כש-$y=\\pm1$: ב-$y=1$, $x=1-3=-2$; ב-$y=-1$, $x=-1+3=2$. הנקודות $(-2,1)$ ו-$(2,-1)$, ושם $F_x=-1\\ne0$: משיק אנכי. ליד $(2,-1)$, למשל, $x=y^3-3y$ מגיע ב-$y=-1$ למקסימום מקומי 2: לכל $x$ קצת קטן מ-2 יש שני ערכי $y$ קרובים ל-$-1$, ולכל $x$ קצת גדול מ-2 אין אף אחד."
+      - kind: reasoning
+        text: "(ג) כן: $x=y^3-3y$ כתובה במפורש, ובהתאם $F_x=-1\\ne0$ בכל נקודה."
+      - kind: reasoning
+        text: "כש-$|x|>2$ יש לעקום נקודה אחת על כל ישר אנכי, למשל $x=3$: למשוואה $y^3-3y-3=0$ שורש ממשי אחד, $y\\approx2.104$. כש-$|x|<2$, שלוש (למשל $x=1$: $y\\approx-1.532,\\ -0.347,\\ 1.879$) ✓. צורת S: כך נראים גם עקומי היסטרזיס בפיזיקה."
+      - kind: result
+        text: (א) שלוש נקודות; שיפועים $-\frac13$ ו-$\frac16$. (ב) רק ליד $(-2,1)$ ו-$(2,-1)$, שם המשיק אנכי. (ג) כן, בכל העקום.
+  - level: mid
+    prompt: |-
+      המשוואה $x^2+y^2+z^2=3xyz$ מתקיימת בנקודה $(1,1,1)$.
+
+      (א) כתבו את $\frac{\partial z}{\partial x}$ כנוסחה ב-$x$, $y$, $z$, ואמרו איפה היא תקפה.
+
+      (ב) חשבו את $z_x$ ואת $z_y$ בנקודה.
+    answer: (א) $\frac{\partial z}{\partial x}=-\frac{2x-3yz}{2z-3xy}$, כש-$2z-3xy\ne0$. (ב) $z_x=z_y=-1$.
+    solution:
+      - kind: reasoning
+        text: מעבירים הכול לאגף אחד, $F=x^2+y^2+z^2-3xyz$, ומשתמשים ב-$z_x=-\frac{F_x}{F_z}$. התנאי של המשפט הוא $F_z\ne0$.
+      - kind: manipulation
+        text: (א) $F_x=2x-3yz$ (כש-$y,z$ קבועים), $F_z=2z-3xy$. לכן $z_x=-\frac{2x-3yz}{2z-3xy}$, ליד נקודות של המשטח שבהן $2z-3xy\ne0$.
+      - kind: manipulation
+        text: "(ב) הנקודה על המשטח: $3=3$. שם $F_x=2-3=-1$, $F_y=2y-3xz=-1$, $F_z=2-3=-1\\ne0$. לכן $z_x=-\\frac{-1}{-1}=-1$, וכך גם $z_y=-1$."
+      - kind: reasoning
+        text: "המשוואה סימטרית ב-$x$, $y$, $z$, ולכן ב-$(1,1,1)$ הנגזרות $z_x$ ו-$z_y$ חייבות להיות שוות ✓. וקירוב: ב-$(1.01,\\ 1)$ ההערכה $z\\approx0.99$. בהצבה, $1.0201+1+0.9801=3.0002$ ו-$3\\cdot1.01\\cdot0.99=2.9997$: הפרש $0.0005$, מסדר ריבוע הצעד ($0.01^2=0.0001$), ולא מסדר הצעד עצמו. והפתרון המדויק (בחישוב נומרי) $z(1.01,\\ 1)\\approx0.990476$, במרחק פחות מ-$0.0005$ מההערכה, כמו שקירוב לינארי צריך ✓."
+      - kind: result
+        text: "$z_x=-\\frac{2x-3yz}{2z-3xy}$; ב-$(1,1,1)$: $z_x=z_y=-1$."
+  - level: bagrut
+    prompt: |-
+      במסלול אליפטי של כוכב לכת, הזמן מהנקודה הקרובה לשמש נמדד בזווית $M$, והמקום בזווית $u$, והן קשורות במשוואת קפלר $u-\varepsilon\sin u=M$, כאשר $0\le\varepsilon<1$ היא האקסצנטריות. קחו $\varepsilon=\frac12$.
+
+      (א) הראו שהמשוואה מגדירה את $u$ כפונקציה גזירה של $M$ לכל $M$.
+
+      (ב) חשבו את $\frac{du}{dM}$ כנוסחה ב-$u$, ואת ערכה כש-$u=0$ וכש-$u=\pi$.
+
+      (ג) העריכו את $u$ כש-$M=0.1$.
+    answer: (א) $F_u=1-\frac12\cos u\ge\frac12>0$. (ב) $\frac{du}{dM}=\frac{1}{1-\frac12\cos u}$; 2 ב-$u=0$, $\frac23$ ב-$u=\pi$. (ג) $u\approx0.2$ (בחישוב נומרי $0.1987$).
+    solution:
+      - kind: reasoning
+        text: $F(M,u)=u-\frac12\sin u-M$. התנאי ל-$u(M)$ הוא $F_u\ne0$, והנגזרת $\frac{du}{dM}=-\frac{F_M}{F_u}$. אם $F_u$ חיובי תמיד, $M$ עולה ממש כפונקציה של $u$, ולכל $M$ יש $u$ אחד.
+      - kind: manipulation
+        text: "(א) $F_u=1-\\frac12\\cos u\\ge1-\\frac12=\\frac12>0$ לכל $u$. לכן $M=u-\\frac12\\sin u$ עולה ממש, ומקבלת כל ערך ממשי (היא שואפת ל-$\\pm\\infty$ יחד עם $u$): לכל $M$ יש $u$ אחד, ולפי המשפט, ליד כל נקודה $u(M)$ גזירה."
+      - kind: manipulation
+        text: "(ב) $F_M=-1$, ולכן $\\frac{du}{dM}=-\\frac{-1}{1-\\frac12\\cos u}=\\frac{1}{1-\\frac12\\cos u}$. ב-$u=0$: $\\frac{1}{1/2}=2$. ב-$u=\\pi$: $\\frac{1}{3/2}=\\frac23$."
+      - kind: manipulation
+        text: (ג) $M=0$ מתאים ל-$u=0$, ושם $\frac{du}{dM}=2$. לכן $u(0.1)\approx0+2\cdot0.1=0.2$.
+      - kind: reasoning
+        text: "בחישוב נומרי של $u-\\frac12\\sin u=0.1$: $u\\approx0.1987$, קרוב ל-0.2 ✓. ופיזיקלית: $u$ משתנה הכי מהר ליד השמש ($u=0$, קצב 2) והכי לאט רחוק ממנה ($u=\\pi$, קצב $\\frac23$), כמו שכוכב לכת נע מהר יותר ליד השמש (החוק השני של קפלר) ✓."
+      - kind: result
+        text: $u(M)$ גזירה לכל $M$; $\frac{du}{dM}=\frac{1}{1-\frac12\cos u}$, 2 ב-$u=0$ ו-$\frac23$ ב-$u=\pi$; $u(0.1)\approx0.2$.
+  - level: bagrut
+    qualitative: true
+    prompt: |-
+      חלקיק במסה 1 נע על קו עם אנרגיה פוטנציאלית $U(x)=\frac{x^4}{4}$ ואנרגיה $E=4$, כך ש-$\frac12v^2+\frac{x^4}{4}=4$, כאשר $v$ המהירות. במישור שבו הצירים הם $x$ ו-$v$, זה קו גובה.
+
+      (א) ליד אילו נקודות של הקו אי אפשר לכתוב את $v$ כפונקציה של $x$? מה המשמעות הפיזיקלית שלהן, ומה המשיק שם?
+
+      (ב) חשבו את $\frac{dv}{dx}$ בנקודה שבה $x=1$ ו-$v>0$, והראו ש-$v\frac{dv}{dx}=-U'(x)$.
+
+      (ג) האם יש על הקו נקודה שליד אף אחת משתי הקריאות, $v(x)$ או $x(v)$, אינה עובדת?
+    answer: (א) $(\pm2,0)$, נקודות ההחזרה; המשיקים $x=\pm2$. (ב) $\frac{dv}{dx}=-\frac{x^3}{v}=-\frac{2}{\sqrt{30}}\approx-0.365$; $v\frac{dv}{dx}=-x^3$. (ג) לא.
+    solution:
+      - kind: reasoning
+        text: $F(x,v)=\frac12v^2+\frac{x^4}{4}-4$, $F_x=x^3$, $F_v=v$. $v(x)$ מובטחת כש-$F_v\ne0$, $x(v)$ כש-$F_x\ne0$; המשיק מהגרדיאנט.
+      - kind: manipulation
+        text: "(א) $F_v=v=0$: אז $\\frac{x^4}{4}=4$, $x=\\pm2$. הנקודות $(2,0)$ ו-$(-2,0)$: שם החלקיק נעצר ומשנה כיוון, נקודות ההחזרה. ליד $x=2$ יש לכל $x<2$ קרוב שתי מהירויות $\\pm v$, הלוך וחזור, ולכן אין $v(x)$. שם $F_x=\\pm8\\ne0$, $\\nabla F=(\\pm8,0)$, והמשיקים $x=2$ ו-$x=-2$: אנכיים."
+      - kind: manipulation
+        text: "(ב) ב-$x=1$: $\\frac12v^2=4-\\frac14=\\frac{15}{4}$, $v=\\sqrt{\\frac{15}{2}}=\\frac{\\sqrt{30}}{2}$. $\\frac{dv}{dx}=-\\frac{F_x}{F_v}=-\\frac{x^3}{v}=-\\frac{2}{\\sqrt{30}}\\approx-0.365$."
+      - kind: manipulation
+        text: "ובאופן כללי $v\\frac{dv}{dx}=v\\cdot\\left(-\\frac{x^3}{v}\\right)=-x^3=-U'(x)$. ומכיוון ש-$v=\\frac{dx}{dt}$, לפי כלל השרשרת $v\\frac{dv}{dx}=\\frac{dv}{dx}\\frac{dx}{dt}=\\frac{dv}{dt}$, התאוצה: זה החוק השני של ניוטון עם הכוח $-U'(x)$."
+      - kind: reasoning
+        text: "(ג) שתי הקריאות נכשלות יחד רק כש-$F_x=F_v=0$, כלומר $x=0$ וגם $v=0$. אבל $(0,0)$ אינה על הקו: שם האנרגיה 0, לא 4."
+      - kind: reasoning
+        text: "הנקודה $\\left(1,\\frac{\\sqrt{30}}{2}\\right)$ על הקו: $\\frac12\\cdot\\frac{30}{4}+\\frac14=\\frac{15}{4}+\\frac14=4$ ✓. והסימן: ב-$x=1$ הכוח $-U'(1)=-1$ מאט חלקיק שנע ימינה, ולכן $v$ קטנה כש-$x$ גדל, $\\frac{dv}{dx}<0$ ✓."
+      - kind: result
+        text: (א) רק ליד נקודות ההחזרה $(\pm2,0)$, עם משיקים אנכיים $x=\pm2$. (ב) $\frac{dv}{dx}=-\frac{2}{\sqrt{30}}$, ו-$v\frac{dv}{dx}=-x^3=-U'(x)$. (ג) אין נקודה כזו.
+"1.2":
+  - level: basic
+    qualitative: true
+    prompt: |-
+      מכונית נוסעת על מסלול מעגלי סביב הנקודה O, נגד כיוון השעון, והנהג בולם, כך שגודל המהירות קטן. O היא הראשית.
+      א. אילו מארבעת האיברים של התאוצה הקוטבית, $\ddot r$, $(-r\dot\theta^2)$, $r\ddot\theta$ ו-$2\dot r\dot\theta$, שונים מאפס?
+      ב. מה הסימן של כל אחד מהם, ומה כל אחד עושה למהירות?
+    answer: |-
+      א. רק $(-r\dot\theta^2)$ ו-$r\ddot\theta$.
+      ב. $(-r\dot\theta^2) \lt 0$: אל O, מסובב את המהירות. $r\ddot\theta \lt 0$: נגד התנועה, מקטין את גודל המהירות.
+    solution:
+      - kind: law
+        text: $\vec a = (\ddot r - r\dot\theta^2)\hat r + (r\ddot\theta + 2\dot r\dot\theta)\hat\theta$.
+      - kind: reasoning
+        text: |-
+          א. $r$ קבוע, ולכן $\dot r = \ddot r = 0$, ואיתם $2\dot r\dot\theta = 0$. המכונית מסתובבת, $\dot\theta \gt 0$, ולכן $(-r\dot\theta^2) \ne 0$. היא מאטה, ולכן $\dot\theta$ קטן: $\ddot\theta \lt 0$, ו-$r\ddot\theta \ne 0$.
+          ב. $(-r\dot\theta^2)$ שלילי: לאורך $(-\hat r)$, אל O. הוא ניצב למהירות ומשנה רק את הכיוון שלה. $r\ddot\theta$ שלילי: לאורך $(-\hat\theta)$, נגד כיוון התנועה. במעגל $\hat\theta$ משיק למסלול, ולכן זה הרכיב שמקטין את גודל המהירות.
+      - kind: limit
+        text: כשהנהג מפסיק לבלום, $\ddot\theta = 0$, ונשארת רק התאוצה הצנטריפטלית של תנועה מעגלית אחידה.
+      - kind: units
+        text: $r\dot\theta^2$ ו-$r\ddot\theta$ שניהם $\text{m}\cdot\text{1/s}^2 = \text{m/s}^2$.
+      - kind: result
+        text: א. $(-r\dot\theta^2)$ ו-$r\ddot\theta$. ב. הראשון אל O ומסובב את המהירות; השני נגד התנועה ומקטין את גודלה.
+  - level: mid
+    qualitative: true
+    prompt: |-
+      ילדה הולכת **פנימה**, מהשפה אל המרכז, לאורך קו רדיאלי על קרוסלה, במהירות קבועה ביחס לקרוסלה. הקרוסלה מסתובבת נגד כיוון השעון (במבט מלמעלה) במהירות זוויתית קבועה. קבעו ונמקו:
+      א. האם הרכיב המשיקי של התאוצה שלה, כפי שהיא נמדדת מהקרקע, פונה בכיוון הסיבוב או נגדו?
+      ב. האם גודל המהירות שלה, כפי שהוא נמדד מהקרקע, גדל, קטן או נשאר קבוע?
+    answer: |-
+      א. נגד כיוון הסיבוב.
+      ב. קטן.
+    solution:
+      - kind: law
+        text: $a_\theta = r\ddot\theta + 2\dot r\dot\theta$ ו-$|\vec v|^2 = \dot r^2 + r^2\dot\theta^2$.
+      - kind: reasoning
+        text: |-
+          א. $\dot\theta = \omega \gt 0$ קבוע, ולכן $r\ddot\theta = 0$. היא הולכת פנימה, ולכן $\dot r \lt 0$, ו-$a_\theta = 2\dot r\omega \lt 0$: לאורך $(-\hat\theta)$, נגד הסיבוב. שתי התרומות של איבר קוריוליס מתהפכות: המהירות הרדיאלית שלה פונה עכשיו פנימה, והרכיב המשיקי $r\omega$ קטן כש-$r$ קטן.
+          ב. $\dot r$ קבוע, ו-$r^2\omega^2$ קטן כש-$r$ קטן, ולכן $|\vec v|$ קטן. למשל, עם $0.5\,\text{m/s}$ ו-$1.0\,\text{rad/s}$: מ-$3.04\,\text{m/s}$ ב-$r = 3\,\text{m}$ ל-$1.12\,\text{m/s}$ ב-$r = 1\,\text{m}$.
+      - kind: limit
+        text: "כשהיא עומדת במקום על הקרוסלה, $\\dot r = 0$, ו-$a_\\theta = 0$: נשארת רק התאוצה הצנטריפטלית. וכשהיא מגיעה למרכז, $r = 0$, וגודל המהירות שלה הוא רק $|\\dot r|$."
+      - kind: units
+        text: $\dot r\omega$ הוא $\text{m/s}\cdot\text{1/s} = \text{m/s}^2$.
+      - kind: result
+        text: "א. נגד הסיבוב: $a_\\theta = 2\\dot r\\omega \\lt 0$. ב. גודל המהירות קטן."
+  - level: mid
+    prompt: מוט מתחיל להסתובב ממנוחה במישור אופקי סביב אחד מקצותיו, בתאוצה זוויתית קבועה $\alpha = 2.0\,\text{rad/s}^2$, כך ש-$\theta = \tfrac12\alpha t^2$. ברגע $t = 0$ טבעת קטנה יוצאת מהציר ומחליקה לאורך המוט החוצה במהירות קבועה $u = 0.30\,\text{m/s}$ ביחס למוט. מצאו את ארבעת האיברים של התאוצה של הטבעת, את $a_r$ ואת $a_\theta$, ואת גודל התאוצה ברגע $t = 1.0\,\text{s}$.
+    answer: $\ddot r = 0$, $(-r\dot\theta^2) = -1.2$, $r\ddot\theta = 0.60$, $2\dot r\dot\theta = 1.2$ (ב-$\text{m/s}^2$); $a_r = -1.2\,\text{m/s}^2$, $a_\theta = 1.8\,\text{m/s}^2$, $|\vec a| = 2.16\,\text{m/s}^2$.
+    solution:
+      - kind: given
+        text: $r = ut$, $\dot r = u$, $\ddot r = 0$; $\dot\theta = \alpha t$, $\ddot\theta = \alpha$. הראשית בציר, $\theta$ בכיוון הסיבוב.
+      - kind: law
+        text: $a_r = \ddot r - r\dot\theta^2$ ו-$a_\theta = r\ddot\theta + 2\dot r\dot\theta$.
+      - kind: manipulation
+        text: $a_r = -ut\cdot\alpha^2t^2 = -u\alpha^2t^3$ ו-$a_\theta = ut\alpha + 2u\alpha t = 3u\alpha t$.
+      - kind: limit
+        text: כש-$u = 0$ הטבעת נשארת בציר, ושני הרכיבים אפס, כמו שצריך. ב-$a_\theta$ איבר קוריוליס גדול פי 2 מהאיבר $r\ddot\theta$ בכל רגע, כי $2u\cdot\alpha t$ לעומת $ut\cdot\alpha$.
+      - kind: units
+        text: $u\alpha t$ הוא $\text{m/s}\cdot\text{rad/s}^2\cdot\text{s} = \text{m/s}^2$; $u\alpha^2t^3$ הוא $\text{m/s}\cdot\text{1/s}^4\cdot\text{s}^3 = \text{m/s}^2$.
+      - kind: substitution
+        text: "ב-$t = 1.0\\,\\text{s}$: $r = 0.30\\,\\text{m}$, $\\dot\\theta = 2.0\\,\\text{rad/s}$. $(-r\\dot\\theta^2) = -0.30\\cdot4.0 = -1.2\\,\\text{m/s}^2$, $r\\ddot\\theta = 0.30\\cdot2.0 = 0.60\\,\\text{m/s}^2$, $2\\dot r\\dot\\theta = 2\\cdot0.30\\cdot2.0 = 1.2\\,\\text{m/s}^2$. לכן $a_r = -1.2\\,\\text{m/s}^2$, $a_\\theta = 1.8\\,\\text{m/s}^2$ ו-$|\\vec a| = \\sqrt{1.2^2 + 1.8^2} = 2.16\\,\\text{m/s}^2$."
+      - kind: result
+        text: $a_r = -1.2\,\text{m/s}^2$, $a_\theta = 1.8\,\text{m/s}^2$, $|\vec a| = 2.16\,\text{m/s}^2$.
+  - level: bagrut
+    prompt: |-
+      נקודה נעה על הספירלה הלוגריתמית $r = A\,e^{k\theta}$ ($A$ ו-$k$ קבועים חיוביים), והזווית שלה גדלה בקצב קבוע, $\dot\theta = \omega$.
+      א. מצאו את $v_r$ ואת $v_\theta$, והראו שהזווית בין המהירות לבין $\hat r$ זהה בכל נקודה של המסלול.
+      ב. מצאו את $a_r$ ואת $a_\theta$, והראו ש-$|\vec a| = \omega^2 r\left(1 + k^2\right)$.
+      ג. בדקו את התוצאות בגבול $k \to 0$.
+    answer: |-
+      א. $v_r = k\omega r$, $v_\theta = \omega r$; $\tan\beta = 1/k$, קבוע.
+      ב. $a_r = \omega^2 r\left(k^2 - 1\right)$, $a_\theta = 2k\omega^2 r$, $|\vec a| = \omega^2 r(1 + k^2)$.
+      ג. מעגל: $v = \omega r$ לאורך $\hat\theta$, $|\vec a| = \omega^2 r$ אל המרכז.
+    solution:
+      - kind: law
+        text: $\vec v = \dot r\,\hat r + r\dot\theta\,\hat\theta$, $\vec a = (\ddot r - r\dot\theta^2)\hat r + (r\ddot\theta + 2\dot r\dot\theta)\hat\theta$, וכלל השרשרת.
+      - kind: manipulation
+        text: |-
+          א. $\dot r = Ak e^{k\theta}\dot\theta = k\omega r$, ולכן $v_r = k\omega r$ ו-$v_\theta = \omega r$. הזווית $\beta$ בין $\vec v$ לבין $\hat r$ מקיימת $\tan\beta = v_\theta/v_r = 1/k$, שלא תלוי ב-$r$ או ב-$\theta$.
+          ב. $\ddot r = k\omega\dot r = k^2\omega^2 r$ ו-$\ddot\theta = 0$. לכן $a_r = k^2\omega^2 r - \omega^2 r = \omega^2 r(k^2 - 1)$ ו-$a_\theta = 2\cdot k\omega r\cdot\omega = 2k\omega^2 r$. ואז $|\vec a|^2 = \omega^4r^2\left[(k^2 - 1)^2 + 4k^2\right] = \omega^4 r^2(k^2 + 1)^2$.
+      - kind: limit
+        text: "ג. כש-$k \\to 0$: $r = A$ קבוע, $v_r = 0$, $v_\\theta = \\omega A$ ($\\beta = 90^\\circ$, המהירות משיקה למעגל), $a_r = -\\omega^2 A$, $a_\\theta = 0$: תנועה מעגלית אחידה. ובדיקה מספרית ב-$k = 0.20$: $\\beta = \\arctan 5 = 78.7^\\circ$."
+      - kind: units
+        text: $k$ חסר ממדים (כי $k\theta$ במעריך), ולכן $\omega r$ ב-$\text{m/s}$ ו-$\omega^2 r$ ב-$\text{m/s}^2$.
+      - kind: result
+        text: א. $v_r = k\omega r$, $v_\theta = \omega r$, $\tan\beta = 1/k$. ב. $a_r = \omega^2r(k^2 - 1)$, $a_\theta = 2k\omega^2 r$, $|\vec a| = \omega^2 r(1 + k^2)$. ג. מעגל אחיד.
+  - level: bagrut
+    prompt: |-
+      מכ"ם על פסגת הר, בנקודה O, עוקב אחרי מטוס שטס במישור אופקי בגובה של הפסגה, כך ש-$r$ ו-$\theta$ מתארים את התנועה במישור הזה. ברגע מסוים הוא מודד: $r = 8.0\,\text{km}$, $\dot r = 0$, $\dot\theta = 0.025\,\text{rad/s}$, $\ddot r = 5.0\,\text{m/s}^2$ ו-$\ddot\theta = 0$.
+      א. מה המהירות של המטוס (גודל וכיוון ביחס לקו אל המכ"ם)?
+      ב. מה התאוצה של המטוס? מה אפשר להסיק על המסלול שלו?
+      ג. מתמחה טוען: "$\ddot r \ne 0$, ולכן המטוס מאיץ". מה הטעות שלו? מה היה $\ddot r$ אילו המטוס היה מקיף את המכ"ם במעגל, באותה מהירות?
+    answer: |-
+      א. $200\,\text{m/s}$, ניצב לקו אל המכ"ם.
+      ב. $\vec a = 0$: ברגע הזה זה תואם טיסה בקו ישר במהירות קבועה, והמטוס בנקודה הקרובה ביותר למכ"ם.
+      ג. $\ddot r$ אינו הרכיב הרדיאלי של התאוצה, שהוא $\ddot r - r\dot\theta^2 = 0$. במעגל היה $\ddot r = 0$.
+    solution:
+      - kind: law
+        text: $\vec v = \dot r\,\hat r + r\dot\theta\,\hat\theta$ ו-$\vec a = (\ddot r - r\dot\theta^2)\hat r + (r\ddot\theta + 2\dot r\dot\theta)\hat\theta$.
+      - kind: manipulation
+        text: |-
+          א. $v_r = 0$ ו-$v_\theta = r\dot\theta$: המהירות כולה בכיוון $\hat\theta$, ניצבת לקו אל המכ"ם.
+          ב. $a_r = \ddot r - r\dot\theta^2$ ו-$a_\theta = 0 + 2\cdot0\cdot\dot\theta = 0$. בהצבה $r\dot\theta^2 = 8.0\cdot10^3\cdot(0.025)^2 = 5.0\,\text{m/s}^2$, בדיוק $\ddot r$, ולכן $a_r = 0$. $\dot r = 0$ אומר שהמרחק מינימלי (או מקסימלי) ברגע הזה, ו-$\ddot r \gt 0$ אומר שהוא מינימום.
+      - kind: reasoning
+        text: ג. $\ddot r$ מתאר איך המרחק מהמכ"ם משתנה, לא את התאוצה. במטוס שעובר ליד המכ"ם בקו ישר המרחק $\sqrt{d^2 + v^2t^2}$ אינו קווי בזמן, ולכן $\ddot r \gt 0$ גם בלי שום תאוצה. במעגל סביב המכ"ם $r$ קבוע, ולכן $\ddot r = 0$, והתאוצה דווקא $r\dot\theta^2 = 5.0\,\text{m/s}^2$ אל המכ"ם.
+      - kind: limit
+        text: "בדיקה: אחרי $10\\,\\text{s}$ בקו ישר, המטוס $2.0\\,\\text{km}$ מהנקודה הקרובה, והמרחק $\\sqrt{8.0^2 + 2.0^2} = 8.25\\,\\text{km}$. הקירוב $r \\approx r_0 + \\tfrac12\\ddot r\\,t^2 = 8.0 + 0.25 = 8.25\\,\\text{km}$ נותן אותו מספר, כמו שצריך לקירוב מסדר שני."
+      - kind: units
+        text: $r\dot\theta$ ב-$\text{m/s}$, $r\dot\theta^2$ ב-$\text{m/s}^2$.
+      - kind: substitution
+        text: $|\vec v| = 8.0\cdot10^3\cdot0.025 = 200\,\text{m/s}$; $a_r = 5.0 - 5.0 = 0$, $a_\theta = 0$.
+      - kind: result
+        text: א. $200\,\text{m/s}$, ניצב לקו אל המכ"ם. ב. $\vec a = 0$, בהתאם לקו ישר במהירות קבועה. ג. הוא בילבל בין $\ddot r$ לבין $a_r$; במעגל $\ddot r = 0$.
+"1.3":
+  - level: basic
+    prompt: כדור מלא ואחיד מתגלגל בלי החלקה ממנוחה במורד מסלול, ויורד בגובה $1.2\,\text{m}$. מה מהירותו בתחתית? והשוו לגוש שמחליק בלי חיכוך מאותו גובה.
+    answer: $4.10\,\text{m/s}$; הגוש $4.85\,\text{m/s}$.
+    solution:
+      - kind: given
+        text: כדור מלא, $\beta = \tfrac25$; $h = 1.2\,\text{m}$; ממנוחה, בלי החלקה.
+      - kind: law
+        text: "החיכוך הסטטי לא עושה עבודה, ולכן האנרגיה המכנית נשמרת: $mgh = \\tfrac12mv^2 + \\tfrac12I_{cm}\\omega^2$, עם $\\omega = v/R$."
+      - kind: manipulation
+        text: $mgh = \tfrac12(1 + \beta)mv^2$, ולכן $v = \sqrt{\dfrac{2gh}{1 + \beta}}$. לגוש $\beta = 0$.
+      - kind: limit
+        text: כש-$\beta \to 0$ חוזרים ל-$\sqrt{2gh}$ של הגוש. התוצאה לא תלויה בצורת המסלול, רק בגובה.
+      - kind: units
+        text: $\sqrt{gh}$ ב-$\sqrt{\text{m}^2/\text{s}^2} = \text{m/s}$.
+      - kind: substitution
+        text: $2gh = 23.5\,\text{m}^2/\text{s}^2$, ולכן $v = \sqrt{23.5/1.4} = 4.10\,\text{m/s}$; הגוש $\sqrt{23.5} = 4.85\,\text{m/s}$.
+      - kind: result
+        text: $4.10\,\text{m/s}$, כ-$0.845$ ממהירות הגוש, $4.85\,\text{m/s}$.
+  - level: mid
+    prompt: כדורסל (קליפה כדורית דקה, $I = \tfrac23mR^2$) במסה $0.60\,\text{kg}$ מתגלגל בלי החלקה ממנוחה במורד מדרון בזווית $25^\circ$ ובאורך $4.0\,\text{m}$. מצאו את תאוצת המרכז, את זמן הירידה, את המהירות בתחתית, את כוח החיכוך הסטטי ואת מקדם החיכוך הסטטי המינימלי.
+    answer: $a = 2.48\,\text{m/s}^2$, $t = 1.79\,\text{s}$, $v = 4.46\,\text{m/s}$, $f = 0.994\,\text{N}$ במעלה המדרון, $\mu_s \ge 0.187$.
+    solution:
+      - kind: given
+        text: $\beta = \tfrac23$, $m = 0.60\,\text{kg}$, $\theta = 25^\circ$, $L = 4.0\,\text{m}$. ציר $x$ במורד, הסיבוב חיובי בכיוון הגלגול במורד.
+      - kind: law
+        text: $mg\sin\theta - f = ma$; סביב המרכז $fR = \beta mR^2\alpha$; $a = \alpha R$; $f \le \mu_smg\cos\theta$.
+      - kind: manipulation
+        text: $f = \beta ma$, ולכן $a = \dfrac{g\sin\theta}{1 + \beta} = \tfrac35g\sin\theta$ ו-$f = \tfrac25mg\sin\theta$. $t = \sqrt{2L/a}$, $v = at$, $\mu_s \ge \dfrac{f}{mg\cos\theta} = \tfrac25\tan\theta$.
+      - kind: limit
+        text: כש-$\theta \to 0$, $a \to 0$ ו-$f \to 0$. וכשהקליפה מתחלפת בגוש ($\beta = 0$), $f = 0$ ו-$a = g\sin\theta$.
+      - kind: units
+        text: $\tfrac25mg\sin\theta$ בניוטון; $\tan\theta$ חסר ממדים, כמו $\mu_s$.
+      - kind: substitution
+        text: "$\\sin25^\\circ = 0.423$: $a = 0.6\\cdot9.8\\cdot0.423 = 2.48\\,\\text{m/s}^2$; $t = \\sqrt{8.0/2.48} = 1.79\\,\\text{s}$; $v = 4.46\\,\\text{m/s}$; $f = \\tfrac25\\cdot5.88\\cdot0.423 = 0.994\\,\\text{N}$; $\\mu_s \\ge 0.4\\cdot0.466 = 0.187$."
+      - kind: result
+        text: $2.48\,\text{m/s}^2$, $1.79\,\text{s}$, $4.46\,\text{m/s}$, $0.994\,\text{N}$ במעלה המדרון, $\mu_s \ge 0.187$.
+  - level: mid
+    prompt: כדור כדורסל (קליפה כדורית דקה, $I = \tfrac23mR^2$) נזרק על רצפת אולם כך שהוא נוחת במהירות $5.0\,\text{m/s}$ בלי סיבוב, ומקדם החיכוך הקינטי $0.10$. מה מהירותו כשהוא מתחיל להתגלגל בלי החלקה? אחרי כמה זמן, ואחרי איזה מרחק? איזה חלק מהאנרגיה הקינטית שלו נשאר?
+    answer: $3.00\,\text{m/s}$, אחרי $2.04\,\text{s}$ ו-$8.16\,\text{m}$; נשארים $\tfrac35$ מהאנרגיה.
+    solution:
+      - kind: given
+        text: $\beta = \tfrac23$, $v_0 = 5.0\,\text{m/s}$, $\omega_0 = 0$, $\mu_k = 0.10$. ציר $x$ קדימה, $\omega$ בכיוון הגלגול.
+      - kind: law
+        text: "התנע הזוויתי סביב נקודה על הרצפה נשמר: $mR(v + \\beta\\omega R)$. בזמן ההחלקה $\\dot v = -\\mu_kg$ ו-$\\dot u = -\\mu_kg(1 + \\beta)/\\beta$."
+      - kind: manipulation
+        text: $v_0 = v(1 + \beta)$, ולכן $v = \dfrac{v_0}{1 + \beta}$. $t = \dfrac{\beta v_0}{\mu_kg(1 + \beta)}$, והמרחק $v_0t - \tfrac12\mu_kgt^2$. האנרגיה בסוף $\tfrac12(1 + \beta)mv^2 = \dfrac{\tfrac12mv_0^2}{1 + \beta}$.
+      - kind: limit
+        text: כש-$\mu_k \to \infty$ הזמן והמרחק שואפים לאפס, אבל $v$ ואיבוד האנרגיה לא משתנים.
+      - kind: units
+        text: $v_0/(\mu_kg)$ ב-$\text{s}$; $v_0^2/(\mu_kg)$ ב-$\text{m}$.
+      - kind: substitution
+        text: "$v = 5.0/(5/3) = 3.00\\,\\text{m/s}$. $\\mu_kg = 0.98\\,\\text{m/s}^2$, ולכן $t = 2.00/0.98 = 2.04\\,\\text{s}$ (המהירות ירדה ב-$2.00\\,\\text{m/s}$). המרחק: המהירות הממוצעת, $4.0\\,\\text{m/s}$, כפול $t$: $8.16\\,\\text{m}$."
+      - kind: result
+        text: $3.00\,\text{m/s}$, אחרי $2.04\,\text{s}$ ו-$8.16\,\text{m}$; האנרגיה שנשארת $\tfrac35$, ו-$\tfrac25$ הפכו לחום.
+  - level: bagrut
+    prompt: כדור מלא קטן מתגלגל בלי החלקה במסלול שמסתיים בלולאה אנכית ברדיוס $r = 0.50\,\text{m}$. רדיוס הכדור זניח לעומת $r$. מאיזה גובה מינימלי מעל תחתית הלולאה צריך לשחרר את הכדור ממנוחה כדי שיעבור את הלולאה בלי להתנתק ממנה? השוו לחלקיק שמחליק בלי חיכוך.
+    answer: $h = 2.7r = 1.35\,\text{m}$; לחלקיק $2.5r = 1.25\,\text{m}$.
+    solution:
+      - kind: given
+        text: $\beta = \tfrac25$, $r = 0.50\,\text{m}$, רדיוס הכדור זניח, כך שמרכז הכדור נע על מעגל ברדיוס $r$. הגובה $h$ נמדד מתחתית הלולאה.
+      - kind: law
+        text: "בנקודה העליונה הכוח השקול כלפי המרכז הוא הכובד ועוד הכוח הנורמלי, והוא שווה ל-$mv^2/r$; בסף הניתוק הכוח הנורמלי אפס. ושימור אנרגיה בגלגול בלי החלקה: $mgh = mg\\cdot2r + \\tfrac12(1 + \\beta)mv^2$."
+      - kind: manipulation
+        text: "בסף: $mg = mv^2/r$, כלומר $v^2 = gr$. מציבים: $gh = 2gr + \\tfrac12(1 + \\beta)gr$."
+      - kind: manipulation
+        text: $h_{\min} = \left(2 + \dfrac{1 + \beta}{2}\right)r = 2.7r$.
+      - kind: limit
+        text: כש-$\beta \to 0$ מקבלים $2.5r$, התוצאה המוכרת לחלקיק מחליק. טבעת ($\beta = 1$) הייתה צריכה $3r$.
+      - kind: units
+        text: $h$ ביחידות של $r$, מטרים.
+      - kind: substitution
+        text: $h_{\min} = 2.7\cdot0.50 = 1.35\,\text{m}$; לחלקיק $1.25\,\text{m}$. בנקודה העליונה $v = \sqrt{9.8\cdot0.50} = 2.21\,\text{m/s}$.
+      - kind: result
+        text: "$1.35\\,\\text{m}$, גבוה ב-$0.10\\,\\text{m}$ מחלקיק מחליק: האנרגיה הסיבובית לא עוזרת לטפס."
+  - level: bagrut
+    qualitative: true
+    prompt: |-
+      דסקה (גליל מלא) במסה $2.0\,\text{kg}$ מונחת על שולחן אופקי. חוט קשור לציר שבמרכזה, עובר אופקית מעל גלגלת חסרת מסה בקצה השולחן, ובקצהו השני תלויה משקולת במסה $0.50\,\text{kg}$. הדסקה מתגלגלת בלי החלקה.
+      א. קבעו ונמקו, בלי חישוב: לאן פונה החיכוך שהשולחן מפעיל על הדסקה?
+      ב. מצאו את התאוצה, את המתיחות ואת מקדם החיכוך הסטטי המינימלי.
+    answer: א. אחורה, נגד המשיכה. ב. $a = 1.40\,\text{m/s}^2$, $T = 4.20\,\text{N}$, $f = 1.40\,\text{N}$, $\mu_s \ge 0.0714$.
+    solution:
+      - kind: given
+        text: "דסקה: $m_1 = 2.0\\,\\text{kg}$, $\\beta = \\tfrac12$. משקולת: $m_2 = 0.50\\,\\text{kg}$. ציר $x$ בכיוון המשיכה (לדסקה) ולמטה (למשקולת), החוט לא נמתח, כך שלשתיהן אותה תאוצה $a$. הסיבוב חיובי בכיוון הגלגול קדימה."
+      - kind: reasoning
+        text: א. החוט מושך במרכז, ולכן אין לו מומנט סביב המרכז. מה שמסובב את הדסקה הוא רק החיכוך, והסיבוב צריך לגדול בכיוון הגלגול קדימה. חיכוך בנקודת המגע מתחת למרכז מסובב בכיוון הזה רק כשהוא פונה **אחורה**.
+      - kind: law
+        text: "משקולת: $m_2g - T = m_2a$. דסקה: $T - f = m_1a$; סביב המרכז $fR = \\beta m_1R^2\\alpha$; $a = \\alpha R$."
+      - kind: manipulation
+        text: "$f = \\beta m_1a$. מחברים את שתי משוואות התנועה: $m_2g = (m_2 + (1 + \\beta)m_1)a$. ומקדם החיכוך: $f \\le \\mu_sm_1g$."
+      - kind: manipulation
+        text: $a = \dfrac{m_2g}{m_2 + (1 + \beta)m_1}$, $T = m_2(g - a)$, $\mu_s \ge \dfrac{\beta a}{g}$.
+      - kind: limit
+        text: כש-$\beta \to 0$ (גוש בלי חיכוך) $a = m_2g/(m_1 + m_2)$, מכונת אטווד על שולחן. כש-$m_2 \to \infty$, $a \to g$.
+      - kind: units
+        text: "$m_2g$ חלקי מסה: $\\text{m/s}^2$."
+      - kind: substitution
+        text: "$a = 4.90/3.50 = 1.40\\,\\text{m/s}^2$; $T = 0.50\\cdot8.4 = 4.20\\,\\text{N}$; $f = 0.5\\cdot2.0\\cdot1.40 = 1.40\\,\\text{N}$ (ובדיקה: $T - f = 2.80\\,\\text{N} = m_1a$); $\\mu_s \\ge 1.40/19.6 = 0.0714$."
+      - kind: result
+        text: א. אחורה. ב. $a = 1.40\,\text{m/s}^2$, $T = 4.20\,\text{N}$, $\mu_s \ge 0.0714$ (גוש שמחליק בלי חיכוך היה מאיץ ב-$1.96\,\text{m/s}^2$).
+"1.4":
+  - level: basic
+    prompt: מצאו בכופלי לגרנז׳ את הערך הגדול ביותר ואת הקטן ביותר של $f(x,y)=x+y$ על האליפסה $x^2+4y^2=4$, ובאילו נקודות הם מתקבלים.
+    answer: המקסימום $f=\sqrt5$ ב-$\left(\frac{4}{\sqrt5},\frac{1}{\sqrt5}\right)$, והמינימום $f=-\sqrt5$ בנקודה הנגדית.
+    solution:
+      - kind: reasoning
+        text: האליפסה סגורה וחסומה, ולכן יש מקסימום ומינימום, והם בין הפתרונות של מערכת לגרנז׳. מבטאים את $x$ ואת $y$ בעזרת $\lambda$ ומציבים באילוץ.
+      - kind: manipulation
+        text: "$\\nabla f=(1,1)$, $\\nabla g=(2x,8y)$ עם $g=x^2+4y^2-4$. $\\nabla g=\\vec0$ רק בראשית, שאינה על האליפסה. המערכת: $1=2\\lambda x$, $1=8\\lambda y$, $x^2+4y^2=4$."
+      - kind: reasoning
+        text: "מהמשוואה הראשונה $\\lambda\\ne0$, ולכן מותר לחלק בו: $x=\\frac{1}{2\\lambda}$, $y=\\frac{1}{8\\lambda}$."
+      - kind: manipulation
+        text: "באילוץ: $\\frac{1}{4\\lambda^2}+\\frac{4}{64\\lambda^2}=\\frac{5}{16\\lambda^2}=4$, כלומר $\\lambda^2=\\frac{5}{64}$, $\\lambda=\\pm\\frac{\\sqrt5}{8}$."
+      - kind: manipulation
+        text: "עם $\\lambda=\\frac{\\sqrt5}{8}$: $x=\\frac{4}{\\sqrt5}$, $y=\\frac{1}{\\sqrt5}$, ו-$f=\\frac{5}{\\sqrt5}=\\sqrt5\\approx2.236$. עם $\\lambda=-\\frac{\\sqrt5}{8}$ הנקודה הנגדית, ו-$f=-\\sqrt5$."
+      - kind: reasoning
+        text: "הנקודה על האליפסה: $\\frac{16}{5}+\\frac45=4$ ✓. ועם $X=x$, $Y=2y$ (אז $X^2+Y^2=4$): $x+y=(1,\\tfrac12)\\cdot(X,Y)\\le\\sqrt{1+\\frac14}\\cdot2=\\sqrt5$ ✓."
+      - kind: result
+        text: המקסימום $f=\sqrt5$ ב-$\left(\frac{4}{\sqrt5},\frac{1}{\sqrt5}\right)$; המינימום $f=-\sqrt5$ ב-$\left(-\frac{4}{\sqrt5},-\frac{1}{\sqrt5}\right)$.
+  - level: mid
+    qualitative: true
+    prompt: 'סטודנטית חיפשה את המקסימום ואת המינימום של $f(x,y)=x^2+3y^2$ על המעגל $x^2+y^2=4$. היא כתבה: "$2x=2\lambda x$, ולכן $\lambda=1$. מהמשוואה השנייה, $6y=2y$, כלומר $y=0$, והנקודות $(\pm2,0)$. בשתיהן $f=4$, ולכן $f$ קבועה על המעגל, והמקסימום והמינימום שניהם 4." מצאו את הטעות, ופתרו נכון.'
+    answer: היא חילקה ב-$x$ ואיבדה את המקרה $x=0$. המקסימום 12 ב-$(0,\pm2)$, והמינימום 4 ב-$(\pm2,0)$.
+    solution:
+      - kind: reasoning
+        text: לא מחלקים במשתנה שעשוי להתאפס. מעבירים אגף ומפרקים לגורמים, ובודקים כל גורם לחוד.
+      - kind: reasoning
+        text: "הטעות: מ-$2x=2\\lambda x$ היא חילקה ב-$x$. זה מותר רק כש-$x\\ne0$, והמקרה $x=0$ אבד."
+      - kind: manipulation
+        text: "נכון: $2x=2\\lambda x$ שקולה ל-$x(1-\\lambda)=0$, ו-$6y=2\\lambda y$ שקולה ל-$y(3-\\lambda)=0$."
+      - kind: manipulation
+        text: "אם $x=0$: מהאילוץ $y=\\pm2$, ואז $\\lambda=3$. $f(0,\\pm2)=12$. אם $x\\ne0$: $\\lambda=1$, ואז $y\\cdot2=0$, $y=0$, $x=\\pm2$. $f(\\pm2,0)=4$."
+      - kind: reasoning
+        text: המעגל סגור וחסום, ולכן המקסימום הוא 12, ב-$(0,\pm2)$, והמינימום 4, ב-$(\pm2,0)$. $f$ אינה קבועה.
+      - kind: reasoning
+        text: "על המעגל $x^2=4-y^2$, ולכן $f=4+2y^2$, עם $y^2$ בין 0 ל-4: בין 4 ל-12 ✓."
+      - kind: result
+        text: "הטעות: חלוקה ב-$x$. המקסימום 12 ב-$(0,\\pm2)$, המינימום 4 ב-$(\\pm2,0)$."
+  - level: mid
+    prompt: מצאו את הנקודות של האליפסה $x^2+xy+y^2=3$ הקרובות ביותר לראשית ואת הרחוקות ביותר ממנה, ואת המרחקים.
+    answer: הקרובות $\pm(1,1)$, במרחק $\sqrt2$; הרחוקות $\pm\left(\sqrt3,-\sqrt3\right)$, במרחק $\sqrt6$.
+    solution:
+      - kind: reasoning
+        text: ממזערים וממקסמים את ריבוע המרחק $f=x^2+y^2$, ובסוף מוציאים שורש. את $\lambda$ מסלקים בכפל בהצלבה, בלי לחלק.
+      - kind: manipulation
+        text: "$\\nabla f=(2x,2y)$, $\\nabla g=(2x+y,\\ x+2y)$. המערכת: $2x=\\lambda(2x+y)$, $2y=\\lambda(x+2y)$, $x^2+xy+y^2=3$."
+      - kind: manipulation
+        text: "הגרדיאנטים מקבילים כש-$f_xg_y-f_yg_x=0$: $2x(x+2y)-2y(2x+y)=2x^2-2y^2=0$, כלומר $y=\\pm x$. ($\\nabla g=\\vec0$ רק בראשית, שאינה על העקום.)"
+      - kind: manipulation
+        text: "$y=x$: $3x^2=3$, הנקודות $\\pm(1,1)$, עם $f=2$ ו-$\\lambda=\\frac23$. $y=-x$: $x^2=3$, הנקודות $\\pm\\left(\\sqrt3,-\\sqrt3\\right)$, עם $f=6$ ו-$\\lambda=2$."
+      - kind: reasoning
+        text: "האליפסה סגורה וחסומה, ולכן הקטן מבין הערכים, $f=2$, הוא המינימום, והגדול, $f=6$, הוא המקסימום. המרחקים: $\\sqrt2$ ו-$\\sqrt6$."
+      - kind: reasoning
+        text: "בקואורדינטות קוטביות: $r^2\\left(1+\\cos\\theta\\sin\\theta\\right)=3$, כלומר $r^2=\\frac{3}{1+\\frac12\\sin2\\theta}$, שנע בין $\\frac{3}{3/2}=2$ ל-$\\frac{3}{1/2}=6$ ✓."
+      - kind: result
+        text: הקרובות ביותר $\pm(1,1)$, במרחק $\sqrt2$; הרחוקות ביותר $\pm\left(\sqrt3,-\sqrt3\right)$, במרחק $\sqrt6$.
+  - level: bagrut
+    qualitative: true
+    prompt: |-
+      אור עובר מהנקודה $A=(0,a)$, באוויר, אל הנקודה $B=(L,-b)$, במים, כש-$a,b,L>0$ וציר $x$ הוא פני המים. המהירות באוויר $v_1$ ובמים $v_2$. האור חוצה את פני המים בנקודה $(p,0)$, ונסמן $q=L-p$. לפי עיקרון פרמה, האור בוחר את המסלול שזמן המעבר בו קטן ביותר:
+      $$T=\frac{\sqrt{a^2+p^2}}{v_1}+\frac{\sqrt{b^2+q^2}}{v_2} ,\qquad p+q=L .$$
+
+      (א) כתבו את מערכת לגרנז׳ ל-$T(p,q)$ תחת האילוץ $p+q=L$.
+
+      (ב) נסמן ב-$\theta_1$ וב-$\theta_2$ את הזוויות של שני קטעי המסלול עם האנך לפני המים. הראו שבפתרון $\frac{\sin\theta_1}{v_1}=\frac{\sin\theta_2}{v_2}$ (חוק סנל).
+
+      (ג) מה יוצא כש-$v_1=v_2$?
+    answer: "(א) $\\frac{p}{v_1\\sqrt{a^2+p^2}}=\\lambda$, $\\frac{q}{v_2\\sqrt{b^2+q^2}}=\\lambda$, $p+q=L$. (ב) $\\sin\\theta_1=\\frac{p}{\\sqrt{a^2+p^2}}$ ו-$\\sin\\theta_2=\\frac{q}{\\sqrt{b^2+q^2}}$. (ג) $\\theta_1=\\theta_2$: קו ישר."
+    solution:
+      - kind: reasoning
+        text: שני משתנים, $p$ ו-$q$, ואילוץ לינארי. $\nabla g=(1,1)$, ולכן התנאי של לגרנז׳ אומר ששתי הנגזרות החלקיות של $T$ שוות (לאותו $\lambda$).
+      - kind: manipulation
+        text: "(א) $T_p=\\frac{p}{v_1\\sqrt{a^2+p^2}}$ ו-$T_q=\\frac{q}{v_2\\sqrt{b^2+q^2}}$ (כלל השרשרת על השורש). המערכת: $T_p=\\lambda$, $T_q=\\lambda$, $p+q=L$."
+      - kind: reasoning
+        text: (ב) בקטע מ-$A$ אל $(p,0)$ ההתקדמות האופקית $p$ והאורך $\sqrt{a^2+p^2}$. הזווית עם האנך היא $\theta_1$, ולכן במשולש ישר הזווית $\sin\theta_1=\frac{p}{\sqrt{a^2+p^2}}$. באותו אופן $\sin\theta_2=\frac{q}{\sqrt{b^2+q^2}}$.
+      - kind: reasoning
+        text: "לכן $T_p=\\frac{\\sin\\theta_1}{v_1}$ ו-$T_q=\\frac{\\sin\\theta_2}{v_2}$, ומהמערכת שניהם $\\lambda$: $\\frac{\\sin\\theta_1}{v_1}=\\frac{\\sin\\theta_2}{v_2}$."
+      - kind: reasoning
+        text: "למה זה מינימום: על האילוץ $q=L-p$, ו-$\\frac{dT}{dp}=\\frac{\\sin\\theta_1}{v_1}-\\frac{\\sin\\theta_2}{v_2}$. הנגזרת של $\\sin\\theta_1=\\frac{p}{\\sqrt{a^2+p^2}}$ לפי $p$ היא $\\frac{a^2}{\\left(a^2+p^2\\right)^{3/2}}>0$, ולכן $\\sin\\theta_1$ עולה עם $p$. באותו אופן $\\sin\\theta_2$ עולה עם $q=L-p$, כלומר יורדת כש-$p$ גדל. לכן $\\frac{dT}{dp}$ עולה: ב-$p=0$ היא $-\\frac{\\sin\\theta_2}{v_2}<0$, ב-$p=L$ היא $\\frac{\\sin\\theta_1}{v_1}>0$, והיא מתאפסת פעם אחת. שם המינימום."
+      - kind: manipulation
+        text: "(ג) אם $v_1=v_2$, אז $\\sin\\theta_1=\\sin\\theta_2$, וכששתי הזוויות חדות $\\theta_1=\\theta_2$: האור לא נשבר, והמסלול קו ישר מ-$A$ אל $B$."
+      - kind: reasoning
+        text: "(ג) בקו הישר מ-$(0,a)$ אל $(L,-b)$ נקודת החצייה היא $p=\\frac{aL}{a+b}$, ושם $\\frac{p}{a}=\\frac{q}{b}=\\frac{L}{a+b}$, כלומר $\\tan\\theta_1=\\tan\\theta_2$ ✓: אותה זווית. ובמים האור איטי יותר ($v_2<v_1$), ולכן $\\sin\\theta_2<\\sin\\theta_1$: הקרן נשברת אל האנך, כמו שרואים בכוס מים."
+      - kind: result
+        text: $T_p=T_q=\lambda$, כלומר $\frac{\sin\theta_1}{v_1}=\frac{\sin\theta_2}{v_2}$; כש-$v_1=v_2$ המסלול ישר.
+  - level: bagrut
+    prompt: מצאו את המקסימום ואת המינימום של $f(x,y)=2x^2+y^2-y$ בעיגול $x^2+y^2\le1$. את השפה טפלו בכופלי לגרנז׳.
+    answer: המקסימום $f=\frac94$ ב-$\left(\pm\frac{\sqrt3}{2},-\frac12\right)$; המינימום $f=-\frac14$ ב-$\left(0,\frac12\right)$.
+    solution:
+      - kind: reasoning
+        text: "מועמדים לקיצון: נקודות קריטיות בפנים, הקיצון על השפה (כאן בכופלי לגרנז׳), והשוואה של כל המועמדים. העיגול סגור וחסום, ולכן המקסימום והמינימום קיימים."
+      - kind: manipulation
+        text: "בפנים: $f_x=4x=0$, $f_y=2y-1=0$, הנקודה $\\left(0,\\frac12\\right)$, בתוך העיגול, עם $f=\\frac14-\\frac12=-\\frac14$."
+      - kind: manipulation
+        text: "השפה $g=x^2+y^2-1=0$: $4x=2\\lambda x$ ו-$2y-1=2\\lambda y$. הראשונה שקולה ל-$x(2-\\lambda)=0$."
+      - kind: manipulation
+        text: "אם $x=0$: $y=\\pm1$, עם $f(0,1)=0$ ו-$f(0,-1)=2$. אם $\\lambda=2$: $2y-1=4y$, כלומר $y=-\\frac12$, ו-$x=\\pm\\frac{\\sqrt3}{2}$, עם $f=2\\cdot\\frac34+\\frac14+\\frac12=\\frac94$."
+      - kind: reasoning
+        text: "ערכי $f$ במועמדים: $f=-\\frac14$, $f=0$, $f=2$ ו-$f=\\frac94$. המקסימום $f=\\frac94$ והמינימום $f=-\\frac14$."
+      - kind: reasoning
+        text: "על השפה $x^2=1-y^2$, ולכן $f=2-y^2-y$ עם $y\\in[-1,1]$: פרבולה עם קודקוד ב-$y=-\\frac12$, שבו $\\frac94$, ובקצוות $2$ ו-$0$ ✓."
+      - kind: result
+        text: המקסימום $f=\frac94$ ב-$\left(\pm\frac{\sqrt3}{2},-\frac12\right)$, המינימום $f=-\frac14$ ב-$\left(0,\frac12\right)$.
+"1.5":
+  - level: basic
+    prompt: במכונת אטווד תלויים $m_1 = 1.2\,\text{kg}$ ו-$m_2 = 1.8\,\text{kg}$ על חוט חסר מסה מעל גלגלת חסרת מסה וחסרת חיכוך. משחררים ממנוחה. מצאו את התאוצה, את המתיחות ואת המהירות של המשקולות אחרי שכל אחת זזה $1.0\,\text{m}$.
+    answer: $a = 1.96\,\text{m/s}^2$, $T = 14.1\,\text{N}$, $v = 1.98\,\text{m/s}$.
+    solution:
+      - kind: given
+        text: עומקים מתחת לגלגלת, חיובי כלפי מטה; $m_1 = 1.2\,\text{kg}$, $m_2 = 1.8\,\text{kg}$, $d = 1.0\,\text{m}$.
+      - kind: law
+        text: "האילוץ $y_1 + y_2 = \\text{const}$ נותן $a_1 = -a_2$. החוק השני: $m_2a = m_2g - T$ ו-$m_1(-a) = m_1g - T$, כאשר $a = a_2$."
+      - kind: manipulation
+        text: "מחסירים: $(m_1 + m_2)a = (m_2 - m_1)g$. מציבים חזרה: $T = m_2(g - a) = \\dfrac{2m_1m_2}{m_1 + m_2}\\,g$. ממנוחה בתאוצה קבועה, $v^2 = 2ad$."
+      - kind: limit
+        text: כש-$m_1 = m_2$, $a = 0$ ו-$T = m_1g$. כש-$m_1 \to 0$, $a \to g$ ו-$T \to 0$.
+      - kind: units
+        text: $\sqrt{ad}$ ב-$\sqrt{\text{m/s}^2\cdot\text{m}} = \text{m/s}$.
+      - kind: substitution
+        text: $a = \dfrac{0.6}{3.0}\cdot9.8 = 1.96\,\text{m/s}^2$, $T = \dfrac{2\cdot1.2\cdot1.8}{3.0}\cdot9.8 = 14.1\,\text{N}$, $v = \sqrt{2\cdot1.96\cdot1.0} = 1.98\,\text{m/s}$.
+      - kind: result
+        text: $a = 1.96\,\text{m/s}^2$ ($m_2$ יורדת), $T = 14.1\,\text{N}$, ואחרי $1.0\,\text{m}$ המהירות $1.98\,\text{m/s}$.
+  - level: basic
+    prompt: |-
+      משא של $25\,\text{kg}$ תלוי על גלגלת נעה חסרת מסה. החבל קשור לתקרה, יורד אל הגלגלת, עוקף אותה ועולה אל היד שלכם, ושני הקטעים אנכיים.
+      א. באיזה כוח צריך למשוך כדי להחזיק את המשא במנוחה?
+      ב. באיזה כוח צריך למשוך כדי שהמשא יעלה בתאוצה של $0.50\,\text{m/s}^2$? ובאיזו תאוצה עולה אז היד?
+    answer: א. $122.5\,\text{N}$. ב. $129\,\text{N}$; היד עולה ב-$1.0\,\text{m/s}^2$.
+    solution:
+      - kind: given
+        text: $m = 25\,\text{kg}$, ציר כלפי מעלה חיובי למשא, $a = 0.50\,\text{m/s}^2$.
+      - kind: law
+        text: "החוק השני למשא עם הגלגלת: $2T - mg = ma$. האילוץ: $\\ell_{\\text{hand}} + 2y = \\text{const}$, ולכן היד נעה מהר פי 2 מהמשא."
+      - kind: manipulation
+        text: "$T = \\tfrac12m(g + a)$; במנוחה $T = \\tfrac12mg$. היד: $a_{\\text{hand}} = 2a$."
+      - kind: limit
+        text: "כש-$a \\to 0$ חוזרים לכוח ההחזקה; כש-$a = -g$ (המשא נופל חופשית) $T = 0$: החבל רפוי."
+      - kind: units
+        text: $m(g + a)$ ב-$\text{kg}\cdot\text{m/s}^2 = \text{N}$.
+      - kind: substitution
+        text: "במנוחה $T = 25\\cdot9.8/2 = 122.5\\,\\text{N}$. בתאוצה $T = 25\\cdot10.3/2 = 128.75\\,\\text{N}$, כ-$129\\,\\text{N}$. היד: $2\\cdot0.50 = 1.0\\,\\text{m/s}^2$."
+      - kind: result
+        text: א. $122.5\,\text{N}$. ב. $129\,\text{N}$, והיד עולה ב-$1.0\,\text{m/s}^2$.
+  - level: mid
+    prompt: גוש של $0.50\,\text{kg}$ מחליק על פאה חלקה של טריז בעל מסה $2.0\,\text{kg}$ וזווית $40^\circ$, והטריז על רצפה חלקה. מצאו את התאוצה של הטריז, את הכוח הנורמלי, את התאוצה של הגוש ביחס לטריז ואת הזווית של המסלול של הגוש ביחס לרצפה.
+    answer: $A = 1.09\,\text{m/s}^2$ (הטריז נסוג), $N = 3.40\,\text{N}$, $a_{\text{rel}} = 7.14\,\text{m/s}^2$, $\varphi = 46.4^\circ$.
+    solution:
+      - kind: given
+        text: $x$ ימינה, $y$ כלפי מעלה, במערכת הרצפה; הפאה יורדת ימינה. $m = 0.50\,\text{kg}$, $M = 2.0\,\text{kg}$, $\theta = 40^\circ$.
+      - kind: law
+        text: $ma_x = N\sin\theta$, $ma_y = N\cos\theta - mg$, $MA = -N\sin\theta$, והאילוץ $a_y = -(a_x - A)\tan\theta$.
+      - kind: manipulation
+        text: "הפתרון של השיעור: $N = \\dfrac{mMg\\cos\\theta}{M + m\\sin^2\\theta}$, $A = -\\dfrac{N\\sin\\theta}{M}$, $a_{\\text{rel}} = \\dfrac{(M + m)g\\sin\\theta}{M + m\\sin^2\\theta}$, $\\tan\\varphi = (1 + m/M)\\tan\\theta$."
+      - kind: limit
+        text: "כש-$M \\to \\infty$ חוזרים לטריז מקובע: $N = mg\\cos\\theta = 3.75\\,\\text{N}$ ו-$\\varphi = \\theta$."
+      - kind: units
+        text: $N$ בניוטון; $A$ ו-$a_{\text{rel}}$ ב-$\text{m/s}^2$.
+      - kind: substitution
+        text: "$\\sin^240^\\circ = 0.413$, המכנה $2.21\\,\\text{kg}$. $N = 3.40\\,\\text{N}$, $A = -1.09\\,\\text{m/s}^2$, $\\vec a = (4.37,\\ -4.59)\\,\\text{m/s}^2$, $a_{\\text{rel}} = 7.14\\,\\text{m/s}^2$, $\\tan\\varphi = 1.25\\cdot0.839$, $\\varphi = 46.4^\\circ$. בדיקה: $0.50\\cdot4.37 + 2.0\\cdot(-1.09) \\approx 0$."
+      - kind: result
+        text: הטריז מאיץ ב-$1.09\,\text{m/s}^2$ שמאלה; $N = 3.40\,\text{N}$; $a_{\text{rel}} = 7.14\,\text{m/s}^2$; המסלול $46.4^\circ$ מתחת לאופק.
+  - level: mid
+    qualitative: true
+    prompt: "גוש מחליק על פאה חלקה של טריז, והטריז חופשי על רצפה חלקה. קבעו ונמקו: האם הרצפה דוחפת את הטריז כלפי מעלה בכוח גדול מ-$(M + m)g$, שווה לו או קטן ממנו?"
+    answer: "קטן ממנו: $N_f = (M + m)g + ma_y$, ו-$a_y \\lt 0$ כי הגוש מאיץ כלפי מטה."
+    solution:
+      - kind: law
+        text: "החוק השני למערכת גוש וטריז, ברכיב $y$ (כלפי מעלה). הכוחות החיצוניים האנכיים: $N_f$ מהרצפה, והכובד $(M + m)g$. הכוח הנורמלי בין הגוש לטריז הוא פנימי, והוא ובן הזוג שלו מתבטלים."
+      - kind: reasoning
+        text: "הטריז לא נע באנך, והגוש מאיץ ב-$a_y \\lt 0$ (הוא יורד בתאוצה). לכן $N_f - (M + m)g = m a_y \\lt 0$. בעברית: כשחלק מהמערכת מאיץ כלפי מטה, הרצפה מחזיקה פחות מהמשקל הכולל, כמו מאזניים שקוראים פחות כשמישהו עליהם מתחיל לרדת."
+      - kind: limit
+        text: כש-$\theta \to 0$ הגוש לא מאיץ באנך, ו-$N_f = (M + m)g$. כש-$\theta \to 90^\circ$ הגוש נופל חופשית, $a_y = -g$, ו-$N_f = Mg$.
+      - kind: units
+        text: $ma_y$ ו-$(M + m)g$ שניהם בניוטון.
+      - kind: substitution
+        text: "לדוגמה, $m = 1.0\\,\\text{kg}$, $M = 4.0\\,\\text{kg}$, $\\theta = 30^\\circ$: $a_y = -2.88\\,\\text{m/s}^2$, ו-$N_f = 46.1\\,\\text{N}$ לעומת $49\\,\\text{N}$."
+      - kind: result
+        text: קטן מ-$(M + m)g$, בדיוק ב-$m|a_y|$.
+  - level: bagrut
+    prompt: |-
+      גוש של $1.0\,\text{kg}$ משתחרר ממנוחה בראש פאה חלקה באורך $0.80\,\text{m}$ של טריז בעל מסה $3.0\,\text{kg}$ וזווית $30^\circ$, על רצפה חלקה.
+      א. אחרי כמה זמן הגוש מגיע לתחתית הפאה, וכמה זז הטריז עד אז?
+      ב. מה גודל המהירות של הגוש ושל הטריז באותו רגע? השוו את המהירות של הגוש למהירות שהייתה לו על טריז מקובע.
+    answer: |-
+      א. $0.515\,\text{s}$; הטריז זז $0.173\,\text{m}$ לאחור.
+      ב. הגוש $2.55\,\text{m/s}$, הטריז $0.673\,\text{m/s}$; על טריז מקובע $2.80\,\text{m/s}$.
+    solution:
+      - kind: given
+        text: $x$ ימינה, $y$ כלפי מעלה, במערכת הרצפה; הפאה יורדת ימינה. $m = 1.0\,\text{kg}$, $M = 3.0\,\text{kg}$, $\theta = 30^\circ$, $L = 0.80\,\text{m}$.
+      - kind: law
+        text: "התאוצות של השיעור: $A = -\\dfrac{mg\\sin\\theta\\cos\\theta}{M + m\\sin^2\\theta}$, $a_{\\text{rel}} = \\dfrac{(M + m)g\\sin\\theta}{M + m\\sin^2\\theta}$, $a_x = -MA/m$, $a_y = -(a_x - A)\\tan\\theta$. כולן קבועות."
+      - kind: manipulation
+        text: "$L = \\tfrac12a_{\\text{rel}}t^2$, ולכן $t = \\sqrt{2L/a_{\\text{rel}}}$. תזוזת הטריז: $\\Delta X = -\\dfrac{mL\\cos\\theta}{m + M}$. המהירויות: $\\vec v = \\vec a\\,t$, $V = At$."
+      - kind: limit
+        text: "כש-$M \\to \\infty$: $\\Delta X \\to 0$ ו-$v \\to \\sqrt{2gL\\sin\\theta}$, המהירות על טריז מקובע."
+      - kind: units
+        text: $\sqrt{L/a}$ בשניות; $at$ ב-$\text{m/s}$.
+      - kind: substitution
+        text: $a_{\text{rel}} = 6.03\,\text{m/s}^2$, $t = 0.515\,\text{s}$, $\Delta X = -0.173\,\text{m}$. $\vec a = (3.92,\ -3.02)\,\text{m/s}^2$, $A = -1.31\,\text{m/s}^2$, ולכן $\vec v = (2.02,\ -1.55)\,\text{m/s}$, $|\vec v| = 2.55\,\text{m/s}$, $V = -0.673\,\text{m/s}$. על טריז מקובע $\sqrt{2\cdot9.8\cdot0.40} = 2.80\,\text{m/s}$.
+      - kind: reasoning
+        text: "בדיקה (לקראת פרק 3): האנרגיה הקינטית של שניהם, $\\tfrac12\\cdot1.0\\cdot2.55^2 + \\tfrac12\\cdot3.0\\cdot0.673^2 = 3.92\\,\\text{J}$, שווה ל-$mgh = 1.0\\cdot9.8\\cdot0.40$. חלק מהאנרגיה עובר לטריז, ולכן הגוש איטי יותר מאשר על טריז מקובע."
+      - kind: result
+        text: א. $0.515\,\text{s}$; הטריז זז $0.173\,\text{m}$ לאחור. ב. $2.55\,\text{m/s}$ לגוש ו-$0.673\,\text{m/s}$ לטריז, לעומת $2.80\,\text{m/s}$ על טריז מקובע.

@@ -1,5 +1,5 @@
 import {expect,it} from 'vitest'
-import {acceleration,action,arms,oscillator,projection,quadratic,rate,rodSpeed,rolling,trial} from '../../src/physics/foundations'
+import {modeAction,acceleration,action,arms,oscillator,projection,quadratic,rate,rodSpeed,rolling,trial} from '../../src/physics/foundations'
 
 it('compares the moving measurement with a centered derivative',()=>{
  for(const v of [-2,-.25,0,3]){
@@ -35,4 +35,14 @@ it('matches the constrained motion examples',()=>{
  expect(acceleration(2)).toBe(0)
  expect(acceleration(6)).toBe(5)
  expect(acceleration(1)).toBeLessThan(0)
+})
+
+it('distinguishes both signs of the second variation with the same fixed endpoints',()=>{
+ expect(modeAction(1,1,0.7).difference).toBeCloseTo(0)
+ expect(modeAction(1.5,1,0.1).difference).toBeLessThan(0)
+ expect(modeAction(1.5,2,0.1).difference).toBeGreaterThan(0)
+ const slow=modeAction(1.5,1,.6)
+ const fast=modeAction(1.5,2,.6)
+ expect(fast.kinetic).toBeCloseTo(4*slow.kinetic)
+ expect(fast.potential).toBeCloseTo(slow.potential)
 })

@@ -14,3 +14,11 @@ export function arms(angle:number){
 export function rolling(theta:number){
   return {distance:2*theta, rimX:2*(theta-Math.sin(theta)), rimY:2*(1-Math.cos(theta))}
 }
+
+// Sine trial path with fixed endpoints, in units m = omega = 1.
+export function modeAction(halfPeriods:number,n:number,amplitude:number){
+ const duration=halfPeriods*Math.PI
+ const potential=amplitude**2*duration/4
+ const kinetic=potential*(n/halfPeriods)**2
+ return {kinetic,potential,difference:kinetic-potential}
+}

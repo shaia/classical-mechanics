@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import LessonLink from '~/components/LessonLink.astro';
 import LessonLayout from '~/layouts/LessonLayout.astro';
 import { lessonOrder, lessonSlug } from '~/course';
 import { url } from '~/lib/url';
@@ -45,6 +46,7 @@ const { Content } = await render(entry);
 const d = entry.data;
 const workbook = (await lessonsWithWorkbook()).has(d.id) ? url(`workbook/${lessonSlug(d.id)}/`) : null;
 const components = {
+  LessonLink,
   Block,
   Check,
   Example,
