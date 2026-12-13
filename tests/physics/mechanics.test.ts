@@ -4,7 +4,7 @@ import {mechanics} from '../../src/physics/mechanics'
 describe('interactive analytical mechanics',()=>{
  for(const [key,{axis,parameter,evaluate}] of Object.entries(mechanics)){
   it(key+' has finite values over both control ranges',()=>{
-   for(const b of parameter.slice(1) as number[]){
+   for(const b of [parameter[1],parameter[2],parameter[4]]){
     for(let i=0;i<=100;i++){
      const x=axis[1]+(axis[2]-axis[1])*i/100
      expect(evaluate(x,b).every(Number.isFinite)).toBe(true)

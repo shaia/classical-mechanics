@@ -1,10 +1,10 @@
 import {test,expect} from '@playwright/test'
-for(const chapter of [2,3]){
+for(const chapter of [2,3,4,5]){
  test('chapter '+chapter+' examples, plots, practice and predictions',async({page})=>{
   test.setTimeout(120000)
   const errors:string[]=[]
   page.on('pageerror',error=>errors.push(error.message))
-  for(let i=1;i<=(chapter===2?7:6);i++){
+  for(let i=1;i<=(chapter===2?7:chapter===4?5:6);i++){
    const id=chapter+'-'+i
    await page.goto('/lessons/'+id+'/')
    expect(await page.evaluate(()=>document.body.scrollWidth-screen.width),id).toBeLessThanOrEqual(1)
@@ -46,6 +46,12 @@ for(const chapter of [2,3]){
     await steps.first().focus()
     await steps.first().press('Enter')
     await expect(lab.locator('canvas:visible,svg:visible').first()).toBeVisible()
+    if(fig==='fig-5-6-labb'){
+     const output=lab.locator('output')
+     await expect(output).toContainText('6.283')
+     await lab.locator('input').last().press('End')
+     await expect(output).toContainText('0.3927')
+    }
     if(fig==='fig-2-3-labb'){
      await lab.locator('input').first().press('End')
      await expect(lab.locator('output').last()).not.toHaveText('0')

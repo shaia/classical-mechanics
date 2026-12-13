@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-4.3-1
+      - OBJ-4.3-2
     qualitative: true
     prompt: עבור מסה 2 ופוטנציאל $V=xq^2+q^4$ חשבו תדירות זוויתית בתנודות קטנות סביב
       האפס. איזו משוואה מתאימה כנקודת מוצא?
@@ -25,6 +26,46 @@ questions:
     explanation: בנקודת שיווי משקל הנגזרת הראשונה נעלמת. פיתוח טיילור משאיר בסדר
       המוביל עקמומיות הקובעת אם הכוח מחזיר. עקמומיות אפס מחייבת בדיקת סדרים
       נוספים.
+  - type: numeric
+    id: Q-4.3-calc0
+    objectives: *a1
+    level: basic
+    prompt: עבור מסה 2 ופוטנציאל $V=xq^2+q^4$ חשבו תדירות זוויתית בתנודות קטנות סביב
+      האפס. הציבו $x=2$.
+    answer: 1.41421
+    unit: ""
+    hints:
+      - $\omega^2=V''(q_0)/m$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $1.41421$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\omega=\sqrt{2x/2}$.
+    explanation: $\omega^2=V''(q_0)/m$ $\omega=\sqrt{2x/2}$ בהצבת $x=2$ מתקבלת
+      התוצאה $1.41421$.
+  - id: Q-4.3-extra1
+    type: numeric
+    objectives:
+      - OBJ-4.3-1
+    prompt: במודל של האיור עם $a=-4$, היכן המינימום הימני?
+    answer: 2
+    unit: ""
+    hints:
+      - אפסו את הכוח מחוץ לראשית.
+    level: basic
+    correctFeedback: נכון. $x^2=4$ והשורש הימני שתיים.
+    wrongFeedback: אפסו את הכוח מחוץ לראשית.
+    explanation: $x^2=4$ והשורש הימני שתיים.
+  - id: Q-4.3-extra2
+    type: numeric
+    objectives:
+      - OBJ-4.3-1
+    prompt: כמה מצבי מנוחה יציבים יש עבור $a=-1$?
+    answer: 2
+    unit: ""
+    hints:
+      - סווגו את שלושת האפסים.
+    level: basic
+    correctFeedback: נכון. בראשית העקמומיות שלילית ובשני השורשים האחרים חיובית.
+    wrongFeedback: סווגו את שלושת האפסים.
+    explanation: בראשית העקמומיות שלילית ובשני השורשים האחרים חיובית.
   - id: Q-4.3-concept
     objectives: *a1
     type: mc
@@ -42,20 +83,6 @@ questions:
           פיתוח טיילור משאיר בסדר המוביל עקמומיות הקובעת אם הכוח מחזיר. עקמומיות
           אפס מחייבת בדיקת סדרים נוספים.
   - type: numeric
-    id: Q-4.3-calc0
-    objectives: *a1
-    level: basic
-    prompt: עבור מסה 2 ופוטנציאל $V=xq^2+q^4$ חשבו תדירות זוויתית בתנודות קטנות סביב
-      האפס. הציבו $x=2$.
-    answer: 1.41421
-    unit: ""
-    hints:
-      - $\omega^2=V''(q_0)/m$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $1.41421$.
-    wrongFeedback: בדקו את ההצבה בביטוי $\omega=\sqrt{2x/2}$.
-    explanation: $\omega^2=V''(q_0)/m$ $\omega=\sqrt{2x/2}$ בהצבת $x=2$ מתקבלת
-      התוצאה $1.41421$.
-  - type: numeric
     id: Q-4.3-calc1
     objectives: *a1
     level: mid
@@ -69,6 +96,19 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $\omega=\sqrt{2x/2}$.
     explanation: $\omega^2=V''(q_0)/m$ $\omega=\sqrt{2x/2}$ בהצבת $x=5$ מתקבלת
       התוצאה $2.23607$.
+  - id: Q-4.3-extra3
+    type: numeric
+    objectives:
+      - OBJ-4.3-2
+    prompt: נתונים $V''=18,m=2$. מצאו תדירות זוויתית.
+    answer: 3
+    unit: ""
+    hints:
+      - חלקו במסה לפני הוצאת שורש.
+    level: mid
+    correctFeedback: נכון. $\omega_0=\sqrt{18/2}=3$.
+    wrongFeedback: חלקו במסה לפני הוצאת שורש.
+    explanation: $\omega_0=\sqrt{18/2}=3$.
   - type: numeric
     id: Q-4.3-change
     objectives: *a1
@@ -80,3 +120,29 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $\omega=\sqrt{2x/2}$ הערך הסופי הוא $2.44949$ וההתחלתי $1$.
+  - id: Q-4.3-extra4
+    type: numeric
+    objectives:
+      - OBJ-4.3-2
+    prompt: בפסגה $V''=-20$ והמסה חמש. מה מעריך הגידול החיובי?
+    answer: 2
+    unit: ""
+    hints:
+      - הציבו פתרון מעריכי.
+    level: bagrut
+    correctFeedback: נכון. $5\lambda^2=20$ ולכן $\lambda=2$. הקירוב תקף עד שיוצאים מהשכונה.
+    wrongFeedback: הציבו פתרון מעריכי.
+    explanation: $5\lambda^2=20$ ולכן $\lambda=2$. הקירוב תקף עד שיוצאים מהשכונה.
+  - id: Q-4.3-extra5
+    type: numeric
+    objectives:
+      - OBJ-4.3-2
+    prompt: במתנד רבעוני הגדילו את המשרעת פי ארבעה. מה היחס בין המחזור החדש לישן?
+    answer: 0.25
+    unit: ""
+    hints:
+      - המחזור הפוך למשרעת.
+    level: bagrut
+    correctFeedback: נכון. מהירות אופיינית גדלה פי שש עשרה והדרך פי ארבעה.
+    wrongFeedback: המחזור הפוך למשרעת.
+    explanation: מהירות אופיינית גדלה פי שש עשרה והדרך פי ארבעה.

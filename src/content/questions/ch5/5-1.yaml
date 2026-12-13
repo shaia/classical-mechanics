@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-5.1-1
+      - OBJ-5.1-2
     qualitative: true
     prompt: עבור $V=-2/r$, מסה מצומצמת 1 ותנע זוויתי 2 חשבו את הפוטנציאל האפקטיבי
       ברדיוס $x$. איזו משוואה מתאימה כנקודת מוצא?
@@ -27,6 +28,46 @@ questions:
     explanation: שימור התנע הזוויתי מאפשר להחליף את המהירות הזוויתית בביטוי רדיאלי
       באנרגיה. כך תנועת הרדיוס נראית כתנועה בממד אחד עם מחסום הצומח במרחקים
       קטנים.
+  - type: numeric
+    id: Q-5.1-calc0
+    objectives: *a1
+    level: basic
+    prompt: עבור $V=-2/r$, מסה מצומצמת 1 ותנע זוויתי 2 חשבו את הפוטנציאל האפקטיבי
+      ברדיוס $x$. הציבו $x=2$.
+    answer: -0.5
+    unit: ""
+    hints:
+      - $V_{\rm eff}=V(r)+\frac{\ell^2}{2\mu r^2}$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $-0.5$.
+    wrongFeedback: בדקו את ההצבה בביטוי $V_{\rm eff}(x)=-2/x+2/x^2$.
+    explanation: $V_{\rm eff}=V(r)+\frac{\ell^2}{2\mu r^2}$ $V_{\rm
+      eff}(x)=-2/x+2/x^2$ בהצבת $x=2$ מתקבלת התוצאה $-0.5$.
+  - id: Q-5.1-extra1
+    type: numeric
+    objectives:
+      - OBJ-5.1-1
+    prompt: עבור $J=6,\mu=2,r=3$ מה האנרגיה של הרכיב המשיקי?
+    answer: 1
+    unit: ""
+    hints:
+      - חשבו $J^2/(2\mu r^2)$.
+    level: basic
+    correctFeedback: נכון. המונה והמכנה שווים לשלושים ושש.
+    wrongFeedback: חשבו $J^2/(2\mu r^2)$.
+    explanation: המונה והמכנה שווים לשלושים ושש.
+  - id: Q-5.1-extra2
+    type: numeric
+    objectives:
+      - OBJ-5.1-1
+    prompt: עבור $k=2,\mu=1,J=4$ מה רדיוס המעגל?
+    answer: 8
+    unit: ""
+    hints:
+      - אפסו את שיפוע הפוטנציאל האפקטיבי.
+    level: basic
+    correctFeedback: נכון. $r_c=16/2=8$.
+    wrongFeedback: אפסו את שיפוע הפוטנציאל האפקטיבי.
+    explanation: $r_c=16/2=8$.
   - id: Q-5.1-concept
     objectives: *a1
     type: mc
@@ -45,20 +86,6 @@ questions:
           בביטוי רדיאלי באנרגיה. כך תנועת הרדיוס נראית כתנועה בממד אחד עם מחסום
           הצומח במרחקים קטנים.
   - type: numeric
-    id: Q-5.1-calc0
-    objectives: *a1
-    level: basic
-    prompt: עבור $V=-2/r$, מסה מצומצמת 1 ותנע זוויתי 2 חשבו את הפוטנציאל האפקטיבי
-      ברדיוס $x$. הציבו $x=2$.
-    answer: -0.5
-    unit: ""
-    hints:
-      - $V_{\rm eff}=V(r)+\frac{\ell^2}{2\mu r^2}$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $-0.5$.
-    wrongFeedback: בדקו את ההצבה בביטוי $V_{\rm eff}(x)=-2/x+2/x^2$.
-    explanation: $V_{\rm eff}=V(r)+\frac{\ell^2}{2\mu r^2}$ $V_{\rm
-      eff}(x)=-2/x+2/x^2$ בהצבת $x=2$ מתקבלת התוצאה $-0.5$.
-  - type: numeric
     id: Q-5.1-calc1
     objectives: *a1
     level: mid
@@ -72,6 +99,19 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $V_{\rm eff}(x)=-2/x+2/x^2$.
     explanation: $V_{\rm eff}=V(r)+\frac{\ell^2}{2\mu r^2}$ $V_{\rm
       eff}(x)=-2/x+2/x^2$ בהצבת $x=5$ מתקבלת התוצאה $-0.32$.
+  - id: Q-5.1-extra3
+    type: numeric
+    objectives:
+      - OBJ-5.1-2
+    prompt: אם $k/\mu=18$ ו־$r=4$ מה מהירות המילוט?
+    answer: 3
+    unit: ""
+    hints:
+      - באינסוף המהירות הגבולית אפס.
+    level: mid
+    correctFeedback: נכון. $v^2=2k/(\mu r)=9$.
+    wrongFeedback: באינסוף המהירות הגבולית אפס.
+    explanation: $v^2=2k/(\mu r)=9$.
   - type: numeric
     id: Q-5.1-change
     objectives: *a1
@@ -84,3 +124,29 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $V_{\rm eff}(x)=-2/x+2/x^2$ הערך הסופי הוא $-0.277778$ וההתחלתי $0$.
+  - id: Q-5.1-extra4
+    type: numeric
+    objectives:
+      - OBJ-5.1-2
+    prompt: ביחידות האיור עם $J=2,E=0$ מה רדיוס הפנייה?
+    answer: 2
+    unit: ""
+    hints:
+      - השוו את המחסום למשיכה.
+    level: bagrut
+    correctFeedback: נכון. $2/r^2=1/r$ ולכן $r=2$. זוהי מחצית רדיוס המעגל באותו תנע.
+    wrongFeedback: השוו את המחסום למשיכה.
+    explanation: $2/r^2=1/r$ ולכן $r=2$. זוהי מחצית רדיוס המעגל באותו תנע.
+  - id: Q-5.1-extra5
+    type: numeric
+    objectives:
+      - OBJ-5.1-2
+    prompt: ביחידות האיור עם $J=1$ מה האנרגיה הנמוכה ביותר?
+    answer: -0.5
+    unit: ""
+    hints:
+      - הציבו ברדיוס המעגל.
+    level: bagrut
+    correctFeedback: נכון. $U(1)=-1+1/2=-1/2$.
+    wrongFeedback: הציבו ברדיוס המעגל.
+    explanation: $U(1)=-1+1/2=-1/2$.

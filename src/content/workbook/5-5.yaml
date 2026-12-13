@@ -3,15 +3,141 @@ practice:
   - id: W-5.5-01
     objectives:
       - OBJ-5.5-1
+    level: basic
+    prompt: נתונים $\mu=2,v_\infty=3,b=4$. מה גודל התנע הזוויתי?
+    answer: $24$
+    solution:
+      - kind: reasoning
+        text: הזרוע היא המרחק הניצב.
+      - kind: result
+        text: $J=2\cdot3\cdot4=24$.
+  - id: W-5.5-02
+    objectives:
+      - OBJ-5.5-1
+    level: basic
+    prompt: בפוטנציאל דוחה $k/r$ עם $k=12,E=3$ מה מרחק הפנייה החזיתי?
+    answer: $4$
+    solution:
+      - kind: reasoning
+        text: אין תנועה משיקית.
+      - kind: result
+        text: $12/r=3$ ולכן המרחק ארבע.
+  - id: W-5.5-03
+    objectives:
+      - OBJ-5.5-2
     level: mid
-    prompt: מסה מצומצמת 2 מגיעה במהירות 3 עם פרמטר פגיעה $x$. מה גודל התנע הזוויתי?
-      פתחו ביטוי כללי והציבו $x=7$.
-    answer: $42$
+    prompt: בדחייה עם $a=3,b=4$ מה מרחק הקרבה?
+    answer: $8$
+    solution:
+      - kind: reasoning
+        text: חשבו את אורך היתר לפני הוספת ההיסט.
+      - kind: result
+        text: $r_{\min}=5+3=8$.
+  - id: W-5.5-04
+    objectives:
+      - OBJ-5.5-2
+    level: bagrut
+    prompt: עבור $a=2$ מהו $b$ שמוביל לפיזור בזווית ישרה?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: הטנגנס של חצי הזווית שווה אחת.
+      - kind: result
+        text: $a/b=1$ ולכן $b=a=2$. מרחק הקרבה עצמו הוא $2+2\sqrt2$.
+  - id: W-5.5-05
+    objectives:
+      - OBJ-5.5-2
+    level: bagrut
+    prompt: בזווית קבועה מכפילים את האנרגיה. מה היחס בין פרמטר הפגיעה החדש לישן?
+    answer: $0.5$
+    solution:
+      - kind: reasoning
+        text: שמרו על $a/b$ קבוע.
+      - kind: result
+        text: האורך $a$ קטן פי שניים ולכן גם $b$.
+  - id: W-5.5-06
+    level: bagrut
+    objectives:
+      - OBJ-5.5-1
+      - OBJ-5.5-2
+    prompt: חלקיק יחסי עם $\mu=1,v_\infty=2$ נע בפוטנציאל דוחה $8/r$. נמדדה סטייה של
+      זווית ישרה. מצאו את $b$ ואת התנע הזוויתי. מה מרחק הקרבה?
+    answer: $b=2,J=4$. $r_{\min}=2+2\sqrt2$.
     solution:
       - kind: law
-        text: $\ell=\mu v_\infty b$
+        text: $E=2$ ולכן $a=2$ ובזווית ישרה $b=a$.
       - kind: manipulation
-        text: $\ell=2\cdot3x$
+        text: $b=2,J=4$. השתמשו בשורש החיובי של משוואת הפנייה.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $42$.
+        text: $r_{\min}=2+2\sqrt2$.
+  - prompt: חשבו את אינטגרל הזווית ללא פוטנציאל עבור $b>0$.
+    level: mid
+    answer: $\Phi=\pi/2$ ולכן אין פיזור.
+    solution:
+      - kind: law
+        text: המרחק המזערי שווה $b$.
+      - kind: manipulation
+        text: בהצבה $u=b/r$ נקבל $\int_0^1du/\sqrt{1-u^2}$.
+      - kind: result
+        text: $\Phi=\pi/2$ ולכן אין פיזור.
+    id: W-5.5-07
+    objectives:
+      - OBJ-5.5-1
+      - OBJ-5.5-2
+  - prompt: נמדד $r_{\min}=6$ בפוטנציאל דוחה עם $a=2$. מה פרמטר הפגיעה?
+    level: mid
+    answer: $b=2\sqrt3$. בחירת שורש חיובי מתאימה להגדרת המרחק.
+    solution:
+      - kind: law
+        text: משוואת הפנייה נותנת $b^2=r_{\min}^2-2ar_{\min}$.
+      - kind: manipulation
+        text: מציבים ומקבלים $36-24=12$.
+      - kind: result
+        text: $b=2\sqrt3$. בחירת שורש חיובי מתאימה להגדרת המרחק.
+    id: W-5.5-08
+    objectives:
+      - OBJ-5.5-1
+      - OBJ-5.5-2
+  - prompt: מצאו את הקשר בין $b$ לזווית בהחזרה אלסטית מכדור קשיח ברדיוס $R$.
+    level: bagrut
+    answer: $b=R\cos(\chi/2)$ עבור $b\le R$. מעבר לרדיוס אין מגע.
+    solution:
+      - kind: law
+        text: זווית הפגיעה ביחס לנורמל מקיימת $\sin\alpha=b/R$.
+      - kind: manipulation
+        text: שיקוף הרכיב הנורמלי נותן $\chi=\pi-2\alpha$.
+      - kind: result
+        text: $b=R\cos(\chi/2)$ עבור $b\le R$. מעבר לרדיוס אין מגע.
+    id: W-5.5-09
+    objectives:
+      - OBJ-5.5-1
+      - OBJ-5.5-2
+  - prompt: מה קורה אם מהירות הכניסה מוכפלת בקירוב זווית קטנה ובאותו $b$?
+    level: bagrut
+    answer: גם זווית הפיזור קטנה בקירוב פי ארבעה.
+    solution:
+      - kind: law
+        text: עבור $a/b\ll1$ מתקיים $\chi\simeq2a/b$.
+      - kind: manipulation
+        text: האנרגיה גדלה פי ארבעה ו־$a$ קטן פי ארבעה.
+      - kind: result
+        text: גם זווית הפיזור קטנה בקירוב פי ארבעה.
+    id: W-5.5-10
+    objectives:
+      - OBJ-5.5-1
+      - OBJ-5.5-2
+  - prompt: הראו שמכפלת מרחקי הקרבה במשיכה ובדחייה היא $b^2$.
+    level: bagrut
+    answer: הממוצע ההנדסי הוא $b$ אף שאף אחד מהמרחקים אינו שווה לו בכוח שאינו אפס.
+    solution:
+      - kind: law
+        text: לשתי הבעיות אותו ערך של $a$ בגודל.
+      - kind: manipulation
+        text: כופלים סכום והפרש ומקבלים $a^2+b^2-a^2$.
+      - kind: result
+        text: הממוצע ההנדסי הוא $b$ אף שאף אחד מהמרחקים אינו שווה לו בכוח שאינו אפס.
+    id: W-5.5-11
+    objectives:
+      - OBJ-5.5-1
+      - OBJ-5.5-2
 challenge: []

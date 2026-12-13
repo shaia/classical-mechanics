@@ -84,6 +84,79 @@ function scene(model:ModelId,x:number,b:number):[string,preact.JSX.Element]|null
    {line(20,53,380,53)}{dot(200,53,7,accent)}{dot(200+6*b*x,53)}
    {arrow(200+6*b*x,31,200+6*b*x+9*b,31)}
   </g>]
+
+ case '4.1-0':
+ case '4.3-0':{
+  const well=(q:number)=>model==='4.1-0'?(q*q-1)**2:q**4/4+b*q*q/2
+  const limit=model==='4.1-0'?1.6:2,scale=model==='4.1-0'?29:9,base=model==='4.1-0'?86:82
+  return ['חתך המסילה והמקום הנבדק',<g>
+   {path(t=>[200+85*limit*(2*t-1),base-scale*well(limit*(2*t-1))])}
+   {model==='4.1-0'&&line(48,base-scale*b,352,base-scale*b,accent)}
+   {dot(200+85*x,base-scale*well(x),5,accent)}
+  </g>]
+ }
+ case '4.2-0':{
+
+  return ['דגימות במרווחי זמן שווים מהמרכז עד הפנייה',<g>
+   {line(44,56,356,56)}
+   {Array.from({length:13},(_,i)=>dot(44+312*sin(i*PI/24),56,3))}
+   {dot(44+312*x,56,6,accent)}
+  </g>]
+ }
+ case '4.4-0':
+ case '4.4-1':{
+  const q=model==='4.4-0'?x:2*Math.asin(Math.tanh(b*x))
+  const u=200+40*sin(q),v=52+40*cos(q)
+  return ['זווית המטוטלת ביחס לאנך התחתון',<g>
+   <circle cx="200" cy="52" r="40" stroke="currentColor" opacity=".3" fill="none"/>
+   {line(200,52,200,92)}{line(200,52,u,v,ink)}{dot(200,52,3)}{dot(u,v,6,accent)}
+  </g>]
+ }
+ case '4.5-0':{
+  const c=60+280*x/(x+b)
+  return ['מרכז המסה בכתום קרוב יותר לגוף הכבד',<g>
+   {line(60,52,340,52)}{dot(60,52,7*Math.sqrt(b))}{dot(340,52,7*Math.sqrt(x))}
+   {line(c,24,c,82,accent)}{dot(c,52,4,accent)}
+  </g>]
+ }
+ case '5.1-0':{
+  const r=11*x
+  return ['וקטור המהירות המשיקית עבור המרחק הנבחר',<g>
+   <circle cx="175" cy="52" r={r} stroke="currentColor" opacity=".3" fill="none"/>
+   {dot(175,52,4,accent)}{line(175,52,175+r,52)}{dot(175+r,52,4)}
+   {arrow(175+r,52,175+r,52-11*b/x)}
+  </g>]
+ }
+ case '5.2-1':
+ case '5.4-1':{
+  const pos=(q:number)=>{
+   const r=model==='5.2-1'?28/(1+.4*cos(b*q)):44*(1+.05*cos(Math.sqrt(b+3)*q))
+   return [200+r*cos(q),52-r*sin(q)]
+  }
+  const [u,v]=pos(x)
+  return ['עקבת המסלול עד הזווית שנבחרה',<g>
+   {path(t=>pos(x*t))}{line(200,52,u,v)}{dot(200,52,3)}{dot(u,v,4,accent)}
+  </g>]
+ }
+ case '5.3-0':
+ case '5.3-1':{
+  const c=47*b,d=47*Math.sqrt(1-b*b)
+  const q=model==='5.3-1'?x:Math.atan2(Math.sqrt(1-b*b)*sin(x),b+cos(x))
+  const u=200+47*cos(q),v=52-d*sin(q)
+  return ['המרחק נמדד מהמוקד הכתום',<g>
+   <ellipse cx="200" cy="52" rx="47" ry={d} stroke={ink} strokeWidth="2" fill="none"/>
+   {line(200+c,52,u,v)}{dot(200+c,52,4,accent)}{dot(u,v,4)}
+  </g>]
+ }
+ case '5.5-1':
+ case '5.6-0':{
+  const q=model==='5.5-1'?2*Math.atan2(b,x):x
+  return ['הזווית בין כיוון הכניסה לכיוון היציאה',<g>
+   {arrow(100,80,170,80,ink)}{line(194,80,280,80)}
+   {path(t=>[194+24*cos(t*q),80-24*sin(t*q)])}
+   {arrow(194,80,194+70*cos(q),80-70*sin(q))}
+  </g>]
+ }
  default:return null
  }
 }

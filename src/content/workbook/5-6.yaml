@@ -3,15 +3,147 @@ practice:
   - id: W-5.6-01
     objectives:
       - OBJ-5.6-1
+    level: basic
+    prompt: טבעת ברדיוסים שתיים ושלוש. מה שטחה ביחידות $\pi$?
+    answer: $5$
+    solution:
+      - kind: reasoning
+        text: חסרו שטחי דיסקות.
+      - kind: result
+        text: $3^2-2^2=5$. ההיקף קובע את משקלו של כל היסט.
+  - id: W-5.6-02
+    objectives:
+      - OBJ-5.6-1
+    level: basic
+    prompt: מה הזווית המרחבית בין שישים לתשעים מעלות בכיסוי מלא ביחידות $\pi$?
+    answer: $1$
+    solution:
+      - kind: reasoning
+        text: השתמשו בהפרש קוסינוסים.
+      - kind: result
+        text: $2(\cos60^\circ-\cos90^\circ)=1$.
+  - id: W-5.6-03
+    objectives:
+      - OBJ-5.6-2
     level: mid
-    prompt: עבור $b=x\cot(\theta/2)$ חשבו חתך פעולה דיפרנציאלי בזווית ישרה. פתחו
-      ביטוי כללי והציבו $x=7$.
-    answer: $49$
+    prompt: עבור $a=3$ מה ערך החתך הדיפרנציאלי בזווית ישרה?
+    answer: $9$
+    solution:
+      - kind: reasoning
+        text: החזקה הרביעית של סינוס חצי הזווית היא רבע.
+      - kind: result
+        text: $a^2/(4\cdot1/4)=9$.
+  - id: W-5.6-04
+    objectives:
+      - OBJ-5.6-2
+    level: bagrut
+    prompt: בין שישים לתשעים מעלות עם $a=1$ מה שטח הכניסה ביחידות $\pi$?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: מצאו את ריבועי ההיסטים בשני הקצוות.
+      - kind: result
+        text: ההיסטים הם $\sqrt3$ ואחת. הפרש הריבועים שתיים.
+  - id: W-5.6-05
+    objectives:
+      - OBJ-5.6-2
+    level: bagrut
+    prompt: מפזר יחיד בשטף עשרים וחתך שלוש נמדד שתי שניות ביעילות חצי. כמה אירועים
+      צפויים?
+    answer: $60$
+    solution:
+      - kind: reasoning
+        text: הכפילו שטף בשטח, בזמן וביעילות.
+      - kind: result
+        text: $20\cdot3\cdot2\cdot0.5=60$. זהו מספר צפוי ולא התחייבות לספירה מדויקת.
+  - id: W-5.6-06
+    level: bagrut
+    objectives:
+      - OBJ-5.6-1
+      - OBJ-5.6-2
+    prompt: בפיזור דוחה עם $a=2$ הגלאי הראשון מכסה שישים עד תשעים מעלות והשני מתשעים
+      עד מאה ושמונים. שניהם מקיפים את הציר. מצאו את שני החתכים. מה יחס הספירות
+      אם יעילות הראשון חצי ושל השני מלאה?
+    answer: החתכים $8\pi$ ו־$4\pi$. יחס הספירות אחת. היעילות מפצה על הבדל השטחים.
     solution:
       - kind: law
-        text: $\frac{d\sigma}{d\Omega}=\frac{b}{\sin\theta}\lvert\frac{db}{d\theta}\rvert$
+        text: לגבולות מתאימים ריבועי היסטים שתים עשרה, ארבע ואפס.
       - kind: manipulation
-        text: $b=x,\quad -db/d\theta=x\Rightarrow d\sigma/d\Omega=x^2$
+        text: החתכים $8\pi$ ו־$4\pi$. משקללים כל שטח ביעילות המתאימה.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $49$.
+        text: יחס הספירות אחת. היעילות מפצה על הבדל השטחים.
+  - prompt: גזרו את החתך הדיפרנציאלי עבור $b=R\cos(\chi/2)$.
+    level: mid
+    answer: התוצאה $R^2/4$ קבועה. אינטגרציה על $4\pi$ נותנת את שטח הדיסקה $\pi R^2$.
+    solution:
+      - kind: law
+        text: משתמשים ביחס הטבעת לחגורה.
+      - kind: manipulation
+        text: גודל הנגזרת $R\sin(\chi/2)/2$ והסינוס הכפול מצטמצם.
+      - kind: result
+        text: התוצאה $R^2/4$ קבועה. אינטגרציה על $4\pi$ נותנת את שטח הדיסקה $\pi R^2$.
+    id: W-5.6-07
+    objectives:
+      - OBJ-5.6-1
+      - OBJ-5.6-2
+  - prompt: כיצד ייתכן חתך דיפרנציאלי סופי כאשר $b$ מתאפס בפיזור לאחור?
+    level: mid
+    answer: הגבול $a^2/4$ סופי. הכיוון הבודד עדיין בעל מידה אפס.
+    solution:
+      - kind: law
+        text: גם היקף חגורת היציאה שואף לאפס.
+      - kind: manipulation
+        text: בביטוי המצומצם מציבים $\sin(\pi/2)=1$.
+      - kind: result
+        text: הגבול $a^2/4$ סופי. הכיוון הבודד עדיין בעל מידה אפס.
+    id: W-5.6-08
+    objectives:
+      - OBJ-5.6-1
+      - OBJ-5.6-2
+  - prompt: כיצד תלוי החתך מעל סף קטן בערך הסף?
+    level: bagrut
+    answer: $\sigma\simeq4\pi a^2/\chi_0^2$. הקטנת הסף לחצי מגדילה את הספירה בקירוב
+      פי ארבעה.
+    solution:
+      - kind: law
+        text: עבור זווית קטנה ברדיאנים $\cot(\chi_0/2)\simeq2/\chi_0$.
+      - kind: manipulation
+        text: מעלים בריבוע ומכפילים ב־$\pi a^2$.
+      - kind: result
+        text: $\sigma\simeq4\pi a^2/\chi_0^2$. הקטנת הסף לחצי מגדילה את הספירה בקירוב פי
+          ארבעה.
+    id: W-5.6-09
+    objectives:
+      - OBJ-5.6-1
+      - OBJ-5.6-2
+  - prompt: שני ענפים נותנים אותה זווית, בהיסטים $b_1,b_2$. כיצד מחברים?
+    level: bagrut
+    answer: מחברים את שני החתכים החיוביים. חיבור נגזרות חתומות עלול לגרום לביטול מדומה.
+    solution:
+      - kind: law
+        text: קבוצות הכניסה זרות אף שהגלאי משותף.
+      - kind: manipulation
+        text: מחשבים לכל ענף בנפרד $b_i\lvert db_i/d\chi\rvert/\sin\chi$.
+      - kind: result
+        text: מחברים את שני החתכים החיוביים. חיבור נגזרות חתומות עלול לגרום לביטול
+          מדומה.
+    id: W-5.6-10
+    objectives:
+      - OBJ-5.6-1
+      - OBJ-5.6-2
+  - prompt: אלומה מכילה $N_0$ חלקיקים וצפיפות המפזרים המשטחית היא $n_s$. מה מספר
+      האירועים הצפוי בחלון שחתכו $\sigma$?
+    level: bagrut
+    answer: $N\simeq N_0n_s\sigma$ בגילוי מלא וכאשר ההסתברות לפיזור חוזר זניחה.
+    solution:
+      - kind: law
+        text: לכל יחידת שטח מוצג שטח אפקטיבי $n_s\sigma$.
+      - kind: manipulation
+        text: בגבול הדליל הזניחו חפיפה ופיזור חוזר.
+      - kind: result
+        text: $N\simeq N_0n_s\sigma$ בגילוי מלא וכאשר ההסתברות לפיזור חוזר זניחה.
+    id: W-5.6-11
+    objectives:
+      - OBJ-5.6-1
+      - OBJ-5.6-2
 challenge: []

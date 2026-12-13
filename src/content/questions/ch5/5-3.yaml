@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-5.3-1
+      - OBJ-5.3-2
     qualitative: true
     prompt: פרמטר המסלול הוא $x$ והאקסצנטריות חצי. מה המרחק המזערי? איזו משוואה
       מתאימה כנקודת מוצא?
@@ -27,6 +28,45 @@ questions:
     explanation: פתרון משוואת בינה הוא סכום של קבוע וקוסינוס. בחירת ראשית הזווית
       בנקודת הקרבה המרבית קובעת את המופע. אקסצנטריות קטנה מאחת נותנת אליפסה,
       שווה לאחת פרבולה וגדולה מאחת היפרבולה.
+  - type: numeric
+    id: Q-5.3-calc0
+    objectives: *a1
+    level: basic
+    prompt: פרמטר המסלול הוא $x$ והאקסצנטריות חצי. מה המרחק המזערי? הציבו $x=2$.
+    answer: 1.33333
+    unit: ""
+    hints:
+      - $r=\frac{p}{1+e\cos\phi}$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $1.33333$.
+    wrongFeedback: בדקו את ההצבה בביטוי $r_{\min}=x/(1+1/2)=2x/3$.
+    explanation: $r=\frac{p}{1+e\cos\phi}$ $r_{\min}=x/(1+1/2)=2x/3$ בהצבת $x=2$
+      מתקבלת התוצאה $1.33333$.
+  - id: Q-5.3-extra1
+    type: numeric
+    objectives:
+      - OBJ-5.3-1
+    prompt: מרחקי הקצוות הם שתיים ושמונה. מה חצי הציר הגדול?
+    answer: 5
+    unit: ""
+    hints:
+      - חברו וחלקו בשתיים.
+    level: basic
+    correctFeedback: נכון. הציר הגדול מחבר את הקצוות דרך המוקד ואורכו עשר.
+    wrongFeedback: חברו וחלקו בשתיים.
+    explanation: הציר הגדול מחבר את הקצוות דרך המוקד ואורכו עשר.
+  - id: Q-5.3-extra2
+    type: numeric
+    objectives:
+      - OBJ-5.3-1
+    prompt: למרחקי פנייה שתיים ושמונה מה האקסצנטריות?
+    answer: 0.6
+    unit: ""
+    hints:
+      - חלקו את ההפרש בסכום.
+    level: basic
+    correctFeedback: נכון. $e=(8-2)/(8+2)=0.6$.
+    wrongFeedback: חלקו את ההפרש בסכום.
+    explanation: $e=(8-2)/(8+2)=0.6$.
   - id: Q-5.3-concept
     objectives: *a1
     type: mc
@@ -45,19 +85,6 @@ questions:
           הזווית בנקודת הקרבה המרבית קובעת את המופע. אקסצנטריות קטנה מאחת נותנת
           אליפסה, שווה לאחת פרבולה וגדולה מאחת היפרבולה.
   - type: numeric
-    id: Q-5.3-calc0
-    objectives: *a1
-    level: basic
-    prompt: פרמטר המסלול הוא $x$ והאקסצנטריות חצי. מה המרחק המזערי? הציבו $x=2$.
-    answer: 1.33333
-    unit: ""
-    hints:
-      - $r=\frac{p}{1+e\cos\phi}$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $1.33333$.
-    wrongFeedback: בדקו את ההצבה בביטוי $r_{\min}=x/(1+1/2)=2x/3$.
-    explanation: $r=\frac{p}{1+e\cos\phi}$ $r_{\min}=x/(1+1/2)=2x/3$ בהצבת $x=2$
-      מתקבלת התוצאה $1.33333$.
-  - type: numeric
     id: Q-5.3-calc1
     objectives: *a1
     level: mid
@@ -70,6 +97,19 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $r_{\min}=x/(1+1/2)=2x/3$.
     explanation: $r=\frac{p}{1+e\cos\phi}$ $r_{\min}=x/(1+1/2)=2x/3$ בהצבת $x=5$
       מתקבלת התוצאה $3.33333$.
+  - id: Q-5.3-extra3
+    type: numeric
+    objectives:
+      - OBJ-5.3-2
+    prompt: פי כמה גדל המחזור כאשר $a$ גדל פי ארבעה באותה מערכת?
+    answer: 8
+    unit: ""
+    hints:
+      - העלו בחזקת שלוש חצאים.
+    level: mid
+    correctFeedback: נכון. $4^{3/2}=8$.
+    wrongFeedback: העלו בחזקת שלוש חצאים.
+    explanation: $4^{3/2}=8$.
   - type: numeric
     id: Q-5.3-change
     objectives: *a1
@@ -81,3 +121,29 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $r_{\min}=x/(1+1/2)=2x/3$ הערך הסופי הוא $4$ וההתחלתי $0.666667$.
+  - id: Q-5.3-extra4
+    type: numeric
+    objectives:
+      - OBJ-5.3-2
+    prompt: שטח מסלול שלושים וקצב סריקה שתיים. מה המחזור?
+    answer: 15
+    unit: ""
+    hints:
+      - הקצב נשמר גם כשהמהירות משתנה.
+    level: bagrut
+    correctFeedback: נכון. $T=30/2=15$. כל מקטע זמן שווה סורק שטח שווה.
+    wrongFeedback: הקצב נשמר גם כשהמהירות משתנה.
+    explanation: $T=30/2=15$. כל מקטע זמן שווה סורק שטח שווה.
+  - id: Q-5.3-extra5
+    type: numeric
+    objectives:
+      - OBJ-5.3-2
+    prompt: איזה חלק מן המחזור נדרש להגיע מהקרבה לריחוק?
+    answer: 0.5
+    unit: ""
+    hints:
+      - הציבו $U=\pi$.
+    level: bagrut
+    correctFeedback: נכון. הסינוס אפס ולכן $M=\pi$ לכל אליפסה.
+    wrongFeedback: הציבו $U=\pi$.
+    explanation: הסינוס אפס ולכן $M=\pi$ לכל אליפסה.

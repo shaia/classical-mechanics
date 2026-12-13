@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-5.2-1
+      - OBJ-5.2-2
     qualitative: true
     prompt: עבור כוח $F=-x/r^2$, מסה מצומצמת 2 ותנע זוויתי 2 חשבו את אגף ימין. איזו
       משוואה מתאימה כנקודת מוצא?
@@ -28,6 +29,46 @@ questions:
     explanation: מגדירים רדיוס הופכי ומחליפים את הזמן בזווית באמצעות שימור התנע
       הזוויתי שאינו אפס. הנגזרות כעת לפי הזווית. בכוח ריבועי הופכי התלות ברדיוס
       מתבטלת באגף ימין.
+  - type: numeric
+    id: Q-5.2-calc0
+    objectives: *a1
+    level: basic
+    prompt: עבור כוח $F=-x/r^2$, מסה מצומצמת 2 ותנע זוויתי 2 חשבו את אגף ימין. הציבו
+      $x=2$.
+    answer: 1
+    unit: ""
+    hints:
+      - $u''+u=-\frac{\mu F(1/u)}{\ell^2u^2}$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $1$.
+    wrongFeedback: בדקו את ההצבה בביטוי $-\frac{2(-xu^2)}{4u^2}=x/2$.
+    explanation: $u''+u=-\frac{\mu F(1/u)}{\ell^2u^2}$ $-\frac{2(-xu^2)}{4u^2}=x/2$
+      בהצבת $x=2$ מתקבלת התוצאה $1$.
+  - id: Q-5.2-extra1
+    type: numeric
+    objectives:
+      - OBJ-5.2-1
+    prompt: כאשר $r=4$ מה ערך המשתנה של בינה?
+    answer: 0.25
+    unit: ""
+    hints:
+      - הפכו את המרחק.
+    level: basic
+    correctFeedback: נכון. $u=1/4$. הגדלת המרחק מקטינה את הקואורדינטה.
+    wrongFeedback: הפכו את המרחק.
+    explanation: $u=1/4$. הגדלת המרחק מקטינה את הקואורדינטה.
+  - id: Q-5.2-extra2
+    type: numeric
+    objectives:
+      - OBJ-5.2-1
+    prompt: נתונים $J=6,\mu=2,u'=0.5$. מהי המהירות הרדיאלית?
+    answer: -1.5
+    unit: ""
+    hints:
+      - היזכרו בביטול גורמי $u^2$.
+    level: basic
+    correctFeedback: נכון. $\dot r=-(6/2)0.5=-1.5$ ולכן מדובר בהתקרבות.
+    wrongFeedback: היזכרו בביטול גורמי $u^2$.
+    explanation: $\dot r=-(6/2)0.5=-1.5$ ולכן מדובר בהתקרבות.
   - id: Q-5.2-concept
     objectives: *a1
     type: mc
@@ -46,20 +87,6 @@ questions:
           שימור התנע הזוויתי שאינו אפס. הנגזרות כעת לפי הזווית. בכוח ריבועי
           הופכי התלות ברדיוס מתבטלת באגף ימין.
   - type: numeric
-    id: Q-5.2-calc0
-    objectives: *a1
-    level: basic
-    prompt: עבור כוח $F=-x/r^2$, מסה מצומצמת 2 ותנע זוויתי 2 חשבו את אגף ימין. הציבו
-      $x=2$.
-    answer: 1
-    unit: ""
-    hints:
-      - $u''+u=-\frac{\mu F(1/u)}{\ell^2u^2}$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $1$.
-    wrongFeedback: בדקו את ההצבה בביטוי $-\frac{2(-xu^2)}{4u^2}=x/2$.
-    explanation: $u''+u=-\frac{\mu F(1/u)}{\ell^2u^2}$ $-\frac{2(-xu^2)}{4u^2}=x/2$
-      בהצבת $x=2$ מתקבלת התוצאה $1$.
-  - type: numeric
     id: Q-5.2-calc1
     objectives: *a1
     level: mid
@@ -73,6 +100,19 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $-\frac{2(-xu^2)}{4u^2}=x/2$.
     explanation: $u''+u=-\frac{\mu F(1/u)}{\ell^2u^2}$ $-\frac{2(-xu^2)}{4u^2}=x/2$
       בהצבת $x=5$ מתקבלת התוצאה $2.5$.
+  - id: Q-5.2-extra3
+    type: numeric
+    objectives:
+      - OBJ-5.2-2
+    prompt: אם $u=2+\cos\phi$ ו־$\mu=J=1$, מה $k$ בכוח $-k/r^2$?
+    answer: 2
+    unit: ""
+    hints:
+      - חברו את הנגזרת השנייה לפונקציה.
+    level: mid
+    correctFeedback: נכון. הקוסינוסים מתבטלים ונשארת שתיים.
+    wrongFeedback: חברו את הנגזרת השנייה לפונקציה.
+    explanation: הקוסינוסים מתבטלים ונשארת שתיים.
   - type: numeric
     id: Q-5.2-change
     objectives: *a1
@@ -84,3 +124,29 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $-\frac{2(-xu^2)}{4u^2}=x/2$ הערך הסופי הוא $3$ וההתחלתי $0.5$.
+  - id: Q-5.2-extra4
+    type: numeric
+    objectives:
+      - OBJ-5.2-2
+    prompt: עבור $\nu=0.5$ כמה סיבובים מלאים מפרידים בין שתי נקודות קרבה עוקבות?
+    answer: 2
+    unit: ""
+    hints:
+      - דרוש שינוי של $2\pi$ בארגומנט.
+    level: bagrut
+    correctFeedback: נכון. $\Delta\phi=2\pi/0.5=4\pi$. אלה שני סיבובים.
+    wrongFeedback: דרוש שינוי של $2\pi$ בארגומנט.
+    explanation: $\Delta\phi=2\pi/0.5=4\pi$. אלה שני סיבובים.
+  - id: Q-5.2-extra5
+    type: numeric
+    objectives:
+      - OBJ-5.2-2
+    prompt: עבור $\ell=6,e=0.5$ מה המרחק המזערי?
+    answer: 4
+    unit: ""
+    hints:
+      - מקסמו את המכנה של הרדיוס.
+    level: bagrut
+    correctFeedback: נכון. $r_{\min}=6/1.5=4$.
+    wrongFeedback: מקסמו את המכנה של הרדיוס.
+    explanation: $r_{\min}=6/1.5=4$.

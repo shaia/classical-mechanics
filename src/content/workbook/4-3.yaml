@@ -3,15 +3,144 @@ practice:
   - id: W-4.3-01
     objectives:
       - OBJ-4.3-1
+    level: basic
+    prompt: במודל של האיור עם $a=-4$, היכן המינימום הימני?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: אפסו את הכוח מחוץ לראשית.
+      - kind: result
+        text: $x^2=4$ והשורש הימני שתיים.
+  - id: W-4.3-02
+    objectives:
+      - OBJ-4.3-1
+    level: basic
+    prompt: כמה מצבי מנוחה יציבים יש עבור $a=-1$?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: סווגו את שלושת האפסים.
+      - kind: result
+        text: בראשית העקמומיות שלילית ובשני השורשים האחרים חיובית.
+  - id: W-4.3-03
+    objectives:
+      - OBJ-4.3-2
     level: mid
-    prompt: עבור מסה 2 ופוטנציאל $V=xq^2+q^4$ חשבו תדירות זוויתית בתנודות קטנות סביב
-      האפס. פתחו ביטוי כללי והציבו $x=7$.
-    answer: $2.64575$
+    prompt: נתונים $V''=18,m=2$. מצאו תדירות זוויתית.
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: חלקו במסה לפני הוצאת שורש.
+      - kind: result
+        text: $\omega_0=\sqrt{18/2}=3$.
+  - id: W-4.3-04
+    objectives:
+      - OBJ-4.3-2
+    level: bagrut
+    prompt: בפסגה $V''=-20$ והמסה חמש. מה מעריך הגידול החיובי?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: הציבו פתרון מעריכי.
+      - kind: result
+        text: $5\lambda^2=20$ ולכן $\lambda=2$. הקירוב תקף עד שיוצאים מהשכונה.
+  - id: W-4.3-05
+    objectives:
+      - OBJ-4.3-2
+    level: bagrut
+    prompt: במתנד רבעוני הגדילו את המשרעת פי ארבעה. מה היחס בין המחזור החדש לישן?
+    answer: $0.25$
+    solution:
+      - kind: reasoning
+        text: המחזור הפוך למשרעת.
+      - kind: result
+        text: מהירות אופיינית גדלה פי שש עשרה והדרך פי ארבעה.
+  - id: W-4.3-06
+    level: bagrut
+    objectives:
+      - OBJ-4.3-1
+      - OBJ-4.3-2
+    prompt: נתון $V=x^3/3-\alpha x$ עם $\alpha>0$ ומסת יחידה. מצאו את המצב היציב
+      ותדירותו. מה קורה בדיוק באפס של הפרמטר?
+    answer: המצב היציב ב־$\sqrt\alpha$ ותדירותו $\sqrt2\alpha^{1/4}$. שני המצבים
+      מתלכדים והנקודה אינה יציבה.
     solution:
       - kind: law
-        text: $\omega^2=V''(q_0)/m$
+        text: השורשים הם $\pm\sqrt\alpha$ והעקמומיות היא $2x$.
       - kind: manipulation
-        text: $\omega=\sqrt{2x/2}$
+        text: המצב היציב ב־$\sqrt\alpha$ ותדירותו $\sqrt2\alpha^{1/4}$. נשאר איבר מוביל
+          אי־זוגי.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $2.64575$.
+        text: שני המצבים מתלכדים והנקודה אינה יציבה.
+  - prompt: סווגו את אפס עבור $V=x^3$.
+    level: mid
+    answer: הראשית אינה יציבה אף שהכוח מתאפס בה.
+    solution:
+      - kind: law
+        text: הכוח הוא $-3x^2$.
+      - kind: manipulation
+        text: משמאל כל הפרעה ממנוחה מואצת עוד שמאלה.
+      - kind: result
+        text: הראשית אינה יציבה אף שהכוח מתאפס בה.
+    id: W-4.3-07
+    objectives:
+      - OBJ-4.3-1
+      - OBJ-4.3-2
+  - prompt: עבור $V=kx^2/2+cx^4/4$ עם מקדמים חיוביים מתי התיקון בכוח קטן מאחוז
+      מהאיבר הליניארי?
+    level: mid
+    answer: $A<0.1\sqrt{k/c}$. התנאי מחמיר כאשר הקפיץ מתרכך.
+    solution:
+      - kind: law
+        text: משווים $cA^3$ ל־$kA$.
+      - kind: manipulation
+        text: נדרש $cA^2/k<0.01$.
+      - kind: result
+        text: $A<0.1\sqrt{k/c}$. התנאי מחמיר כאשר הקפיץ מתרכך.
+    id: W-4.3-08
+    objectives:
+      - OBJ-4.3-1
+      - OBJ-4.3-2
+  - prompt: השוו בין קצב הבריחה בראשית לתדירות בבאר עבור $a<0$.
+    level: bagrut
+    answer: תדירות הבאר גדולה פי $\sqrt2$ מקצב הבריחה.
+    solution:
+      - kind: law
+        text: העקמומיות בראשית היא $a$ ובבאר $-2a$.
+      - kind: manipulation
+        text: מחלקים את הערכים המוחלטים באותה מסה ומוציאים שורש.
+      - kind: result
+        text: תדירות הבאר גדולה פי $\sqrt2$ מקצב הבריחה.
+    id: W-4.3-09
+    objectives:
+      - OBJ-4.3-1
+      - OBJ-4.3-2
+  - prompt: איזו מהירות תבטל את הענף הגדל ליד פסגה ליניארית?
+    level: bagrut
+    answer: $C_+=0$ כאשר $v_0=-\lambda\xi_0$.
+    solution:
+      - kind: law
+        text: $C_++C_-=\xi_0$ וגם $\lambda(C_+-C_-)=v_0$.
+      - kind: manipulation
+        text: מחברים לאחר חלוקת המשוואה השנייה בקצב.
+      - kind: result
+        text: $C_+=0$ כאשר $v_0=-\lambda\xi_0$.
+    id: W-4.3-10
+    objectives:
+      - OBJ-4.3-1
+      - OBJ-4.3-2
+  - prompt: מצאו תדירות קטנה עבור $V=c(x^2-d^2)^2$ ליד $d>0$ עם $c>0$.
+    level: bagrut
+    answer: $\omega=\sqrt{8cd^2/m}$.
+    solution:
+      - kind: law
+        text: מפתחים $x=d+\xi$.
+      - kind: manipulation
+        text: האיבר הריבועי הוא $4cd^2\xi^2$ ויש להשוותו לחצי קבוע כפול ההעתק בריבוע.
+      - kind: result
+        text: $\omega=\sqrt{8cd^2/m}$.
+    id: W-4.3-11
+    objectives:
+      - OBJ-4.3-1
+      - OBJ-4.3-2
 challenge: []

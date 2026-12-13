@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-5.4-1
+      - OBJ-5.4-2
     qualitative: true
     prompt: ביחידות מסה אחת עבור $V=-x/r$ ורדיוס מעגלי 1 חשבו תדירות רדיאלית. תנאי
       המעגל נותן $\ell^2=x$. איזו משוואה מתאימה כנקודת מוצא?
@@ -26,6 +27,47 @@ questions:
     explanation: במסלול מעגלי הכוח הרדיאלי האפקטיבי מתאפס. הפרעה קטנה בוחנת את
       העקמומיות בתנע זוויתי קבוע. אם התדירות הרדיאלית שונה מהזוויתית, הזווית בין
       נקודות קרבה עוקבות עשויה לסטות מסיבוב מלא.
+  - type: numeric
+    id: Q-5.4-calc0
+    objectives: *a1
+    level: basic
+    prompt: ביחידות מסה אחת עבור $V=-x/r$ ורדיוס מעגלי 1 חשבו תדירות רדיאלית. תנאי
+      המעגל נותן $\ell^2=x$. הציבו $x=2$.
+    answer: 1.41421
+    unit: ""
+    hints:
+      - $\omega_r^2=V_{\rm eff}''(r_0)/\mu$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $1.41421$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\omega_r=\sqrt{-2x+3\ell^2}=\sqrt{x}$.
+    explanation: $\omega_r^2=V_{\rm eff}''(r_0)/\mu$
+      $\omega_r=\sqrt{-2x+3\ell^2}=\sqrt{x}$ בהצבת $x=2$ מתקבלת התוצאה
+      $1.41421$.
+  - id: Q-5.4-extra1
+    type: numeric
+    objectives:
+      - OBJ-5.4-1
+    prompt: מה יחס $\kappa/\Omega$ בכבידה נקודתית?
+    answer: 1
+    unit: ""
+    hints:
+      - הציבו את מעריך הכוח.
+    level: basic
+    correctFeedback: נכון. עבור $n=-2$ מתקבל $\sqrt{3-2}=1$.
+    wrongFeedback: הציבו את מעריך הכוח.
+    explanation: עבור $n=-2$ מתקבל $\sqrt{3-2}=1$.
+  - id: Q-5.4-extra2
+    type: numeric
+    objectives:
+      - OBJ-5.4-1
+    prompt: עבור $F=-Cr$ מה היחס בין התדירות הרדיאלית למסלולית?
+    answer: 2
+    unit: ""
+    hints:
+      - המעריך הוא אחת.
+    level: basic
+    correctFeedback: נכון. השורש של ארבע הוא שתיים. המרחק משלים שתי תנודות בסיבוב.
+    wrongFeedback: המעריך הוא אחת.
+    explanation: השורש של ארבע הוא שתיים. המרחק משלים שתי תנודות בסיבוב.
   - id: Q-5.4-concept
     objectives: *a1
     type: mc
@@ -45,21 +87,6 @@ questions:
           הרדיאלית שונה מהזוויתית, הזווית בין נקודות קרבה עוקבות עשויה לסטות
           מסיבוב מלא.
   - type: numeric
-    id: Q-5.4-calc0
-    objectives: *a1
-    level: basic
-    prompt: ביחידות מסה אחת עבור $V=-x/r$ ורדיוס מעגלי 1 חשבו תדירות רדיאלית. תנאי
-      המעגל נותן $\ell^2=x$. הציבו $x=2$.
-    answer: 1.41421
-    unit: ""
-    hints:
-      - $\omega_r^2=V_{\rm eff}''(r_0)/\mu$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $1.41421$.
-    wrongFeedback: בדקו את ההצבה בביטוי $\omega_r=\sqrt{-2x+3\ell^2}=\sqrt{x}$.
-    explanation: $\omega_r^2=V_{\rm eff}''(r_0)/\mu$
-      $\omega_r=\sqrt{-2x+3\ell^2}=\sqrt{x}$ בהצבת $x=2$ מתקבלת התוצאה
-      $1.41421$.
-  - type: numeric
     id: Q-5.4-calc1
     objectives: *a1
     level: mid
@@ -74,6 +101,19 @@ questions:
     explanation: $\omega_r^2=V_{\rm eff}''(r_0)/\mu$
       $\omega_r=\sqrt{-2x+3\ell^2}=\sqrt{x}$ בהצבת $x=5$ מתקבלת התוצאה
       $2.23607$.
+  - id: Q-5.4-extra3
+    type: numeric
+    objectives:
+      - OBJ-5.4-2
+    prompt: מהו מעריך הכוח שעבורו מתאפסת העקמומיות האפקטיבית במעגל?
+    answer: -3
+    unit: ""
+    hints:
+      - אפסו את ריבוע היחס.
+    level: mid
+    correctFeedback: נכון. $n+3=0$ ולכן $n=-3$.
+    wrongFeedback: אפסו את ריבוע היחס.
+    explanation: $n+3=0$ ולכן $n=-3$.
   - type: numeric
     id: Q-5.4-change
     objectives: *a1
@@ -87,3 +127,30 @@ questions:
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $\omega_r=\sqrt{-2x+3\ell^2}=\sqrt{x}$ הערך הסופי הוא $2.44949$
       וההתחלתי $1$.
+  - id: Q-5.4-extra4
+    type: numeric
+    objectives:
+      - OBJ-5.4-2
+    prompt: אם $\kappa/\Omega=1.5$ כמה מחזורים רדיאליים נדרשים לחזרה ראשונה לאותו
+      כיוון קרבה בקירוב?
+    answer: 3
+    unit: ""
+    hints:
+      - כל מחזור מתקדם שני שלישים של סיבוב.
+    level: bagrut
+    correctFeedback: נכון. שלושה מחזורים נותנים שני סיבובים שלמים. שום מספר קטן יותר אינו מספיק.
+    wrongFeedback: כל מחזור מתקדם שני שלישים של סיבוב.
+    explanation: שלושה מחזורים נותנים שני סיבובים שלמים. שום מספר קטן יותר אינו מספיק.
+  - id: Q-5.4-extra5
+    type: numeric
+    objectives:
+      - OBJ-5.4-2
+    prompt: עבור $n=-4,\Omega=3$ מה קצב הגידול החיובי?
+    answer: 3
+    unit: ""
+    hints:
+      - ריבוע התדירות שלילי.
+    level: bagrut
+    correctFeedback: נכון. $\kappa^2=-9$ ולכן ההפרעה כוללת $e^{3t}$.
+    wrongFeedback: ריבוע התדירות שלילי.
+    explanation: $\kappa^2=-9$ ולכן ההפרעה כוללת $e^{3t}$.

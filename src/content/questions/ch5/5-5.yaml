@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-5.5-1
+      - OBJ-5.5-2
     qualitative: true
     prompt: מסה מצומצמת 2 מגיעה במהירות 3 עם פרמטר פגיעה $x$. מה גודל התנע הזוויתי?
       איזו משוואה מתאימה כנקודת מוצא?
@@ -24,6 +25,45 @@ questions:
           נראית כתנועה בממד אחד עם מחסום הצומח במרחקים קטנים.
     explanation: ממשיכים את קו התנועה הנכנס הרחוק עד לנקודת הקרבה למרכז. המרחק הניצב
       משמש זרוע לתנע הנכנס. הוא עשוי להיות שונה מאוד ממרחק הקרבה בפועל.
+  - type: numeric
+    id: Q-5.5-calc0
+    objectives: *a1
+    level: basic
+    prompt: מסה מצומצמת 2 מגיעה במהירות 3 עם פרמטר פגיעה $x$. מה גודל התנע הזוויתי?
+      הציבו $x=2$.
+    answer: 12
+    unit: ""
+    hints:
+      - $\ell=\mu v_\infty b$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $12$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\ell=2\cdot3x$.
+    explanation: $\ell=\mu v_\infty b$ $\ell=2\cdot3x$ בהצבת $x=2$ מתקבלת התוצאה $12$.
+  - id: Q-5.5-extra1
+    type: numeric
+    objectives:
+      - OBJ-5.5-1
+    prompt: נתונים $\mu=2,v_\infty=3,b=4$. מה גודל התנע הזוויתי?
+    answer: 24
+    unit: ""
+    hints:
+      - הזרוע היא המרחק הניצב.
+    level: basic
+    correctFeedback: נכון. $J=2\cdot3\cdot4=24$.
+    wrongFeedback: הזרוע היא המרחק הניצב.
+    explanation: $J=2\cdot3\cdot4=24$.
+  - id: Q-5.5-extra2
+    type: numeric
+    objectives:
+      - OBJ-5.5-1
+    prompt: בפוטנציאל דוחה $k/r$ עם $k=12,E=3$ מה מרחק הפנייה החזיתי?
+    answer: 4
+    unit: ""
+    hints:
+      - אין תנועה משיקית.
+    level: basic
+    correctFeedback: נכון. $12/r=3$ ולכן המרחק ארבע.
+    wrongFeedback: אין תנועה משיקית.
+    explanation: $12/r=3$ ולכן המרחק ארבע.
   - id: Q-5.5-concept
     objectives: *a1
     type: mc
@@ -41,19 +81,6 @@ questions:
           הקרבה למרכז. המרחק הניצב משמש זרוע לתנע הנכנס. הוא עשוי להיות שונה
           מאוד ממרחק הקרבה בפועל.
   - type: numeric
-    id: Q-5.5-calc0
-    objectives: *a1
-    level: basic
-    prompt: מסה מצומצמת 2 מגיעה במהירות 3 עם פרמטר פגיעה $x$. מה גודל התנע הזוויתי?
-      הציבו $x=2$.
-    answer: 12
-    unit: ""
-    hints:
-      - $\ell=\mu v_\infty b$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $12$.
-    wrongFeedback: בדקו את ההצבה בביטוי $\ell=2\cdot3x$.
-    explanation: $\ell=\mu v_\infty b$ $\ell=2\cdot3x$ בהצבת $x=2$ מתקבלת התוצאה $12$.
-  - type: numeric
     id: Q-5.5-calc1
     objectives: *a1
     level: mid
@@ -66,6 +93,19 @@ questions:
     correctFeedback: נכון. בהצבת $x=5$ מתקבלת התוצאה $30$.
     wrongFeedback: בדקו את ההצבה בביטוי $\ell=2\cdot3x$.
     explanation: $\ell=\mu v_\infty b$ $\ell=2\cdot3x$ בהצבת $x=5$ מתקבלת התוצאה $30$.
+  - id: Q-5.5-extra3
+    type: numeric
+    objectives:
+      - OBJ-5.5-2
+    prompt: בדחייה עם $a=3,b=4$ מה מרחק הקרבה?
+    answer: 8
+    unit: ""
+    hints:
+      - חשבו את אורך היתר לפני הוספת ההיסט.
+    level: mid
+    correctFeedback: נכון. $r_{\min}=5+3=8$.
+    wrongFeedback: חשבו את אורך היתר לפני הוספת ההיסט.
+    explanation: $r_{\min}=5+3=8$.
   - type: numeric
     id: Q-5.5-change
     objectives: *a1
@@ -77,3 +117,29 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $\ell=2\cdot3x$ הערך הסופי הוא $36$ וההתחלתי $6$.
+  - id: Q-5.5-extra4
+    type: numeric
+    objectives:
+      - OBJ-5.5-2
+    prompt: עבור $a=2$ מהו $b$ שמוביל לפיזור בזווית ישרה?
+    answer: 2
+    unit: ""
+    hints:
+      - הטנגנס של חצי הזווית שווה אחת.
+    level: bagrut
+    correctFeedback: נכון. $a/b=1$ ולכן $b=a=2$. מרחק הקרבה עצמו הוא $2+2\sqrt2$.
+    wrongFeedback: הטנגנס של חצי הזווית שווה אחת.
+    explanation: $a/b=1$ ולכן $b=a=2$. מרחק הקרבה עצמו הוא $2+2\sqrt2$.
+  - id: Q-5.5-extra5
+    type: numeric
+    objectives:
+      - OBJ-5.5-2
+    prompt: בזווית קבועה מכפילים את האנרגיה. מה היחס בין פרמטר הפגיעה החדש לישן?
+    answer: 0.5
+    unit: ""
+    hints:
+      - שמרו על $a/b$ קבוע.
+    level: bagrut
+    correctFeedback: נכון. האורך $a$ קטן פי שניים ולכן גם $b$.
+    wrongFeedback: שמרו על $a/b$ קבוע.
+    explanation: האורך $a$ קטן פי שניים ולכן גם $b$.

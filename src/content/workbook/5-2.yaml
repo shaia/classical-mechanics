@@ -3,15 +3,141 @@ practice:
   - id: W-5.2-01
     objectives:
       - OBJ-5.2-1
+    level: basic
+    prompt: כאשר $r=4$ מה ערך המשתנה של בינה?
+    answer: $0.25$
+    solution:
+      - kind: reasoning
+        text: הפכו את המרחק.
+      - kind: result
+        text: $u=1/4$. הגדלת המרחק מקטינה את הקואורדינטה.
+  - id: W-5.2-02
+    objectives:
+      - OBJ-5.2-1
+    level: basic
+    prompt: נתונים $J=6,\mu=2,u'=0.5$. מהי המהירות הרדיאלית?
+    answer: $-1.5$
+    solution:
+      - kind: reasoning
+        text: היזכרו בביטול גורמי $u^2$.
+      - kind: result
+        text: $\dot r=-(6/2)0.5=-1.5$ ולכן מדובר בהתקרבות.
+  - id: W-5.2-03
+    objectives:
+      - OBJ-5.2-2
     level: mid
-    prompt: עבור כוח $F=-x/r^2$, מסה מצומצמת 2 ותנע זוויתי 2 חשבו את אגף ימין. פתחו
-      ביטוי כללי והציבו $x=7$.
-    answer: $3.5$
+    prompt: אם $u=2+\cos\phi$ ו־$\mu=J=1$, מה $k$ בכוח $-k/r^2$?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: חברו את הנגזרת השנייה לפונקציה.
+      - kind: result
+        text: הקוסינוסים מתבטלים ונשארת שתיים.
+  - id: W-5.2-04
+    objectives:
+      - OBJ-5.2-2
+    level: bagrut
+    prompt: עבור $\nu=0.5$ כמה סיבובים מלאים מפרידים בין שתי נקודות קרבה עוקבות?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: דרוש שינוי של $2\pi$ בארגומנט.
+      - kind: result
+        text: $\Delta\phi=2\pi/0.5=4\pi$. אלה שני סיבובים.
+  - id: W-5.2-05
+    objectives:
+      - OBJ-5.2-2
+    level: bagrut
+    prompt: עבור $\ell=6,e=0.5$ מה המרחק המזערי?
+    answer: $4$
+    solution:
+      - kind: reasoning
+        text: מקסמו את המכנה של הרדיוס.
+      - kind: result
+        text: $r_{\min}=6/1.5=4$.
+  - id: W-5.2-06
+    level: bagrut
+    objectives:
+      - OBJ-5.2-1
+      - OBJ-5.2-2
+    prompt: נמדד $u=2+0.2\cos(0.9\phi)$ ביחידות $\mu=J=1$. שחזרו את הכוח. חשבו היסט
+      אחרי מחזור רדיאלי אחד.
+    answer: $F=-1.62/r^2-0.19/r^3$. $2\pi(1/0.9-1)=2\pi/9$ בכיוון התנועה.
     solution:
       - kind: law
-        text: $u''+u=-\frac{\mu F(1/u)}{\ell^2u^2}$
+        text: $u''=-0.81(u-2)$.
       - kind: manipulation
-        text: $-\frac{2(-xu^2)}{4u^2}=x/2$
+        text: $F=-1.62/r^2-0.19/r^3$. מחסרים סיבוב מלא מהמרווח בין שיאים.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $3.5$.
+        text: $2\pi(1/0.9-1)=2\pi/9$ בכיוון התנועה.
+  - prompt: קחו כוח אפס ומסלול $r\cos\phi=d$. האם המשוואה מתקיימת?
+    level: mid
+    answer: הסכום אפס כנדרש, אף שהמרחק מהראשית משתנה.
+    solution:
+      - kind: law
+        text: נכתוב $u=\cos\phi/d$.
+      - kind: manipulation
+        text: שתי גזירות נותנות $u''=-u$.
+      - kind: result
+        text: הסכום אפס כנדרש, אף שהמרחק מהראשית משתנה.
+    id: W-5.2-07
+    objectives:
+      - OBJ-5.2-1
+      - OBJ-5.2-2
+  - prompt: נתונים $u(0)=2,u'(0)=-1,\ell=1$. מצאו את הפתרון.
+    level: mid
+    answer: $u=1+\cos\phi-\sin\phi$ והמשרעת $\sqrt2$ מצביעה על מסלול פתוח.
+    solution:
+      - kind: law
+        text: כותבים $u=1+A\cos\phi+B\sin\phi$.
+      - kind: manipulation
+        text: מהערך ההתחלתי $A=1$ ומהשיפוע $B=-1$.
+      - kind: result
+        text: $u=1+\cos\phi-\sin\phi$ והמשרעת $\sqrt2$ מצביעה על מסלול פתוח.
+    id: W-5.2-08
+    objectives:
+      - OBJ-5.2-1
+      - OBJ-5.2-2
+  - prompt: עבור $F=-k/r^2-\beta/r^3$ מצאו את ריבוע התדירות במשוואת בינה.
+    level: bagrut
+    answer: $\nu^2=1-\mu\beta/J^2$. נדרשת תוצאה חיובית לתנודה סביב הפתרון הקבוע.
+    solution:
+      - kind: law
+        text: מחליפים כל חזקה של $1/r$ ב־$u$.
+      - kind: manipulation
+        text: מעבירים את האיבר הליניארי שמימין לשמאל.
+      - kind: result
+        text: $\nu^2=1-\mu\beta/J^2$. נדרשת תוצאה חיובית לתנודה סביב הפתרון הקבוע.
+    id: W-5.2-09
+    objectives:
+      - OBJ-5.2-1
+      - OBJ-5.2-2
+  - prompt: באילו זוויות מסתיים הענף של $u=1+2\cos\phi$ סביב אפס?
+    level: bagrut
+    answer: הגבולות הם $\pm2\pi/3$ ואינם מושגים במרחק סופי.
+    solution:
+      - kind: law
+        text: הענף דורש $u>0$.
+      - kind: manipulation
+        text: בקצה $\cos\phi=-1/2$.
+      - kind: result
+        text: הגבולות הם $\pm2\pi/3$ ואינם מושגים במרחק סופי.
+    id: W-5.2-10
+    objectives:
+      - OBJ-5.2-1
+      - OBJ-5.2-2
+  - prompt: מה הכוח המתאים ל־$u=ce^{a\phi}$?
+    level: bagrut
+    answer: $F=-(J^2/\mu)(1+a^2)/r^3$ לאורך התחום הנמדד.
+    solution:
+      - kind: law
+        text: גוזרים פעמיים ומקבלים $u''=a^2u$.
+      - kind: manipulation
+        text: מכפילים את $u''+u$ ב־$-J^2u^2/\mu$.
+      - kind: result
+        text: $F=-(J^2/\mu)(1+a^2)/r^3$ לאורך התחום הנמדד.
+    id: W-5.2-11
+    objectives:
+      - OBJ-5.2-1
+      - OBJ-5.2-2
 challenge: []

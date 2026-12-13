@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-4.2-1
+      - OBJ-4.2-2
     qualitative: true
     prompt: מסה 2 חוצה קטע באורך 6 שבו הפרש האנרגיה והפוטנציאל קבוע ושווה $x$. מה
       זמן המעבר? איזו משוואה מתאימה כנקודת מוצא?
@@ -24,6 +25,46 @@ questions:
           אוכף במשך זמן אינסופי. במטוטלת הוא עובר ברמת האנרגיה של המצב ההפוך.
     explanation: בקטע מונוטוני מחלקים כל מרחק קטן במהירות המקומית ומסכמים. אזור שבו
       האנרגיה הקינטית קטנה תורם זמן רב גם אם אורכו קטן.
+  - type: numeric
+    id: Q-4.2-calc0
+    objectives: *a1
+    level: basic
+    prompt: מסה 2 חוצה קטע באורך 6 שבו הפרש האנרגיה והפוטנציאל קבוע ושווה $x$. מה
+      זמן המעבר? הציבו $x=2$.
+    answer: 4.24264
+    unit: ""
+    hints:
+      - $\Delta t=\int_a^b\sqrt{\frac{m}{2(E-V)}}\,dq$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $4.24264$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\Delta t=\int_0^6dq/\sqrt{x}=6/\sqrt{x}$.
+    explanation: $\Delta t=\int_a^b\sqrt{\frac{m}{2(E-V)}}\,dq$ $\Delta
+      t=\int_0^6dq/\sqrt{x}=6/\sqrt{x}$ בהצבת $x=2$ מתקבלת התוצאה $4.24264$.
+  - id: Q-4.2-extra1
+    type: numeric
+    objectives:
+      - OBJ-4.2-1
+    prompt: מהו $\omega t/\pi$, מהמרכז עד חצי משרעת? עגלו לשלוש ספרות.
+    answer: 0.167
+    unit: ""
+    hints:
+      - השתמשו בזווית שסינוסה חצי.
+    level: basic
+    correctFeedback: נכון. $\arcsin(1/2)=\pi/6$ ולכן המנה שישית.
+    wrongFeedback: השתמשו בזווית שסינוסה חצי.
+    explanation: $\arcsin(1/2)=\pi/6$ ולכן המנה שישית.
+  - id: Q-4.2-extra2
+    type: numeric
+    objectives:
+      - OBJ-4.2-1
+    prompt: זמן המעבר מקצה לקצה הוא שבע שניות. מה המחזור בשניות?
+    answer: 14
+    unit: ""
+    hints:
+      - חשבו על סימן המהירות.
+    level: basic
+    correctFeedback: נכון. כדי לחזור לאותו מצב נדרשות שתי חציות מלאות.
+    wrongFeedback: חשבו על סימן המהירות.
+    explanation: כדי לחזור לאותו מצב נדרשות שתי חציות מלאות.
   - id: Q-4.2-concept
     objectives: *a1
     type: mc
@@ -40,20 +81,6 @@ questions:
         feedback: באזור איטי. בקטע מונוטוני מחלקים כל מרחק קטן במהירות המקומית ומסכמים.
           אזור שבו האנרגיה הקינטית קטנה תורם זמן רב גם אם אורכו קטן.
   - type: numeric
-    id: Q-4.2-calc0
-    objectives: *a1
-    level: basic
-    prompt: מסה 2 חוצה קטע באורך 6 שבו הפרש האנרגיה והפוטנציאל קבוע ושווה $x$. מה
-      זמן המעבר? הציבו $x=2$.
-    answer: 4.24264
-    unit: ""
-    hints:
-      - $\Delta t=\int_a^b\sqrt{\frac{m}{2(E-V)}}\,dq$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $4.24264$.
-    wrongFeedback: בדקו את ההצבה בביטוי $\Delta t=\int_0^6dq/\sqrt{x}=6/\sqrt{x}$.
-    explanation: $\Delta t=\int_a^b\sqrt{\frac{m}{2(E-V)}}\,dq$ $\Delta
-      t=\int_0^6dq/\sqrt{x}=6/\sqrt{x}$ בהצבת $x=2$ מתקבלת התוצאה $4.24264$.
-  - type: numeric
     id: Q-4.2-calc1
     objectives: *a1
     level: mid
@@ -67,6 +94,19 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $\Delta t=\int_0^6dq/\sqrt{x}=6/\sqrt{x}$.
     explanation: $\Delta t=\int_a^b\sqrt{\frac{m}{2(E-V)}}\,dq$ $\Delta
       t=\int_0^6dq/\sqrt{x}=6/\sqrt{x}$ בהצבת $x=5$ מתקבלת התוצאה $2.68328$.
+  - id: Q-4.2-extra3
+    type: numeric
+    objectives:
+      - OBJ-4.2-2
+    prompt: חשבו $\int_0^1du/\sqrt u$.
+    answer: 2
+    unit: ""
+    hints:
+      - התחילו בגבול תחתון חיובי.
+    level: mid
+    correctFeedback: נכון. הקדומה $2\sqrt u$ נותנת בגבול שתיים.
+    wrongFeedback: התחילו בגבול תחתון חיובי.
+    explanation: הקדומה $2\sqrt u$ נותנת בגבול שתיים.
   - type: numeric
     id: Q-4.2-change
     objectives: *a1
@@ -80,3 +120,29 @@ questions:
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $\Delta t=\int_0^6dq/\sqrt{x}=6/\sqrt{x}$ הערך הסופי הוא
       $2.44949$ וההתחלתי $6$.
+  - id: Q-4.2-extra4
+    type: numeric
+    objectives:
+      - OBJ-4.2-2
+    prompt: אם המהירות היא $\sqrt u$ מה הזמן שנותר ממרחק $0.04$?
+    answer: 0.4
+    unit: ""
+    hints:
+      - הציבו בגבול העליון של הזמן שנותר.
+    level: bagrut
+    correctFeedback: נכון. $2\sqrt{0.04}=0.4$. אינסוף בערך האינטגרנד מתיישב עם זמן קצר.
+    wrongFeedback: הציבו בגבול העליון של הזמן שנותר.
+    explanation: $2\sqrt{0.04}=0.4$. אינסוף בערך האינטגרנד מתיישב עם זמן קצר.
+  - id: Q-4.2-extra5
+    type: numeric
+    objectives:
+      - OBJ-4.2-2
+    prompt: אם $\dot u=-2u$ כמה זמן דרוש להקטנת המרחק פי $e^6$?
+    answer: 3
+    unit: ""
+    hints:
+      - הפרידו משתנים.
+    level: bagrut
+    correctFeedback: נכון. $\ln(u_0/u)=2t=6$.
+    wrongFeedback: הפרידו משתנים.
+    explanation: $\ln(u_0/u)=2t=6$.

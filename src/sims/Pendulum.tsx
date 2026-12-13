@@ -7,7 +7,9 @@ function path(e:number){
  return orbit(e).map(branch=>'M'+branch.map(([q,p])=>X(q).toFixed(2)+','+Y(p).toFixed(2)).join(' ')).join(' ')
 }
 const grid=contours.map(e=><path key={e} d={path(e)} stroke={e===2?'#b76540':'#52988b'} opacity={e===2?1:0.45} strokeWidth={e===2?2:1.4}/>)
-export default function Pendulum(){
+import {subscribeSteps} from '~/ui/steps'
+export default function Pendulum({id='phase'}:{id?:string}){
+ useEffect(()=>subscribeSteps(id,s=>reset(Number(s.energy))),[id])
  const [e,setE]=useState(1)
  const [running,play]=useState(false)
  const [{q,p},move]=useState({q:0,p:Math.SQRT2})

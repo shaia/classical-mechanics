@@ -2,229 +2,213 @@ chapter: 5
 questions:
   - id: Q-5-bagrut-1
     type: bagrut
-    title: פוטנציאל אפקטיבי
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: בתנועה כבידתית עם $k=\mu=1$ נמדדו פניות באחת ובשלוש.
+    title: שחזור משני קצוות
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: &a6
+        type: open
+        prompt: מצאו אנרגיה לפי סכום השורשים.
+        objectives:
           - OBJ-5.1-1
-        prompt: עבור $V=-2/r$, מסה מצומצמת 1 ותנע זוויתי 2 חשבו את הפוטנציאל האפקטיבי
-          ברדיוס $x$. הציבו $x=8$ ונמקו את החישוב.
+        standalone: true
         solution:
-          - kind: law
-            text: $V_{\rm eff}=V(r)+\frac{\ell^2}{2\mu r^2}$
           - kind: manipulation
-            text: $V_{\rm eff}(x)=-2/x+2/x^2$
+            text: סכום השורשים הוא $-1/E$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $-0.21875$.
+            text: $E=-1/4$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a1
-          - OBJ-5.2-1
-        prompt: עבור כוח $F=-x/r^2$, מסה מצומצמת 2 ותנע זוויתי 2 חשבו את אגף ימין. הציבו
-          $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את גודל התנע הזוויתי.
+        objectives:
+          - OBJ-5.1-2
+        standalone: false
         solution:
-          - kind: law
-            text: $u''+u=-\frac{\mu F(1/u)}{\ell^2u^2}$
           - kind: manipulation
-            text: $-\frac{2(-xu^2)}{4u^2}=x/2$
+            text: מכפלת השורשים היא $-J^2/(2E)$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $4.5$.
+            text: $J^2=3/2$ ולכן הגודל $\sqrt{3/2}$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-5-bagrut-2
     type: bagrut
-    title: משוואת בינה
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: נמדד $u=2+0.2\cos(0.9\phi)$ ביחידות $\mu=J=1$.
+    title: מסלול מקדים
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a1
-        prompt: עבור כוח $F=-x/r^2$, מסה מצומצמת 2 ותנע זוויתי 2 חשבו את אגף ימין. הציבו
-          $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: שחזרו את הכוח.
+        objectives:
+          - OBJ-5.2-1
+        standalone: true
         solution:
-          - kind: law
-            text: $u''+u=-\frac{\mu F(1/u)}{\ell^2u^2}$
           - kind: manipulation
-            text: $-\frac{2(-xu^2)}{4u^2}=x/2$
+            text: $u''=-0.81(u-2)$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $4$.
+            text: $F=-1.62/r^2-0.19/r^3$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a2
-          - OBJ-5.3-1
-        prompt: פרמטר המסלול הוא $x$ והאקסצנטריות חצי. מה המרחק המזערי? הציבו $x=9$
-          ונמקו את החישוב.
+        type: open
+        prompt: חשבו היסט אחרי מחזור רדיאלי אחד.
+        objectives:
+          - OBJ-5.2-2
+        standalone: false
         solution:
-          - kind: law
-            text: $r=\frac{p}{1+e\cos\phi}$
           - kind: manipulation
-            text: $r_{\min}=x/(1+1/2)=2x/3$
+            text: מחסרים סיבוב מלא מהמרווח בין שיאים.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $6$.
+            text: $2\pi(1/0.9-1)=2\pi/9$ בכיוון התנועה.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-5-bagrut-3
     type: bagrut
-    title: מסלולי קפלר
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: המרחק המזערי שלוש והמרבי תשע. נתון $G(m_1+m_2)=24$.
+    title: תצפית על כוכב כפול
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a2
-        prompt: פרמטר המסלול הוא $x$ והאקסצנטריות חצי. מה המרחק המזערי? הציבו $x=8$
-          ונמקו את החישוב.
+        type: open
+        prompt: מצאו את צורת האליפסה.
+        objectives:
+          - OBJ-5.3-1
+        standalone: true
         solution:
-          - kind: law
-            text: $r=\frac{p}{1+e\cos\phi}$
           - kind: manipulation
-            text: $r_{\min}=x/(1+1/2)=2x/3$
+            text: הסכום נותן את הציר הגדול וההפרש את מרחק המוקדים.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $5.33333$.
+            text: $a=6,e=1/2,b=3\sqrt3$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a3
-          - OBJ-5.4-1
-        prompt: ביחידות מסה אחת עבור $V=-x/r$ ורדיוס מעגלי 1 חשבו תדירות רדיאלית. תנאי
-          המעגל נותן $\ell^2=x$. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: חשבו זמן מהקרבה עד קצה הציר הקטן.
+        objectives:
+          - OBJ-5.3-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\omega_r^2=V_{\rm eff}''(r_0)/\mu$
           - kind: manipulation
-            text: $\omega_r=\sqrt{-2x+3\ell^2}=\sqrt{x}$
+            text: $T=2\pi\sqrt{216/24}=6\pi$ ובקצה $U=\pi/2$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $3$.
+            text: הזמן $3(\pi/2-1/2)$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-5-bagrut-4
     type: bagrut
-    title: יציבות מסלול מעגלי
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: למסה יחידה $V=-k/r+\alpha r^2/2$ עם מקדמים חיוביים.
+    title: הפרעה בשדה משולב
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a3
-        prompt: ביחידות מסה אחת עבור $V=-x/r$ ורדיוס מעגלי 1 חשבו תדירות רדיאלית. תנאי
-          המעגל נותן $\ell^2=x$. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: חשבו את ריבוע התדירות המסלולית ברדיוס $R$.
+        objectives:
+          - OBJ-5.4-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\omega_r^2=V_{\rm eff}''(r_0)/\mu$
           - kind: manipulation
-            text: $\omega_r=\sqrt{-2x+3\ell^2}=\sqrt{x}$
+            text: חלקו את $V'$ ברדיוס.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $2.82843$.
+            text: $\Omega^2=k/R^3+\alpha$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a4
-          - OBJ-5.5-1
-        prompt: מסה מצומצמת 2 מגיעה במהירות 3 עם פרמטר פגיעה $x$. מה גודל התנע הזוויתי?
-          הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את כיוון היסט הקרבה עבור תיקון קטן.
+        objectives:
+          - OBJ-5.4-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\ell=\mu v_\infty b$
           - kind: manipulation
-            text: $\ell=2\cdot3x$
+            text: הוסיפו $3V'/R$ לנגזרת השנייה.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $54$.
+            text: $\kappa^2=k/R^3+4\alpha$ ולכן הקרבה הבאה תופיע לפני השלמת הסיבוב.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-5-bagrut-5
     type: bagrut
-    title: פרמטר פגיעה
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: חלקיק יחסי עם $\mu=1,v_\infty=2$ נע בפוטנציאל דוחה $8/r$. נמדדה סטייה של
+      זווית ישרה.
+    title: מדידת סטייה
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a4
-        prompt: מסה מצומצמת 2 מגיעה במהירות 3 עם פרמטר פגיעה $x$. מה גודל התנע הזוויתי?
-          הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את $b$ ואת התנע הזוויתי.
+        objectives:
+          - OBJ-5.5-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\ell=\mu v_\infty b$
           - kind: manipulation
-            text: $\ell=2\cdot3x$
+            text: $E=2$ ולכן $a=2$ ובזווית ישרה $b=a$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $48$.
+            text: $b=2,J=4$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a5
-          - OBJ-5.6-1
-        prompt: עבור $b=x\cot(\theta/2)$ חשבו חתך פעולה דיפרנציאלי בזווית ישרה. הציבו
-          $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מה מרחק הקרבה?
+        objectives:
+          - OBJ-5.5-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\frac{d\sigma}{d\Omega}=\frac{b}{\sin\theta}\lvert\frac{db}{d\theta}\rvert$
           - kind: manipulation
-            text: $b=x,\quad -db/d\theta=x\Rightarrow d\sigma/d\Omega=x^2$
+            text: השתמשו בשורש החיובי של משוואת הפנייה.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $81$.
+            text: $r_{\min}=2+2\sqrt2$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-5-bagrut-6
     type: bagrut
-    title: חתך פעולה ופיזור רתרפורד
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: בפיזור דוחה עם $a=2$ הגלאי הראשון מכסה שישים עד תשעים מעלות והשני מתשעים
+      עד מאה ושמונים. שניהם מקיפים את הציר.
+    title: השוואת גלאים
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a5
-        prompt: עבור $b=x\cot(\theta/2)$ חשבו חתך פעולה דיפרנציאלי בזווית ישרה. הציבו
-          $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את שני החתכים.
+        objectives:
+          - OBJ-5.6-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\frac{d\sigma}{d\Omega}=\frac{b}{\sin\theta}\lvert\frac{db}{d\theta}\rvert$
           - kind: manipulation
-            text: $b=x,\quad -db/d\theta=x\Rightarrow d\sigma/d\Omega=x^2$
+            text: לגבולות מתאימים ריבועי היסטים שתים עשרה, ארבע ואפס.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $64$.
+            text: החתכים $8\pi$ ו־$4\pi$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: *a6
-        prompt: עבור $V=-2/r$, מסה מצומצמת 1 ותנע זוויתי 2 חשבו את הפוטנציאל האפקטיבי
-          ברדיוס $x$. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מה יחס הספירות אם יעילות הראשון חצי ושל השני מלאה?
+        objectives:
+          - OBJ-5.6-2
+        standalone: false
         solution:
-          - kind: law
-            text: $V_{\rm eff}=V(r)+\frac{\ell^2}{2\mu r^2}$
           - kind: manipulation
-            text: $V_{\rm eff}(x)=-2/x+2/x^2$
+            text: משקללים כל שטח ביעילות המתאימה.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $-0.197531$.
+            text: יחס הספירות אחת. היעילות מפצה על הבדל השטחים.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה

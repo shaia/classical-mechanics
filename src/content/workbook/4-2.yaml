@@ -3,15 +3,143 @@ practice:
   - id: W-4.2-01
     objectives:
       - OBJ-4.2-1
+    level: basic
+    prompt: מהו $\omega t/\pi$, מהמרכז עד חצי משרעת? עגלו לשלוש ספרות.
+    answer: $0.167$
+    solution:
+      - kind: reasoning
+        text: השתמשו בזווית שסינוסה חצי.
+      - kind: result
+        text: $\arcsin(1/2)=\pi/6$ ולכן המנה שישית.
+  - id: W-4.2-02
+    objectives:
+      - OBJ-4.2-1
+    level: basic
+    prompt: זמן המעבר מקצה לקצה הוא שבע שניות. מה המחזור בשניות?
+    answer: $14$
+    solution:
+      - kind: reasoning
+        text: חשבו על סימן המהירות.
+      - kind: result
+        text: כדי לחזור לאותו מצב נדרשות שתי חציות מלאות.
+  - id: W-4.2-03
+    objectives:
+      - OBJ-4.2-2
     level: mid
-    prompt: מסה 2 חוצה קטע באורך 6 שבו הפרש האנרגיה והפוטנציאל קבוע ושווה $x$. מה
-      זמן המעבר? פתחו ביטוי כללי והציבו $x=7$.
-    answer: $2.26779$
+    prompt: חשבו $\int_0^1du/\sqrt u$.
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: התחילו בגבול תחתון חיובי.
+      - kind: result
+        text: הקדומה $2\sqrt u$ נותנת בגבול שתיים.
+  - id: W-4.2-04
+    objectives:
+      - OBJ-4.2-2
+    level: bagrut
+    prompt: אם המהירות היא $\sqrt u$ מה הזמן שנותר ממרחק $0.04$?
+    answer: $0.4$
+    solution:
+      - kind: reasoning
+        text: הציבו בגבול העליון של הזמן שנותר.
+      - kind: result
+        text: $2\sqrt{0.04}=0.4$. אינסוף בערך האינטגרנד מתיישב עם זמן קצר.
+  - id: W-4.2-05
+    objectives:
+      - OBJ-4.2-2
+    level: bagrut
+    prompt: אם $\dot u=-2u$ כמה זמן דרוש להקטנת המרחק פי $e^6$?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: הפרידו משתנים.
+      - kind: result
+        text: $\ln(u_0/u)=2t=6$.
+  - id: W-4.2-06
+    level: bagrut
+    objectives:
+      - OBJ-4.2-1
+      - OBJ-4.2-2
+    prompt: המהירות פנימה היא $3u^{2/3}$ כאשר $u$ המרחק לשפה. מצאו את הזמן שנותר
+      ממרחק שמונה. מה משתנה אם המהירות היא $3u$?
+    answer: הזמן הוא $\sqrt[3]8=2$. הזמן עד $\epsilon$ הוא $\ln(8/\epsilon)/3$ ואין
+      הגעה בזמן סופי.
     solution:
       - kind: law
-        text: $\Delta t=\int_a^b\sqrt{\frac{m}{2(E-V)}}\,dq$
+        text: מחשבים את הגבול של קדומת $u^{-2/3}/3$.
       - kind: manipulation
-        text: $\Delta t=\int_0^6dq/\sqrt{x}=6/\sqrt{x}$
+        text: הזמן הוא $\sqrt[3]8=2$. הקדומה הופכת ללוגריתם.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $2.26779$.
+        text: הזמן עד $\epsilon$ הוא $\ln(8/\epsilon)/3$ ואין הגעה בזמן סופי.
+  - prompt: חשבו זמן נפילה מגובה $h$ בשדה אחיד באמצעות האנרגיה.
+    level: mid
+    answer: $t=\sqrt{2h/g}$. נקודת השחרור היא קצה פשוט.
+    solution:
+      - kind: law
+        text: אחרי דרך $s$ מתקיים $v^2=2gs$.
+      - kind: manipulation
+        text: מחשבים $\int_0^h ds/\sqrt{2gs}$ כגבול מימין.
+      - kind: result
+        text: $t=\sqrt{2h/g}$. נקודת השחרור היא קצה פשוט.
+    id: W-4.2-07
+    objectives:
+      - OBJ-4.2-1
+      - OBJ-4.2-2
+  - prompt: האם מגיעים לאפס אם $E-V=Cx^4$?
+    level: mid
+    answer: הזמן אינסופי וההתבדרות מהירה מלוגריתם.
+    solution:
+      - kind: law
+        text: המהירות פרופורציונית לריבוע המרחק.
+      - kind: manipulation
+        text: האינטגרל ממרחק אחת עד $\epsilon$ פרופורציוני ל־$1/\epsilon-1$.
+      - kind: result
+        text: הזמן אינסופי וההתבדרות מהירה מלוגריתם.
+    id: W-4.2-08
+    objectives:
+      - OBJ-4.2-1
+      - OBJ-4.2-2
+  - prompt: בפוטנציאל המורכב משני חצאי מתנד בעלי תדירויות $\omega_1,\omega_2$ מה
+      המחזור?
+    level: bagrut
+    answer: $T=\pi/\omega_1+\pi/\omega_2$.
+    solution:
+      - kind: law
+        text: בכל צד הגוף חוזר למרכז לאחר חצי מחזור מקומי.
+      - kind: manipulation
+        text: מחברים את שני הזמנים עם אותן אנרגיות ועם משרעות שונות.
+      - kind: result
+        text: $T=\pi/\omega_1+\pi/\omega_2$.
+    id: W-4.2-09
+    objectives:
+      - OBJ-4.2-1
+      - OBJ-4.2-2
+  - prompt: איזה חלק ממחזור הרמוני עובר בין $-A/2$ ל־$A/2$?
+    level: bagrut
+    answer: החלק הוא שליש, אף שזה חצי מאורך התחום.
+    solution:
+      - kind: law
+        text: מעבר מהמרכז לחצי המשרעת אורך $\pi/(6\omega)$.
+      - kind: manipulation
+        text: במחזור יש ארבעה קטעים כאלה.
+      - kind: result
+        text: החלק הוא שליש, אף שזה חצי מאורך התחום.
+    id: W-4.2-10
+    objectives:
+      - OBJ-4.2-1
+      - OBJ-4.2-2
+  - prompt: כיצד משתנה המחזור עבור $V=c\lvert x\rvert^n$ עם המשרעת?
+    level: bagrut
+    answer: $T\propto A^{1-n/2}$. רק עבור $n=2$ התלות נעלמת.
+    solution:
+      - kind: law
+        text: בפנייה $E=cA^n$.
+      - kind: manipulation
+        text: מציבים $x=Au$ ומוציאים $A$ מהמונה ו־$A^{n/2}$ מהמכנה.
+      - kind: result
+        text: $T\propto A^{1-n/2}$. רק עבור $n=2$ התלות נעלמת.
+    id: W-4.2-11
+    objectives:
+      - OBJ-4.2-1
+      - OBJ-4.2-2
 challenge: []

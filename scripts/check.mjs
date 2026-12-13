@@ -21,10 +21,10 @@ for(const {n,lessons} of chapters){
   const f=models[i++]
   for(let t=10;t<=100;t++)assert.ok(Number.isFinite(f(t/10)))
   const {questions}=read('questions/ch'+n+'/'+slug)
-  if(n<=3){
+  if(n<=5){
    const examples=Array.from(text.matchAll(/<Example id="([^"]+)"/g),m=>m[1])
    assert.ok(examples.length>=6,id)
-   if(n===2||n===3){
+   if(n>=2){
     assert.doesNotMatch(text,/^\$$/m,id+' has a standalone inline math delimiter')
     assert.ok(examples.length>=10,id)
     const figures=new Set(Array.from(text.matchAll(/<Spread\s+fig="([^"]+)"/g),m=>m[1]))

@@ -3,15 +3,145 @@ practice:
   - id: W-4.1-01
     objectives:
       - OBJ-4.1-1
+    level: basic
+    prompt: עבור $V=3(x^2-1)^2$ מה הפרש האנרגיה בין המינימום הימני לפסגה המרכזית?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: הציבו באפס ובאחת.
+      - kind: result
+        text: הערכים הם שלוש ואפס ולכן ההפרש שלוש.
+  - id: W-4.1-02
+    objectives:
+      - OBJ-4.1-1
+    level: basic
+    prompt: בבאר שבאיור עם $E=9$ מהו הקצה הימני?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: פתרו תחילה עבור ריבוע המקום.
+      - kind: result
+        text: $x^2=1+3=4$ ולכן הקצה הימני הוא שתיים.
+  - id: W-4.1-03
+    objectives:
+      - OBJ-4.1-2
     level: mid
-    prompt: מסה 2 נעה ימינה והאנרגיה מעל הפוטנציאל המקומי היא $x$. חשבו מהירות. פתחו
-      ביטוי כללי והציבו $x=7$.
-    answer: $2.64575$
+    prompt: מסה שתיים נעה שמאלה עם $E=13,V=4$. מהי המהירות החתומה?
+    answer: $-3$
+    solution:
+      - kind: reasoning
+        text: בחרו בשורש השלילי.
+      - kind: result
+        text: $v=-\sqrt{2(13-4)/2}=-3$.
+  - id: W-4.1-04
+    objectives:
+      - OBJ-4.1-2
+    level: bagrut
+    prompt: בקצה הימני $V'=12$ והמסה שלוש. מהי התאוצה?
+    answer: $-4$
+    solution:
+      - kind: reasoning
+        text: חזרו למשוואת הכוח.
+      - kind: result
+        text: $m\ddot x=-V'$ ולכן התאוצה שלילית גם כשהמהירות אפס.
+  - id: W-4.1-05
+    objectives:
+      - OBJ-4.1-2
+    level: bagrut
+    prompt: מתנד בתדירות זוויתית שלוש ובמשרעת שתיים עובר ימינה במרכז. מה מהירותו?
+    answer: $6$
+    solution:
+      - kind: reasoning
+        text: כל האנרגיה קינטית.
+      - kind: result
+        text: $v=\omega A=6$.
+  - id: W-4.1-06
+    level: bagrut
+    objectives:
+      - OBJ-4.1-1
+      - OBJ-4.1-2
+    prompt: חלקיק במסת יחידה מתחיל בימין ב־$x=1$ בפוטנציאל $(x^2-1)^2$ במהירות $-1$.
+      מצאו את הפנייה הראשונה. אילו מהירויות התחלתיות שמאלה מאפשרות מעבר ממשי
+      לשמאל?
+    answer: $E=1/2$ ולכן $x_t=\sqrt{1-1/\sqrt2}$. דרוש $v_0<-\sqrt2$.
     solution:
       - kind: law
-        text: $\dot q=\pm\sqrt{2(E-V)/m}$
+        text: התנועה שמאלה, לכן מחפשים את השורש הקטן החיובי.
       - kind: manipulation
-        text: $\dot q=+\sqrt{2x/2}$
+        text: $E=1/2$ ולכן $x_t=\sqrt{1-1/\sqrt2}$. בשוויון לסף זמן ההגעה לפסגה אינסופי.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $2.64575$.
+        text: דרוש $v_0<-\sqrt2$.
+  - prompt: מצאו את תחום התנועה מימין עבור $E=1/4$ באיור.
+    level: mid
+    answer: הקטע הוא $[\sqrt{1/2},\sqrt{3/2}]$. הקטע השלילי מנותק ממנו.
+    solution:
+      - kind: law
+        text: האנרגיה הקינטית אי־שלילית לאורך כל הקטע.
+      - kind: manipulation
+        text: מוציאים שורש ומקבלים $-1/2\le x^2-1\le1/2$.
+      - kind: result
+        text: הקטע הוא $[\sqrt{1/2},\sqrt{3/2}]$. הקטע השלילי מנותק ממנו.
+    id: W-4.1-07
+    objectives:
+      - OBJ-4.1-1
+      - OBJ-4.1-2
+  - prompt: הראו שחרוז שנשאר במנוחה בגובה המרבי בשדה אחיד מטעה את מבחן האנרגיה.
+    level: mid
+    answer: המשך התנועה הוא $x=h-g(t-t_t)^2/2$.
+    solution:
+      - kind: law
+        text: ניקח $V=mgx$ ואת $E=mgh$.
+      - kind: manipulation
+        text: הצבה של $x=h$ נותנת שוויון לכל זמן, אך $m\ddot x=0$ סותר את הכוח.
+      - kind: result
+        text: המשך התנועה הוא $x=h-g(t-t_t)^2/2$.
+    id: W-4.1-08
+    objectives:
+      - OBJ-4.1-1
+      - OBJ-4.1-2
+  - prompt: מה משתנה אם מוסיפים קבוע לפוטנציאל?
+    level: bagrut
+    answer: הקצוות והמהירויות נשמרים. הזזת הגרף לבדו הייתה מתארת הכנה אחרת.
+    solution:
+      - kind: law
+        text: גם האנרגיה נקבעת מחדש מאותם תנאי התחלה.
+      - kind: manipulation
+        text: $E'=E+C$ ולכן $E'-V'=E-V$ כאשר הגרש כאן מציין גודל חדש.
+      - kind: result
+        text: הקצוות והמהירויות נשמרים. הזזת הגרף לבדו הייתה מתארת הכנה אחרת.
+    id: W-4.1-09
+    objectives:
+      - OBJ-4.1-1
+      - OBJ-4.1-2
+  - prompt: עבור $V=x^2+x^3$ מצאו את גובה המחסום משמאל לאפס.
+    level: bagrut
+    answer: גובהו $4/27$. מעליו אפשר לברוח שמאלה אף שהמינימום המקומי נשאר.
+    solution:
+      - kind: law
+        text: המחסום המקומי מקיים $V'=0$.
+      - kind: manipulation
+        text: $x(2+3x)=0$ ובשורש השלילי $V''=-2$.
+      - kind: result
+        text: גובהו $4/27$. מעליו אפשר לברוח שמאלה אף שהמינימום המקומי נשאר.
+    id: W-4.1-10
+    objectives:
+      - OBJ-4.1-1
+      - OBJ-4.1-2
+  - prompt: בבאר הכפולה עם מסת יחידה ואנרגיה $1+\epsilon$ חשבו את המהירות במעבר
+      הראשון שמאלה באפס.
+    level: bagrut
+    answer: $v=-\sqrt{2\epsilon}$. הכפלת העודף פי ארבעה מכפילה את גודל המהירות פי
+      שניים.
+    solution:
+      - kind: law
+        text: במרכז הפוטנציאל שווה אחת.
+      - kind: manipulation
+        text: מחסרים אותו מהאנרגיה ובוחרים את הענף היורד של המקום.
+      - kind: result
+        text: $v=-\sqrt{2\epsilon}$. הכפלת העודף פי ארבעה מכפילה את גודל המהירות פי
+          שניים.
+    id: W-4.1-11
+    objectives:
+      - OBJ-4.1-1
+      - OBJ-4.1-2
 challenge: []

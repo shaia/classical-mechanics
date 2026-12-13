@@ -3,15 +3,141 @@ practice:
   - id: W-5.1-01
     objectives:
       - OBJ-5.1-1
+    level: basic
+    prompt: עבור $J=6,\mu=2,r=3$ מה האנרגיה של הרכיב המשיקי?
+    answer: $1$
+    solution:
+      - kind: reasoning
+        text: חשבו $J^2/(2\mu r^2)$.
+      - kind: result
+        text: המונה והמכנה שווים לשלושים ושש.
+  - id: W-5.1-02
+    objectives:
+      - OBJ-5.1-1
+    level: basic
+    prompt: עבור $k=2,\mu=1,J=4$ מה רדיוס המעגל?
+    answer: $8$
+    solution:
+      - kind: reasoning
+        text: אפסו את שיפוע הפוטנציאל האפקטיבי.
+      - kind: result
+        text: $r_c=16/2=8$.
+  - id: W-5.1-03
+    objectives:
+      - OBJ-5.1-2
     level: mid
-    prompt: עבור $V=-2/r$, מסה מצומצמת 1 ותנע זוויתי 2 חשבו את הפוטנציאל האפקטיבי
-      ברדיוס $x$. פתחו ביטוי כללי והציבו $x=7$.
-    answer: $-0.244898$
+    prompt: אם $k/\mu=18$ ו־$r=4$ מה מהירות המילוט?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: באינסוף המהירות הגבולית אפס.
+      - kind: result
+        text: $v^2=2k/(\mu r)=9$.
+  - id: W-5.1-04
+    objectives:
+      - OBJ-5.1-2
+    level: bagrut
+    prompt: ביחידות האיור עם $J=2,E=0$ מה רדיוס הפנייה?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: השוו את המחסום למשיכה.
+      - kind: result
+        text: $2/r^2=1/r$ ולכן $r=2$. זוהי מחצית רדיוס המעגל באותו תנע.
+  - id: W-5.1-05
+    objectives:
+      - OBJ-5.1-2
+    level: bagrut
+    prompt: ביחידות האיור עם $J=1$ מה האנרגיה הנמוכה ביותר?
+    answer: $-0.5$
+    solution:
+      - kind: reasoning
+        text: הציבו ברדיוס המעגל.
+      - kind: result
+        text: $U(1)=-1+1/2=-1/2$.
+  - id: W-5.1-06
+    level: bagrut
+    objectives:
+      - OBJ-5.1-1
+      - OBJ-5.1-2
+    prompt: בתנועה כבידתית עם $k=\mu=1$ נמדדו פניות באחת ובשלוש. מצאו אנרגיה לפי
+      סכום השורשים. מצאו את גודל התנע הזוויתי.
+    answer: $E=-1/4$. $J^2=3/2$ ולכן הגודל $\sqrt{3/2}$.
     solution:
       - kind: law
-        text: $V_{\rm eff}=V(r)+\frac{\ell^2}{2\mu r^2}$
+        text: סכום השורשים הוא $-1/E$.
       - kind: manipulation
-        text: $V_{\rm eff}(x)=-2/x+2/x^2$
+        text: $E=-1/4$. מכפלת השורשים היא $-J^2/(2E)$.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $-0.244898$.
+        text: $J^2=3/2$ ולכן הגודל $\sqrt{3/2}$.
+  - prompt: ביחידות האיור ברדיוס אחת ניתנת מהירות משיקית $1.2$. מאיזה קצה מתחילים?
+    level: mid
+    answer: זה הקצה הפנימי של מסלול קשור. הרחקה התחלתית אינה מבטיחה מילוט.
+    solution:
+      - kind: law
+        text: מחשבים את תאוצת המרחק ואת האנרגיה בנפרד.
+      - kind: manipulation
+        text: $\ddot r=0.44$ וגם $E=-0.28$.
+      - kind: result
+        text: זה הקצה הפנימי של מסלול קשור. הרחקה התחלתית אינה מבטיחה מילוט.
+    id: W-5.1-07
+    objectives:
+      - OBJ-5.1-1
+      - OBJ-5.1-2
+  - prompt: מצאו את הקצוות עבור $\mu=k=J=1,E=-3/8$.
+    level: mid
+    answer: הקצוות הם $2/3$ ושתיים והמעגל של אותו תנע נמצא ביניהם.
+    solution:
+      - kind: law
+        text: בשני הקצוות האנרגיה הרדיאלית אפס.
+      - kind: manipulation
+        text: מתקבלת המשוואה $3r^2-8r+4=0$.
+      - kind: result
+        text: הקצוות הם $2/3$ ושתיים והמעגל של אותו תנע נמצא ביניהם.
+    id: W-5.1-08
+    objectives:
+      - OBJ-5.1-1
+      - OBJ-5.1-2
+  - prompt: האם כל משיכה מרכזית מונעת נפילה למרכז כאשר $J\ne0$?
+    level: bagrut
+    answer: אם המקדם שלילי אין מחסום פנימי. סדר הסינגולריות חשוב.
+    solution:
+      - kind: law
+        text: קחו $V=-c/r^2$.
+      - kind: manipulation
+        text: המקדם השקול של $1/r^2$ הוא $J^2/(2\mu)-c$.
+      - kind: result
+        text: אם המקדם שלילי אין מחסום פנימי. סדר הסינגולריות חשוב.
+    id: W-5.1-09
+    objectives:
+      - OBJ-5.1-1
+      - OBJ-5.1-2
+  - prompt: מצאו רדיוס מעגל עבור $V=kr^2/2$ עם $J>0$.
+    level: bagrut
+    answer: $r_c=(J^2/(\mu k))^{1/4}$.
+    solution:
+      - kind: law
+        text: במעגל $kr=J^2/(\mu r^3)$.
+      - kind: manipulation
+        text: מכפילים בחזקה שלישית ובוחרים שורש חיובי.
+      - kind: result
+        text: $r_c=(J^2/(\mu k))^{1/4}$.
+    id: W-5.1-10
+    objectives:
+      - OBJ-5.1-1
+      - OBJ-5.1-2
+  - prompt: מה משתנה בהחלפת $J$ בסימן הנגדי באותם נתונים רדיאליים?
+    level: bagrut
+    answer: המרחק כפונקציה של הזמן זהה. העקום משתקף ביחס לקו ההתחלתי.
+    solution:
+      - kind: law
+        text: המשוואה הרדיאלית מכילה את ריבוע התנע.
+      - kind: manipulation
+        text: $\dot\phi=J/(\mu r^2)$ מחליפה סימן.
+      - kind: result
+        text: המרחק כפונקציה של הזמן זהה. העקום משתקף ביחס לקו ההתחלתי.
+    id: W-5.1-11
+    objectives:
+      - OBJ-5.1-1
+      - OBJ-5.1-2
 challenge: []

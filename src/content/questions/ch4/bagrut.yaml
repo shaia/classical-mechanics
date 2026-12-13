@@ -2,191 +2,177 @@ chapter: 4
 questions:
   - id: Q-4-bagrut-1
     type: bagrut
-    title: דרגת חופש אחת
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: חלקיק במסת יחידה מתחיל בימין ב־$x=1$ בפוטנציאל $(x^2-1)^2$ במהירות $-1$.
+    title: יציאה מבאר
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: &a5
+        type: open
+        prompt: מצאו את הפנייה הראשונה.
+        objectives:
           - OBJ-4.1-1
-        prompt: מסה 2 נעה ימינה והאנרגיה מעל הפוטנציאל המקומי היא $x$. חשבו מהירות.
-          הציבו $x=8$ ונמקו את החישוב.
+        standalone: true
         solution:
-          - kind: law
-            text: $\dot q=\pm\sqrt{2(E-V)/m}$
           - kind: manipulation
-            text: $\dot q=+\sqrt{2x/2}$
+            text: התנועה שמאלה, לכן מחפשים את השורש הקטן החיובי.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $2.82843$.
+            text: $E=1/2$ ולכן $x_t=\sqrt{1-1/\sqrt2}$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a1
-          - OBJ-4.2-1
-        prompt: מסה 2 חוצה קטע באורך 6 שבו הפרש האנרגיה והפוטנציאל קבוע ושווה $x$. מה
-          זמן המעבר? הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: אילו מהירויות התחלתיות שמאלה מאפשרות מעבר ממשי לשמאל?
+        objectives:
+          - OBJ-4.1-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\Delta t=\int_a^b\sqrt{\frac{m}{2(E-V)}}\,dq$
           - kind: manipulation
-            text: $\Delta t=\int_0^6dq/\sqrt{x}=6/\sqrt{x}$
+            text: בשוויון לסף זמן ההגעה לפסגה אינסופי.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $2$.
+            text: דרוש $v_0<-\sqrt2$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-4-bagrut-2
     type: bagrut
-    title: זמן מעבר מאינטגרל האנרגיה
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: המהירות פנימה היא $3u^{2/3}$ כאשר $u$ המרחק לשפה.
+    title: מדידת זמן ליד שפה
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a1
-        prompt: מסה 2 חוצה קטע באורך 6 שבו הפרש האנרגיה והפוטנציאל קבוע ושווה $x$. מה
-          זמן המעבר? הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את הזמן שנותר ממרחק שמונה.
+        objectives:
+          - OBJ-4.2-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\Delta t=\int_a^b\sqrt{\frac{m}{2(E-V)}}\,dq$
           - kind: manipulation
-            text: $\Delta t=\int_0^6dq/\sqrt{x}=6/\sqrt{x}$
+            text: מחשבים את הגבול של קדומת $u^{-2/3}/3$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $2.12132$.
+            text: הזמן הוא $\sqrt[3]8=2$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a2
-          - OBJ-4.3-1
-        prompt: עבור מסה 2 ופוטנציאל $V=xq^2+q^4$ חשבו תדירות זוויתית בתנודות קטנות סביב
-          האפס. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מה משתנה אם המהירות היא $3u$?
+        objectives:
+          - OBJ-4.2-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\omega^2=V''(q_0)/m$
           - kind: manipulation
-            text: $\omega=\sqrt{2x/2}$
+            text: הקדומה הופכת ללוגריתם.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $3$.
+            text: הזמן עד $\epsilon$ הוא $\ln(8/\epsilon)/3$ ואין הגעה בזמן סופי.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-4-bagrut-3
     type: bagrut
-    title: יציבות מקומית
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: נתון $V=x^3/3-\alpha x$ עם $\alpha>0$ ומסת יחידה.
+    title: מינימום שנעלם
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a2
-        prompt: עבור מסה 2 ופוטנציאל $V=xq^2+q^4$ חשבו תדירות זוויתית בתנודות קטנות סביב
-          האפס. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את המצב היציב ותדירותו.
+        objectives:
+          - OBJ-4.3-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\omega^2=V''(q_0)/m$
           - kind: manipulation
-            text: $\omega=\sqrt{2x/2}$
+            text: השורשים הם $\pm\sqrt\alpha$ והעקמומיות היא $2x$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $2.82843$.
+            text: המצב היציב ב־$\sqrt\alpha$ ותדירותו $\sqrt2\alpha^{1/4}$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a3
-          - OBJ-4.4-1
-        prompt: עבור $H=p^2/2+x(1-\cos q)$ מה התנע החיובי בתחתית על המסלול המפריד? הציבו
-          $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מה קורה בדיוק באפס של הפרמטר?
+        objectives:
+          - OBJ-4.3-2
+        standalone: false
         solution:
-          - kind: law
-            text: $H=p^2/(2m)+V(q)$
           - kind: manipulation
-            text: $p^2/2=2x\Rightarrow p=2\sqrt{x}$
+            text: נשאר איבר מוביל אי־זוגי.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $6$.
+            text: שני המצבים מתלכדים והנקודה אינה יציבה.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-4-bagrut-4
     type: bagrut
-    title: דיוקן פאזה ומסלול מפריד
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: בקרבת הפסגה נמדדו $\eta=-0.1,p=0.08$. עבדו בקירוב הריבועי.
+    title: כיוון ליד אוכף
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a3
-        prompt: עבור $H=p^2/2+x(1-\cos q)$ מה התנע החיובי בתחתית על המסלול המפריד? הציבו
-          $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: קבעו באיזה צד של הגבול נמצאת התנועה.
+        objectives:
+          - OBJ-4.4-1
+        standalone: true
         solution:
-          - kind: law
-            text: $H=p^2/(2m)+V(q)$
           - kind: manipulation
-            text: $p^2/2=2x\Rightarrow p=2\sqrt{x}$
+            text: השוו את ריבועי התנע והסטייה.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $5.65685$.
+            text: $H-2\simeq-0.0018$ ולכן צפויה פנייה.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a4
-          - OBJ-4.5-1
-        prompt: חשבו מסה מצומצמת עבור מסות 3 ו־$x$. בדקו אם היא קטנה משתיהן. הציבו $x=9$
-          ונמקו את החישוב.
+        type: open
+        prompt: מה תיתן הגדלת התנע ל־$0.1$ בקירוב זה?
+        objectives:
+          - OBJ-4.4-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\mu=\frac{m_1m_2}{m_1+m_2}$
           - kind: manipulation
-            text: $\mu^{-1}=1/3+1/x\Rightarrow\mu=3x/(3+x)$
+            text: זהו הישר המתקרב.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $2.25$.
+            text: הסטייה תדעך כמו $-0.1e^{-t}$ במודל הליניארי.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-4-bagrut-5
     type: bagrut
-    title: מסה מצומצמת
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: המסות שתיים ושש, המהירויות ארבע ואפס בהתאמה וקבוע הקפיץ שש. מתחילים
+      באורך המנוחה.
+    title: קפיץ במעבדה נעה
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a4
-        prompt: חשבו מסה מצומצמת עבור מסות 3 ו־$x$. בדקו אם היא קטנה משתיהן. הציבו $x=8$
-          ונמקו את החישוב.
+        type: open
+        prompt: מצאו את מהירות המרכז והאנרגיה הזמינה לקפיץ.
+        objectives:
+          - OBJ-4.5-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\mu=\frac{m_1m_2}{m_1+m_2}$
           - kind: manipulation
-            text: $\mu^{-1}=1/3+1/x\Rightarrow\mu=3x/(3+x)$
+            text: חלקו את התנע במסה הכוללת והשתמשו ב־$\mu=1.5$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $2.18182$.
+            text: מהירות המרכז אחת והאנרגיה הפנימית שתים עשרה.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: *a5
-        prompt: מסה 2 נעה ימינה והאנרגיה מעל הפוטנציאל המקומי היא $x$. חשבו מהירות.
-          הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מה העיוות המרבי ומה מהירות כל גוף אז?
+        objectives:
+          - OBJ-4.5-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\dot q=\pm\sqrt{2(E-V)/m}$
           - kind: manipulation
-            text: $\dot q=+\sqrt{2x/2}$
+            text: בפנייה אין מהירות יחסית.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $3$.
+            text: $3A^2=12$ ולכן $A=2$. שתי המהירויות שוות אחת.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה

@@ -3,15 +3,145 @@ practice:
   - id: W-4.5-01
     objectives:
       - OBJ-4.5-1
+    level: basic
+    prompt: מה המסה המצומצמת של שלוש ושש?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: חברו מסות במכנה.
+      - kind: result
+        text: המכפלה שמונה עשרה והסכום תשע. המסה המצומצמת קטנה מהקלה בזוג.
+  - id: W-4.5-02
+    objectives:
+      - OBJ-4.5-1
+    level: basic
+    prompt: האנרגיה הכוללת עשרים, התנע שמונה והמסה הכוללת ארבע. מה האנרגיה הפנימית?
+    answer: $12$
+    solution:
+      - kind: reasoning
+        text: הסירו את תנועת המרכז.
+      - kind: result
+        text: $20-64/8=12$.
+  - id: W-4.5-03
+    objectives:
+      - OBJ-4.5-2
     level: mid
-    prompt: חשבו מסה מצומצמת עבור מסות 3 ו־$x$. בדקו אם היא קטנה משתיהן. פתחו ביטוי
-      כללי והציבו $x=7$.
-    answer: $2.1$
+    prompt: המסות הן אחת ושלוש בהתאמה והמרחק החתום שמונה. מה $x_1-X$?
+    answer: $6$
+    solution:
+      - kind: reasoning
+        text: השתמשו במסה הנגדית במונה.
+      - kind: result
+        text: $3\cdot8/4=6$.
+  - id: W-4.5-04
+    objectives:
+      - OBJ-4.5-2
+    level: bagrut
+    prompt: המסות הן שתיים ושתיים וקבוע הקפיץ תשע. מה התדירות הזוויתית?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: חשבו תחילה את האינרציה היחסית.
+      - kind: result
+        text: $\mu=1$ ולכן $\sqrt{k/\mu}=3$. שתי העגלות מתנודדות באותו קצב.
+  - id: W-4.5-05
+    objectives:
+      - OBJ-4.5-2
+    level: bagrut
+    prompt: המסות אחת ושתיים, מהירות המרכז אחת והמהירות היחסית שלוש. מה מהירות הגוף
+      השני?
+    answer: $0$
+    solution:
+      - kind: reasoning
+        text: חסרו מהמרכז את חלקו בתנועה היחסית.
+      - kind: result
+        text: $v_2=1-3/3=0$.
+  - id: W-4.5-06
+    level: bagrut
+    objectives:
+      - OBJ-4.5-1
+      - OBJ-4.5-2
+    prompt: המסות שתיים ושש, המהירויות ארבע ואפס בהתאמה וקבוע הקפיץ שש. מתחילים
+      באורך המנוחה. מצאו את מהירות המרכז והאנרגיה הזמינה לקפיץ. מה העיוות המרבי
+      ומה מהירות כל גוף אז?
+    answer: מהירות המרכז אחת והאנרגיה הפנימית שתים עשרה. $3A^2=12$ ולכן $A=2$. שתי
+      המהירויות שוות אחת.
     solution:
       - kind: law
-        text: $\mu=\frac{m_1m_2}{m_1+m_2}$
+        text: חלקו את התנע במסה הכוללת והשתמשו ב־$\mu=1.5$.
       - kind: manipulation
-        text: $\mu^{-1}=1/3+1/x\Rightarrow\mu=3x/(3+x)$
+        text: מהירות המרכז אחת והאנרגיה הפנימית שתים עשרה. בפנייה אין מהירות יחסית.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $2.1$.
+        text: $3A^2=12$ ולכן $A=2$. שתי המהירויות שוות אחת.
+  - prompt: מהו התנע הצמוד למרחק ומה הקשר שלו לתנע הגוף הראשון?
+    level: mid
+    answer: רק במערכת המרכז התנע הראשון שווה בדיוק לתנע היחסי.
+    solution:
+      - kind: law
+        text: גוזרים את הלגרנז׳יאן לפי $\dot x$.
+      - kind: manipulation
+        text: $p=\mu\dot x$ ואילו $p_1=m_1\dot X+\mu\dot x$.
+      - kind: result
+        text: רק במערכת המרכז התנע הראשון שווה בדיוק לתנע היחסי.
+    id: W-4.5-07
+    objectives:
+      - OBJ-4.5-1
+      - OBJ-4.5-2
+  - prompt: שתי עגלות מתחילות באורך המנוחה במהירות יחסית $u$. מצאו את גודל העיוות
+      המרבי.
+    level: mid
+    answer: $A=\lvert u\rvert\sqrt{\mu/k}$.
+    solution:
+      - kind: law
+        text: בפנייה המהירות היחסית מתאפסת גם אם שתי העגלות נעות.
+      - kind: manipulation
+        text: משווים $\mu u^2/2=kA^2/2$.
+      - kind: result
+        text: $A=\lvert u\rvert\sqrt{\mu/k}$.
+    id: W-4.5-08
+    objectives:
+      - OBJ-4.5-1
+      - OBJ-4.5-2
+  - prompt: מה יקרה לנפילה של זוג מחובר בקפיץ בשדה אחיד?
+    level: bagrut
+    answer: המרכז מאיץ והמשוואה היחסית נשארת ללא שינוי.
+    solution:
+      - kind: law
+        text: תוספת הפוטנציאל היא $g(m_1x_1+m_2x_2)$.
+      - kind: manipulation
+        text: היא תלויה רק במרכז ושווה $MgX$.
+      - kind: result
+        text: המרכז מאיץ והמשוואה היחסית נשארת ללא שינוי.
+    id: W-4.5-09
+    objectives:
+      - OBJ-4.5-1
+      - OBJ-4.5-2
+  - prompt: מה אובדן האנרגיה הקינטית אם מקדם התקומה הוא $e$ ואין מתקף חיצוני?
+    level: bagrut
+    answer: האובדן הוא $\mu(1-e^2)u^2/2$.
+    solution:
+      - kind: law
+        text: התנע הכולל נשמר והמהירות היחסית אחרי הפגיעה היא $-eu$.
+      - kind: manipulation
+        text: מחסרים את האנרגיות היחסיות לפני ואחרי.
+      - kind: result
+        text: האובדן הוא $\mu(1-e^2)u^2/2$.
+    id: W-4.5-10
+    objectives:
+      - OBJ-4.5-1
+      - OBJ-4.5-2
+  - prompt: שני גופים נפרדים ממנוחה עם אנרגיה קינטית כוללת $Q$. כיצד היא מתחלקת?
+    level: bagrut
+    answer: $K_1=Qm_2/M$ והשאר לגוף השני. הקל מקבל יותר.
+    solution:
+      - kind: law
+        text: גדלי התנעים שווים.
+      - kind: manipulation
+        text: $K_i=p^2/(2m_i)$ ולכן $K_1/K_2=m_2/m_1$.
+      - kind: result
+        text: $K_1=Qm_2/M$ והשאר לגוף השני. הקל מקבל יותר.
+    id: W-4.5-11
+    objectives:
+      - OBJ-4.5-1
+      - OBJ-4.5-2
 challenge: []
