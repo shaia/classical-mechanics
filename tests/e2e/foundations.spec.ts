@@ -1,9 +1,9 @@
 import {test,expect} from '@playwright/test'
-test('the nine opening lessons are readable and interactive',async({page})=>{
- test.setTimeout(100000)
- const errors:string[]=[]
- page.on('pageerror',e=>errors.push(e.message))
- for(const id of ['0-1','0-2','0-3','0-4','1-1','1-2','1-3','1-4','1-5']){
+for(const id of ['0-1','0-2','0-3','0-4','1-1','1-2','1-3','1-4','1-5']){
+ test('opening lesson '+id+' is readable and interactive',async({page})=>{
+  test.setTimeout(60000)
+  const errors:string[]=[]
+  page.on('pageerror',e=>errors.push(e.message))
   await page.goto('/lessons/'+id+'/')
   await expect(page.locator('.fig').first().locator('svg[role=img]')).toBeVisible()
   await expect(page.locator('[data-block=summary]')).toHaveCount(1)
@@ -34,7 +34,11 @@ test('the nine opening lessons are readable and interactive',async({page})=>{
    }
    await expect.poll(()=>canvas.evaluate(el=>{
     const c=el as HTMLCanvasElement
-    return c.width>0 && new Set(new Uint32Array(c.getContext('2d')!.getImageData(0,0,c.width,c.height).data.buffer)).size>5
+    if(!c.width || !c.height)return false
+    const pixels=new Uint32Array(c.getContext('2d')!.getImageData(0,0,c.width,c.height).data.buffer)
+    const colors=new Set<number>()
+    for(const pixel of pixels)if(colors.add(pixel).size>5)return true
+    return false
    })).toBeTruthy()
   }
   const prediction=page.locator('[data-block=predict]')
@@ -49,6 +53,6 @@ test('the nine opening lessons are readable and interactive',async({page})=>{
   await answers.last().locator('summary').click()
   await expect(answers.last().locator('.solution-body')).toBeVisible()
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth),id).toBeLessThanOrEqual(1)
- }
- expect(errors).toEqual([])
-})
+  expect(errors).toEqual([])
+ })
+}
