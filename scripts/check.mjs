@@ -24,6 +24,15 @@ for(const {n,lessons} of chapters){
   if(n<=3){
    const examples=Array.from(text.matchAll(/<Example id="([^"]+)"/g),m=>m[1])
    assert.ok(examples.length>=6,id)
+   if(n===2||n===3){
+    assert.doesNotMatch(text,/^\$$/m,id+' has a standalone inline math delimiter')
+    assert.ok(examples.length>=10,id)
+    const figures=new Set(Array.from(text.matchAll(/<Spread\s+fig="([^"]+)"/g),m=>m[1]))
+    const steps=Array.from(text.matchAll(/<Step\s+fig="([^"]+)"/g),m=>m[1])
+    assert.ok(steps.length>=8,id)
+    for(const fig of steps)assert.ok(figures.has(fig),fig)
+    assert.ok(text.includes('<Explore ')&&text.includes('<Explain '),id)
+   }
    assert.equal(new Set(examples).size,examples.length,id)
    for(const anchor of examples)assert.ok(text.includes('href="#'+anchor+'"'),anchor)
    assert.equal(questions.length,10,id)

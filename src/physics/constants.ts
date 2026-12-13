@@ -13,6 +13,9 @@
 /** Free-fall acceleration near the Earth's surface [m/s²]. */
 export const G = 9.8;
 
+/** Vacuum permeability used by the magnetic field models, in N/A². */
+export const MU0 = 4 * Math.PI * 1e-7;
+
 /** Gravitational constant [N·m²/kg²]. */
 export const G_NEWTON = 6.67e-11;
 

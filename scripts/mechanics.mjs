@@ -7,7 +7,8 @@ export const vocabulary=[]
 for(const file of fs.readdirSync('scripts/mechanics').sort()){
  if(!/^\d-\d\.md$/.test(file))continue
  const slug=file.slice(0,3), id=slug.replace('-','.')
- const [header,theory,experiment,extension,exercises,assessment,closing]=fs.readFileSync('scripts/mechanics/'+file,'utf8').trim().replace(/\r/g,'').split(/\n@@\n/)
+ const [header,theory,experiment,extension,exercises,assessment,closing,explore]=fs.readFileSync('scripts/mechanics/'+file,'utf8').trim().replace(/\r/g,'').split(/\n@@\n/)
+ assert.ok(explore?.startsWith('<Explore '),id)
  const [meta,opening,vote,lab,term]=header.split('\n').map(s=>s.split('|'))
  const [subtitle,...goals]=meta
  const [name,definition]=term
@@ -33,13 +34,17 @@ for(const file of fs.readdirSync('scripts/mechanics').sort()){
  function figure(index){
   return '<Spread fig="fig-'+slug+'-'+index+'" n="'+id+'אב'[index]+'" caption="'+lab[index]+'">\n<MechanicsPlot slot="figure" client:load model="'+id+'-'+index+'" />'
  }
+ const investigation=fs.readFileSync('scripts/sections/lab-'+slug+'.mdx','utf8').trim()
+ const imports=investigation.match(/^import .+$/gm)
  const section=[
   "import MechanicsPlot from '~/sims/MechanicsPlot';",
+  imports.join('\n'),
   figure(0),'<Hook title="'+title+'">',intro,'</Hook>',
   '<Predict id="pred-'+slug+'" title="לפני הניסוי" prompt="'+prompt+'" choices={'+JSON.stringify(choices)+'} answer={'+answer+'}>',reason,'</Predict>',
-  '</Spread>','<Page>',theory,example(0),example(5),'</Page>',
+  explore,'</Spread>','<Page>',theory,example(0),example(5),'</Page>',
   figure(1),experiment,'</Spread>',
   '<Page>',extension,example(3),example(6),'<Check ids={["Q-'+id+'-extra2","Q-'+id+'-concept"]} />',
+  '</Page>',investigation.replace(/^import .+$/gm,'').trim(),'<Page>',
   fs.readFileSync('scripts/sections/'+slug+'.mdx','utf8').trim(),
   '## תרגול מעמיק',example(7),example(8),example(9),'<Revisit id="pred-'+slug+'" />',
   '<Check ids={["Q-'+id+'-extra5","Q-'+id+'-extra3"]} />',

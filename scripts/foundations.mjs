@@ -31,7 +31,7 @@ export function writeLesson(save,fields,questions){
   '<summary>דוגמאות פתורות בשיעור ('+items.length+')</summary>',
   '<ol>',...items,'</ol>','</details>'].join('\n')
  const body=section.replace('<Spread',()=>index+'\n\n<Spread')
- const metadata={...fields,subtitle:data.subtitle,minutes:[80,90,90,70,85,90,85,80,85][Array.from(lessons.keys()).indexOf(id)]??75,
+ const metadata={...fields,subtitle:data.subtitle,minutes:[80,90,90,70,85,90,85,80,85][Array.from(lessons.keys()).indexOf(id)]??(body.length>30000?110:95),
   figures:Array.from(body.matchAll(/<Spread\s+fig="([^"]+)"/g),m=>m[1])}
  save('content/lessons/ch'+chapter+'/'+slug+'.mdx','---\n'+stringify(metadata)+'---\n\n'+body+'\n')
  const practice=[]
