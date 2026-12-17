@@ -3,15 +3,216 @@ practice:
   - id: W-6.4-01
     objectives:
       - OBJ-6.4-1
+    level: basic
+    prompt: למערכת עם $M=I$ ואופנים $\mathbf v_{1,2}=\tfrac1{\sqrt2}(1,\pm 1)^T$,
+      משחררים מ־$\boldsymbol\eta(0)=(2,0)^T$. מהו $Q_1(0)^2$?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: חשבו $Q_1(0)=(2+0)/\sqrt2$.
+      - kind: result
+        text: $Q_1(0)=\sqrt2$ ולכן $Q_1(0)^2=2$.
+  - id: W-6.4-02
+    objectives:
+      - OBJ-6.4-1
+    level: basic
+    prompt: בהמשך לשאלה הקודמת, אם $\omega_1=3$, מהי אנרגיית האופן הראשון $E_1$?
+    answer: $9$
+    solution:
+      - kind: reasoning
+        text: חשבו $\tfrac12\omega_1^2 Q_1(0)^2$.
+      - kind: result
+        text: $E_1=\tfrac12\cdot 9\cdot 2=9$.
+  - id: W-6.4-03
+    objectives:
+      - OBJ-6.4-2
     level: mid
-    prompt: מטריצת המסה היא היחידה. חשבו את ההיטל של $(x,2)$ על כיוון היחידה
-      הסימטרי. פתחו ביטוי כללי והציבו $x=7$.
-    answer: $6.36396$
+    prompt: עבור $M=\mathrm{diag}(1,2)$ והאופן המנורמל $\mathbf
+      v_1=\tfrac1{\sqrt3}(1,1)^T$, מהו $Q_1(0)$ עבור
+      $\boldsymbol\eta(0)=(0,\sqrt3)^T$?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: חשבו $\mathbf v_1^T M\boldsymbol\eta(0)=\frac1{\sqrt3}(1\cdot
+          0+2\cdot\sqrt3)$.
+      - kind: result
+        text: $Q_1(0)=2\sqrt3/\sqrt3=2$.
+  - id: W-6.4-04
+    objectives:
+      - OBJ-6.4-2
+    level: bagrut
+    prompt: בשתי מסות זהות ($m=1$) במנוחה מכים במסה הראשונה במתקף $J$. איזה שבר מן
+      האנרגיה הכוללת נכנס לאופן הסימטרי?
+    answer: $0.5$
+    solution:
+      - kind: reasoning
+        text: כאן $v_{11}=v_{21}=1/\sqrt2$.
+      - kind: result
+        text: שני האופנים מקבלים $\tfrac12(J^2/2)$, כלומר בדיוק חצי מהאנרגיה לכל אופן.
+  - id: W-6.4-05
+    objectives:
+      - OBJ-6.4-2
+    level: bagrut
+    prompt: למערכת עם $M=\mathrm{diag}(1,3)$ ואופן $\mathbf v_1\propto(1,1)^T$,
+      משחררים ממנוחה מ־$\boldsymbol\eta(0)=(x,-1)^T$. עבור איזה $x$ מתקיים
+      $Q_1(0)=0$?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: דרשו $\mathbf v_1^T M\boldsymbol\eta(0)=1\cdot x+3\cdot(-1)=0$.
+      - kind: result
+        text: "$x=3$: אז התנועה היא באופן השני בלבד."
+  - id: W-6.4-06
+    level: bagrut
+    objectives:
+      - OBJ-6.4-1
+      - OBJ-6.4-2
+    prompt: במערכת עם $M=\mathrm{diag}(1,2)$
+      ו־$K=\begin{pmatrix}4&-2\\-2&6\end{pmatrix}$ ידוע מ־6.3 כי $\omega_1^2=2,
+      \omega_2^2=5$ והאופנים המנורמלים הם $\mathbf v_1=\tfrac1{\sqrt3}(1,1)^T$
+      ו־$\mathbf v_2=\tfrac1{\sqrt6}(2,-1)^T$. משחררים ממנוחה
+      מ־$\boldsymbol\eta(0)=(3,0)^T$. חשבו את $Q_1(0), Q_2(0)$ ואת הפתרון המפורש
+      $\eta_1(t), \eta_2(t)$. בדקו כי סכום אנרגיות האופנים $E_1+E_2$ שווה בדיוק
+      לאנרגיה ההתחלתית $V(\boldsymbol\eta(0))$.
+    answer: "$\\eta_1(t)=\\cos(\\sqrt2\\,t)+2\\cos(\\sqrt5\\,t)$
+      ו־$\\eta_2(t)=\\cos(\\sqrt2\\,t)-\\cos(\\sqrt5\\,t)$. $E_1=3, E_2=15,
+      E_{\\rm tot}=18$: שישית מן האנרגיה נשארת לעד באופן האיטי וחמש שישיות באופן
+      המהיר."
     solution:
       - kind: law
-        text: $Q_i=v_i^TM\eta$
+        text: $Q_1(0)=\mathbf v_1^T M(3,0)^T=3/\sqrt3=\sqrt3$, ו־$Q_2(0)=\mathbf v_2^T
+          M(3,0)^T=6/\sqrt6=\sqrt6$. מציבים
+          ב־$\boldsymbol\eta(t)=Q_1(0)\cos(\sqrt2\,t)\mathbf
+          v_1+Q_2(0)\cos(\sqrt5\,t)\mathbf v_2$.
       - kind: manipulation
-        text: $Q=(x+2)/\sqrt2$
+        text: "$\\eta_1(t)=\\cos(\\sqrt2\\,t)+2\\cos(\\sqrt5\\,t)$
+          ו־$\\eta_2(t)=\\cos(\\sqrt2\\,t)-\\cos(\\sqrt5\\,t)$.
+          $E_1=\\tfrac12\\omega_1^2 Q_1(0)^2=\\tfrac12\\cdot 2\\cdot 3=3$,
+          ו־$E_2=\\tfrac12\\omega_2^2 Q_2(0)^2=\\tfrac12\\cdot 5\\cdot 6=15$.
+          סכומם $18$. ישירות: $V(3,0)=\\tfrac12\\cdot 4\\cdot 3^2=18$."
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $6.36396$.
+        text: "$E_1=3, E_2=15, E_{\\rm tot}=18$: שישית מן האנרגיה נשארת לעד באופן האיטי
+          וחמש שישיות באופן המהיר."
+  - prompt: במערכת סימטרית ($M=I, \omega_1=2, \omega_2=4$) משחררים ממנוחה
+      מ־$\boldsymbol\eta(0)=(2,0)^T$. מצאו את $\eta_1(t)$ ו־$\eta_2(t)$.
+    level: mid
+    answer: "$\\eta_1(t)=\\cos(2t)+\\cos(4t)$ ו־$\\eta_2(t)=\\cos(2t)-\\cos(4t)$.
+      בדקו ב־$t=0$: $(2,0)$!"
+    solution:
+      - kind: law
+        text: מחשבים $Q_1(0)=\sqrt2, Q_2(0)=\sqrt2$ ו־$\dot Q_{1,2}(0)=0$.
+      - kind: manipulation
+        text: $Q_1(t)=\sqrt2\cos(2t)$, $Q_2(t)=\sqrt2\cos(4t)$, ומציבים
+          ב־$\boldsymbol\eta=Q_1\mathbf v_1+Q_2\mathbf v_2$.
+      - kind: result
+        text: "$\\eta_1(t)=\\cos(2t)+\\cos(4t)$ ו־$\\eta_2(t)=\\cos(2t)-\\cos(4t)$. בדקו
+          ב־$t=0$: $(2,0)$!"
+    id: W-6.4-07
+    objectives:
+      - OBJ-6.4-1
+      - OBJ-6.4-2
+  - prompt: בפתרון מרובה אופנים $\boldsymbol\eta(t)=\sum_\alpha
+      A_\alpha\cos(\omega_\alpha t+\phi_\alpha)\mathbf v_\alpha$, מתי המערכת
+      חוזרת בדיוק למצבה ההתחלתי לאחר זמן סופי $T>0$?
+    level: mid
+    answer: אם $\omega_2/\omega_1$ אי־רציונלי (למשל $\sqrt2$), המערכת לעולם אינה
+      חוזרת בדיוק למצבה ההתחלתי (תנועה קוואזי־מחזורית), אף שכל אופן כשלעצמו
+      מחזורי.
+    solution:
+      - kind: law
+        text: דרוש ש־$\omega_\alpha T$ יהיה כפולה שלמה של $2\pi$ לכל אופן פעיל.
+      - kind: manipulation
+        text: מכאן שהיחס $\omega_\alpha/\omega_\beta$ חייב להיות מספר רציונלי לכל זוג
+          אופנים מעוררים.
+      - kind: result
+        text: אם $\omega_2/\omega_1$ אי־רציונלי (למשל $\sqrt2$), המערכת לעולם אינה חוזרת
+          בדיוק למצבה ההתחלתי (תנועה קוואזי־מחזורית), אף שכל אופן כשלעצמו
+          מחזורי.
+    id: W-6.4-08
+    objectives:
+      - OBJ-6.4-1
+      - OBJ-6.4-2
+  - prompt: אם פועל על המערכת כוח חיצוני $\mathbf F(t)$ (כך
+      ש־$M\ddot{\boldsymbol\eta}+K\boldsymbol\eta=\mathbf F(t)$), מהי המשוואה
+      לכל קואורדינטה נורמלית $Q_\alpha$?
+    level: bagrut
+    answer: "$\\ddot Q_\\alpha+\\omega_\\alpha^2 Q_\\alpha=\\mathbf
+      v_\\alpha^T\\mathbf F(t)$: כוח חיצוני בתדירות $\\omega_\\alpha$ יוצר תהודה
+      רק אם היטלו $\\mathbf v_\\alpha^T\\mathbf F\\ne 0$!"
+    solution:
+      - kind: law
+        text: מציבים $\boldsymbol\eta=V\mathbf Q$ ומכפילים משמאל ב־$V^T$.
+      - kind: manipulation
+        text: מכיוון ש־$V^T M V=I$ ו־$V^T K V=\Omega^2$, מתקבלת משוואה מנותקת לכל אופן.
+      - kind: result
+        text: "$\\ddot Q_\\alpha+\\omega_\\alpha^2 Q_\\alpha=\\mathbf
+          v_\\alpha^T\\mathbf F(t)$: כוח חיצוני בתדירות $\\omega_\\alpha$ יוצר
+          תהודה רק אם היטלו $\\mathbf v_\\alpha^T\\mathbf F\\ne 0$!"
+    id: W-6.4-09
+    objectives:
+      - OBJ-6.4-1
+      - OBJ-6.4-2
+  - prompt: מהו התנע הקנוני $P_\alpha=\partial L_{(2)}/\partial\dot Q_\alpha$ ומהו
+      ההמילטוניאן $H_{(2)}$ בקואורדינטות נורמליות?
+    level: bagrut
+    answer: "$H_{(2)}=\\tfrac12\\sum_\\alpha(P_\\alpha^2+\\omega_\\alpha^2
+      Q_\\alpha^2)$: כל אופן הוא מתנד הרמוני טהור במרחב הפאזה!"
+    solution:
+      - kind: law
+        text: גוזרים את $L_{(2)}=\tfrac12\sum_\alpha(\dot Q_\alpha^2-\omega_\alpha^2
+          Q_\alpha^2)$ לפי $\dot Q_\alpha$.
+      - kind: manipulation
+        text: $P_\alpha=\dot Q_\alpha$ (המסה האפקטיבית היא יחידה הודות לנרמול $V^T M
+          V=I$).
+      - kind: result
+        text: "$H_{(2)}=\\tfrac12\\sum_\\alpha(P_\\alpha^2+\\omega_\\alpha^2
+          Q_\\alpha^2)$: כל אופן הוא מתנד הרמוני טהור במרחב הפאזה!"
+    id: W-6.4-10
+    objectives:
+      - OBJ-6.4-1
+      - OBJ-6.4-2
+  - prompt: עבור $M=\mathrm{diag}(1,2)$ והאופנים המנורמלים $\mathbf
+      v_1=\tfrac1{\sqrt3}(1,1)^T, \mathbf v_2=\tfrac1{\sqrt6}(2,-1)^T$, סטודנט
+      חישב $Q_1(0)=\mathbf v_1^T\boldsymbol\eta(0)$ עבור
+      $\boldsymbol\eta(0)=(2,-1)^T$. מה קיבל ולמה זו טעות?
+    level: bagrut
+    answer: "עם $M$: $\\mathbf v_1^T M(2,-1)^T=\\tfrac1{\\sqrt3}(1\\cdot
+      2+2\\cdot(-1))=0$, בדיוק כנדרש."
+    solution:
+      - kind: law
+        text: הווקטור $(2,-1)^T$ הוא אופן 2 טהור, ולכן חייב להתקיים $Q_1(0)=0$.
+      - kind: manipulation
+        text: בלי $M$ קיבל הסטודנט $(2-1)/\sqrt3\ne0$, כלומר ערבוב כוזב של אופן 1!
+      - kind: result
+        text: "עם $M$: $\\mathbf v_1^T M(2,-1)^T=\\tfrac1{\\sqrt3}(1\\cdot
+          2+2\\cdot(-1))=0$, בדיוק כנדרש."
+    id: W-6.4-11
+    objectives:
+      - OBJ-6.4-1
+      - OBJ-6.4-2
+  - id: W-6.4-12
+    level: bagrut
+    objectives:
+      - OBJ-6.4-1
+      - OBJ-6.4-2
+    prompt: במערכת מ־6.3 ($M=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, $K=6I$,
+      $\omega_1=\sqrt2, \omega_2=\sqrt6$), משחררים ממנוחה
+      מ־$\boldsymbol\eta(0)=(1,0)^T$. מצאו את $Q_1(t), Q_2(t)$, את $\eta_1(t),
+      \eta_2(t)$, ואת היחס בין האנרגיה באופן המהיר לאנרגיה באופן האיטי.
+    answer: שני האופנים מקבלים אנרגיה שווה בדיוק ($E_2/E_1=1$) אף ש־$Q_1(0)^2=3
+      Q_2(0)^2$, כי יחס ריבועי התדירויות $\omega_2^2/\omega_1^2=3$ מקזז זאת!
+    solution:
+      - kind: law
+        text: מחשבים $M\boldsymbol\eta(0)=(2,1)^T$. ההיטלים הם
+          $Q_1(0)=\frac1{\sqrt6}(2+1)=\frac3{\sqrt6}$
+          ו־$Q_2(0)=\frac1{\sqrt2}(2-1)=\frac1{\sqrt2}$.
+      - kind: manipulation
+        text: "שחזור:
+          $\\eta_1(t)=\\frac12\\cos(\\sqrt2\\,t)+\\frac12\\cos(\\sqrt6\\,t)$,
+          $\\eta_2(t)=\\frac12\\cos(\\sqrt2\\,t)-\\frac12\\cos(\\sqrt6\\,t)$.
+          האנרגיות הן $E_1=\\tfrac12\\cdot 2\\cdot\\frac96=\\frac32$
+          ו־$E_2=\\tfrac12\\cdot 6\\cdot\\frac12=\\frac32$ (סכום $3=V(1,0)$)."
+      - kind: result
+        text: שני האופנים מקבלים אנרגיה שווה בדיוק ($E_2/E_1=1$) אף ש־$Q_1(0)^2=3
+          Q_2(0)^2$, כי יחס ריבועי התדירויות $\omega_2^2/\omega_1^2=3$ מקזז זאת!
 challenge: []

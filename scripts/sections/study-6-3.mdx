@@ -1,0 +1,95 @@
+## מטוטלת כפולה: פתרון מלא של הבעיה המוכללת
+
+נמשיך לחקור את המטוטלת הכפולה משיעור 6.2 (שתי מסות שוות $m$, שני מוטות באורך $\ell$, יחידות שבהן $g/\ell=1$), שבה $M=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ ו־$K=\begin{pmatrix}2&0\\0&1\end{pmatrix}$. כאן כל הצימוד הוא קינטי — ודווקא לכן הדוגמה ממחישה מדוע חובה לפתור את הבעיה המוכללת ולא את הערכים העצמיים של $K$ לבדה.
+
+<Example id="study-6-3-1" title="מציאת התדירויות והאופנים המנורמלים של מטוטלת כפולה">
+
+עבור $M=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ ו־$K=\begin{pmatrix}2&0\\0&1\end{pmatrix}$, מצאו את שני ריבועי התדירויות $\omega_1^2<\omega_2^2$, את יחסי הזוויות $\theta_2/\theta_1$ בכל אופן, ואת הווקטורים ה־$M$-אורתונורמליים.
+
+<Solution guided>
+
+**שלב 1 — המשוואה האופיינית.** נחשב את הדטרמיננטה של $K-\lambda M$:
+
+$$
+\det\begin{pmatrix}2-2\lambda&-\lambda\\-\lambda&1-\lambda\end{pmatrix}
+=(2-2\lambda)(1-\lambda)-\lambda^2
+=\lambda^2-4\lambda+2=0.
+$$
+
+לכן $\omega_1^2=2-\sqrt2\approx 0.586$ ו־$\omega_2^2=2+\sqrt2\approx 3.414$.
+
+**שלב 2 — יחסי הזוויות.** מהשורה השנייה $-\lambda\theta_1+(1-\lambda)\theta_2=0$ נקבל $\frac{\theta_2}{\theta_1}=\frac{\lambda}{1-\lambda}$.
+- לאופן הנמוך ($\lambda_1=2-\sqrt2$): $\frac{\theta_2}{\theta_1}=\frac{2-\sqrt2}{\sqrt2-1}=\sqrt2>0$. שני המוטות מתנדנדים **באותו כיוון**, והמוט התחתון בזווית גדולה פי $\sqrt2$.
+- לאופן הגבוה ($\lambda_2=2+\sqrt2$): $\frac{\theta_2}{\theta_1}=\frac{2+\sqrt2}{-1-\sqrt2}=-\sqrt2<0$. שני המוטות מתנדנדים **בכיוונים מנוגדים**.
+
+**שלב 3 — בדיקת $M$-אורתוגונליות ונרמול.** נבדוק את $(1,\sqrt2)^T$ ואת $(1,-\sqrt2)^T$:
+
+$$
+\begin{pmatrix}1&\sqrt2\end{pmatrix}\begin{pmatrix}2&1\\1&1\end{pmatrix}\begin{pmatrix}1\\-\sqrt2\end{pmatrix}
+=\begin{pmatrix}1&\sqrt2\end{pmatrix}\begin{pmatrix}2-\sqrt2\\1-\sqrt2\end{pmatrix}
+=(2-\sqrt2)+(\sqrt2-2)=0.
+$$
+
+והנורמות לפי $M$ הן $2+2\sqrt2+2=4+2\sqrt2$ ו־$4-2\sqrt2$. חלוקה בשורש הנורמה נותנת את שני האופנים ה־$M$-אורתונורמליים!
+
+</Solution>
+
+</Example>
+@@
+## למה אסור לחפש ערכים עצמיים של $K$ ואז לחלק ב־$M$
+
+טעות רווחת היא לנסות ללכסן את $K$ לחוד ואת $M$ לחוד, או להניח שאפשר לפתור $K\mathbf v=\mu\mathbf v$. בבעיה $M\ddot{\boldsymbol\eta}+K\boldsymbol\eta=\mathbf 0$, המטריצה הקובעת את התאוצה היא $M^{-1}K$ — ובדרך כלל $M^{-1}K$ **אינה סימטרית**!
+
+<Example id="study-6-3-2" title="מדוע מטריצת התאוצה אינה סימטרית ובכל זאת לכסינה בממשיים">
+
+הראו כיצד ההצבה $\mathbf u=M^{1/2}\mathbf v$ (כאשר $M^{1/2}$ הוא השורש הסימטרי החיובי של $M$) הופכת את הבעיה המוכללת $K\mathbf v=\omega^2 M\mathbf v$ לבעיית ערכים עצמיים סימטרית רגילה, ובדקו זאת במפורש עבור $M=\mathrm{diag}(1,4)$ ו־$K=[[5,-2],[-2,8]]$.
+
+<Solution>
+
+נציב $\mathbf v=M^{-1/2}\mathbf u$ ונכפול משמאל ב־$M^{-1/2}$:
+
+$$
+\left(M^{-1/2}KM^{-1/2}\right)\mathbf u=\omega^2\mathbf u.
+$$
+
+המטריצה $\widetilde K=M^{-1/2}KM^{-1/2}$ היא **סימטרית ממשית**, ולכן לפי המשפט הספקטרלי יש לה ערכים עצמיים ממשיים ובסיס אורתונורמלי רגיל $\mathbf u_\alpha^T\mathbf u_\beta=\delta_{\alpha\beta}$. תרגום חזרה ל־$\mathbf v_\alpha=M^{-1/2}\mathbf u_\alpha$ נותן מיד $\mathbf v_\alpha^T M\mathbf v_\beta=\mathbf u_\alpha^T\mathbf u_\beta=\delta_{\alpha\beta}$!
+
+**בדיקה מספרית:** כאן $M^{-1/2}=\mathrm{diag}(1,1/2)$, ולכן
+
+$$
+\widetilde K=\begin{pmatrix}1&0\\0&1/2\end{pmatrix}\begin{pmatrix}5&-2\\-2&8\end{pmatrix}\begin{pmatrix}1&0\\0&1/2\end{pmatrix}
+=\begin{pmatrix}5&-1\\-1&2\end{pmatrix}.
+$$
+
+מטריצה זו סימטרית (בניגוד ל־$M^{-1}K=[[5,-2],[-1/2,2]]$ שאינה סימטרית), וערכיה העצמיים הם $\omega^2=\frac{7\pm\sqrt{13}}{2}$.
+
+</Solution>
+
+</Example>
+
+## קיצור דרך חישובי: עקבה ודטרמיננטה כבדיקה אוטומטית
+
+בכל בעיית $2\times 2$ של תנודות קטנות, אחרי שפתרתם את $\det(K-\lambda M)=0$ ומצאתם $\lambda_1,\lambda_2$, בדקו תמיד שתי זהויות בשתי שניות:
+1. $\lambda_1\lambda_2=\det(K)/\det(M)$.
+2. $\lambda_1+\lambda_2=\operatorname{tr}(M^{-1}K)$.
+אם אחת משתי הזהויות נכשלת, נפלה טעות אלגברית בפתיחת הדטרמיננטה — אין טעם להמשיך למציאת האופנים לפני שמתקנים אותה.
+@@
+<Example id="study-6-3-3" title="איך משפיעה הגדלת מסה אחת על כל התדירויות העצמיות">
+
+מגדילים מעט את המסה השנייה $m_2\to m_2+\delta m$ ($\delta m>0$) במערכת שבה $M=\mathrm{diag}(m_1,m_2)$ ו־$K>0$ קבועה. הוכיחו בעזרת מנת ריילי כי אף אחת מהתדירויות העצמיות אינה יכולה לעלות (כלומר $\delta\omega_\alpha\le 0$).
+
+<Solution>
+
+לכל וקטור ניסיון $\mathbf u=(u_1,u_2)^T\ne\mathbf 0$, המכנה של מנת ריילי גדל או נשאר קבוע:
+
+$$
+\mathbf u^T M'\mathbf u=\mathbf u^T M\mathbf u+\delta m\,u_2^2 \ge \mathbf u^T M\mathbf u,
+$$
+
+בעוד המונה $\mathbf u^T K\mathbf u$ אינו משתנה. לכן לכל $\mathbf u$, $R'(\mathbf u)\le R(\mathbf u)$.
+
+בפרט, עבור האופן היסודי $\mathbf v_1$ של המערכת המקורית, $(\omega_1')^2=\min_{\mathbf u}R'(\mathbf u)\le R'(\mathbf v_1)\le R(\mathbf v_1)=\omega_1^2$. באותה רוח (לפי משפט המינימקס של קוראנט־פישר), גם התדירות הגבוהה אינה עולה — הוספת אינרציה לעולם אינה מקשיחה מערכת מכנית! התדירות נשארת קבועה רק אם $u_2=0$ באותו אופן (כלומר המסה שהגדלנו נמצאת בנקודת צומת שאינה זזה כלל).
+
+</Solution>
+
+</Example>

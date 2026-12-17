@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-6.1-1
+      - OBJ-6.1-2
     qualitative: true
     prompt: לפוטנציאל $V=xq^2+q^4$ מצאו את תוספת האנרגיה בקירוב ריבועי בהעתק עשירית
       מן האפס. איזו משוואה מתאימה כנקודת מוצא?
@@ -27,6 +28,46 @@ questions:
     explanation: במינימום רגיל השינוי הראשון באנרגיה ריבועי בהעתק. גזירה מורידה חזקה
       אחת ולכן הכוח המוביל ליניארי. כשהמשרעת גדלה יש לבחון את גודל האיברים
       שהוזנחו.
+  - type: numeric
+    id: Q-6.1-calc0
+    objectives: *a1
+    level: basic
+    prompt: לפוטנציאל $V=xq^2+q^4$ מצאו את תוספת האנרגיה בקירוב ריבועי בהעתק עשירית
+      מן האפס. הציבו $x=2$.
+    answer: 0.02
+    unit: ""
+    hints:
+      - $V(q_0+\eta)\simeq V(q_0)+\tfrac12 V''(q_0)\eta^2$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $0.02$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\Delta V\simeq x(0.1)^2=x/100$.
+    explanation: $V(q_0+\eta)\simeq V(q_0)+\tfrac12 V''(q_0)\eta^2$ $\Delta V\simeq
+      x(0.1)^2=x/100$ בהצבת $x=2$ מתקבלת התוצאה $0.02$.
+  - id: Q-6.1-extra1
+    type: numeric
+    objectives:
+      - OBJ-6.1-1
+    prompt: עבור $V(q)=3q^2-q^3+q^4$ מהי הקשיחות האפקטיבית $V''(0)$?
+    answer: 6
+    unit: ""
+    hints:
+      - גזרו פעמיים והציבו $q=0$.
+    level: basic
+    correctFeedback: נכון. $V'(q)=6q-3q^2+4q^3$ ולכן $V''(0)=6$.
+    wrongFeedback: גזרו פעמיים והציבו $q=0$.
+    explanation: $V'(q)=6q-3q^2+4q^3$ ולכן $V''(0)=6$.
+  - id: Q-6.1-extra2
+    type: numeric
+    objectives:
+      - OBJ-6.1-1
+    prompt: עבור $L=\tfrac12(2+q^2)\dot q^2-4q^2$ מהי תדירות התנודות הקטנות סביב $q=0$?
+    answer: 2
+    unit: ""
+    hints:
+      - קבעו $m_{\rm eff}=a(0)=2$ ו־$k_{\rm eff}=V''(0)=8$.
+    level: basic
+    correctFeedback: נכון. $\omega_0=\sqrt{8/2}=2$.
+    wrongFeedback: קבעו $m_{\rm eff}=a(0)=2$ ו־$k_{\rm eff}=V''(0)=8$.
+    explanation: $\omega_0=\sqrt{8/2}=2$.
   - id: Q-6.1-concept
     objectives: *a1
     type: mc
@@ -45,20 +86,6 @@ questions:
           גזירה מורידה חזקה אחת ולכן הכוח המוביל ליניארי. כשהמשרעת גדלה יש לבחון
           את גודל האיברים שהוזנחו.
   - type: numeric
-    id: Q-6.1-calc0
-    objectives: *a1
-    level: basic
-    prompt: לפוטנציאל $V=xq^2+q^4$ מצאו את תוספת האנרגיה בקירוב ריבועי בהעתק עשירית
-      מן האפס. הציבו $x=2$.
-    answer: 0.02
-    unit: ""
-    hints:
-      - $V(q_0+\eta)\simeq V(q_0)+\tfrac12 V''(q_0)\eta^2$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $0.02$.
-    wrongFeedback: בדקו את ההצבה בביטוי $\Delta V\simeq x(0.1)^2=x/100$.
-    explanation: $V(q_0+\eta)\simeq V(q_0)+\tfrac12 V''(q_0)\eta^2$ $\Delta V\simeq
-      x(0.1)^2=x/100$ בהצבת $x=2$ מתקבלת התוצאה $0.02$.
-  - type: numeric
     id: Q-6.1-calc1
     objectives: *a1
     level: mid
@@ -72,6 +99,20 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $\Delta V\simeq x(0.1)^2=x/100$.
     explanation: $V(q_0+\eta)\simeq V(q_0)+\tfrac12 V''(q_0)\eta^2$ $\Delta V\simeq
       x(0.1)^2=x/100$ בהצבת $x=5$ מתקבלת התוצאה $0.05$.
+  - id: Q-6.1-extra3
+    type: numeric
+    objectives:
+      - OBJ-6.1-2
+    prompt: עבור פוטנציאל לנארד־ג׳ונס מוקטן $V(r)=r^{-4}-2r^{-2}$ היכן נמצא המינימום
+      $r_0>0$?
+    answer: 1
+    unit: ""
+    hints:
+      - פתרו $V'(r)=-4r^{-5}+4r^{-3}=0$.
+    level: mid
+    correctFeedback: נכון. מקבלים $r^2=1$ ולכן $r_0=1$.
+    wrongFeedback: פתרו $V'(r)=-4r^{-5}+4r^{-3}=0$.
+    explanation: מקבלים $r^2=1$ ולכן $r_0=1$.
   - type: numeric
     id: Q-6.1-change
     objectives: *a1
@@ -84,3 +125,30 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $\Delta V\simeq x(0.1)^2=x/100$ הערך הסופי הוא $0.06$ וההתחלתי $0.01$.
+  - id: Q-6.1-extra4
+    type: numeric
+    objectives:
+      - OBJ-6.1-2
+    prompt: עבור $V(r)=r^{-4}-2r^{-2}$ מהו הערך של $V''(r_0)$ במינימום?
+    answer: 8
+    unit: ""
+    hints:
+      - "גזרו שנית: $V''(r)=20r^{-6}-12r^{-4}$."
+    level: bagrut
+    correctFeedback: נכון. בהצבת $r_0=1$ מקבלים $V''(1)=20-12=8$.
+    wrongFeedback: "גזרו שנית: $V''(r)=20r^{-6}-12r^{-4}$."
+    explanation: בהצבת $r_0=1$ מקבלים $V''(1)=20-12=8$.
+  - id: Q-6.1-extra5
+    type: numeric
+    objectives:
+      - OBJ-6.1-2
+    prompt: עבור $V(q)=2q^2+q^3$ באיזה העתק חיובי $\eta$ מגיע האיבר המעוקב לעשרה
+      אחוזים מן האיבר הריבועי?
+    answer: 0.2
+    unit: ""
+    hints:
+      - השוו $\eta^3/(2\eta^2)=0.1$.
+    level: bagrut
+    correctFeedback: נכון. מקבלים $\eta/2=0.1$, כלומר $\eta=0.2$.
+    wrongFeedback: השוו $\eta^3/(2\eta^2)=0.1$.
+    explanation: מקבלים $\eta/2=0.1$, כלומר $\eta=0.2$.

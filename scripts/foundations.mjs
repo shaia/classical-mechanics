@@ -5,6 +5,7 @@ import { parse, stringify } from 'yaml'
 const source=name=>fs.readFileSync('scripts/'+name,'utf8').replace(/^\uFEFF/,'').trim()
 const lines=name=>source(name+'.txt').split(/\r?\n/).map(line=>line.split('|'))
 const problems=parse(source('worked.yaml'))
+const followUp=new Map(lines('study-problems').map(([id,...parts])=>[id,parts]))
 const lessons=new Map()
 let lesson
 for(const row of lines('foundations')){
@@ -52,13 +53,18 @@ export function writeLesson(save,fields,questions){
  for (const [i,problem] of (data.advanced??problems[id]).entries()) {
   practice.push({...problem,id:'W-'+id+'-'+String(7+i).padStart(2,'0'),objectives:objectives.map(o=>o.id)})
  }
+ if(followUp.has(id)){
+  const [prompt,law,work,result]=followUp.get(id)
+  practice.push({id:'W-'+id+'-12',level:'bagrut',objectives:objectives.map(o=>o.id),prompt,answer:result,
+   solution:[{kind:'law',text:law},{kind:'manipulation',text:work},{kind:'result',text:result}]})
+ }
  save('content/questions/ch'+chapter+'/'+slug+'.yaml',{chapter,questions})
  save('content/workbook/'+slug+'.yaml',{lesson:id,practice,challenge:[]})
  return true
 }
 
 export function writeReview(save,n,chapter){
- if(n>5)return false
+ if(n>6)return false
  const problems=[...lines('problems'),...review].filter(([id])=>id.startsWith(n+'.'))
  const questions=problems.map(([id,title,prompt,...parts],index)=>({
   id:'Q-'+n+'-bagrut-'+(index+1),type:'bagrut',prompt,title,

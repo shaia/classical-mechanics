@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-6.3-1
+      - OBJ-6.3-2
     qualitative: true
     prompt: בכיוון עצמי נתון $Kv=8v,\ Mv=xv$. חשבו תדירות זוויתית חיובית. איזו
       משוואה מתאימה כנקודת מוצא?
@@ -27,6 +28,47 @@ questions:
     explanation: מציבים תנודה בעלת תדירות משותפת לכל הרכיבים. כדי שווקטור המשרעות לא
       יתאפס המטריצה הפועלת עליו חייבת להיות סינגולרית. השורשים נותנים ריבועי
       תדירויות.
+  - type: numeric
+    id: Q-6.3-calc0
+    objectives: *a1
+    level: basic
+    prompt: בכיוון עצמי נתון $Kv=8v,\ Mv=xv$. חשבו תדירות זוויתית חיובית. הציבו $x=2$.
+    answer: 2
+    unit: ""
+    hints:
+      - $\det(K-\omega^2 M)=0$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $2$.
+    wrongFeedback: בדקו את ההצבה בביטוי $8-x\omega^2=0\Rightarrow\omega=\sqrt{8/x}$.
+    explanation: $\det(K-\omega^2 M)=0$ $8-x\omega^2=0\Rightarrow\omega=\sqrt{8/x}$
+      בהצבת $x=2$ מתקבלת התוצאה $2$.
+  - id: Q-6.3-extra1
+    type: numeric
+    objectives:
+      - OBJ-6.3-1
+    prompt: עבור $M=\mathrm{diag}(1,2)$ ו־$K=[[4,-2],[-2,6]]$, מהו סכום ריבועי
+      התדירויות $\omega_1^2+\omega_2^2$?
+    answer: 7
+    unit: ""
+    hints:
+      - חשבו $\operatorname{tr}(M^{-1}K)=K_{11}/M_{11}+K_{22}/M_{22}$.
+    level: basic
+    correctFeedback: נכון. $4/1+6/2=4+3=7$.
+    wrongFeedback: חשבו $\operatorname{tr}(M^{-1}K)=K_{11}/M_{11}+K_{22}/M_{22}$.
+    explanation: $4/1+6/2=4+3=7$.
+  - id: Q-6.3-extra2
+    type: numeric
+    objectives:
+      - OBJ-6.3-1
+    prompt: עבור אותן מטריצות $M=\mathrm{diag}(1,2)$ ו־$K=[[4,-2],[-2,6]]$, מהי
+      המכפלה $\omega_1^2\omega_2^2$?
+    answer: 10
+    unit: ""
+    hints:
+      - חשבו $\det(K)/\det(M)$.
+    level: basic
+    correctFeedback: נכון. $\det K=24-4=20$, $\det M=2$, ולכן המכפלה $20/2=10$.
+    wrongFeedback: חשבו $\det(K)/\det(M)$.
+    explanation: $\det K=24-4=20$, $\det M=2$, ולכן המכפלה $20/2=10$.
   - id: Q-6.3-concept
     objectives: *a1
     type: mc
@@ -45,19 +87,6 @@ questions:
           שווקטור המשרעות לא יתאפס המטריצה הפועלת עליו חייבת להיות סינגולרית.
           השורשים נותנים ריבועי תדירויות.
   - type: numeric
-    id: Q-6.3-calc0
-    objectives: *a1
-    level: basic
-    prompt: בכיוון עצמי נתון $Kv=8v,\ Mv=xv$. חשבו תדירות זוויתית חיובית. הציבו $x=2$.
-    answer: 2
-    unit: ""
-    hints:
-      - $\det(K-\omega^2 M)=0$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $2$.
-    wrongFeedback: בדקו את ההצבה בביטוי $8-x\omega^2=0\Rightarrow\omega=\sqrt{8/x}$.
-    explanation: $\det(K-\omega^2 M)=0$ $8-x\omega^2=0\Rightarrow\omega=\sqrt{8/x}$
-      בהצבת $x=2$ מתקבלת התוצאה $2$.
-  - type: numeric
     id: Q-6.3-calc1
     objectives: *a1
     level: mid
@@ -70,6 +99,19 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $8-x\omega^2=0\Rightarrow\omega=\sqrt{8/x}$.
     explanation: $\det(K-\omega^2 M)=0$ $8-x\omega^2=0\Rightarrow\omega=\sqrt{8/x}$
       בהצבת $x=5$ מתקבלת התוצאה $1.26491$.
+  - id: Q-6.3-extra3
+    type: numeric
+    objectives:
+      - OBJ-6.3-2
+    prompt: מתוך הסכום $7$ והמכפלה $10$ שקיבלתם, מהו ריבוע התדירות הנמוכה $\omega_1^2$?
+    answer: 2
+    unit: ""
+    hints:
+      - פתרו $\lambda^2-7\lambda+10=0$.
+    level: mid
+    correctFeedback: נכון. השורשים הם $2$ ו־$5$, ולכן $\omega_1^2=2$.
+    wrongFeedback: פתרו $\lambda^2-7\lambda+10=0$.
+    explanation: השורשים הם $2$ ו־$5$, ולכן $\omega_1^2=2$.
   - type: numeric
     id: Q-6.3-change
     objectives: *a1
@@ -82,3 +124,31 @@ questions:
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $8-x\omega^2=0\Rightarrow\omega=\sqrt{8/x}$ הערך הסופי הוא
       $1.1547$ וההתחלתי $2.82843$.
+  - id: Q-6.3-extra4
+    type: numeric
+    objectives:
+      - OBJ-6.3-2
+    prompt: עבור $M=\mathrm{diag}(1,2), K=[[4,-2],[-2,6]]$ ו־$\omega_1^2=2$, מהו
+      היחס $v_2/v_1$ באופן הנמוך?
+    answer: 1
+    unit: ""
+    hints:
+      - הציבו בשורה הראשונה $(4-2)v_1-2v_2=0$.
+    level: bagrut
+    correctFeedback: נכון. $2v_1-2v_2=0$ נותן $v_2/v_1=1$, כלומר כיוון $(1,1)^T$.
+    wrongFeedback: הציבו בשורה הראשונה $(4-2)v_1-2v_2=0$.
+    explanation: $2v_1-2v_2=0$ נותן $v_2/v_1=1$, כלומר כיוון $(1,1)^T$.
+  - id: Q-6.3-extra5
+    type: numeric
+    objectives:
+      - OBJ-6.3-2
+    prompt: בהמשך לשאלה הקודמת, אם $\mathbf v_1=(1,1)^T$ ו־$M=\mathrm{diag}(1,2)$,
+      מהו היחס $v_2/v_1$ של האופן השני $\mathbf v_2$?
+    answer: -0.5
+    unit: ""
+    hints:
+      - השתמשו ב־$\mathbf v_1^T M\mathbf v_2=1\cdot v_1+2\cdot v_2=0$.
+    level: bagrut
+    correctFeedback: נכון. $v_1+2v_2=0\Rightarrow v_2/v_1=-1/2$, כלומר $(2,-1)^T$.
+    wrongFeedback: השתמשו ב־$\mathbf v_1^T M\mathbf v_2=1\cdot v_1+2\cdot v_2=0$.
+    explanation: $v_1+2v_2=0\Rightarrow v_2/v_1=-1/2$, כלומר $(2,-1)^T$.

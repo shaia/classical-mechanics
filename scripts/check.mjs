@@ -21,7 +21,7 @@ for(const {n,lessons} of chapters){
   const f=models[i++]
   for(let t=10;t<=100;t++)assert.ok(Number.isFinite(f(t/10)))
   const {questions}=read('questions/ch'+n+'/'+slug)
-  if(n<=5){
+  if(n<=6){
    const examples=Array.from(text.matchAll(/<Example id="([^"]+)"/g),m=>m[1])
    assert.ok(examples.length>=6,id)
    if(n>=2){
@@ -36,7 +36,7 @@ for(const {n,lessons} of chapters){
    assert.equal(new Set(examples).size,examples.length,id)
    for(const anchor of examples)assert.ok(text.includes('href="#'+anchor+'"'),anchor)
    assert.equal(questions.length,10,id)
-   assert.equal(read('workbook/'+slug).practice.length,11,id)
+   assert.equal(read('workbook/'+slug).practice.length,n>=4?12:11,id)
    for(const o of objectives)assert.ok(questions.some(q=>q.objectives.includes(o.id)),id)
    for(const [,ref] of text.matchAll(/"(Q-[^"]+)"/g))assert.ok(questions.some(q=>q.id===ref),ref)
   }

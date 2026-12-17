@@ -3,15 +3,220 @@ practice:
   - id: W-6.7-01
     objectives:
       - OBJ-6.7-1
+    level: basic
+    prompt: עבור $\ddot q+q+0.4q^3=0$ במשרעת $A=0.5$, מהו התיקון המוביל
+      $\Delta\omega=\frac{3\alpha}{8\omega_0}A^2$?
+    answer: $0.0375$
+    solution:
+      - kind: reasoning
+        text: הציבו $\omega_0=1, \alpha=0.4, A=0.5$.
+      - kind: result
+        text: $\Delta\omega=\frac{3\cdot 0.4}{8}\cdot 0.25=0.15\cdot 0.25=0.0375$.
+  - id: W-6.7-02
+    objectives:
+      - OBJ-6.7-1
+    level: basic
+    prompt: עבור $\ddot q+4q+2q^2=0$ במשרעת $A=1$, מהו ממוצע המקום $\langle
+      q\rangle=-\frac{\beta A^2}{2\omega_0^2}$?
+    answer: $-0.25$
+    solution:
+      - kind: reasoning
+        text: שימו לב ש־$\omega_0^2=4$ (ולא $2$) ו־$\beta=2$.
+      - kind: result
+        text: $\langle q\rangle=-2\cdot 1/(2\cdot 4)=-0.25$.
+  - id: W-6.7-03
+    objectives:
+      - OBJ-6.7-2
     level: mid
-    prompt: עבור $\alpha=0.01$ ומשרעת $x$ חשבו את התיקון המוביל לריבוע התדירות בהנחה
-      שהוא קטן. פתחו ביטוי כללי והציבו $x=7$.
-    answer: $0.3675$
+    prompt: עבור $\ddot q+q+0.6q^2=0$ במשרעת $A=1$, מהי הסטת התדירות
+      $\Delta\omega=-\frac{5\beta^2}{12\omega_0^3}A^2$?
+    answer: $-0.15$
+    solution:
+      - kind: reasoning
+        text: הציבו $\omega_0=1, \beta=0.6, A=1$.
+      - kind: result
+        text: $\Delta\omega=-\frac{5\cdot 0.36}{12}=-0.15$.
+  - id: W-6.7-04
+    objectives:
+      - OBJ-6.7-2
+    level: bagrut
+    prompt: עבור $\ddot q+q+0.8q^3=0$ במשרעת $A=1$, מהי משרעת ההרמוניה השלישית
+      $\frac{\alpha A^3}{32\omega_0^2}$?
+    answer: $0.025$
+    solution:
+      - kind: reasoning
+        text: חשבו $\alpha/(32\omega_0^2)$.
+      - kind: result
+        text: "$0.8/32=0.025$: רק $2.5\\%$ מן ההרמוניה היסודית!"
+  - id: W-6.7-05
+    objectives:
+      - OBJ-6.7-2
+    level: bagrut
+    prompt: מטוטלת משוחררת מזווית $A=0.4\,\text{rad}$. מהו השינוי היחסי בזמן המחזור
+      $(T-T_0)/T_0\simeq A^2/16$?
+    answer: $0.01$
+    solution:
+      - kind: reasoning
+        text: חשבו $0.4^2/16$.
+      - kind: result
+        text: $0.16/16=0.01$, כלומר התארכות של אחוז אחד בלבד.
+  - id: W-6.7-06
+    level: bagrut
+    objectives:
+      - OBJ-6.7-1
+      - OBJ-6.7-2
+    prompt: אטום במסה $m$ נע בפוטנציאל חד־ממדי $V(q)=\tfrac12 m\omega_0^2
+      q^2-\tfrac13 m\gamma_3 q^3+\tfrac14 m\gamma_4 q^4$ (עם
+      $\gamma_3,\gamma_4>0$). מצאו את ההסטה הממוצעת $\langle q\rangle$ כפונקציה
+      של אנרגיית התנודה $E$ בסדר המוביל והסבירו את הסימן שלה. באיזה תנאי על
+      $\gamma_3$ ו־$\gamma_4$ תדירות התנודה **יורדת** כשמחממים את הגביש (מגדילים
+      את $E$)?
+    answer: "$\\langle q\\rangle\\simeq\\frac{\\gamma_3 E}{m\\omega_0^4}>0$: האטום
+      זז בממוצע לכיוון החיובי שבו הפוטנציאל רך יותר, ובפרופורציה ישירה לאנרגיה
+      (ולטמפרטורה $E\\simeq k_B T$). $\\gamma_4 <
+      \\frac{10\\gamma_3^2}{9\\omega_0^2}$: בקשרים בין־אטומיים ריאליסטיים (כמו
+      מורס ולנארד־ג׳ונס) תנאי זה מתקיים ולכן גבישים אכן מתרככים מעט בחימום."
     solution:
       - kind: law
-        text: $\ddot q+\omega_0^2q+\alpha q^3=0$
+        text: משוואת התנועה היא $\ddot q+\omega_0^2 q-\gamma_3 q^2+\gamma_4 q^3=0$,
+          כלומר $\beta=-\gamma_3$. בסדר המוביל $E\simeq\tfrac12 m\omega_0^2
+          A^2\Rightarrow A^2\simeq 2E/(m\omega_0^2)$. מציבים ב־$\langle
+          q\rangle=-\beta A^2/(2\omega_0^2)$.
       - kind: manipulation
-        text: $ \Delta\omega^2\simeq3\alpha x^2/4=0.0075x^2$
+        text: "$\\langle q\\rangle\\simeq\\frac{\\gamma_3 E}{m\\omega_0^4}>0$: האטום זז
+          בממוצע לכיוון החיובי שבו הפוטנציאל רך יותר, ובפרופורציה ישירה לאנרגיה
+          (ולטמפרטורה $E\\simeq k_B T$). התיקון לתדירות הוא
+          $\\Delta\\omega=\\left(\\frac{3\\gamma_4}{8\\omega_0}-\\frac{5\\gamma\
+          _3^2}{12\\omega_0^3}\\right)A^2$. תדירות יורדת כאשר הביטוי בסוגריים
+          שלילי."
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $0.3675$.
+        text: "$\\gamma_4 < \\frac{10\\gamma_3^2}{9\\omega_0^2}$: בקשרים בין־אטומיים
+          ריאליסטיים (כמו מורס ולנארד־ג׳ונס) תנאי זה מתקיים ולכן גבישים אכן
+          מתרככים מעט בחימום."
+  - prompt: בפוטנציאל $V=\tfrac12\omega_0^2 q^2+\tfrac13\beta q^3+\tfrac14\alpha
+      q^4$, מהו הקשר בין $\alpha$ ל־$\beta$ המאפס את תיקון התדירות מסדר $A^2$?
+    level: mid
+    answer: עבור $\alpha=\frac{10\beta^2}{9\omega_0^2}$ ההקשחה הרביעונית והריכוך
+      המעוקב מקזזים זה את זה בדיוק בסדר $A^2$, וזמן המחזור נותר קבוע עד סדר
+      $A^4$!
+    solution:
+      - kind: law
+        text: "מאפסים את הסוגריים ב־$\\omega^{(2)}$:
+          $\\frac{3\\alpha}{8\\omega_0}-\\frac{5\\beta^2}{12\\omega_0^3}=0$."
+      - kind: manipulation
+        text: "פותרים עבור $\\alpha$: $\\alpha=\\frac{10\\beta^2}{9\\omega_0^2}$."
+      - kind: result
+        text: עבור $\alpha=\frac{10\beta^2}{9\omega_0^2}$ ההקשחה הרביעונית והריכוך
+          המעוקב מקזזים זה את זה בדיוק בסדר $A^2$, וזמן המחזור נותר קבוע עד סדר
+          $A^4$!
+    id: W-6.7-07
+    objectives:
+      - OBJ-6.7-1
+      - OBJ-6.7-2
+  - prompt: בדקו את סימן הסטת התדירות $\Delta\omega$ בפוטנציאל מורס
+      $V(q)=D(1-e^{-q})^2$ ($m=1$, $D=1/2$, כך ש־$\omega_0=1$).
+    level: mid
+    answer: "$\\omega(A)\\simeq 1-\\tfrac12 A^2$: פוטנציאל מורס מתרכך תמיד עם
+      האנרגיה (תכונה ידועה מספקטרום ויברציוני של מולקולות, שבו מרווחי הרמות
+      מצטופפים לקראת פירוק)!"
+    solution:
+      - kind: law
+        text: מפתחים $V(q)=\tfrac12(q-\tfrac12 q^2+\tfrac16 q^3)^2=\tfrac12 q^2-\tfrac12
+          q^3+\tfrac{7}{24}q^4+\dots$, ולכן $V'(q)=q-\tfrac32 q^2+\tfrac76 q^3$.
+      - kind: manipulation
+        text: "מזהים $\\beta=-3/2$ ו־$\\alpha=7/6$. מציבים:
+          $\\frac{3\\alpha}{8}-\\frac{5\\beta^2}{12}=\\frac{7}{16}-\\frac{45}{4\
+          8}=\\frac{21-45}{48}=-\\frac12$."
+      - kind: result
+        text: "$\\omega(A)\\simeq 1-\\tfrac12 A^2$: פוטנציאל מורס מתרכך תמיד עם האנרגיה
+          (תכונה ידועה מספקטרום ויברציוני של מולקולות, שבו מרווחי הרמות מצטופפים
+          לקראת פירוק)!"
+    id: W-6.7-08
+    objectives:
+      - OBJ-6.7-1
+      - OBJ-6.7-2
+  - prompt: הוכיחו בדרך קצרה בלי הפרעות כי $\langle
+      q\rangle\simeq-\frac{\beta}{2\omega_0^2}A^2$ עבור $\ddot q+\omega_0^2
+      q+\beta q^2=0$.
+    level: bagrut
+    answer: מציבים בסדר המוביל $\langle q^2\rangle\simeq\langle A^2\cos^2\omega_0
+      t\rangle=\tfrac12 A^2$, ומקבלים מיד $\langle q\rangle\simeq-\frac{\beta
+      A^2}{2\omega_0^2}$!
+    solution:
+      - kind: law
+        text: ממצעים את משוואת התנועה על מחזור שלם $T$.
+      - kind: manipulation
+        text: מאחר שהתנועה מחזורית, $\langle\ddot q\rangle=\frac1T[\dot q(T)-\dot
+          q(0)]=0$, ולכן $\omega_0^2\langle q\rangle+\beta\langle q^2\rangle=0$.
+      - kind: result
+        text: מציבים בסדר המוביל $\langle q^2\rangle\simeq\langle A^2\cos^2\omega_0
+          t\rangle=\tfrac12 A^2$, ומקבלים מיד $\langle
+          q\rangle\simeq-\frac{\beta A^2}{2\omega_0^2}$!
+    id: W-6.7-09
+    objectives:
+      - OBJ-6.7-1
+      - OBJ-6.7-2
+  - prompt: במתנד $\ddot q+\omega_0^2 q+\alpha q^3=0$ המשוחרר ממנוחה מ־$q(0)=A$,
+      מדוע המשרעת של $\cos(\omega t)$ היא $A-\frac{\alpha A^3}{32\omega_0^2}$
+      ולא $A$?
+    level: bagrut
+    answer: פותרים בסדר המוביל ומקבלים $A_1=A-\frac{\alpha A^3}{32\omega_0^2}$, כך
+      ש־$q(0)=A$ מתקיים בדיוק!
+    solution:
+      - kind: law
+        text: הפתרון הוא $q(\tau)=A_1\cos\tau+\frac{\alpha
+          A_1^3}{32\omega_0^2}\cos(3\tau)$.
+      - kind: manipulation
+        text: ב־$\tau=0$ דרוש $q(0)=A_1+\frac{\alpha A_1^3}{32\omega_0^2}=A$.
+      - kind: result
+        text: פותרים בסדר המוביל ומקבלים $A_1=A-\frac{\alpha A^3}{32\omega_0^2}$, כך
+          ש־$q(0)=A$ מתקיים בדיוק!
+    id: W-6.7-10
+    objectives:
+      - OBJ-6.7-1
+      - OBJ-6.7-2
+  - prompt: מדוע בחיבור איבר אנהרמוני $q_1^2 q_2$ בין שני אופנים נורמליים בעלי
+      תדירויות $\omega_2\simeq 2\omega_1$ מתרחש מעבר אנרגיה דרמטי בין האופנים?
+    level: bagrut
+    answer: זוהי **תהודת פרמי** (או מטוטלת־קפיץ אלסטית ביחס $2:1$), שבה אנרגיה עוברת
+      הלוך ושוב בין תנודה אנכית לתנודת מטוטלת אף שהאופנים הליניאריים מנותקים.
+    solution:
+      - kind: law
+        text: במשוואה של $Q_2$ מופיע כוח אילוץ $\propto Q_1^2\propto\cos^2(\omega_1
+          t)=\tfrac12(1+\cos 2\omega_1 t)$.
+      - kind: manipulation
+        text: אם $\omega_2=2\omega_1$, תדירות $2\omega_1$ פוגעת בדיוק בתהודה של האופן
+          השני!
+      - kind: result
+        text: זוהי **תהודת פרמי** (או מטוטלת־קפיץ אלסטית ביחס $2:1$), שבה אנרגיה עוברת
+          הלוך ושוב בין תנודה אנכית לתנודת מטוטלת אף שהאופנים הליניאריים
+          מנותקים.
+    id: W-6.7-11
+    objectives:
+      - OBJ-6.7-1
+      - OBJ-6.7-2
+  - id: W-6.7-12
+    level: bagrut
+    objectives:
+      - OBJ-6.7-1
+      - OBJ-6.7-2
+    prompt: חרוז במסה $m$ נע בפוטנציאל $V(q)=\tfrac12 k q^2+\tfrac13 b q^3+\tfrac14
+      c q^4$ ($k=m=1$, $b=-0.3$, $c=0.2$). מצאו לפי פואנקרה־לינדשטדט את התדירות
+      $\omega(A)$ ואת הממוצע $\langle q\rangle$ עבור $A=0.5$, וקבעו אם הבור
+      מתקשה או מתרכך בסך הכול.
+    answer: "$\\omega(0.5)\\approx 1.0094$ ו־$\\langle q\\rangle\\approx +0.0375$:
+      הבור מתקשה בסך הכול כי ההקשחה הרביעונית כפולה מן הריכוך המעוקב."
+    solution:
+      - kind: law
+        text: ממשוואת התנועה $\ddot q+q-0.3q^2+0.2q^3=0$ מזהים $\omega_0=1, \beta=-0.3,
+          \alpha=0.2$. מציבים
+          ב־$\Delta\omega=(\frac38\alpha-\frac{5}{12}\beta^2)A^2$ וב־$\langle
+          q\rangle=-\frac{\beta A^2}{2}$.
+      - kind: manipulation
+        text: $\frac38(0.2)=0.075$ ו־$\frac{5}{12}(0.09)=0.0375$, לכן
+          $\Delta\omega=(0.075-0.0375)\cdot 0.25=+0.009375$. הממוצע הוא $\langle
+          q\rangle=-(-0.3)(0.25)/2=+0.0375$.
+      - kind: result
+        text: "$\\omega(0.5)\\approx 1.0094$ ו־$\\langle q\\rangle\\approx +0.0375$:
+          הבור מתקשה בסך הכול כי ההקשחה הרביעונית כפולה מן הריכוך המעוקב."
 challenge: []

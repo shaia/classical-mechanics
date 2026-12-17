@@ -157,6 +157,65 @@ function scene(model:ModelId,x:number,b:number):[string,preact.JSX.Element]|null
    {arrow(194,80,194+70*cos(q),80-70*sin(q))}
   </g>]
  }
+ case '6.1-0':{
+  const well=(q:number)=>.5*q*q-b*q**3/3+.125*q**4
+  return ['הבור המדויק בירוק והפרבולה המשיקה בכתום',<g>
+   {path(t=>{const q=-1.2+2.7*t;return [180+90*q,84-42*well(q)]},ink)}
+   {path(t=>{const q=-1.2+2.7*t;return [180+90*q,84-42*.5*q*q]},accent)}
+   {dot(180+90*x,84-42*well(x),5,accent)}
+  </g>]
+ }
+ case '6.2-0':{
+  const u=200+50*cos(x),v=54-36*sin(x)
+  return ['כיוון ההעתק על אליפסת הפוטנציאל',<g>
+   {path(t=>{const th=2*PI*t,r=36/Math.sqrt(Math.max(.3,2+b*sin(2*th)));return [200+1.4*r*cos(th),54-r*sin(th)]},ink)}
+   {line(200,54,u,v,accent)}{dot(u,v,5,accent)}
+  </g>]
+ }
+ case '6.3-1':{
+  const u=200+56*cos(x),v=54-40*sin(x)
+  return ['וקטור ניסיון במישור הקואורדינטות',<g>
+   {line(120,54,280,54,'#888')}{line(200,12,200,96,'#888')}
+   {arrow(200,54,u,v,ink)}{dot(u,v,4,accent)}
+  </g>]
+ }
+ case '6.4-0':
+ case '6.5-0':{
+  const w1=model==='6.4-0'?2:3,w2=Math.sqrt(w1*w1+2*b)
+  const q1=.5*(cos(w1*x)+cos(w2*x)),q2=.5*(cos(w1*x)-cos(w2*x))
+  const u1=145+28*q1,u2=255+28*q2
+  return ['שתי מסות מצומדות בין קירות ברגע הנבחר',<g>
+   {line(45,26,45,82)}{line(355,26,355,82)}
+   {path(s=>[45+(u1-45)*s,54+6*sin(12*PI*s)],ink)}
+   {path(s=>[u1+(u2-u1)*s,54+6*sin(12*PI*s)],accent)}
+   {path(s=>[u2+(355-u2)*s,54+6*sin(12*PI*s)],ink)}
+   {dot(u1,54,10,ink)}{dot(u2,54,10,accent)}
+  </g>]
+ }
+ case '6.5-1':{
+  const rMid=Math.min(18,8+4*Math.sqrt(x))
+  return ['האופן האנטי־סימטרי במולקולה תלת־אטומית',<g>
+   {line(90,54,310,54,'#888')}
+   {dot(110,54,9,ink)}{dot(200,54,rMid,accent)}{dot(290,54,9,ink)}
+   {arrow(110,30,136,30,ink)}{arrow(290,30,316,30,ink)}{arrow(200,30,174,30,accent)}
+  </g>]
+ }
+ case '6.6-0':{
+  const len=42+14*b*cos(x*2)
+  return ['מטוטלת שאורך החוט שלה מתנודד בתדירות האפנון',<g>
+   {line(150,18,250,18)}{dot(200,18,4,accent)}
+   {line(200,18,200+len*sin(.45),18+len*cos(.45),ink)}
+   {dot(200+len*sin(.45),18+len*cos(.45),8,ink)}
+  </g>]
+ }
+ case '6.7-0':{
+  const well=(q:number)=>.5*q*q+.25*b*q**4
+  return ['פוטנציאל דאפינג בירוק והפרבולה ההרמונית בכתום',<g>
+   {path(t=>{const q=-1.2+2.4*t;return [200+90*q,86-46*well(q)]},ink)}
+   {path(t=>{const q=-1.2+2.4*t;return [200+90*q,86-46*.5*q*q]},accent)}
+   {line(200-90*x,86-46*well(x),200+90*x,86-46*well(x),accent)}
+  </g>]
+ }
  default:return null
  }
 }

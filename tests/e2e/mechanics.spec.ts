@@ -1,10 +1,10 @@
 import {test,expect} from '@playwright/test'
-for(const chapter of [2,3,4,5]){
+for(const chapter of [2,3,4,5,6]){
  test('chapter '+chapter+' examples, plots, practice and predictions',async({page})=>{
   test.setTimeout(120000)
   const errors:string[]=[]
   page.on('pageerror',error=>errors.push(error.message))
-  for(let i=1;i<=(chapter===2?7:chapter===4?5:6);i++){
+  for(let i=1;i<=(chapter===2||chapter===6?7:chapter===4?5:6);i++){
    const id=chapter+'-'+i
    await page.goto('/lessons/'+id+'/')
    expect(await page.evaluate(()=>document.body.scrollWidth-screen.width),id).toBeLessThanOrEqual(1)
@@ -61,6 +61,10 @@ for(const chapter of [2,3,4,5]){
    }
    const solutions=page.locator('details.solution')
    await expect(solutions).toHaveCount(anchors.length)
+   if(chapter>=4){
+    await expect(solutions.first().locator('.solution-body')).toBeVisible()
+    await expect(page.locator('details.solution[open]')).toHaveCount(1)
+   }
    await solutions.last().locator('summary').click()
    await expect(solutions.last().locator('.solution-body')).toBeVisible()
    expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth),id).toBeLessThanOrEqual(1)

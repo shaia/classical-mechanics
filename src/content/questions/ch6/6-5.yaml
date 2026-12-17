@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-6.5-1
+      - OBJ-6.5-2
     qualitative: true
     prompt: שתי מסות יחידה קשורות כל אחת לקיר בקבוע 4 וביניהן קפיץ בקבוע $x$. חשבו
       את תדירות האופן האנטי־סימטרי. איזו משוואה מתאימה כנקודת מוצא?
@@ -26,6 +27,48 @@ questions:
     explanation: כששתי מסות זהות זזות יחד קפיץ הצימוד שומר על אורכו. בתנועה הפוכה
       הוא נמתח פי שניים מהעתק כל מסה. במולקולה חופשית תרגום משותף של כל האטומים
       אינו מותח קשרים ולכן תדירותו אפס.
+  - type: numeric
+    id: Q-6.5-calc0
+    objectives: *a1
+    level: basic
+    prompt: שתי מסות יחידה קשורות כל אחת לקיר בקבוע 4 וביניהן קפיץ בקבוע $x$. חשבו
+      את תדירות האופן האנטי־סימטרי. הציבו $x=2$.
+    answer: 2.82843
+    unit: ""
+    hints:
+      - $\omega_-^2=(k+2k_c)/m$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $2.82843$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\omega_-=\sqrt{4+2x}$.
+    explanation: $\omega_-^2=(k+2k_c)/m$ $\omega_-=\sqrt{4+2x}$ בהצבת $x=2$ מתקבלת
+      התוצאה $2.82843$.
+  - id: Q-6.5-extra1
+    type: numeric
+    objectives:
+      - OBJ-6.5-1
+    prompt: שני מתנדים זהים בעלי תדירויות עצמיות $\omega_+=4,\ \omega_-=4.5$. מהו
+      זמן מעבר האנרגיה הראשון $T_{\rm transfer}$ חלקי $\pi$?
+    answer: 2
+    unit: ""
+    hints:
+      - חשבו $T_{\rm transfer}=\pi/(\omega_--\omega_+)$.
+    level: basic
+    correctFeedback: נכון. $\pi/(4.5-4)=2\pi$, ולכן המנה ב־$\pi$ היא $2$.
+    wrongFeedback: חשבו $T_{\rm transfer}=\pi/(\omega_--\omega_+)$.
+    explanation: $\pi/(4.5-4)=2\pi$, ולכן המנה ב־$\pi$ היא $2$.
+  - id: Q-6.5-extra2
+    type: numeric
+    objectives:
+      - OBJ-6.5-1
+    prompt: במולקולה $m-M-m$ עם $k=1, m=1, M=0.5$, מהו ריבוע התדירות האנטי־סימטרית
+      $\omega_a^2$?
+    answer: 5
+    unit: ""
+    hints:
+      - חשבו $k(1/m+2/M)$.
+    level: basic
+    correctFeedback: נכון. $1\cdot(1+2/0.5)=1+4=5$.
+    wrongFeedback: חשבו $k(1/m+2/M)$.
+    explanation: $1\cdot(1+2/0.5)=1+4=5$.
   - id: Q-6.5-concept
     objectives: *a1
     type: mc
@@ -44,20 +87,6 @@ questions:
           בתנועה הפוכה הוא נמתח פי שניים מהעתק כל מסה. במולקולה חופשית תרגום
           משותף של כל האטומים אינו מותח קשרים ולכן תדירותו אפס.
   - type: numeric
-    id: Q-6.5-calc0
-    objectives: *a1
-    level: basic
-    prompt: שתי מסות יחידה קשורות כל אחת לקיר בקבוע 4 וביניהן קפיץ בקבוע $x$. חשבו
-      את תדירות האופן האנטי־סימטרי. הציבו $x=2$.
-    answer: 2.82843
-    unit: ""
-    hints:
-      - $\omega_-^2=(k+2k_c)/m$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $2.82843$.
-    wrongFeedback: בדקו את ההצבה בביטוי $\omega_-=\sqrt{4+2x}$.
-    explanation: $\omega_-^2=(k+2k_c)/m$ $\omega_-=\sqrt{4+2x}$ בהצבת $x=2$ מתקבלת
-      התוצאה $2.82843$.
-  - type: numeric
     id: Q-6.5-calc1
     objectives: *a1
     level: mid
@@ -71,6 +100,20 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $\omega_-=\sqrt{4+2x}$.
     explanation: $\omega_-^2=(k+2k_c)/m$ $\omega_-=\sqrt{4+2x}$ בהצבת $x=5$ מתקבלת
       התוצאה $3.74166$.
+  - id: Q-6.5-extra3
+    type: numeric
+    objectives:
+      - OBJ-6.5-2
+    prompt: באותה מולקולה ($k=1, m=1$), מגדילים את $M$ מ־$0.5$ ל־$10$. מהו ריבוע
+      התדירות הסימטרית $\omega_s^2$?
+    answer: 1
+    unit: ""
+    hints:
+      - האופן הסימטרי אינו מזיז את $M$.
+    level: mid
+    correctFeedback: נכון. $\omega_s^2=k/m=1$, בלתי תלוי ב־$M$.
+    wrongFeedback: האופן הסימטרי אינו מזיז את $M$.
+    explanation: $\omega_s^2=k/m=1$, בלתי תלוי ב־$M$.
   - type: numeric
     id: Q-6.5-change
     objectives: *a1
@@ -83,3 +126,32 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $\omega_-=\sqrt{4+2x}$ הערך הסופי הוא $4$ וההתחלתי $2.44949$.
+  - id: Q-6.5-extra4
+    type: numeric
+    objectives:
+      - OBJ-6.5-2
+    prompt: עבור $M/m=8$, מהו היחס $\omega_a^2/\omega_s^2$?
+    answer: 1.25
+    unit: ""
+    hints:
+      - הציבו $1+2m/M$.
+    level: bagrut
+    correctFeedback: "נכון. $1+2/8=1.25$: כאשר $M\\gg m$, המסה המרכזית מתנהגת כמעט
+      כקיר קבוע ושתי התדירויות מתלכדות!"
+    wrongFeedback: הציבו $1+2m/M$.
+    explanation: "$1+2/8=1.25$: כאשר $M\\gg m$, המסה המרכזית מתנהגת כמעט כקיר קבוע
+      ושתי התדירויות מתלכדות!"
+  - id: Q-6.5-extra5
+    type: numeric
+    objectives:
+      - OBJ-6.5-2
+    prompt: באופן האנטי־סימטרי של $m-M-m$ עם $M=4m$, אם כל קצה זז ב־$1$, מהו ההעתק
+      של המסה המרכזית?
+    answer: -0.5
+    unit: ""
+    hints:
+      - "מרכז המסה קבוע: $m(1)+M x_2+m(1)=0$."
+    level: bagrut
+    correctFeedback: נכון. $x_2=-2m/M=-2/4=-0.5$.
+    wrongFeedback: "מרכז המסה קבוע: $m(1)+M x_2+m(1)=0$."
+    explanation: $x_2=-2m/M=-2/4=-0.5$.

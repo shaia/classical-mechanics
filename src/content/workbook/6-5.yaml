@@ -3,15 +3,210 @@ practice:
   - id: W-6.5-01
     objectives:
       - OBJ-6.5-1
+    level: basic
+    prompt: שני מתנדים זהים בעלי תדירויות עצמיות $\omega_+=4,\ \omega_-=4.5$. מהו
+      זמן מעבר האנרגיה הראשון $T_{\rm transfer}$ חלקי $\pi$?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: חשבו $T_{\rm transfer}=\pi/(\omega_--\omega_+)$.
+      - kind: result
+        text: $\pi/(4.5-4)=2\pi$, ולכן המנה ב־$\pi$ היא $2$.
+  - id: W-6.5-02
+    objectives:
+      - OBJ-6.5-1
+    level: basic
+    prompt: במולקולה $m-M-m$ עם $k=1, m=1, M=0.5$, מהו ריבוע התדירות האנטי־סימטרית
+      $\omega_a^2$?
+    answer: $5$
+    solution:
+      - kind: reasoning
+        text: חשבו $k(1/m+2/M)$.
+      - kind: result
+        text: $1\cdot(1+2/0.5)=1+4=5$.
+  - id: W-6.5-03
+    objectives:
+      - OBJ-6.5-2
     level: mid
-    prompt: שתי מסות יחידה קשורות כל אחת לקיר בקבוע 4 וביניהן קפיץ בקבוע $x$. חשבו
-      את תדירות האופן האנטי־סימטרי. פתחו ביטוי כללי והציבו $x=7$.
-    answer: $4.24264$
+    prompt: באותה מולקולה ($k=1, m=1$), מגדילים את $M$ מ־$0.5$ ל־$10$. מהו ריבוע
+      התדירות הסימטרית $\omega_s^2$?
+    answer: $1$
+    solution:
+      - kind: reasoning
+        text: האופן הסימטרי אינו מזיז את $M$.
+      - kind: result
+        text: $\omega_s^2=k/m=1$, בלתי תלוי ב־$M$.
+  - id: W-6.5-04
+    objectives:
+      - OBJ-6.5-2
+    level: bagrut
+    prompt: עבור $M/m=8$, מהו היחס $\omega_a^2/\omega_s^2$?
+    answer: $1.25$
+    solution:
+      - kind: reasoning
+        text: הציבו $1+2m/M$.
+      - kind: result
+        text: "$1+2/8=1.25$: כאשר $M\\gg m$, המסה המרכזית מתנהגת כמעט כקיר קבוע ושתי
+          התדירויות מתלכדות!"
+  - id: W-6.5-05
+    objectives:
+      - OBJ-6.5-2
+    level: bagrut
+    prompt: באופן האנטי־סימטרי של $m-M-m$ עם $M=4m$, אם כל קצה זז ב־$1$, מהו ההעתק
+      של המסה המרכזית?
+    answer: $-0.5$
+    solution:
+      - kind: reasoning
+        text: "מרכז המסה קבוע: $m(1)+M x_2+m(1)=0$."
+      - kind: result
+        text: $x_2=-2m/M=-2/4=-0.5$.
+  - id: W-6.5-06
+    level: bagrut
+    objectives:
+      - OBJ-6.5-1
+      - OBJ-6.5-2
+    prompt: שתי מסות זהות $m$ ומסה מרכזית $M=2m$ נעות על ישר חופשי ומחוברות בשני
+      קפיצים $k$. ברגע $t=0$ נותנים למסה השמאלית בלבד מהירות $v_0$ (ושאר המסות
+      במנוחה ב־$x=0$). מצאו את שלוש התדירויות העצמיות ואת האופנים הלא־מנורמלים
+      (ובדקו אורתוגונליות לפי $M_{\rm mat}$). מצאו כמה מן האנרגיה הקינטית
+      ההתחלתית $E_0=\tfrac12 m v_0^2$ נכנס לכל אחד משלושת האופנים.
+    answer: $\omega_0=0,\ \omega_s=\sqrt{k/m},\ \omega_a=\sqrt{2k/m}$. רבע מהאנרגיה
+      הולך לתרגום מרכז המסה, חצי לאופן הסימטרי ורבע לאופן האנטי־סימטרי (סכום
+      $1$).
     solution:
       - kind: law
-        text: $\omega_-^2=(k+2k_c)/m$
+        text: "$\\omega_0=0$ עם $\\mathbf u_0=(1,1,1)^T$; $\\omega_s=\\sqrt{k/m}$ עם
+          $\\mathbf u_s=(1,0,-1)^T$;
+          ו־$\\omega_a=\\sqrt{k(1/m+2/(2m))}=\\sqrt{2k/m}$ עם $\\mathbf
+          u_a=(1,-1,1)^T$. מכפלות המסה: $\\mathbf u_0^T M\\mathbf u_a=m-2m+m=0$
+          ושאר הזוגות אפס מסימטריה."
       - kind: manipulation
-        text: $\omega_-=\sqrt{4+2x}$
+        text: $\omega_0=0,\ \omega_s=\sqrt{k/m},\ \omega_a=\sqrt{2k/m}$. הנורמות לפי $M$
+          הן $\mathbf u_0^T M\mathbf u_0=4m$, $\mathbf u_s^T M\mathbf u_s=2m$,
+          $\mathbf u_a^T M\mathbf u_a=4m$. ההיטל של $\dot{\mathbf
+          x}(0)=(v_0,0,0)^T$ על כל אופן מנורמל נותן $\dot Q_0=m
+          v_0/\sqrt{4m}=\tfrac12\sqrt{m}v_0$, $\dot Q_s=m
+          v_0/\sqrt{2m}=\tfrac1{\sqrt2}\sqrt{m}v_0$, $\dot
+          Q_a=\tfrac12\sqrt{m}v_0$.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $4.24264$.
+        text: רבע מהאנרגיה הולך לתרגום מרכז המסה, חצי לאופן הסימטרי ורבע לאופן
+          האנטי־סימטרי (סכום $1$).
+  - prompt: הראו כי באופן האנטי־סימטרי $\mathbf u_a=(1,-2m/M,1)^T$ של מולקולה
+      $m-M-m$, התנע הכולל מתאפס בכל רגע.
+    level: mid
+    answer: שימור התנע הכולל זהה בדיוק ל־$M$-אורתוגונליות אל אופן התרגום $\mathbf
+      u_0=(1,1,1)^T$!
+    solution:
+      - kind: law
+        text: מחשבים $P=\sum m_i\dot x_i$.
+      - kind: manipulation
+        text: $P=m\dot x_1+M\dot x_2+m\dot x_3=(m-2m+m)\dot c(t)=0$.
+      - kind: result
+        text: שימור התנע הכולל זהה בדיוק ל־$M$-אורתוגונליות אל אופן התרגום $\mathbf
+          u_0=(1,1,1)^T$!
+    id: W-6.5-07
+    objectives:
+      - OBJ-6.5-1
+      - OBJ-6.5-2
+  - prompt: בשרשרת של $3$ מסות זהות $m$ בין שני קירות (ארבעה קפיצים $k$), מצאו את
+      שלוש התדירויות העצמיות.
+    level: mid
+    answer: $\omega^2=(2-\sqrt2)\frac{k}{m},\ \frac{2k}{m},\ (2+\sqrt2)\frac{k}{m}$,
+      המתאימות לנוסחה הכללית $\omega_r=2\sqrt{k/m}\sin(\frac{r\pi}{2(N+1)})$
+      עבור $r=1,2,3$.
+    solution:
+      - kind: law
+        text: המטריצה היא $K=k\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}$.
+      - kind: manipulation
+        text: "מסימטריית ימין–שמאל: אופן $(1,0,-1)^T$ נותן $\\omega_2^2=2k/m$. שני
+          האופנים הסימטריים $(1,a,1)^T$ נותנים $(2-\\lambda)1-a=0$
+          ו־$-2+(2-\\lambda)a=0$, כלומר $(2-\\lambda)^2=2$."
+      - kind: result
+        text: $\omega^2=(2-\sqrt2)\frac{k}{m},\ \frac{2k}{m},\ (2+\sqrt2)\frac{k}{m}$,
+          המתאימות לנוסחה הכללית $\omega_r=2\sqrt{k/m}\sin(\frac{r\pi}{2(N+1)})$
+          עבור $r=1,2,3$.
+    id: W-6.5-08
+    objectives:
+      - OBJ-6.5-1
+      - OBJ-6.5-2
+  - prompt: שתי מסות $m_1, m_2$ חופשיות על ישר ומחוברות בקפיץ $k$. מצאו את שתי
+      התדירויות מן הפורמליזם המטריצי.
+    level: bagrut
+    answer: $\omega_0=0$ (תרגום מרכז המסה) ו־$\omega_1=\sqrt{k/\mu}$ עם המסה
+      המצומצמת $\mu=m_1 m_2/(m_1+m_2)$ — שחזור מדויק של פרק 4!
+    solution:
+      - kind: law
+        text: כאן $M=\mathrm{diag}(m_1,m_2)$
+          ו־$K=k\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$.
+      - kind: manipulation
+        text: $\det(K-\lambda M)=(k-\lambda m_1)(k-\lambda m_2)-k^2=\lambda(\lambda m_1
+          m_2-k(m_1+m_2))=0$.
+      - kind: result
+        text: $\omega_0=0$ (תרגום מרכז המסה) ו־$\omega_1=\sqrt{k/\mu}$ עם המסה המצומצמת
+          $\mu=m_1 m_2/(m_1+m_2)$ — שחזור מדויק של פרק 4!
+    id: W-6.5-09
+    objectives:
+      - OBJ-6.5-1
+      - OBJ-6.5-2
+  - prompt: בשתי מסות מצומדות בצימוד חלש $k_c$ עם הפרש קפיצים $\Delta k=k_2-k_1$,
+      מדוע פעימות מלאות נעלמות?
+    level: bagrut
+    answer: העברת אנרגיה מלאה דורשת שתי תדירויות מנותקות שוות; אחרת מתקבלות "פעימות
+      חלקיות" שבהן המסה הראשונה לעולם אינה נעצרת לגמרי.
+    solution:
+      - kind: law
+        text: יחס ערבוב האופנים נקבע לפי $2k_c/\Delta k$.
+      - kind: manipulation
+        text: כאשר $\Delta k\gg k_c$, שני האופנים קרובים ל־$(1,0)$ ול־$(0,1)$, ולכן
+          שחרור מסה 1 מעורר כמעט אופן אחד בלבד.
+      - kind: result
+        text: העברת אנרגיה מלאה דורשת שתי תדירויות מנותקות שוות; אחרת מתקבלות "פעימות
+          חלקיות" שבהן המסה הראשונה לעולם אינה נעצרת לגמרי.
+    id: W-6.5-10
+    objectives:
+      - OBJ-6.5-1
+      - OBJ-6.5-2
+  - prompt: אם מוסיפים במולקולה $m-M-m$ קפיץ חלש $\epsilon$ המחבר את המסה המרכזית
+      $M$ לקיר, מה קורה לכל אחת משלוש התדירויות?
+    level: bagrut
+    answer: אופן האנטי־סימטריה עולה מעט אף הוא, אך האופן הסימטרי חסין לגמרי לכל כוח
+      הפועל בנקודת הצומת שלו.
+    solution:
+      - kind: law
+        text: אופן הסימטריה $\mathbf u_s=(1,0,-1)^T$ אינו מזיז את $M$ כלל.
+      - kind: manipulation
+        text: לכן $\omega_s$ נשארת בדיוק $\sqrt{k/m}$! אופן התרגום $\omega_0=0$ עולה
+          ל־$\omega_0\simeq\sqrt{\epsilon/(2m+M)}>0$.
+      - kind: result
+        text: אופן האנטי־סימטריה עולה מעט אף הוא, אך האופן הסימטרי חסין לגמרי לכל כוח
+          הפועל בנקודת הצומת שלו.
+    id: W-6.5-11
+    objectives:
+      - OBJ-6.5-1
+      - OBJ-6.5-2
+  - id: W-6.5-12
+    level: bagrut
+    objectives:
+      - OBJ-6.5-1
+      - OBJ-6.5-2
+    prompt: במולקולה קווית סימטרית $m-M-m$ מוסיפים קפיץ חלש נוסף $k'$ ישירות בין שתי
+      המסות החיצוניות (כמו אינטראקציית חמצן–חמצן ב־$\mathrm{CO}_2$). מצאו כיצד
+      משתנות כל שלוש התדירויות העצמיות.
+    answer: $\omega_0=0$ ו־$\omega_a=\sqrt{k(1/m+2/M)}$ אינן משתנות כלל, ואילו
+      $\omega_s$ עולה ל־$\sqrt{(k+2k')/m}$ — וזו בדיוק הסיבה שב־$\mathrm{CO}_2$
+      היחס הנמדד $\omega_a/\omega_s$ קטן מעט מ־$\sqrt{1+2m/M}$!
+    solution:
+      - kind: law
+        text: נוסף לפוטנציאל האיבר $\tfrac12 k'(x_3-x_1)^2$. באופן התרגום $(1,1,1)$
+          ובאופן האנטי־סימטרי $(1,-2m/M,1)$ מתקיים $x_3=x_1$, ולכן הקפיץ החדש
+          אינו נמתח כלל!
+      - kind: manipulation
+        text: באופן הסימטרי $(1,0,-1)$ מתקיים $x_3-x_1=-2x_1$, ולכן תוספת האנרגיה
+          הפוטנציאלית היא $2k' x_1^2$, המוסיפה $2k'$ לקשיחות האפקטיבית $k$ של כל
+          קצה.
+      - kind: result
+        text: $\omega_0=0$ ו־$\omega_a=\sqrt{k(1/m+2/M)}$ אינן משתנות כלל, ואילו
+          $\omega_s$ עולה ל־$\sqrt{(k+2k')/m}$ — וזו בדיוק הסיבה
+          שב־$\mathrm{CO}_2$ היחס הנמדד $\omega_a/\omega_s$ קטן מעט
+          מ־$\sqrt{1+2m/M}$!
 challenge: []

@@ -46,4 +46,15 @@ describe('interactive analytical mechanics',()=>{
    expect(mechanics['3.6-1'].evaluate(Math.PI,t)[0]).toBeCloseTo(0)
   }
  })
+ it('verifies chapter 6 small-oscillation identities',()=>{
+  expect(mechanics['6.1-0'].evaluate(0,.5)).toEqual([0,0])
+  expect(mechanics['6.2-1'].evaluate(2,0)).toEqual([2,3])
+  expect(mechanics['6.3-0'].evaluate(4,0)[0]).toBeCloseTo(0)
+  expect(mechanics['6.4-1'].evaluate(Math.PI/4,2)[1]).toBeCloseTo(0)
+  expect(mechanics['6.5-1'].evaluate(2,1)[0]).toBeCloseTo(Math.SQRT2)
+  expect(mechanics['6.6-0'].evaluate(2,.4)[0]).toBeCloseTo(.1)
+  expect(mechanics['6.6-1'].evaluate(2,.05)[0]).toBeCloseTo(.2)
+  expect(mechanics['6.7-0'].evaluate(0,1)).toEqual([1,1])
+  expect(mechanics['6.7-1'].evaluate(1,.4)[0]).toBeCloseTo(-.2)
+ })
 })

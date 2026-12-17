@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-6.6-1
+      - OBJ-6.6-2
     qualitative: true
     prompt: התדירות הזוויתית הטבעית היא $x$. העריכו את מרכז תחום התהודה הראשי. איזו
       משוואה מתאימה כנקודת מוצא?
@@ -26,6 +27,49 @@ questions:
     explanation: כאן משתנה הקשיחות עצמה. שינוי מתוזמן פעמיים במחזור יכול להזרים
       אנרגיה בכל חצי מחזור. עבור אפנון חלש וללא ריסון אזור אי־היציבות הראשי
       מרוכז בקירוב סביב כפל התדירות הטבעית.
+  - type: numeric
+    id: Q-6.6-calc0
+    objectives: *a1
+    level: basic
+    prompt: התדירות הזוויתית הטבעית היא $x$. העריכו את מרכז תחום התהודה הראשי. הציבו
+      $x=2$.
+    answer: 4
+    unit: ""
+    hints:
+      - $\ddot q+\omega_0^2[1+h\cos(\Omega t)]q=0$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $4$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\Omega\simeq 2\omega_0=2x$.
+    explanation: $\ddot q+\omega_0^2[1+h\cos(\Omega t)]q=0$ $\Omega\simeq
+      2\omega_0=2x$ בהצבת $x=2$ מתקבלת התוצאה $4$.
+  - id: Q-6.6-extra1
+    type: numeric
+    objectives:
+      - OBJ-6.6-1
+    prompt: למתנד תדירות טבעית $\omega_0=5\,\text{rad/s}$. מהי תדירות האפנון
+      $\Omega$ במרכז הלשון הראשית?
+    answer: 10
+    unit: ""
+    hints:
+      - $\Omega\simeq 2\omega_0$.
+    level: basic
+    correctFeedback: נכון. $\Omega=2\cdot 5=10\,\text{rad/s}$.
+    wrongFeedback: $\Omega\simeq 2\omega_0$.
+    explanation: $\Omega=2\cdot 5=10\,\text{rad/s}$.
+  - id: Q-6.6-extra2
+    type: numeric
+    objectives:
+      - OBJ-6.6-1
+    prompt: עבור $\omega_0=4$ ועומק אפנון $h=0.4$ ללא ריסון, מהו הרוחב המלא
+      $\Delta\Omega$ של תחום אי־היציבות הראשי?
+    answer: 1.6
+    unit: ""
+    hints:
+      - התחום הוא $2\omega_0\pm h\omega_0/2$, ולכן הרוחב המלא $h\omega_0$.
+    level: basic
+    correctFeedback: נכון. הגבולות הם $8\pm 0.8$, ולכן הרוחב המלא הוא
+      $\Delta\Omega=0.4\cdot 4=1.6$.
+    wrongFeedback: התחום הוא $2\omega_0\pm h\omega_0/2$, ולכן הרוחב המלא $h\omega_0$.
+    explanation: הגבולות הם $8\pm 0.8$, ולכן הרוחב המלא הוא $\Delta\Omega=0.4\cdot 4=1.6$.
   - id: Q-6.6-concept
     objectives: *a1
     type: mc
@@ -44,20 +88,6 @@ questions:
           פעמיים במחזור יכול להזרים אנרגיה בכל חצי מחזור. עבור אפנון חלש וללא
           ריסון אזור אי־היציבות הראשי מרוכז בקירוב סביב כפל התדירות הטבעית.
   - type: numeric
-    id: Q-6.6-calc0
-    objectives: *a1
-    level: basic
-    prompt: התדירות הזוויתית הטבעית היא $x$. העריכו את מרכז תחום התהודה הראשי. הציבו
-      $x=2$.
-    answer: 4
-    unit: ""
-    hints:
-      - $\ddot q+\omega_0^2[1+h\cos(\Omega t)]q=0$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $4$.
-    wrongFeedback: בדקו את ההצבה בביטוי $\Omega\simeq 2\omega_0=2x$.
-    explanation: $\ddot q+\omega_0^2[1+h\cos(\Omega t)]q=0$ $\Omega\simeq
-      2\omega_0=2x$ בהצבת $x=2$ מתקבלת התוצאה $4$.
-  - type: numeric
     id: Q-6.6-calc1
     objectives: *a1
     level: mid
@@ -71,6 +101,20 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $\Omega\simeq 2\omega_0=2x$.
     explanation: $\ddot q+\omega_0^2[1+h\cos(\Omega t)]q=0$ $\Omega\simeq
       2\omega_0=2x$ בהצבת $x=5$ מתקבלת התוצאה $10$.
+  - id: Q-6.6-extra3
+    type: numeric
+    objectives:
+      - OBJ-6.6-2
+    prompt: עבור $\omega_0=4$ ו־$h=0.4$ ללא ריסון ב־$\Omega=2\omega_0$, מהו קצב
+      הצמיחה המעריכי $s_{\max}$?
+    answer: 0.4
+    unit: ""
+    hints:
+      - חשבו $s_{\max}=h\omega_0/4$.
+    level: mid
+    correctFeedback: נכון. $s_{\max}=0.4\cdot 4/4=0.4\,\text{s}^{-1}$.
+    wrongFeedback: חשבו $s_{\max}=h\omega_0/4$.
+    explanation: $s_{\max}=0.4\cdot 4/4=0.4\,\text{s}^{-1}$.
   - type: numeric
     id: Q-6.6-change
     objectives: *a1
@@ -82,3 +126,31 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $\Omega\simeq 2\omega_0=2x$ הערך הסופי הוא $12$ וההתחלתי $2$.
+  - id: Q-6.6-extra4
+    type: numeric
+    objectives:
+      - OBJ-6.6-2
+    prompt: למתנד $\omega_0=10$ ומקדם ריסון $\gamma=0.5$ (במשוואה $\ddot
+      q+2\gamma\dot q+\dots=0$). מהו סף האפנון $h_{\min}$ ב־$\Omega=2\omega_0$?
+    answer: 0.2
+    unit: ""
+    hints:
+      - השתמשו ב־$h_{\min}=4\gamma/\omega_0$.
+    level: bagrut
+    correctFeedback: נכון. $h_{\min}=4\cdot 0.5/10=0.2$.
+    wrongFeedback: השתמשו ב־$h_{\min}=4\gamma/\omega_0$.
+    explanation: $h_{\min}=4\cdot 0.5/10=0.2$.
+  - id: Q-6.6-extra5
+    type: numeric
+    objectives:
+      - OBJ-6.6-2
+    prompt: במשוואת מתייה ללא ריסון ($\gamma=0$), אם כופל פלוקה אחד הוא $\rho_1=-2$,
+      מהו ערכו של הכופל השני $\rho_2$?
+    answer: -0.5
+    unit: ""
+    hints:
+      - מכפלת הכופלים היא $\det\Phi(T)=e^0=1$.
+    level: bagrut
+    correctFeedback: נכון. $\rho_1\rho_2=1\Rightarrow\rho_2=-1/2$.
+    wrongFeedback: מכפלת הכופלים היא $\det\Phi(T)=e^0=1$.
+    explanation: $\rho_1\rho_2=1\Rightarrow\rho_2=-1/2$.

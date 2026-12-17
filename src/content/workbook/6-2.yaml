@@ -3,15 +3,203 @@ practice:
   - id: W-6.2-01
     objectives:
       - OBJ-6.2-1
+    level: basic
+    prompt: אם $V(\eta_1,\eta_2)=3\eta_1^2-4\eta_1\eta_2+5\eta_2^2$, מהו $K_{11}$?
+    answer: $6$
+    solution:
+      - kind: reasoning
+        text: השוו ל־$\tfrac12 K_{11}\eta_1^2$.
+      - kind: result
+        text: מקדם $\eta_1^2$ הוא $3$, ולכן $K_{11}=2\cdot 3=6$.
+  - id: W-6.2-02
+    objectives:
+      - OBJ-6.2-1
+    level: basic
+    prompt: עבור אותו פוטנציאל $V=3\eta_1^2-4\eta_1\eta_2+5\eta_2^2$, מהו $K_{12}$?
+    answer: $-4$
+    solution:
+      - kind: reasoning
+        text: השוו ל־$K_{12}\eta_1\eta_2$.
+      - kind: result
+        text: בסכום מופיעים שני איברים שווים, ולכן $K_{12}=-4$.
+  - id: W-6.2-03
+    objectives:
+      - OBJ-6.2-2
     level: mid
-    prompt: עבור $V=x(q_1-q_2)^2/2$ חשבו את הרכיב המעורב של הקשיחות. פתחו ביטוי כללי
-      והציבו $x=7$.
-    answer: $-7$
+    prompt: עבור אותו פוטנציאל, מה ערכה של הדטרמיננטה $\det K$?
+    answer: $44$
+    solution:
+      - kind: reasoning
+        text: חשבו $K_{11}K_{22}-K_{12}^2$.
+      - kind: result
+        text: כאן $K_{11}=6, K_{22}=10, K_{12}=-4$, ולכן $\det K=60-16=44>0$.
+  - id: W-6.2-04
+    objectives:
+      - OBJ-6.2-2
+    level: bagrut
+    prompt: בעגלה ומטוטלת עם $M_c=3, m=1, \ell=1$ בזווית $\theta_0=0$, מהי $\det M$?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: מטריצת המסה היא $[[4,1],[1,1]]$.
+      - kind: result
+        text: $\det M=4\cdot 1-1^2=3$.
+  - id: W-6.2-05
+    objectives:
+      - OBJ-6.2-2
+    level: bagrut
+    prompt: עבור $K=[[4,b],[b,9]]$ מהו הערך החיובי המרבי של $b$ שעבורו $\det K=0$?
+    answer: $6$
+    solution:
+      - kind: reasoning
+        text: פתרו $4\cdot 9-b^2=0$.
+      - kind: result
+        text: $b^2=36$ ולכן $b=6$; לכל $\lvert b\rvert<6$ המינימום יציב.
+  - id: W-6.2-06
+    level: bagrut
+    objectives:
+      - OBJ-6.2-1
+      - OBJ-6.2-2
+    prompt: עגלה במסה $M_c=2m$ מחוברת לקיר בקפיץ $k=2mg/\ell$ ונושאת מטוטלת במסה $m$
+      ואורך $\ell$. נשתמש בקואורדינטות $q_1=x/\ell$ ו־$q_2=\theta$. רשמו את
+      מטריצות המסה והקשיחות $M$ ו־$K$ סביב $q_1=q_2=0$. בדקו אם שתי המטריצות
+      חיוביות מוחלטות ומצאו את סכום ריבועי התדירויות העצמיות
+      $\omega_1^2+\omega_2^2$ בלי לפתור את השורשים.
+    answer: $M=m\ell^2\begin{pmatrix}3&1\\1&1\end{pmatrix}$
+      ו־$K=mg\ell\begin{pmatrix}2&0\\0&1\end{pmatrix}$.
+      $\omega_1^2+\omega_2^2=\operatorname{tr}(M^{-1}K)=\frac{5g}{2\ell}$.
     solution:
       - kind: law
-        text: $M\ddot\eta+K\eta=0$
+        text: $T=\tfrac12(2m+m)\ell^2\dot q_1^2+m\ell^2\dot q_1\dot q_2+\tfrac12
+          m\ell^2\dot q_2^2$ ו־$V=\tfrac12(2mg/\ell)\ell^2 q_1^2+\tfrac12 mg\ell
+          q_2^2$.
       - kind: manipulation
-        text: $K_{12}=\partial_2[x(q_1-q_2)]=-x$
+        text: "$M=m\\ell^2\\begin{pmatrix}3&1\\\\1&1\\end{pmatrix}$
+          ו־$K=mg\\ell\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}$. $\\det
+          M=2(m\\ell^2)^2>0$ ו־$\\det K=2(mg\\ell)^2>0$. סכום ריבועי התדירויות
+          הוא עקבת המטריצה $M^{-1}K$: כאן
+          $M^{-1}=\\frac1{2m\\ell^2}\\begin{pmatrix}1&-1\\\\-1&3\\end{pmatrix}$,
+          ולכן
+          $M^{-1}K=\\frac{g}{2\\ell}\\begin{pmatrix}2&-1\\\\-2&3\\end{pmatrix}$\
+          ."
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $-7$.
+        text: $\omega_1^2+\omega_2^2=\operatorname{tr}(M^{-1}K)=\frac{5g}{2\ell}$.
+  - prompt: מצאו את המטריצות $M$ ו־$K$ לתנודות קטנות של מטוטלת כפולה (שתי מסות $m$,
+      שני מוטות $\ell$) סביב $\theta_1=\theta_2=0$.
+    level: mid
+    answer: "$M=m\\ell^2\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$
+      ו־$K=mg\\ell\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}$: כאן הצימוד קינטי
+      בלבד!"
+    solution:
+      - kind: law
+        text: מבטאים $x_2=\ell(\sin\theta_1+\sin\theta_2)$
+          ו־$y_2=-\ell(\cos\theta_1+\cos\theta_2)$ ומפתחים לסדר שני.
+      - kind: manipulation
+        text: $T_{(2)}=\tfrac12
+          m\ell^2(2\dot\theta_1^2+2\dot\theta_1\dot\theta_2+\dot\theta_2^2)$
+          ו־$V_{(2)}=\tfrac12 mg\ell(2\theta_1^2+\theta_2^2)$.
+      - kind: result
+        text: "$M=m\\ell^2\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$
+          ו־$K=mg\\ell\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}$: כאן הצימוד
+          קינטי בלבד!"
+    id: W-6.2-07
+    objectives:
+      - OBJ-6.2-1
+      - OBJ-6.2-2
+  - prompt: במטוטלת הכפולה החליפו קואורדינטות ל־$u_1=\theta_1$
+      ו־$u_2=\theta_1+\theta_2$ (הזווית של המסה התחתונה אינה נמדדת יחסית). מה
+      קורה למטריצות?
+    level: mid
+    answer: צימוד קינטי ופוטנציאלי אינם תכונה מוחלטת של המערכת אלא של בחירת
+      הקואורדינטות.
+    solution:
+      - kind: law
+        text: מציבים $\theta_2=u_2-u_1$ בתבניות הריבועיות.
+      - kind: manipulation
+        text: $T_{(2)}=\tfrac12 m\ell^2(u_1'^2+u_2'^2)$ הופכת לאלכסונית, אך
+          $V_{(2)}=\tfrac12 mg\ell(3u_1^2-2u_1u_2+u_2^2)$.
+      - kind: result
+        text: צימוד קינטי ופוטנציאלי אינם תכונה מוחלטת של המערכת אלא של בחירת
+          הקואורדינטות.
+    id: W-6.2-08
+    objectives:
+      - OBJ-6.2-1
+      - OBJ-6.2-2
+  - prompt: אם עוברים לקואורדינטות חדשות $\boldsymbol\eta=S\mathbf y$ (עם $S$
+      הפיכה), כיצד מתמירות $M$ ו־$K$?
+    level: bagrut
+    answer: "$M'=S^T M S$ ו־$K'=S^T K S$: זוהי התמרת חפיפה השומרת על סימטריה
+      וחיוביות מוחלטת."
+    solution:
+      - kind: law
+        text: מציבים $\boldsymbol\eta=S\mathbf y$ ו־$\dot{\boldsymbol\eta}=S\dot{\mathbf
+          y}$ בתוך $T_{(2)}$ ו־$V_{(2)}$.
+      - kind: manipulation
+        text: $T_{(2)}=\tfrac12\dot{\mathbf y}^T(S^T M S)\dot{\mathbf y}$
+          ו־$V_{(2)}=\tfrac12\mathbf y^T(S^T K S)\mathbf y$.
+      - kind: result
+        text: "$M'=S^T M S$ ו־$K'=S^T K S$: זוהי התמרת חפיפה השומרת על סימטריה וחיוביות
+          מוחלטת."
+    id: W-6.2-09
+    objectives:
+      - OBJ-6.2-1
+      - OBJ-6.2-2
+  - prompt: סטודנט כתב עבור $V=\tfrac12 k(x_1-x_2)^2$ את המטריצה
+      $K=[[k,-k/2],[-k/2,k]]$. איזו משוואת תנועה שגויה יקבל?
+    level: bagrut
+    answer: עם $-k/2$ המטריצה אינה מאפסת את וקטור התרגום $(1,1)^T$ — הכוח הפנימי
+      אינו מקיים את החוק השלישי של ניוטון!
+    solution:
+      - kind: law
+        text: פיתוח הריבוע נותן $\tfrac12 k x_1^2-k x_1 x_2+\tfrac12 k x_2^2$.
+      - kind: manipulation
+        text: לכן $K_{12}=-k$, לא $-k/2$.
+      - kind: result
+        text: עם $-k/2$ המטריצה אינה מאפסת את וקטור התרגום $(1,1)^T$ — הכוח הפנימי אינו
+          מקיים את החוק השלישי של ניוטון!
+    id: W-6.2-10
+    objectives:
+      - OBJ-6.2-1
+      - OBJ-6.2-2
+  - prompt: האם האיבר מחוץ לאלכסון $K_{12}$ חייב להיות שלילי?
+    level: bagrut
+    answer: לסימן $K_{12}$ אין משמעות מוחלטת בלי הגדרת כיווני הקואורדינטות; רק גודלו
+      ביחס ל־$\sqrt{K_{11}K_{22}}$ הוא אינווריאנטי.
+    solution:
+      - kind: law
+        text: בצימוד קפיץ $k_c(x_1-x_2)^2/2$ הוא שלילי, אך אם הופכים את כיוון הציר השני
+          ($\tilde x_2=-x_2$) הוא הופך לחיובי.
+      - kind: manipulation
+        text: בהחלפת סימן $K_{12}\to -K_{12}$ ו־$\det K$ אינה משתנה.
+      - kind: result
+        text: לסימן $K_{12}$ אין משמעות מוחלטת בלי הגדרת כיווני הקואורדינטות; רק גודלו
+          ביחס ל־$\sqrt{K_{11}K_{22}}$ הוא אינווריאנטי.
+    id: W-6.2-11
+    objectives:
+      - OBJ-6.2-1
+      - OBJ-6.2-2
+  - id: W-6.2-12
+    level: bagrut
+    objectives:
+      - OBJ-6.2-1
+      - OBJ-6.2-2
+    prompt: שתי מטוטלות זהות ($m,\ell$) מחוברות בקפיץ אופקי $k$ המחובר במרחק
+      $d<\ell$ מתחת לצירי התלייה. רשמו את מטריצות המסה והקשיחות בזוויות
+      $(\theta_1,\theta_2)$ ובדקו כיצד תלוי הצימוד ב־$d/\ell$.
+    answer: "$M=m\\ell^2 I$ ו־$K=\\begin{pmatrix}mg\\ell+kd^2 & -kd^2\\\\ -kd^2 &
+      mg\\ell+kd^2\\end{pmatrix}$: הצימוד נחלש לפי $(d/\\ell)^2$ כשמקרבים את
+      הקפיץ לציר."
+    solution:
+      - kind: law
+        text: "האנרגיה הקינטית אינה תלויה במקום חיבור הקפיץ: $T=\\tfrac12
+          m\\ell^2(\\dot\\theta_1^2+\\dot\\theta_2^2)$. התארכות הקפיץ בסדר ראשון
+          היא $d(\\theta_2-\\theta_1)$."
+      - kind: manipulation
+        text: לכן $V_{(2)}=\tfrac12 mg\ell(\theta_1^2+\theta_2^2)+\tfrac12
+          kd^2(\theta_2-\theta_1)^2$. קוראים את $K_{11}=K_{22}=mg\ell+kd^2$
+          ו־$K_{12}=-kd^2$.
+      - kind: result
+        text: "$M=m\\ell^2 I$ ו־$K=\\begin{pmatrix}mg\\ell+kd^2 & -kd^2\\\\ -kd^2 &
+          mg\\ell+kd^2\\end{pmatrix}$: הצימוד נחלש לפי $(d/\\ell)^2$ כשמקרבים את
+          הקפיץ לציר."
 challenge: []

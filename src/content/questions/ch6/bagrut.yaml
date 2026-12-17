@@ -2,267 +2,318 @@ chapter: 6
 questions:
   - id: Q-6-bagrut-1
     type: bagrut
-    title: קירוב ריבועי
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: חלקיק במסה $m$ נע בפוטנציאל $V(r)=A/r^2-B/r$ עם $A,B>0$.
+    title: פוטנציאל יוקאווה עם מחסום
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: &a7
+        type: open
+        prompt: מצאו את נקודת שיווי המשקל $r_0$ ואת תדירות התנודות הקטנות $\omega_0$.
+        objectives:
           - OBJ-6.1-1
-        prompt: לפוטנציאל $V=xq^2+q^4$ מצאו את תוספת האנרגיה בקירוב ריבועי בהעתק עשירית
-          מן האפס. הציבו $x=8$ ונמקו את החישוב.
+        standalone: true
         solution:
-          - kind: law
-            text: $V(q_0+\eta)\simeq V(q_0)+\tfrac12 V''(q_0)\eta^2$
           - kind: manipulation
-            text: $\Delta V\simeq x(0.1)^2=x/100$
+            text: מאפסים $V'(r)=-2A/r^3+B/r^2=0$ ומקבלים $r_0=2A/B$. הנגזרת השנייה היא
+              $V''(r)=6A/r^4-2B/r^3$, ובהצבת $r_0$ מתקבל $V''(r_0)=B^4/(8A^3)$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $0.08$.
+            text: $\omega_0=\frac{B^2}{2A\sqrt{2mA}}$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a1
-          - OBJ-6.2-1
-        prompt: עבור $V=x(q_1-q_2)^2/2$ חשבו את הרכיב המעורב של הקשיחות. הציבו $x=9$
-          ונמקו את החישוב.
+        type: open
+        prompt: העריכו את יחס האיבר המעוקב לאיבר הריבועי בפוטנציאל בהסטה $\eta=\epsilon
+          r_0$ קטנה.
+        objectives:
+          - OBJ-6.1-2
+        standalone: false
         solution:
-          - kind: law
-            text: $M\ddot\eta+K\eta=0$
           - kind: manipulation
-            text: $K_{12}=\partial_2[x(q_1-q_2)]=-x$
+            text: הנגזרת השלישית היא $V'''(r)=-24A/r^5+6B/r^4$, וב־$r_0$ ערכה
+              $-6B^5/(16A^4)=-3V''(r_0)/r_0$. היחס בין $\tfrac16 V'''\eta^3$
+              ל־$\tfrac12 V''\eta^2$ הוא $\tfrac13 (V'''/V'')\eta$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $-9$.
+            text: "היחס הוא $-\\epsilon$: הבאר רכה יותר כלפי חוץ ותלולה יותר כלפי פנים."
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-6-bagrut-2
     type: bagrut
-    title: מטריצות מסה וקשיחות
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: עגלה במסה $M_c=2m$ מחוברת לקיר בקפיץ $k=2mg/\ell$ ונושאת מטוטלת במסה $m$
+      ואורך $\ell$. נשתמש בקואורדינטות $q_1=x/\ell$ ו־$q_2=\theta$.
+    title: עגלה עם מטוטלת קשורה לקיר
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a1
-        prompt: עבור $V=x(q_1-q_2)^2/2$ חשבו את הרכיב המעורב של הקשיחות. הציבו $x=8$
-          ונמקו את החישוב.
+        type: open
+        prompt: רשמו את מטריצות המסה והקשיחות $M$ ו־$K$ סביב $q_1=q_2=0$.
+        objectives:
+          - OBJ-6.2-1
+        standalone: true
         solution:
-          - kind: law
-            text: $M\ddot\eta+K\eta=0$
           - kind: manipulation
-            text: $K_{12}=\partial_2[x(q_1-q_2)]=-x$
+            text: $T=\tfrac12(2m+m)\ell^2\dot q_1^2+m\ell^2\dot q_1\dot q_2+\tfrac12
+              m\ell^2\dot q_2^2$ ו־$V=\tfrac12(2mg/\ell)\ell^2 q_1^2+\tfrac12
+              mg\ell q_2^2$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $-8$.
+            text: $M=m\ell^2\begin{pmatrix}3&1\\1&1\end{pmatrix}$
+              ו־$K=mg\ell\begin{pmatrix}2&0\\0&1\end{pmatrix}$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a2
-          - OBJ-6.3-1
-        prompt: בכיוון עצמי נתון $Kv=8v,\ Mv=xv$. חשבו תדירות זוויתית חיובית. הציבו
-          $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: בדקו אם שתי המטריצות חיוביות מוחלטות ומצאו את סכום ריבועי התדירויות
+          העצמיות $\omega_1^2+\omega_2^2$ בלי לפתור את השורשים.
+        objectives:
+          - OBJ-6.2-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\det(K-\omega^2 M)=0$
           - kind: manipulation
-            text: $8-x\omega^2=0\Rightarrow\omega=\sqrt{8/x}$
+            text: "$\\det M=2(m\\ell^2)^2>0$ ו־$\\det K=2(mg\\ell)^2>0$. סכום ריבועי
+              התדירויות הוא עקבת המטריצה $M^{-1}K$: כאן
+              $M^{-1}=\\frac1{2m\\ell^2}\\begin{pmatrix}1&-1\\\\-1&3\\end{pmatr\
+              ix}$, ולכן
+              $M^{-1}K=\\frac{g}{2\\ell}\\begin{pmatrix}2&-1\\\\-2&3\\end{pmatr\
+              ix}$."
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $0.942809$.
+            text: $\omega_1^2+\omega_2^2=\operatorname{tr}(M^{-1}K)=\frac{5g}{2\ell}$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-6-bagrut-3
     type: bagrut
-    title: בעיית ערכים עצמיים מוכללת
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: שתי מסות $m_1=m, m_2=2m$ מחוברות לקירות בקפיץ $k$ וזו לזו בקפיץ $k_c=k$.
+    title: שתי מסות שונות עם צימוד
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a2
-        prompt: בכיוון עצמי נתון $Kv=8v,\ Mv=xv$. חשבו תדירות זוויתית חיובית. הציבו
-          $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: רשמו את $M$ ו־$K$ ומצאו את שני ריבועי התדירויות העצמיות ביחידות
+          $\omega_0^2=k/m$.
+        objectives:
+          - OBJ-6.3-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\det(K-\omega^2 M)=0$
           - kind: manipulation
-            text: $8-x\omega^2=0\Rightarrow\omega=\sqrt{8/x}$
+            text: $M=m\mathrm{diag}(1,2)$ ו־$K=k\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$.
+              משוואת התדירויות היא $(2-u)(2-2u)-1=0$, כלומר $2u^2-6u+3=0$ עבור
+              $u=\omega^2/\omega_0^2$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $1$.
+            text: $\omega_\pm^2=\frac{3\pm\sqrt3}{2}\frac{k}{m}$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a3
-          - OBJ-6.4-1
-        prompt: מטריצת המסה היא היחידה. חשבו את ההיטל של $(x,2)$ על כיוון היחידה
-          הסימטרי. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את וקטורי האופנים ובדקו במפורש שמתקיימת $M$-אורתוגונליות אך לא
+          אורתוגונליות אוקלידית.
+        objectives:
+          - OBJ-6.3-2
+        standalone: false
         solution:
-          - kind: law
-            text: $Q_i=v_i^TM\eta$
           - kind: manipulation
-            text: $Q=(x+2)/\sqrt2$
+            text: מהשורה הראשונה $(2-u)v_1-v_2=0$ ולכן $v_2/v_1=2-u=\frac{1\mp\sqrt3}{2}$.
+              מכפלת המסה היא $1\cdot
+              1+2\cdot\frac{1-\sqrt3}{2}\cdot\frac{1+\sqrt3}{2}=1+2\cdot\frac{-2}{4}=0$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $7.77817$.
+            text: האופנים הם $(1,\frac{1+\sqrt3}{2})$ ו־$(1,\frac{1-\sqrt3}{2})$; $\mathbf
+              v_1^T M\mathbf v_2=0$ בעוד $\mathbf v_1^T\mathbf v_2=1/2\ne0$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-6-bagrut-4
     type: bagrut
-    title: קואורדינטות נורמליות
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: במערכת עם $M=\mathrm{diag}(1,2)$
+      ו־$K=\begin{pmatrix}4&-2\\-2&6\end{pmatrix}$ ידוע מ־6.3 כי $\omega_1^2=2,
+      \omega_2^2=5$ והאופנים המנורמלים הם $\mathbf v_1=\tfrac1{\sqrt3}(1,1)^T$
+      ו־$\mathbf v_2=\tfrac1{\sqrt6}(2,-1)^T$. משחררים ממנוחה
+      מ־$\boldsymbol\eta(0)=(3,0)^T$.
+    title: חלוקת אנרגיה במערכת לא־סימטרית
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a3
-        prompt: מטריצת המסה היא היחידה. חשבו את ההיטל של $(x,2)$ על כיוון היחידה
-          הסימטרי. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: חשבו את $Q_1(0), Q_2(0)$ ואת הפתרון המפורש $\eta_1(t), \eta_2(t)$.
+        objectives:
+          - OBJ-6.4-1
+        standalone: true
         solution:
-          - kind: law
-            text: $Q_i=v_i^TM\eta$
           - kind: manipulation
-            text: $Q=(x+2)/\sqrt2$
+            text: $Q_1(0)=\mathbf v_1^T M(3,0)^T=3/\sqrt3=\sqrt3$, ו־$Q_2(0)=\mathbf v_2^T
+              M(3,0)^T=6/\sqrt6=\sqrt6$. מציבים
+              ב־$\boldsymbol\eta(t)=Q_1(0)\cos(\sqrt2\,t)\mathbf
+              v_1+Q_2(0)\cos(\sqrt5\,t)\mathbf v_2$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $7.07107$.
+            text: $\eta_1(t)=\cos(\sqrt2\,t)+2\cos(\sqrt5\,t)$
+              ו־$\eta_2(t)=\cos(\sqrt2\,t)-\cos(\sqrt5\,t)$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a4
-          - OBJ-6.5-1
-        prompt: שתי מסות יחידה קשורות כל אחת לקיר בקבוע 4 וביניהן קפיץ בקבוע $x$. חשבו
-          את תדירות האופן האנטי־סימטרי. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: בדקו כי סכום אנרגיות האופנים $E_1+E_2$ שווה בדיוק לאנרגיה ההתחלתית
+          $V(\boldsymbol\eta(0))$.
+        objectives:
+          - OBJ-6.4-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\omega_-^2=(k+2k_c)/m$
           - kind: manipulation
-            text: $\omega_-=\sqrt{4+2x}$
+            text: "$E_1=\\tfrac12\\omega_1^2 Q_1(0)^2=\\tfrac12\\cdot 2\\cdot 3=3$,
+              ו־$E_2=\\tfrac12\\omega_2^2 Q_2(0)^2=\\tfrac12\\cdot 5\\cdot
+              6=15$. סכומם $18$. ישירות: $V(3,0)=\\tfrac12\\cdot 4\\cdot
+              3^2=18$."
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $4.69042$.
+            text: "$E_1=3, E_2=15, E_{\\rm tot}=18$: שישית מן האנרגיה נשארת לעד באופן האיטי
+              וחמש שישיות באופן המהיר."
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-6-bagrut-5
     type: bagrut
-    title: מתנדים מצומדים
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: שתי מסות זהות $m$ ומסה מרכזית $M=2m$ נעות על ישר חופשי ומחוברות בשני
+      קפיצים $k$. ברגע $t=0$ נותנים למסה השמאלית בלבד מהירות $v_0$ (ושאר המסות
+      במנוחה ב־$x=0$).
+    title: שתי מסות על מוט מחוברות בחופשיות
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a4
-        prompt: שתי מסות יחידה קשורות כל אחת לקיר בקבוע 4 וביניהן קפיץ בקבוע $x$. חשבו
-          את תדירות האופן האנטי־סימטרי. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את שלוש התדירויות העצמיות ואת האופנים הלא־מנורמלים (ובדקו
+          אורתוגונליות לפי $M_{\rm mat}$).
+        objectives:
+          - OBJ-6.5-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\omega_-^2=(k+2k_c)/m$
           - kind: manipulation
-            text: $\omega_-=\sqrt{4+2x}$
+            text: "$\\omega_0=0$ עם $\\mathbf u_0=(1,1,1)^T$; $\\omega_s=\\sqrt{k/m}$ עם
+              $\\mathbf u_s=(1,0,-1)^T$;
+              ו־$\\omega_a=\\sqrt{k(1/m+2/(2m))}=\\sqrt{2k/m}$ עם $\\mathbf
+              u_a=(1,-1,1)^T$. מכפלות המסה: $\\mathbf u_0^T M\\mathbf
+              u_a=m-2m+m=0$ ושאר הזוגות אפס מסימטריה."
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $4.47214$.
+            text: $\omega_0=0,\ \omega_s=\sqrt{k/m},\ \omega_a=\sqrt{2k/m}$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a5
-          - OBJ-6.6-1
-        prompt: התדירות הזוויתית הטבעית היא $x$. העריכו את מרכז תחום התהודה הראשי. הציבו
-          $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו כמה מן האנרגיה הקינטית ההתחלתית $E_0=\tfrac12 m v_0^2$ נכנס לכל אחד
+          משלושת האופנים.
+        objectives:
+          - OBJ-6.5-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\ddot q+\omega_0^2[1+h\cos(\Omega t)]q=0$
           - kind: manipulation
-            text: $\Omega\simeq 2\omega_0=2x$
+            text: הנורמות לפי $M$ הן $\mathbf u_0^T M\mathbf u_0=4m$, $\mathbf u_s^T
+              M\mathbf u_s=2m$, $\mathbf u_a^T M\mathbf u_a=4m$. ההיטל של
+              $\dot{\mathbf x}(0)=(v_0,0,0)^T$ על כל אופן מנורמל נותן $\dot
+              Q_0=m v_0/\sqrt{4m}=\tfrac12\sqrt{m}v_0$, $\dot Q_s=m
+              v_0/\sqrt{2m}=\tfrac1{\sqrt2}\sqrt{m}v_0$, $\dot
+              Q_a=\tfrac12\sqrt{m}v_0$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $18$.
+            text: רבע מהאנרגיה הולך לתרגום מרכז המסה, חצי לאופן הסימטרי ורבע לאופן
+              האנטי־סימטרי (סכום $1$).
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-6-bagrut-6
     type: bagrut
-    title: תהודה פרמטרית
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: נדנדה באורך ממוצע $\ell=2.5\,\text{m}$ ($g=10\,\text{m/s}^2$, כך
+      ש־$\omega_0=2\,\text{rad/s}$) בעלת קצב ריסון $\gamma=0.1\,\text{s}^{-1}$
+      מופעלת באפנון אורך מחזורי $h=0.25$ בתדירות $\Omega$.
+    title: נדנדה עם ריסון ותדירות סף
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a5
-        prompt: התדירות הזוויתית הטבעית היא $x$. העריכו את מרכז תחום התהודה הראשי. הציבו
-          $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את סף האפנון המינימלי $h_{\min}$ בתהודה המדויקת
+          $\Omega=4\,\text{rad/s}$ ואת קצב הצמיחה $s$ עבור $h=0.25$.
+        objectives:
+          - OBJ-6.6-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\ddot q+\omega_0^2[1+h\cos(\Omega t)]q=0$
           - kind: manipulation
-            text: $\Omega\simeq 2\omega_0=2x$
+            text: $h_{\min}=4\gamma/\omega_0=4\cdot 0.1/2=0.20$. מאחר ש־$h=0.25>0.20$ המערכת
+              לא־יציבה, וקצב הצמיחה הוא $s=-\gamma+h\omega_0/4=-0.1+0.25\cdot
+              2/4$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $16$.
+            text: $h_{\min}=0.20$ ו־$s=0.025\,\text{s}^{-1}$ (המשרעת מוכפלת כל $\ln
+              2/0.025\approx 27.7\,\text{s}$).
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a6
-          - OBJ-6.7-1
-        prompt: עבור $\alpha=0.01$ ומשרעת $x$ חשבו את התיקון המוביל לריבוע התדירות בהנחה
-          שהוא קטן. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את טווח תדירויות האפנון $\Omega$ שבו הנדנדה עדיין מצליחה לצמוח עבור
+          $h=0.25$ ו־$\gamma=0.1$.
+        objectives:
+          - OBJ-6.6-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\ddot q+\omega_0^2q+\alpha q^3=0$
           - kind: manipulation
-            text: $ \Delta\omega^2\simeq3\alpha x^2/4=0.0075x^2$
+            text: דורשים $(h\omega_0/4)^2-(\epsilon/2)^2>\gamma^2$, כלומר
+              $(\epsilon/2)^2<0.125^2-0.1^2=0.005625=0.075^2$. מכאן
+              $\lvert\epsilon\rvert<0.15\,\text{rad/s}$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $0.6075$.
+            text: "$3.85<\\Omega<4.15\\,\\text{rad/s}$: הריסון צמצם את רוחב הלשון
+              מ־$1.0\\,\\text{rad/s}$ (ללא ריסון) אל $0.30\\,\\text{rad/s}$
+              בלבד."
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-6-bagrut-7
     type: bagrut
-    title: תנודות אנהרמוניות
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: אטום במסה $m$ נע בפוטנציאל חד־ממדי $V(q)=\tfrac12 m\omega_0^2
+      q^2-\tfrac13 m\gamma_3 q^3+\tfrac14 m\gamma_4 q^4$ (עם
+      $\gamma_3,\gamma_4>0$).
+    title: אטום בגביש — קשר בין אנרגיה, התרחבות ותדירות
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a6
-        prompt: עבור $\alpha=0.01$ ומשרעת $x$ חשבו את התיקון המוביל לריבוע התדירות בהנחה
-          שהוא קטן. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את ההסטה הממוצעת $\langle q\rangle$ כפונקציה של אנרגיית התנודה $E$
+          בסדר המוביל והסבירו את הסימן שלה.
+        objectives:
+          - OBJ-6.7-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\ddot q+\omega_0^2q+\alpha q^3=0$
           - kind: manipulation
-            text: $ \Delta\omega^2\simeq3\alpha x^2/4=0.0075x^2$
+            text: משוואת התנועה היא $\ddot q+\omega_0^2 q-\gamma_3 q^2+\gamma_4 q^3=0$,
+              כלומר $\beta=-\gamma_3$. בסדר המוביל $E\simeq\tfrac12 m\omega_0^2
+              A^2\Rightarrow A^2\simeq 2E/(m\omega_0^2)$. מציבים ב־$\langle
+              q\rangle=-\beta A^2/(2\omega_0^2)$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $0.48$.
+            text: "$\\langle q\\rangle\\simeq\\frac{\\gamma_3 E}{m\\omega_0^4}>0$: האטום זז
+              בממוצע לכיוון החיובי שבו הפוטנציאל רך יותר, ובפרופורציה ישירה
+              לאנרגיה (ולטמפרטורה $E\\simeq k_B T$)."
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: *a7
-        prompt: לפוטנציאל $V=xq^2+q^4$ מצאו את תוספת האנרגיה בקירוב ריבועי בהעתק עשירית
-          מן האפס. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: באיזה תנאי על $\gamma_3$ ו־$\gamma_4$ תדירות התנודה **יורדת** כשמחממים
+          את הגביש (מגדילים את $E$)?
+        objectives:
+          - OBJ-6.7-2
+        standalone: false
         solution:
-          - kind: law
-            text: $V(q_0+\eta)\simeq V(q_0)+\tfrac12 V''(q_0)\eta^2$
           - kind: manipulation
-            text: $\Delta V\simeq x(0.1)^2=x/100$
+            text: התיקון לתדירות הוא
+              $\Delta\omega=\left(\frac{3\gamma_4}{8\omega_0}-\frac{5\gamma_3^2}{12\omega_0^3}\right)A^2$.
+              תדירות יורדת כאשר הביטוי בסוגריים שלילי.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $0.09$.
+            text: "$\\gamma_4 < \\frac{10\\gamma_3^2}{9\\omega_0^2}$: בקשרים בין־אטומיים
+              ריאליסטיים (כמו מורס ולנארד־ג׳ונס) תנאי זה מתקיים ולכן גבישים אכן
+              מתרככים מעט בחימום."
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה

@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-6.2-1
+      - OBJ-6.2-2
     qualitative: true
     prompt: עבור $V=x(q_1-q_2)^2/2$ חשבו את הרכיב המעורב של הקשיחות. איזו משוואה
       מתאימה כנקודת מוצא?
@@ -26,6 +27,45 @@ questions:
     explanation: מטריצת המסה קובעת את המחיר הקינטי של כל מהירות. מטריצת הקשיחות היא
       מטריצת הנגזרות השניות של הפוטנציאל בשיווי משקל. רכיב מחוץ לאלכסון מתאר
       תגובה בקואורדינטה אחת להזזת אחרת.
+  - type: numeric
+    id: Q-6.2-calc0
+    objectives: *a1
+    level: basic
+    prompt: עבור $V=x(q_1-q_2)^2/2$ חשבו את הרכיב המעורב של הקשיחות. הציבו $x=2$.
+    answer: -2
+    unit: ""
+    hints:
+      - $M\ddot\eta+K\eta=0$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $-2$.
+    wrongFeedback: בדקו את ההצבה בביטוי $K_{12}=\partial_2[x(q_1-q_2)]=-x$.
+    explanation: $M\ddot\eta+K\eta=0$ $K_{12}=\partial_2[x(q_1-q_2)]=-x$ בהצבת $x=2$
+      מתקבלת התוצאה $-2$.
+  - id: Q-6.2-extra1
+    type: numeric
+    objectives:
+      - OBJ-6.2-1
+    prompt: אם $V(\eta_1,\eta_2)=3\eta_1^2-4\eta_1\eta_2+5\eta_2^2$, מהו $K_{11}$?
+    answer: 6
+    unit: ""
+    hints:
+      - השוו ל־$\tfrac12 K_{11}\eta_1^2$.
+    level: basic
+    correctFeedback: נכון. מקדם $\eta_1^2$ הוא $3$, ולכן $K_{11}=2\cdot 3=6$.
+    wrongFeedback: השוו ל־$\tfrac12 K_{11}\eta_1^2$.
+    explanation: מקדם $\eta_1^2$ הוא $3$, ולכן $K_{11}=2\cdot 3=6$.
+  - id: Q-6.2-extra2
+    type: numeric
+    objectives:
+      - OBJ-6.2-1
+    prompt: עבור אותו פוטנציאל $V=3\eta_1^2-4\eta_1\eta_2+5\eta_2^2$, מהו $K_{12}$?
+    answer: -4
+    unit: ""
+    hints:
+      - השוו ל־$K_{12}\eta_1\eta_2$.
+    level: basic
+    correctFeedback: נכון. בסכום מופיעים שני איברים שווים, ולכן $K_{12}=-4$.
+    wrongFeedback: השוו ל־$K_{12}\eta_1\eta_2$.
+    explanation: בסכום מופיעים שני איברים שווים, ולכן $K_{12}=-4$.
   - id: Q-6.2-concept
     objectives: *a1
     type: mc
@@ -44,19 +84,6 @@ questions:
           מהירות. מטריצת הקשיחות היא מטריצת הנגזרות השניות של הפוטנציאל בשיווי
           משקל. רכיב מחוץ לאלכסון מתאר תגובה בקואורדינטה אחת להזזת אחרת.
   - type: numeric
-    id: Q-6.2-calc0
-    objectives: *a1
-    level: basic
-    prompt: עבור $V=x(q_1-q_2)^2/2$ חשבו את הרכיב המעורב של הקשיחות. הציבו $x=2$.
-    answer: -2
-    unit: ""
-    hints:
-      - $M\ddot\eta+K\eta=0$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $-2$.
-    wrongFeedback: בדקו את ההצבה בביטוי $K_{12}=\partial_2[x(q_1-q_2)]=-x$.
-    explanation: $M\ddot\eta+K\eta=0$ $K_{12}=\partial_2[x(q_1-q_2)]=-x$ בהצבת $x=2$
-      מתקבלת התוצאה $-2$.
-  - type: numeric
     id: Q-6.2-calc1
     objectives: *a1
     level: mid
@@ -69,6 +96,19 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $K_{12}=\partial_2[x(q_1-q_2)]=-x$.
     explanation: $M\ddot\eta+K\eta=0$ $K_{12}=\partial_2[x(q_1-q_2)]=-x$ בהצבת $x=5$
       מתקבלת התוצאה $-5$.
+  - id: Q-6.2-extra3
+    type: numeric
+    objectives:
+      - OBJ-6.2-2
+    prompt: עבור אותו פוטנציאל, מה ערכה של הדטרמיננטה $\det K$?
+    answer: 44
+    unit: ""
+    hints:
+      - חשבו $K_{11}K_{22}-K_{12}^2$.
+    level: mid
+    correctFeedback: נכון. כאן $K_{11}=6, K_{22}=10, K_{12}=-4$, ולכן $\det K=60-16=44>0$.
+    wrongFeedback: חשבו $K_{11}K_{22}-K_{12}^2$.
+    explanation: כאן $K_{11}=6, K_{22}=10, K_{12}=-4$, ולכן $\det K=60-16=44>0$.
   - type: numeric
     id: Q-6.2-change
     objectives: *a1
@@ -80,3 +120,29 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $K_{12}=\partial_2[x(q_1-q_2)]=-x$ הערך הסופי הוא $-6$ וההתחלתי $-1$.
+  - id: Q-6.2-extra4
+    type: numeric
+    objectives:
+      - OBJ-6.2-2
+    prompt: בעגלה ומטוטלת עם $M_c=3, m=1, \ell=1$ בזווית $\theta_0=0$, מהי $\det M$?
+    answer: 3
+    unit: ""
+    hints:
+      - מטריצת המסה היא $[[4,1],[1,1]]$.
+    level: bagrut
+    correctFeedback: נכון. $\det M=4\cdot 1-1^2=3$.
+    wrongFeedback: מטריצת המסה היא $[[4,1],[1,1]]$.
+    explanation: $\det M=4\cdot 1-1^2=3$.
+  - id: Q-6.2-extra5
+    type: numeric
+    objectives:
+      - OBJ-6.2-2
+    prompt: עבור $K=[[4,b],[b,9]]$ מהו הערך החיובי המרבי של $b$ שעבורו $\det K=0$?
+    answer: 6
+    unit: ""
+    hints:
+      - פתרו $4\cdot 9-b^2=0$.
+    level: bagrut
+    correctFeedback: נכון. $b^2=36$ ולכן $b=6$; לכל $\lvert b\rvert<6$ המינימום יציב.
+    wrongFeedback: פתרו $4\cdot 9-b^2=0$.
+    explanation: $b^2=36$ ולכן $b=6$; לכל $\lvert b\rvert<6$ המינימום יציב.

@@ -3,15 +3,189 @@ practice:
   - id: W-6.1-01
     objectives:
       - OBJ-6.1-1
+    level: basic
+    prompt: עבור $V(q)=3q^2-q^3+q^4$ מהי הקשיחות האפקטיבית $V''(0)$?
+    answer: $6$
+    solution:
+      - kind: reasoning
+        text: גזרו פעמיים והציבו $q=0$.
+      - kind: result
+        text: $V'(q)=6q-3q^2+4q^3$ ולכן $V''(0)=6$.
+  - id: W-6.1-02
+    objectives:
+      - OBJ-6.1-1
+    level: basic
+    prompt: עבור $L=\tfrac12(2+q^2)\dot q^2-4q^2$ מהי תדירות התנודות הקטנות סביב $q=0$?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: קבעו $m_{\rm eff}=a(0)=2$ ו־$k_{\rm eff}=V''(0)=8$.
+      - kind: result
+        text: $\omega_0=\sqrt{8/2}=2$.
+  - id: W-6.1-03
+    objectives:
+      - OBJ-6.1-2
     level: mid
-    prompt: לפוטנציאל $V=xq^2+q^4$ מצאו את תוספת האנרגיה בקירוב ריבועי בהעתק עשירית
-      מן האפס. פתחו ביטוי כללי והציבו $x=7$.
-    answer: $0.07$
+    prompt: עבור פוטנציאל לנארד־ג׳ונס מוקטן $V(r)=r^{-4}-2r^{-2}$ היכן נמצא המינימום
+      $r_0>0$?
+    answer: $1$
+    solution:
+      - kind: reasoning
+        text: פתרו $V'(r)=-4r^{-5}+4r^{-3}=0$.
+      - kind: result
+        text: מקבלים $r^2=1$ ולכן $r_0=1$.
+  - id: W-6.1-04
+    objectives:
+      - OBJ-6.1-2
+    level: bagrut
+    prompt: עבור $V(r)=r^{-4}-2r^{-2}$ מהו הערך של $V''(r_0)$ במינימום?
+    answer: $8$
+    solution:
+      - kind: reasoning
+        text: "גזרו שנית: $V''(r)=20r^{-6}-12r^{-4}$."
+      - kind: result
+        text: בהצבת $r_0=1$ מקבלים $V''(1)=20-12=8$.
+  - id: W-6.1-05
+    objectives:
+      - OBJ-6.1-2
+    level: bagrut
+    prompt: עבור $V(q)=2q^2+q^3$ באיזה העתק חיובי $\eta$ מגיע האיבר המעוקב לעשרה
+      אחוזים מן האיבר הריבועי?
+    answer: $0.2$
+    solution:
+      - kind: reasoning
+        text: השוו $\eta^3/(2\eta^2)=0.1$.
+      - kind: result
+        text: מקבלים $\eta/2=0.1$, כלומר $\eta=0.2$.
+  - id: W-6.1-06
+    level: bagrut
+    objectives:
+      - OBJ-6.1-1
+      - OBJ-6.1-2
+    prompt: חלקיק במסה $m$ נע בפוטנציאל $V(r)=A/r^2-B/r$ עם $A,B>0$. מצאו את נקודת
+      שיווי המשקל $r_0$ ואת תדירות התנודות הקטנות $\omega_0$. העריכו את יחס
+      האיבר המעוקב לאיבר הריבועי בפוטנציאל בהסטה $\eta=\epsilon r_0$ קטנה.
+    answer: "$\\omega_0=\\frac{B^2}{2A\\sqrt{2mA}}$. היחס הוא $-\\epsilon$: הבאר רכה
+      יותר כלפי חוץ ותלולה יותר כלפי פנים."
     solution:
       - kind: law
-        text: $V(q_0+\eta)\simeq V(q_0)+\tfrac12 V''(q_0)\eta^2$
+        text: מאפסים $V'(r)=-2A/r^3+B/r^2=0$ ומקבלים $r_0=2A/B$. הנגזרת השנייה היא
+          $V''(r)=6A/r^4-2B/r^3$, ובהצבת $r_0$ מתקבל $V''(r_0)=B^4/(8A^3)$.
       - kind: manipulation
-        text: $\Delta V\simeq x(0.1)^2=x/100$
+        text: $\omega_0=\frac{B^2}{2A\sqrt{2mA}}$. הנגזרת השלישית היא
+          $V'''(r)=-24A/r^5+6B/r^4$, וב־$r_0$ ערכה
+          $-6B^5/(16A^4)=-3V''(r_0)/r_0$. היחס בין $\tfrac16 V'''\eta^3$
+          ל־$\tfrac12 V''\eta^2$ הוא $\tfrac13 (V'''/V'')\eta$.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $0.07$.
+        text: "היחס הוא $-\\epsilon$: הבאר רכה יותר כלפי חוץ ותלולה יותר כלפי פנים."
+  - prompt: חרוז במסה $m$ נע על מסילה $y=c x^2$ בשדה כובד $g$. מצאו את תדירות
+      התנודות הקטנות סביב $x=0$.
+    level: mid
+    answer: $\omega_0=\sqrt{2gc}$, בדיוק כמו מטוטלת שאורכה רדיוס העקמומיות
+      $R=1/(2c)$ בתחתית.
+    solution:
+      - kind: law
+        text: מבטאים את $T$ ו־$V$ באמצעות $x$ ומפתחים עד סדר שני.
+      - kind: manipulation
+        text: כאן $T=\tfrac12 m(1+4c^2x^2)\dot x^2\simeq\tfrac12 m\dot x^2$
+          ו־$V=mgcx^2$, לכן $k_{\rm eff}=2mgc$.
+      - kind: result
+        text: $\omega_0=\sqrt{2gc}$, בדיוק כמו מטוטלת שאורכה רדיוס העקמומיות $R=1/(2c)$
+          בתחתית.
+    id: W-6.1-07
+    objectives:
+      - OBJ-6.1-1
+      - OBJ-6.1-2
+  - prompt: במולקולה דו־אטומית $V(r)=D(1-e^{-\alpha(r-r_0)})^2$ ומסה מצומצמת $\mu$.
+      מצאו את $\omega_0$ סביב $r_0$.
+    level: mid
+    answer: $\omega_0=\alpha\sqrt{2D/\mu}$. עומק הבאר והשיפוע קובעים יחד את התדירות.
+    solution:
+      - kind: law
+        text: מפתחים $1-e^{-\alpha\eta}\simeq\alpha\eta$ עד סדר ראשון לפני ההעלאה
+          בריבוע.
+      - kind: manipulation
+        text: מתקבל $V(r_0+\eta)\simeq D\alpha^2\eta^2$, כלומר $V''(r_0)=2D\alpha^2$.
+      - kind: result
+        text: $\omega_0=\alpha\sqrt{2D/\mu}$. עומק הבאר והשיפוע קובעים יחד את התדירות.
+    id: W-6.1-08
+    objectives:
+      - OBJ-6.1-1
+      - OBJ-6.1-2
+  - prompt: קפיץ $k$ עם תיקון רביעוני $\tfrac14\lambda x^4$ נמתח בכוח קבוע $F_0$ כך
+      ש־$V(x)=\tfrac12 k x^2+\tfrac14\lambda x^4-F_0 x$. כיצד משתנה תדירות
+      התנודות הקטנות?
+    level: bagrut
+    answer: התדירות עולה ל־$\omega=\sqrt{(k+3\lambda x_0^2)/m}$; עומס קבוע מקשיח
+      קפיץ לא־ליניארי.
+    solution:
+      - kind: law
+        text: נקודת שיווי המשקל החדשה מקיימת $kx_0+\lambda x_0^3=F_0$.
+      - kind: manipulation
+        text: הקשיחות המקומית היא $V''(x_0)=k+3\lambda x_0^2$.
+      - kind: result
+        text: התדירות עולה ל־$\omega=\sqrt{(k+3\lambda x_0^2)/m}$; עומס קבוע מקשיח קפיץ
+          לא־ליניארי.
+    id: W-6.1-09
+    objectives:
+      - OBJ-6.1-1
+      - OBJ-6.1-2
+  - prompt: מדוע בפוטנציאל $V=\tfrac12 k\eta^2+\tfrac13\beta\eta^3$ שגיאת זמן המחזור
+      היא מסדר $\eta^2$ אף ששגיאת הכוח היא מסדר $\eta$?
+    level: bagrut
+    answer: השינוי המוביל בזמן המחזור תלוי ב־$\beta^2 A^2$ בלבד, בעוד מרכז התנודה
+      מוסט כבר ב־$\beta A^2$.
+    solution:
+      - kind: law
+        text: איבר מעוקב מקשיח צד אחד של הבור ומרכך את הצד הנגדי.
+      - kind: manipulation
+        text: בסדר ראשון ההאצה בצד אחד וההאטה בצד השני מקזזות זו את זו לאורך מחזור שלם.
+      - kind: result
+        text: השינוי המוביל בזמן המחזור תלוי ב־$\beta^2 A^2$ בלבד, בעוד מרכז התנודה מוסט
+          כבר ב־$\beta A^2$.
+    id: W-6.1-10
+    objectives:
+      - OBJ-6.1-1
+      - OBJ-6.1-2
+  - prompt: סטודנט חישב את תדירות חרוז על מעגל רדיוס $R$ המסתובב סביב ציר אנכי
+      ב־$\Omega>\sqrt{g/R}$ על ידי $T=\tfrac12 mR^2\dot\theta^2$, אך שכח את
+      האיבר הצנטריפוגלי ב־$V_{\rm eff}$. מה קיבל?
+    level: bagrut
+    answer: בלי האיבר הצנטריפוגלי אין כלל מינימום ב־$\theta_0\ne0$; לכן חייבים לכלול
+      את כל האיברים הלא־קינטיים ב־$V_{\rm eff}$ לפני הגזירה.
+    solution:
+      - kind: law
+        text: הפוטנציאל האפקטיבי הוא $V_{\rm eff}=-mgR\cos\theta-\tfrac12
+          mR^2\Omega^2\sin^2\theta$.
+      - kind: manipulation
+        text: בזווית שיווי המשקל $\cos\theta_0=g/(R\Omega^2)$ מתקבל $V''_{\rm
+          eff}(\theta_0)=mR^2\Omega^2\sin^2\theta_0$.
+      - kind: result
+        text: בלי האיבר הצנטריפוגלי אין כלל מינימום ב־$\theta_0\ne0$; לכן חייבים לכלול
+          את כל האיברים הלא־קינטיים ב־$V_{\rm eff}$ לפני הגזירה.
+    id: W-6.1-11
+    objectives:
+      - OBJ-6.1-1
+      - OBJ-6.1-2
+  - id: W-6.1-12
+    level: bagrut
+    objectives:
+      - OBJ-6.1-1
+      - OBJ-6.1-2
+    prompt: חלקיק במסה $m$ נע בפוטנציאל $V(x)=V_0(e^{-2x/a}-2e^{-x/a})$ עם
+      $V_0,a>0$. מצאו את נקודת שיווי המשקל $x_0$, את תדירות התנודות הקטנות
+      $\omega_0$, ואת האיבר המעוקב המוביל סביב $x_0$. באיזו הסטה חיובית מגיע
+      האיבר המעוקב לחמישית מן האיבר הריבועי?
+    answer: $x_0=0$, $\omega_0=\frac1a\sqrt{\frac{2V_0}{m}}$, והסטת הגבול היא $x=0.2a$.
+    solution:
+      - kind: law
+        text: מאפסים $V'(x)=\frac{2V_0}{a}(e^{-x/a}-e^{-2x/a})=0$ ומקבלים $x_0=0$.
+          הנגזרת השנייה היא $V''(0)=\frac{2V_0}{a^2}$ והשלישית
+          $V'''(0)=-\frac{6V_0}{a^3}$.
+      - kind: manipulation
+        text: הפיתוח הוא $V(x)\simeq -V_0+\frac{V_0}{a^2}x^2-\frac{V_0}{a^3}x^3$. יחס
+          גודל האיבר המעוקב לריבועי הוא $\lvert x\rvert/a$, ולכן דרוש $x/a=0.2$.
+      - kind: result
+        text: $x_0=0$, $\omega_0=\frac1a\sqrt{\frac{2V_0}{m}}$, והסטת הגבול היא
+          $x=0.2a$.
 challenge: []

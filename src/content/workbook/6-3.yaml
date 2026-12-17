@@ -3,15 +3,200 @@ practice:
   - id: W-6.3-01
     objectives:
       - OBJ-6.3-1
+    level: basic
+    prompt: עבור $M=\mathrm{diag}(1,2)$ ו־$K=[[4,-2],[-2,6]]$, מהו סכום ריבועי
+      התדירויות $\omega_1^2+\omega_2^2$?
+    answer: $7$
+    solution:
+      - kind: reasoning
+        text: חשבו $\operatorname{tr}(M^{-1}K)=K_{11}/M_{11}+K_{22}/M_{22}$.
+      - kind: result
+        text: $4/1+6/2=4+3=7$.
+  - id: W-6.3-02
+    objectives:
+      - OBJ-6.3-1
+    level: basic
+    prompt: עבור אותן מטריצות $M=\mathrm{diag}(1,2)$ ו־$K=[[4,-2],[-2,6]]$, מהי
+      המכפלה $\omega_1^2\omega_2^2$?
+    answer: $10$
+    solution:
+      - kind: reasoning
+        text: חשבו $\det(K)/\det(M)$.
+      - kind: result
+        text: $\det K=24-4=20$, $\det M=2$, ולכן המכפלה $20/2=10$.
+  - id: W-6.3-03
+    objectives:
+      - OBJ-6.3-2
     level: mid
-    prompt: בכיוון עצמי נתון $Kv=8v,\ Mv=xv$. חשבו תדירות זוויתית חיובית. פתחו ביטוי
-      כללי והציבו $x=7$.
-    answer: $1.06904$
+    prompt: מתוך הסכום $7$ והמכפלה $10$ שקיבלתם, מהו ריבוע התדירות הנמוכה $\omega_1^2$?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: פתרו $\lambda^2-7\lambda+10=0$.
+      - kind: result
+        text: השורשים הם $2$ ו־$5$, ולכן $\omega_1^2=2$.
+  - id: W-6.3-04
+    objectives:
+      - OBJ-6.3-2
+    level: bagrut
+    prompt: עבור $M=\mathrm{diag}(1,2), K=[[4,-2],[-2,6]]$ ו־$\omega_1^2=2$, מהו
+      היחס $v_2/v_1$ באופן הנמוך?
+    answer: $1$
+    solution:
+      - kind: reasoning
+        text: הציבו בשורה הראשונה $(4-2)v_1-2v_2=0$.
+      - kind: result
+        text: $2v_1-2v_2=0$ נותן $v_2/v_1=1$, כלומר כיוון $(1,1)^T$.
+  - id: W-6.3-05
+    objectives:
+      - OBJ-6.3-2
+    level: bagrut
+    prompt: בהמשך לשאלה הקודמת, אם $\mathbf v_1=(1,1)^T$ ו־$M=\mathrm{diag}(1,2)$,
+      מהו היחס $v_2/v_1$ של האופן השני $\mathbf v_2$?
+    answer: $-0.5$
+    solution:
+      - kind: reasoning
+        text: השתמשו ב־$\mathbf v_1^T M\mathbf v_2=1\cdot v_1+2\cdot v_2=0$.
+      - kind: result
+        text: $v_1+2v_2=0\Rightarrow v_2/v_1=-1/2$, כלומר $(2,-1)^T$.
+  - id: W-6.3-06
+    level: bagrut
+    objectives:
+      - OBJ-6.3-1
+      - OBJ-6.3-2
+    prompt: שתי מסות $m_1=m, m_2=2m$ מחוברות לקירות בקפיץ $k$ וזו לזו בקפיץ $k_c=k$.
+      רשמו את $M$ ו־$K$ ומצאו את שני ריבועי התדירויות העצמיות ביחידות
+      $\omega_0^2=k/m$. מצאו את וקטורי האופנים ובדקו במפורש שמתקיימת
+      $M$-אורתוגונליות אך לא אורתוגונליות אוקלידית.
+    answer: $\omega_\pm^2=\frac{3\pm\sqrt3}{2}\frac{k}{m}$. האופנים הם
+      $(1,\frac{1+\sqrt3}{2})$ ו־$(1,\frac{1-\sqrt3}{2})$; $\mathbf v_1^T
+      M\mathbf v_2=0$ בעוד $\mathbf v_1^T\mathbf v_2=1/2\ne0$.
     solution:
       - kind: law
-        text: $\det(K-\omega^2 M)=0$
+        text: $M=m\mathrm{diag}(1,2)$ ו־$K=k\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$.
+          משוואת התדירויות היא $(2-u)(2-2u)-1=0$, כלומר $2u^2-6u+3=0$ עבור
+          $u=\omega^2/\omega_0^2$.
       - kind: manipulation
-        text: $8-x\omega^2=0\Rightarrow\omega=\sqrt{8/x}$
+        text: $\omega_\pm^2=\frac{3\pm\sqrt3}{2}\frac{k}{m}$. מהשורה הראשונה
+          $(2-u)v_1-v_2=0$ ולכן $v_2/v_1=2-u=\frac{1\mp\sqrt3}{2}$. מכפלת המסה
+          היא $1\cdot
+          1+2\cdot\frac{1-\sqrt3}{2}\cdot\frac{1+\sqrt3}{2}=1+2\cdot\frac{-2}{4}=0$.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $1.06904$.
+        text: האופנים הם $(1,\frac{1+\sqrt3}{2})$ ו־$(1,\frac{1-\sqrt3}{2})$; $\mathbf
+          v_1^T M\mathbf v_2=0$ בעוד $\mathbf v_1^T\mathbf v_2=1/2\ne0$.
+  - prompt: נרמלו את שני האופנים $\mathbf v_1=(1,1)^T$ ו־$\mathbf v_2=(2,-1)^T$ עבור
+      $M=\mathrm{diag}(1,2)$ כך ש־$\mathbf v_\alpha^T M\mathbf v_\alpha=1$.
+    level: mid
+    answer: "$\\hat{\\mathbf v}_1=\\frac1{\\sqrt3}(1,1)^T$ ו־$\\hat{\\mathbf
+      v}_2=\\frac1{\\sqrt6}(2,-1)^T$. נבדוק: $\\hat{\\mathbf v}_1^T
+      M\\hat{\\mathbf v}_2=(2-2)/\\sqrt{18}=0$."
+    solution:
+      - kind: law
+        text: מחשבים $\mathbf v^T M\mathbf v$ ומחלקים בשורש שלו.
+      - kind: manipulation
+        text: "עבור $\\mathbf v_1$: $1\\cdot 1^2+2\\cdot 1^2=3$. עבור $\\mathbf v_2$:
+          $1\\cdot 2^2+2\\cdot(-1)^2=6$."
+      - kind: result
+        text: "$\\hat{\\mathbf v}_1=\\frac1{\\sqrt3}(1,1)^T$ ו־$\\hat{\\mathbf
+          v}_2=\\frac1{\\sqrt6}(2,-1)^T$. נבדוק: $\\hat{\\mathbf v}_1^T
+          M\\hat{\\mathbf v}_2=(2-2)/\\sqrt{18}=0$."
+    id: W-6.3-07
+    objectives:
+      - OBJ-6.3-1
+      - OBJ-6.3-2
+  - prompt: הוכיחו כי עבור $M=I$ ו־$K=[[a,b],[b,c]]$ (עם $b\ne0$) מתקיים
+      $\omega_1^2<\min(a,c)$ ו־$\omega_2^2>\max(a,c)$.
+    level: mid
+    answer: "הפרבולה שלילית ב־$a$ וב־$c$, ולכן שורש אחד בהכרח קטן משניהם והשני גדול
+      משניהם: צימוד תמיד דוחה את התדירויות זו מזו!"
+    solution:
+      - kind: law
+        text: בוחנים את $P(\lambda)=(a-\lambda)(c-\lambda)-b^2$ בנקודות $\lambda=a$
+          ו־$\lambda=c$.
+      - kind: manipulation
+        text: $P(a)=-b^2<0$ ו־$P(c)=-b^2<0$, בעוד $P(\pm\infty)=+\infty$.
+      - kind: result
+        text: "הפרבולה שלילית ב־$a$ וב־$c$, ולכן שורש אחד בהכרח קטן משניהם והשני גדול
+          משניהם: צימוד תמיד דוחה את התדירויות זו מזו!"
+    id: W-6.3-08
+    objectives:
+      - OBJ-6.3-1
+      - OBJ-6.3-2
+  - prompt: עבור $M=\mathrm{diag}(1,2)$ ו־$K=[[5,-2],[-2,8]]$ נסו את וקטור הניסיון
+      $\mathbf u=(1,1)^T$ למציאת חסם עליון ל־$\omega_1^2$.
+    level: bagrut
+    answer: $\omega_1^2\le R(\mathbf u)=3$. הערך המדויק הוא $(9-\sqrt{17})/2\approx
+      2.44$, כך שניחוש פשוט כבר דייק מאוד.
+    solution:
+      - kind: law
+        text: מחשבים $R(\mathbf u)=\mathbf u^T K\mathbf u/(\mathbf u^T M\mathbf u)$.
+      - kind: manipulation
+        text: $\mathbf u^T K\mathbf u=5-4+8=9$, ו־$\mathbf u^T M\mathbf u=1+2=3$.
+      - kind: result
+        text: $\omega_1^2\le R(\mathbf u)=3$. הערך המדויק הוא $(9-\sqrt{17})/2\approx
+          2.44$, כך שניחוש פשוט כבר דייק מאוד.
+    id: W-6.3-09
+    objectives:
+      - OBJ-6.3-1
+      - OBJ-6.3-2
+  - prompt: למטוטלת הכפולה מ־6.2 ($M=[[2,1],[1,1]]$, $K=[[2,0],[0,1]]$ ביחידות
+      $g/\ell=1$) מצאו את ריבועי התדירויות $\omega_\pm^2$.
+    level: bagrut
+    answer: "$\\omega_\\pm=\\sqrt{(2\\pm\\sqrt2)g/\\ell}$: האופן האיטי שבו שני
+      המוטות נעים יחד והאופן המהיר שבו הם נעים בניגוד."
+    solution:
+      - kind: law
+        text: פותרים $\det(K-\lambda M)=(2-2\lambda)(1-\lambda)-\lambda^2=0$.
+      - kind: manipulation
+        text: מתקבל $\lambda^2-4\lambda+2=0$, ששורשיה $2\pm\sqrt2$.
+      - kind: result
+        text: "$\\omega_\\pm=\\sqrt{(2\\pm\\sqrt2)g/\\ell}$: האופן האיטי שבו שני המוטות
+          נעים יחד והאופן המהיר שבו הם נעים בניגוד."
+    id: W-6.3-10
+    objectives:
+      - OBJ-6.3-1
+      - OBJ-6.3-2
+  - prompt: סטודנט מצא את האופן הראשון $(1,1)^T$ עבור $M=\mathrm{diag}(1,3)$ והניח
+      שהאופן השני הוא $(1,-1)^T$ כי המכפלה שלהם אפס. מה טעותו?
+    level: bagrut
+    answer: "האופן השני חייב לקיים $1\\cdot v_1+3\\cdot v_2=0$, כלומר כיוון
+      $(3,-1)^T$: המסה הכבדה זזה שליש מהמסה הקלה!"
+    solution:
+      - kind: law
+        text: האופנים אינם אורתוגונליים במכפלה הרגילה אלא במכפלת המסה $\mathbf v_1^T
+          M\mathbf v_2=0$.
+      - kind: manipulation
+        text: כאן $(1,1)\mathrm{diag}(1,3)(1,-1)^T=1-3=-2\ne0$.
+      - kind: result
+        text: "האופן השני חייב לקיים $1\\cdot v_1+3\\cdot v_2=0$, כלומר כיוון
+          $(3,-1)^T$: המסה הכבדה זזה שליש מהמסה הקלה!"
+    id: W-6.3-11
+    objectives:
+      - OBJ-6.3-1
+      - OBJ-6.3-2
+  - id: W-6.3-12
+    level: bagrut
+    objectives:
+      - OBJ-6.3-1
+      - OBJ-6.3-2
+    prompt: למערכת דו־דרגתית $M=\begin{pmatrix}2&1\\1&2\end{pmatrix}$
+      ו־$K=\begin{pmatrix}6&0\\0&6\end{pmatrix}$. מצאו את שתי התדירויות העצמיות,
+      את האופנים ה־$M$-אורתונורמליים, ובדקו את זהויות העקבה והדטרמיננטה של
+      $M^{-1}K$.
+    answer: $\omega_1=\sqrt2,\ \omega_2=\sqrt6$, והאופנים המנורמלים הם
+      $\frac1{\sqrt6}(1,1)^T$ ו־$\frac1{\sqrt2}(1,-1)^T$.
+    solution:
+      - kind: law
+        text: "מסימטריית ההחלפה הווקטורים הם $(1,1)^T$ ו־$(1,-1)^T$. עבור $(1,1)^T$:
+          $K\\mathbf u=6\\mathbf u, M\\mathbf u=3\\mathbf u\\Rightarrow
+          \\omega_1^2=2$. עבור $(1,-1)^T$: $K\\mathbf u=6\\mathbf u, M\\mathbf
+          u=1\\mathbf u\\Rightarrow \\omega_2^2=6$."
+      - kind: manipulation
+        text: "הנורמות לפי $M$ הן $6$ ו־$2$. בדיקה: $\\det K/\\det
+          M=36/3=12=\\omega_1^2\\omega_2^2$,
+          ו־$M^{-1}=\\frac13\\begin{pmatrix}2&-1\\\\-1&2\\end{pmatrix}$ נותן
+          $\\operatorname{tr}(M^{-1}K)=8=\\omega_1^2+\\omega_2^2$."
+      - kind: result
+        text: $\omega_1=\sqrt2,\ \omega_2=\sqrt6$, והאופנים המנורמלים הם
+          $\frac1{\sqrt6}(1,1)^T$ ו־$\frac1{\sqrt2}(1,-1)^T$.
 challenge: []

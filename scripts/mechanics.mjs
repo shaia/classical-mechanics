@@ -35,17 +35,24 @@ for(const file of fs.readdirSync('scripts/mechanics').sort()){
   return '<Spread fig="fig-'+slug+'-'+index+'" n="'+id+'אב'[index]+'" caption="'+lab[index]+'">\n<MechanicsPlot slot="figure" client:load model="'+id+'-'+index+'" />'
  }
  const investigation=fs.readFileSync('scripts/sections/lab-'+slug+'.mdx','utf8').trim()
+ const guided=['4','5','6'].includes(slug[0])
+ const sequence=guided?fs.readFileSync('scripts/sections/study-'+slug+'.mdx','utf8').trim().split(/\r?\n@@\r?\n/):[]
+ if(guided){
+  assert.equal(sequence.length,3,id)
+  for(const part of sequence) assert.ok(part.includes('<Example ')&&part.includes('<Solution'),id)
+ }
  const imports=investigation.match(/^import .+$/gm)
  const section=[
   "import MechanicsPlot from '~/sims/MechanicsPlot';",
   imports.join('\n'),
   figure(0),'<Hook title="'+title+'">',intro,'</Hook>',
   '<Predict id="pred-'+slug+'" title="לפני הניסוי" prompt="'+prompt+'" choices={'+JSON.stringify(choices)+'} answer={'+answer+'}>',reason,'</Predict>',
-  explore,'</Spread>','<Page>',theory,example(0),example(5),'</Page>',
+  explore,'</Spread>','<Page>',theory,sequence[0]??example(0),example(5),'</Page>',
   figure(1),experiment,'</Spread>',
-  '<Page>',extension,example(3),example(6),'<Check ids={["Q-'+id+'-extra2","Q-'+id+'-concept"]} />',
+  '<Page>',extension,sequence[1]??example(3),example(6),'<Check ids={["Q-'+id+'-extra2","Q-'+id+'-concept"]} />',
   '</Page>',investigation.replace(/^import .+$/gm,'').trim(),'<Page>',
   fs.readFileSync('scripts/sections/'+slug+'.mdx','utf8').trim(),
+  ...(guided?[sequence[2]]:[]),
   '## תרגול מעמיק',example(7),example(8),example(9),'<Revisit id="pred-'+slug+'" />',
   '<Check ids={["Q-'+id+'-extra5","Q-'+id+'-extra3"]} />',
   '<Summary>','<Term id="idea-'+slug+'">'+name+'</Term> — '+definition,closing,'</Summary>','</Page>'

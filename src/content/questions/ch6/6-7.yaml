@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-6.7-1
+      - OBJ-6.7-2
     qualitative: true
     prompt: עבור $\alpha=0.01$ ומשרעת $x$ חשבו את התיקון המוביל לריבוע התדירות בהנחה
       שהוא קטן. איזו משוואה מתאימה כנקודת מוצא?
@@ -27,6 +28,48 @@ questions:
     explanation: מציבים קוסינוס במשרעת קבועה ומפרקים את החזקה השלישית להרמוניה
       בסיסית ושלישית. מקדם הבסיס הוא שלושה רבעים. איזון ההרמוניה הבסיסית מראה
       כיצד קפיץ מתקשה מעלה את התדירות.
+  - type: numeric
+    id: Q-6.7-calc0
+    objectives: *a1
+    level: basic
+    prompt: עבור $\alpha=0.01$ ומשרעת $x$ חשבו את התיקון המוביל לריבוע התדירות בהנחה
+      שהוא קטן. הציבו $x=2$.
+    answer: 0.03
+    unit: ""
+    hints:
+      - $\ddot q+\omega_0^2q+\alpha q^3=0$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $0.03$.
+    wrongFeedback: בדקו את ההצבה בביטוי $ \Delta\omega^2\simeq3\alpha x^2/4=0.0075x^2$.
+    explanation: $\ddot q+\omega_0^2q+\alpha q^3=0$ $ \Delta\omega^2\simeq3\alpha
+      x^2/4=0.0075x^2$ בהצבת $x=2$ מתקבלת התוצאה $0.03$.
+  - id: Q-6.7-extra1
+    type: numeric
+    objectives:
+      - OBJ-6.7-1
+    prompt: עבור $\ddot q+q+0.4q^3=0$ במשרעת $A=0.5$, מהו התיקון המוביל
+      $\Delta\omega=\frac{3\alpha}{8\omega_0}A^2$?
+    answer: 0.0375
+    unit: ""
+    hints:
+      - הציבו $\omega_0=1, \alpha=0.4, A=0.5$.
+    level: basic
+    correctFeedback: נכון. $\Delta\omega=\frac{3\cdot 0.4}{8}\cdot 0.25=0.15\cdot 0.25=0.0375$.
+    wrongFeedback: הציבו $\omega_0=1, \alpha=0.4, A=0.5$.
+    explanation: $\Delta\omega=\frac{3\cdot 0.4}{8}\cdot 0.25=0.15\cdot 0.25=0.0375$.
+  - id: Q-6.7-extra2
+    type: numeric
+    objectives:
+      - OBJ-6.7-1
+    prompt: עבור $\ddot q+4q+2q^2=0$ במשרעת $A=1$, מהו ממוצע המקום $\langle
+      q\rangle=-\frac{\beta A^2}{2\omega_0^2}$?
+    answer: -0.25
+    unit: ""
+    hints:
+      - שימו לב ש־$\omega_0^2=4$ (ולא $2$) ו־$\beta=2$.
+    level: basic
+    correctFeedback: נכון. $\langle q\rangle=-2\cdot 1/(2\cdot 4)=-0.25$.
+    wrongFeedback: שימו לב ש־$\omega_0^2=4$ (ולא $2$) ו־$\beta=2$.
+    explanation: $\langle q\rangle=-2\cdot 1/(2\cdot 4)=-0.25$.
   - id: Q-6.7-concept
     objectives: *a1
     type: mc
@@ -45,20 +88,6 @@ questions:
           ומפרקים את החזקה השלישית להרמוניה בסיסית ושלישית. מקדם הבסיס הוא שלושה
           רבעים. איזון ההרמוניה הבסיסית מראה כיצד קפיץ מתקשה מעלה את התדירות.
   - type: numeric
-    id: Q-6.7-calc0
-    objectives: *a1
-    level: basic
-    prompt: עבור $\alpha=0.01$ ומשרעת $x$ חשבו את התיקון המוביל לריבוע התדירות בהנחה
-      שהוא קטן. הציבו $x=2$.
-    answer: 0.03
-    unit: ""
-    hints:
-      - $\ddot q+\omega_0^2q+\alpha q^3=0$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $0.03$.
-    wrongFeedback: בדקו את ההצבה בביטוי $ \Delta\omega^2\simeq3\alpha x^2/4=0.0075x^2$.
-    explanation: $\ddot q+\omega_0^2q+\alpha q^3=0$ $ \Delta\omega^2\simeq3\alpha
-      x^2/4=0.0075x^2$ בהצבת $x=2$ מתקבלת התוצאה $0.03$.
-  - type: numeric
     id: Q-6.7-calc1
     objectives: *a1
     level: mid
@@ -72,6 +101,20 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $ \Delta\omega^2\simeq3\alpha x^2/4=0.0075x^2$.
     explanation: $\ddot q+\omega_0^2q+\alpha q^3=0$ $ \Delta\omega^2\simeq3\alpha
       x^2/4=0.0075x^2$ בהצבת $x=5$ מתקבלת התוצאה $0.1875$.
+  - id: Q-6.7-extra3
+    type: numeric
+    objectives:
+      - OBJ-6.7-2
+    prompt: עבור $\ddot q+q+0.6q^2=0$ במשרעת $A=1$, מהי הסטת התדירות
+      $\Delta\omega=-\frac{5\beta^2}{12\omega_0^3}A^2$?
+    answer: -0.15
+    unit: ""
+    hints:
+      - הציבו $\omega_0=1, \beta=0.6, A=1$.
+    level: mid
+    correctFeedback: נכון. $\Delta\omega=-\frac{5\cdot 0.36}{12}=-0.15$.
+    wrongFeedback: הציבו $\omega_0=1, \beta=0.6, A=1$.
+    explanation: $\Delta\omega=-\frac{5\cdot 0.36}{12}=-0.15$.
   - type: numeric
     id: Q-6.7-change
     objectives: *a1
@@ -85,3 +128,31 @@ questions:
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $ \Delta\omega^2\simeq3\alpha x^2/4=0.0075x^2$ הערך הסופי הוא
       $0.27$ וההתחלתי $0.0075$.
+  - id: Q-6.7-extra4
+    type: numeric
+    objectives:
+      - OBJ-6.7-2
+    prompt: עבור $\ddot q+q+0.8q^3=0$ במשרעת $A=1$, מהי משרעת ההרמוניה השלישית
+      $\frac{\alpha A^3}{32\omega_0^2}$?
+    answer: 0.025
+    unit: ""
+    hints:
+      - חשבו $\alpha/(32\omega_0^2)$.
+    level: bagrut
+    correctFeedback: "נכון. $0.8/32=0.025$: רק $2.5\\%$ מן ההרמוניה היסודית!"
+    wrongFeedback: חשבו $\alpha/(32\omega_0^2)$.
+    explanation: "$0.8/32=0.025$: רק $2.5\\%$ מן ההרמוניה היסודית!"
+  - id: Q-6.7-extra5
+    type: numeric
+    objectives:
+      - OBJ-6.7-2
+    prompt: מטוטלת משוחררת מזווית $A=0.4\,\text{rad}$. מהו השינוי היחסי בזמן המחזור
+      $(T-T_0)/T_0\simeq A^2/16$?
+    answer: 0.01
+    unit: ""
+    hints:
+      - חשבו $0.4^2/16$.
+    level: bagrut
+    correctFeedback: נכון. $0.16/16=0.01$, כלומר התארכות של אחוז אחד בלבד.
+    wrongFeedback: חשבו $0.4^2/16$.
+    explanation: $0.16/16=0.01$, כלומר התארכות של אחוז אחד בלבד.
