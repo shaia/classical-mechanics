@@ -64,7 +64,7 @@ export function writeLesson(save,fields,questions){
 }
 
 export function writeReview(save,n,chapter){
- if(n>6)return false
+ if(n>7)return false
  const problems=[...lines('problems'),...review].filter(([id])=>id.startsWith(n+'.'))
  const questions=problems.map(([id,title,prompt,...parts],index)=>({
   id:'Q-'+n+'-bagrut-'+(index+1),type:'bagrut',prompt,title,

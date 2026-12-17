@@ -725,3 +725,54 @@
     התדירות במשרעת, להרמוניות עליונות ($2\omega, 3\omega$) ולהסטת מרכז התנודה.
   lesson: "6.7"
   en: ""
+- id: idea-7-1
+  term: חבורת הסיבובים SO(3)
+  definition: אוסף כל המטריצות הממשיות $3\times 3$ המקיימות $R^T R=I$ ו־$\det
+    R=1$; הן שומרות על אורכים, זוויות ואוריינטציה ימנית ותלויות בשלושה פרמטרים
+    חופשיים.
+  lesson: "7.1"
+  en: ""
+- id: idea-7-2
+  term: מהירות זוויתית
+  definition: הווקטור הצירי $\boldsymbol\omega$ המקודד את המטריצה האנטי־סימטרית
+    $\Omega=\dot R R^T$, כך ש־$\Omega\mathbf r=\boldsymbol\omega\times\mathbf r$
+    לכל וקטור $\mathbf r$.
+  lesson: "7.2"
+  en: ""
+- id: idea-7-3
+  term: זוויות אוילר
+  definition: "שלוש קואורדינטות מוכללות $(\\phi,\\theta,\\psi)$ המתארות את כיוון
+    גוף צפיד באמצעות שלושת הסיבובים $R=R_z(\\phi)R_x(\\theta)R_z(\\psi)$: נקיפה,
+    נטייה וסחרור."
+  lesson: "7.3"
+  en: ""
+- id: idea-7-4
+  term: טנזור ההתמד
+  definition: המטריצה הסימטרית $I_{ij}=\sum_\alpha
+    m_\alpha(r_\alpha^2\delta_{ij}-r_{\alpha i}r_{\alpha j})$ המקשרת בין המהירות
+    הזוויתית לתנע הזוויתי ($\mathbf L=I\boldsymbol\omega$) ולאנרגיה הקינטית
+    ($T_{\rm rot}=\tfrac12\boldsymbol\omega^T I\boldsymbol\omega$).
+  lesson: "7.4"
+  en: ""
+- id: idea-7-5
+  term: משוואות אוילר
+  definition: מערכת שלוש המשוואות הלא־ליניאריות
+    $I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3+\tau_1$ (וחילופים ציקליים) לתיאור
+    תנועת גוף צפיד במערכת הצירים הראשיים שלו.
+  lesson: "7.5"
+  en: ""
+- id: idea-7-6
+  term: סביבון סימטרי חופשי
+  definition: גוף צפיד חופשי ממומנטים בעל שני מומנטים ראשיים שווים ($I_1=I_2\ne
+    I_3$), שבו $\boldsymbol\omega$ סובב סביב ציר הסימטריה בקצב
+    $\Omega_b=\frac{I_3-I_1}{I_1}\omega_3$ והציר סובב סביב $\mathbf L$ בקצב
+    $\Omega_s=L/I_1$.
+  lesson: "7.6"
+  en: ""
+- id: idea-7-7
+  term: סביבון כבד (לגרנז׳)
+  definition: סביבון סימטרי שנקודת קצהו קבועה בשדה כובד ($I_1=I_2, I_3$, מרכז מסה
+    במרחק $d$), ששתי קואורדינטותיו הציקליות $\phi,\psi$ מצמצמות את תנועתו
+    לפוטנציאל אפקטיבי ב־$\theta$.
+  lesson: "7.7"
+  en: ""

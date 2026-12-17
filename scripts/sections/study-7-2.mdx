@@ -1,0 +1,75 @@
+## שני צופים, גוף אחד: מעקב אחר גלגל משופע וציר רגעי
+
+נתבונן בדיסקה המסתובבת ומחליקה, ובקרוסלה המסתובבת בחדר. בשלוש דוגמאות מדורגות נתרגל את הנוסחה $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$ ואת כלל העברת הנגזרת $\dot{\mathbf A}_{\rm lab}=\dot{\mathbf A}_{\rm body}+\boldsymbol\omega\times\mathbf A$.
+
+<Example id="study-7-2-1" title="חישוב ציר הסיבוב הרגעי ושדה המהירויות בגוף שטוח">
+
+דיסקה ברדיוס $R=2\,\text{m}$ נעה במישור $xy$. מרכזה $O$ נע במהירות $\mathbf V_O=(6,0,0)\,\text{m/s}$, והיא מסתובבת ב־$\boldsymbol\omega=(0,0,-2)\,\text{rad/s}$ (עם כיוון השעון). מצאו את מהירות הנקודה העליונה $(0,R,0)$ והתחתונה $(0,-R,0)$, ומצאו את הנקודה שמהירותה הרגעית אפס.
+
+<Solution guided>
+
+**שלב 1 — חישוב $\boldsymbol\omega\times\mathbf r$ בשתי הקצוות.**
+- בנקודה העליונה $\mathbf r_{\rm top}=(0,2,0)$: $\boldsymbol\omega\times\mathbf r_{\rm top}=(0,0,-2)\times(0,2,0)=(+4,0,0)$. לכן $\mathbf v_{\rm top}=(6+4,0,0)=(10,0,0)\,\text{m/s}$.
+- בנקודה התחתונה $\mathbf r_{\rm bot}=(0,-2,0)$: $\boldsymbol\omega\times\mathbf r_{\rm bot}=(-4,0,0)$. לכן $\mathbf v_{\rm bot}=(6-4,0,0)=(2,0,0)\,\text{m/s}$ — הגלגל מחליק קדימה!
+
+**שלב 2 — מציאת ציר הסיבוב הרגעי ($\mathbf v=\mathbf 0$).** נחפש $\mathbf r=(x,y,0)$ שבו $(6,0,0)+(0,0,-2)\times(x,y,0)=(6+2y,-2x,0)=\mathbf 0$.
+
+מכאן $x=0$ ו־$y=-3\,\text{m}$.
+
+**פירוש:** מרכז הסיבוב הרגעי נמצא מטר אחד **מתחת** להיקף הגלגל (מחוץ לגוף החומרי עצמו)! בגלגול בלי החלקה ($V_O=\omega R=4\,\text{m/s}$) הוא מתלכד בדיוק עם נקודת המגע $y=-2\,\text{m}$.
+
+</Solution>
+
+</Example>
+@@
+## חיבור וקטורי של שתי מהירויות זוויתיות בתלת־ממד
+
+העובדה שמהירויות זוויתיות מתחברות כווקטורים ($\boldsymbol\omega=\boldsymbol\omega_1+\boldsymbol\omega_2$) מאפשרת לפתור בעיות תלת־ממדיות שנראות מסובכות בשתי שורות — בלי לגזור מטריצות $3\times 3$!
+
+<Example id="study-7-2-2" title="חרוט המתגלגל בלי החלקה על שולחן אופקי">
+
+חרוט ישר בעל זווית פתיחה למחצה $\alpha$ מתגלגל בלי החלקה על שולחן אופקי ($xy$) כשקודקודו קבוע בראשית. ציר הסימטריה שלו מקיף את האנך $z$ במהירות זוויתית $\Omega$ (נקיפה). מצאו את כיוון וקטור המהירות הזוויתית הכולל $\boldsymbol\omega$, את קצב הסחרור $\omega_s$ סביב ציר הסימטריה, ואת גודל $\lvert\boldsymbol\omega\rvert$.
+
+<Solution>
+
+**ציר הסיבוב הרגעי:** כל קו המגע בין החרוט לשולחן נח רגעית ($\mathbf v=\mathbf 0$)! מאחר שנקודת הקודקוד גם היא נחה, **וקטור המהירות הזוויתית הכולל $\boldsymbol\omega$ חייב לשכב בדיוק לאורך קו המגע על השולחן**!
+
+**פירוק וקטורי:** נפרק $\boldsymbol\omega=\Omega\hat{\mathbf z}+\omega_s\hat{\mathbf e}_3$, כאשר $\hat{\mathbf e}_3$ מכוון לאורך ציר הסימטריה של החרוט (בזווית $\alpha$ מעל השולחן, כלומר $z$-רכיבו הוא $\sin\alpha$ והאופקי $\cos\alpha$).
+
+כדי ש־$\boldsymbol\omega$ יהיה אופקי לחלוטין (ללא רכיב $z$), דרוש:
+
+$$
+\Omega + \omega_s\sin\alpha = 0 \quad\Longrightarrow\quad \omega_s = -\frac{\Omega}{\sin\alpha}.
+$$
+
+והרכיב האופקי לאורך קו המגע הוא
+
+$$
+\lvert\boldsymbol\omega\rvert = \lvert\omega_s\rvert\cos\alpha = \Omega\cot\alpha.
+$$
+
+**בדיקת גבולות:** כש־$\alpha\to 0$ (חרוט דק מאוד כמו מחט), הוא צריך להסתובב מהר מאוד סביב צירו ($\omega_s\to\infty$) כדי להתגלגל בלי החלקה סביב מעגל גדול.
+
+</Solution>
+
+</Example>
+
+## טעות נפוצה: בלבול בין $\dot{\mathbf r}$ בגוף לבין $\mathbf v$ במעבדה
+
+כשמשתמשים בכלל $\dot{\mathbf A}_{\rm lab}=\dot{\mathbf A}_{\rm body}+\boldsymbol\omega\times\mathbf A$, זכרו ששני אגפי המשוואה הם וקטורים שניתן לרשום את רכיביהם **בכל בסיס שרוצים** (במיוחד בבסיס צירי הגוף!). הסימון $(\cdot)_{\rm body}$ אינו אומר "רשום בבסיס הגוף", אלא **"גוזרים את הרכיבים כאילו צירי הגוף קבועים"**! לכן מותר ונוח מאוד להטיל את המשוואה הווקטורית על צירי הגוף ולקבל $\dot A_i + (\boldsymbol\omega\times\mathbf A)_i$ — מה שנעשה בכל רגע בשיעורים 7.5–7.7.
+@@
+<Example id="study-7-2-3" title="שחזור וקטור המהירות הזוויתית ממדידת מהירות של שתי נקודות">
+
+בגוף צפיד המסתובב סביב הראשית הקבועה ($\mathbf V_O=\mathbf 0$), נמדדו ברגע מסוים שתי מהירויות: בנקודה $\mathbf r_1=(1,0,0)$ נמדדה $\mathbf v_1=(0,2,-1)$, ובנקודה $\mathbf r_2=(0,1,0)$ נמדדה $\mathbf v_2=(-2,0,3)$. מצאו את $\boldsymbol\omega$ ובדקו שהנתונים עקביים עם תנועה צפידה.
+
+<Solution>
+
+מ־$\mathbf v_1=\boldsymbol\omega\times(1,0,0)=(0,\omega_z,-\omega_y)=(0,2,-1)$ קוראים מיד $\omega_z=2$ ו־$\omega_y=1$.
+
+מ־$\mathbf v_2=\boldsymbol\omega\times(0,1,0)=(-\omega_z,0,\omega_x)=(-2,0,3)$ קוראים $\omega_z=2$ (עקבי!) ו־$\omega_x=3$.
+
+**בדיקת צפידות:** המרחק בין שתי הנקודות נשמר אם ורק אם $(\mathbf v_1-\mathbf v_2)\cdot(\mathbf r_1-\mathbf r_2)=0$. נבדוק: $(2,2,-4)\cdot(1,-1,0)=2-2+0=0$ ✓! לכן $\boldsymbol\omega=(3,1,2)$.
+
+</Solution>
+
+</Example>

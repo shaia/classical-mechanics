@@ -2,269 +2,320 @@ chapter: 7
 questions:
   - id: Q-7-bagrut-1
     type: bagrut
-    title: מטריצות סיבוב
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: נתונה המטריצה
+      $R=\frac13\begin{pmatrix}2&-2&1\\1&2&2\\-2&-1&2\end{pmatrix}$.
+    title: בנייה וניתוח של מטריצת סיבוב
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: &a7
+        type: open
+        prompt: בדקו ש־$R\in\mathrm{SO}(3)$ ומצאו את זווית הסיבוב $\Phi$.
+        objectives:
           - OBJ-7.1-1
-        prompt: מסובבים את $(x,2)$ ברבע סיבוב נגד כיוון השעון. מה הרכיב האנכי החדש?
-          הציבו $x=8$ ונמקו את החישוב.
+        standalone: true
         solution:
-          - kind: law
-            text: $R^TR=I,\quad\det R=1$
           - kind: manipulation
-            text: $R(x,2)^T=(-2,x)^T$
+            text: כל עמודה באורך $\sqrt{(4+1+4)/9}=1$, ומכפלת כל שתי עמודות שונות מתאפסת
+              (למשל $(-4+2+2)/9=0$). הדטרמיננטה $+1$. העקבה היא
+              $\operatorname{tr}(R)=(2+2+2)/3=2$, לכן $1+2\cos\Phi=2$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $8$.
+            text: $R\in\mathrm{SO}(3)$ וזווית הסיבוב היא $\Phi=60^\circ$ ($\pi/3$).
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a1
-          - OBJ-7.2-1
-        prompt: ציר קבוע מסתובב במהירות זוויתית 4. מה מהירות נקודה במרחק ניצב $x$? הציבו
-          $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את ציר אוילר המנורמל $\hat{\mathbf n}$ של $R$ ובדקו
+          ש־$R\hat{\mathbf n}=\hat{\mathbf n}$.
+        objectives:
+          - OBJ-7.1-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$
           - kind: manipulation
-            text: $v=\omega r_\perp=4x$
+            text: "מהחלק האנטי־סימטרי
+              $R-R^T=\\frac13\\begin{pmatrix}0&-3&3\\\\3&0&3\\\\-3&-3&0\\end{pm\
+              atrix}$ מקבלים $n_1\\propto R_{32}-R_{23}=-1$, $n_2\\propto
+              R_{13}-R_{31}=1$, $n_3\\propto R_{21}-R_{12}=1$. בדיקה:
+              $R(-1,1,1)^T=\\frac13(-3,3,3)^T=(-1,1,1)^T$."
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $36$.
+            text: $\hat{\mathbf n}=\frac1{\sqrt3}(-1,1,1)^T$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-7-bagrut-2
     type: bagrut
-    title: מהירות זוויתית
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: מטריצת הסיבוב של גוף סביב ציר $z$ היא $R(t)=R_z(\phi(t))$, ובתוך מערכת
+      הגוף וקטור נע לפי $\mathbf A_{\rm body}(t)=(\cos(\Omega t),\sin(\Omega
+      t),0)^T$.
+    title: גוף מסתובב ומוט מתנדנד
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a1
-        prompt: ציר קבוע מסתובב במהירות זוויתית 4. מה מהירות נקודה במרחק ניצב $x$? הציבו
-          $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: חשבו ישירות את $\Omega_{\rm lab}=\dot R R^T$ ומצאו את
+          $\boldsymbol\omega$.
+        objectives:
+          - OBJ-7.2-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$
           - kind: manipulation
-            text: $v=\omega r_\perp=4x$
+            text: $\dot
+              R_z(\phi)=\dot\phi\begin{pmatrix}-\sin\phi&-\cos\phi&0\\\cos\phi&-\sin\phi&0\\0&0&0\end{pmatrix}$.
+              כפל ב־$R_z(\phi)^T$ נותן $\Omega_{\rm
+              lab}=\dot\phi\begin{pmatrix}0&-1&0\\1&0&0\\0&0&0\end{pmatrix}$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $32$.
+            text: $\boldsymbol\omega=(0,0,\dot\phi)^T$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a2
-          - OBJ-7.3-1
-        prompt: קצב הסחרור 3 וקצב הנקיפה $x$. הנטייה שישים מעלות. חשבו את רכיב המהירות
-          הזוויתית לאורך ציר הגוף. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את $\dot{\mathbf A}_{\rm lab}$ בעזרת כלל העברת הנגזרת ובדקו זאת על
+          ידי גזירה ישירה של $\mathbf A_{\rm lab}(t)=(\cos(\phi+\Omega
+          t),\sin(\phi+\Omega t),0)^T$.
+        objectives:
+          - OBJ-7.2-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\omega_3=\dot\psi+\dot\phi\cos\theta$
           - kind: manipulation
-            text: $\omega_3=3+x\cos(\pi/3)=3+x/2$
+            text: בגוף $\dot{\mathbf A}_{\rm body}=\Omega\hat{\mathbf z}\times\mathbf A_{\rm
+              body}$, ולכן במעבדה $\dot{\mathbf A}_{\rm
+              lab}=(\Omega+\dot\phi)\hat{\mathbf z}\times\mathbf A_{\rm lab}$.
+              גזירה ישירה של $\cos(\phi+\Omega t)$ ו־$\sin(\phi+\Omega t)$ נותנת
+              בדיוק אותו מקדם $(\dot\phi+\Omega)$!
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $7.5$.
+            text: "$\\dot{\\mathbf A}_{\\rm lab}=(\\dot\\phi+\\Omega)(-\\sin(\\phi+\\Omega
+              t),\\cos(\\phi+\\Omega t),0)^T$: חיבור וקטורי מלא של המהירויות
+              הזוויתיות."
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-7-bagrut-3
     type: bagrut
-    title: זוויות אוילר
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: גוף צפיד מסתובב כך שבשלב מסוים $\theta=30^\circ,\ \psi=90^\circ$ עם
+      הקצבים $\dot\phi=4,\ \dot\theta=2,\ \dot\psi=1$ (ברדיאנים לשנייה).
+    title: ניתוח קינמטי מלא בזוויות אוילר
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a2
-        prompt: קצב הסחרור 3 וקצב הנקיפה $x$. הנטייה שישים מעלות. חשבו את רכיב המהירות
-          הזוויתית לאורך ציר הגוף. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את שלושת רכיבי המהירות הזוויתית $(\omega_1,\omega_2,\omega_3)$
+          במערכת הגוף.
+        objectives:
+          - OBJ-7.3-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\omega_3=\dot\psi+\dot\phi\cos\theta$
           - kind: manipulation
-            text: $\omega_3=3+x\cos(\pi/3)=3+x/2$
+            text: "כאן $\\sin\\theta=1/2,\\ \\cos\\theta=\\sqrt3/2,\\ \\sin\\psi=1,\\
+              \\cos\\psi=0$. מציבים: $\\omega_1=4(1/2)(1)+2(0)=2$,
+              $\\omega_2=4(1/2)(0)-2(1)=-2$,
+              ו־$\\omega_3=1+4(\\sqrt3/2)=1+2\\sqrt3$."
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $7$.
+            text: $\boldsymbol\omega_{\rm body}=(2,\ -2,\ 1+2\sqrt3)$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a3
-          - OBJ-7.4-1
-        prompt: שתי מסות נקודתיות שוות 2 נמצאות במרחק $x$ כל אחת מן הציר. חשבו מומנט
-          התמד. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: חשבו את $\lvert\boldsymbol\omega\rvert^2$ בשתי דרכים (ישירות מן הרכיבים
+          ומתוך הנוסחה המצומצמת ל־$\omega_\perp^2+\omega_3^2$) ובדקו התאמה.
+        objectives:
+          - OBJ-7.3-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\mathbf L=I\boldsymbol\omega$
           - kind: manipulation
-            text: $I=\sum m_i r_{\perp i}^2=4x^2$
+            text: "ישירות: $2^2+(-2)^2+(1+2\\sqrt3)^2=8+13+4\\sqrt3=21+4\\sqrt3$. מהנוסחה
+              המצומצמת:
+              $\\dot\\theta^2+\\dot\\phi^2\\sin^2\\theta+\\omega_3^2=4+16(1/4)+\
+              (1+2\\sqrt3)^2=8+13+4\\sqrt3$."
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $324$.
+            text: שתי הדרכים נותנות בדיוק $\lvert\boldsymbol\omega\rvert^2=21+4\sqrt3\approx
+              27.93\,\text{rad}^2/\text{s}^2$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-7-bagrut-4
     type: bagrut
-    title: טנזור ההתמד
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: שתי מסות זהות $m=1$ נמצאות בנקודות $(1,1,0)$ ו־$(-1,-1,0)$ ושתי מסות
+      נוספות $m=1$ בנקודות $(1,-1,0)$ ו־$(-1,1,0)$ — אלא שכעת נותנים לזוג הראשון
+      מסה $m_A=2$ ולזוג השני מסה $m_B=1$.
+    title: טנזור התמד ולכסון של משקולת דו־ממדית
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a3
-        prompt: שתי מסות נקודתיות שוות 2 נמצאות במרחק $x$ כל אחת מן הציר. חשבו מומנט
-          התמד. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: חשבו את כל איברי טנזור ההתמד $I$ ביחס לראשית.
+        objectives:
+          - OBJ-7.4-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\mathbf L=I\boldsymbol\omega$
           - kind: manipulation
-            text: $I=\sum m_i r_{\perp i}^2=4x^2$
+            text: "בזוג $A$ (מסה כוללת $4$): $x^2=y^2=1, xy=+1$, תורם $I_{xx}=4, I_{yy}=4,
+              I_{zz}=8, I_{xy}=-4$. בזוג $B$ (מסה כוללת $2$): $x^2=y^2=1,
+              xy=-1$, תורם $I_{xx}=2, I_{yy}=2, I_{zz}=4, I_{xy}=+2$. מסכמים את
+              שני הזוגות."
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $256$.
+            text: $I=\begin{pmatrix}6&-2&0\\-2&6&0\\0&0&12\end{pmatrix}$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a4
-          - OBJ-7.5-1
-        prompt: המומנטים הראשיים הם 2, 3, 4 לפי הסדר. ללא מומנט חיצוני ועם
-          $\omega_2=x,\omega_3=2$ חשבו את נגזרת הרכיב הראשון. הציבו $x=9$ ונמקו
-          את החישוב.
+        type: open
+        prompt: מצאו את שלושת המומנטים הראשיים ואת שלושת הצירים הראשיים, ובדקו את משפט
+          הצירים הניצבים.
+        objectives:
+          - OBJ-7.4-2
+        standalone: false
         solution:
-          - kind: law
-            text: $I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3+\tau_1$
           - kind: manipulation
-            text: $\dot\omega_1=(3-4)2x/2=-x$
+            text: "ציר $z$ הוא כבר ציר ראשי עם $I_3=12$. בבלוק $2\\times 2$ הסימטרי
+              $\\begin{pmatrix}6&-2\\\\-2&6\\end{pmatrix}$ הווקטורים העצמיים הם
+              $\\frac1{\\sqrt2}(1,1,0)$ (עם $I_1=4$)
+              ו־$\\frac1{\\sqrt2}(1,-1,0)$ (עם $I_2=8$). בדיקה:
+              $I_1+I_2=4+8=12=I_3$!"
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $-9$.
+            text: המומנטים הראשיים הם $(4,8,12)$ לאורך האלכסונים וציר $z$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-7-bagrut-5
     type: bagrut
-    title: משוואות אוילר
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: לתיבה קשיחה מומנטים ראשיים $I_1=1,\ I_2=2,\ I_3=3$ (ביחידות מתאימות) ללא
+      מומנט חיצוני.
+    title: חקירה מלאה של גוף אסימטרי חופשי
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a4
-        prompt: המומנטים הראשיים הם 2, 3, 4 לפי הסדר. ללא מומנט חיצוני ועם
-          $\omega_2=x,\omega_3=2$ חשבו את נגזרת הרכיב הראשון. הציבו $x=8$ ונמקו
-          את החישוב.
+        type: open
+        prompt: התיבה משוחררת במהירות זוויתית $\boldsymbol\omega(0)=(2,1,0)$. חשבו את
+          $T$, את $L^2$, והחליטו לאיזה ציר ראשי שייך המסלול הסגור שלה (ציר $1$
+          או ציר $3$).
+        objectives:
+          - OBJ-7.5-1
+        standalone: true
         solution:
-          - kind: law
-            text: $I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3+\tau_1$
           - kind: manipulation
-            text: $\dot\omega_1=(3-4)2x/2=-x$
+            text: $T=\tfrac12(1\cdot 4+2\cdot 1)=3$, ו־$L^2=(1\cdot 2)^2+(2\cdot
+              1)^2=4+4=8$. בודקים את היחס $2T/L^2=6/8=3/4$, ומשווים לספרטריקס
+              $1/I_2=1/2$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $-8$.
+            text: $T=3,\ L^2=8$; מאחר ש־$2T/L^2=3/4 > 1/2=1/I_2$, המסלול מקיף באופן סגור את
+              ציר $1$ (הקטן ביותר) ו־$\omega_1$ לעולם אינה מתאפסת!
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a5
-          - OBJ-7.6-1
-        prompt: עבור $I_1=I_2=2,I_3=5$ והרכיב השלישי $x$ חשבו קצב סיבוב במערכת הגוף.
-          הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: חשבו את הערך המרבי של $\lvert\omega_3\rvert$ שמושג לאורך תנועה זו.
+        objectives:
+          - OBJ-7.5-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\Omega_b=(I_3-I_1)\omega_3/I_1$
           - kind: manipulation
-            text: $\Omega_b=(5-2)x/2$
+            text: "מחלצים $\\omega_1^2$ מ־$2T=6$ ומ־$L^2=8$: $I_1(I_2-I_1)\\omega_2^2 +
+              I_1(I_3-I_1)\\omega_3^2$ — או ישירות מ־$L^2-2I_1 T =
+              I_2(I_2-I_1)\\omega_2^2+I_3(I_3-I_1)\\omega_3^2$, כלומר
+              $8-6=2=2\\omega_2^2+6\\omega_3^2$. השיא של $\\omega_3^2$ מושג
+              כש־$\\omega_2=0$."
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $13.5$.
+            text: $\omega_{3,\max}=\sqrt{2/6}=1/\sqrt3\approx 0.577$ (ובאותו רגע
+              $\omega_1=\sqrt5$).
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-7-bagrut-6
     type: bagrut
-    title: סביבון סימטרי חופשי
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: גליל אחיד בעל $I_1=I_2=4$ ו־$I_3=2$ (מאורך) נזרק בחלל עם
+      $\boldsymbol\omega(0)=(3,0,4)$ במערכת הצירים הראשיים שלו.
+    title: ניתוח מלא של גליל סימטרי חופשי
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a5
-        prompt: עבור $I_1=I_2=2,I_3=5$ והרכיב השלישי $x$ חשבו קצב סיבוב במערכת הגוף.
-          הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: חשבו את $L$, את זוויות החרוטים $\alpha$ ו־$\beta$ (דרך הטנגנס), ואת
+          $\Omega_b$ ו־$\Omega_s$.
+        objectives:
+          - OBJ-7.6-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\Omega_b=(I_3-I_1)\omega_3/I_1$
           - kind: manipulation
-            text: $\Omega_b=(5-2)x/2$
+            text: $L_1=I_1\omega_1=12,\ L_3=I_3\omega_3=8$, ולכן
+              $L=\sqrt{144+64}=\sqrt{208}=4\sqrt{13}$.
+              $\tan\beta=\omega_\perp/\omega_3=3/4$,
+              ו־$\tan\alpha=L_\perp/L_3=12/8=3/2$. $\Omega_b=\frac{2-4}{4}\cdot
+              4=-2$, ו־$\Omega_s=L/I_1=\sqrt{13}$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $12$.
+            text: $\tan\beta=0.75$ ($\beta\approx 36.9^\circ$), $\tan\alpha=1.5$
+              ($\alpha\approx 56.3^\circ$), $\Omega_b=-2$,
+              $\Omega_s=\sqrt{13}\approx 3.61$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a6
-          - OBJ-7.7-1
-        prompt: נתון $mgd=2$ ותנע צירי $100x$. העריכו את קצב הנקיפה האיטית. הציבו $x=9$
-          ונמקו את החישוב.
+        type: open
+        prompt: בדקו את קצבי זוויות אוילר $\dot\phi,\dot\psi$ ואת הזהות
+          $\omega_3=\dot\psi+\dot\phi\cos\alpha$.
+        objectives:
+          - OBJ-7.6-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\Omega_p\simeq mgd/L_3$
           - kind: manipulation
-            text: $\Omega_p\simeq2/(100x)$
+            text: "$\\dot\\phi=\\Omega_s=\\sqrt{13}$, $\\dot\\psi=-\\Omega_b=+2$,
+              ו־$\\cos\\alpha=L_3/L=8/(4\\sqrt{13})=2/\\sqrt{13}$. מציבים:
+              $\\dot\\psi+\\dot\\phi\\cos\\alpha=2+\\sqrt{13}\\cdot(2/\\sqrt{13\
+              })=2+2=4=\\omega_3$!"
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $0.00222222$.
+            text: "ההתאמה מושלמת: $\\dot\\phi=\\sqrt{13},\\ \\dot\\psi=2$,
+              ו־$\\dot\\theta=0$."
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-7-bagrut-7
     type: bagrut
-    title: סביבון כבד
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: לסביבון סימטרי $I_1=I_2=1,\ I_3=0.5$ ו־$mgd=2$ (ביחידות מתאימות).
+    title: ניתוח מלא של סביבון לגרנז׳
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a6
-        prompt: נתון $mgd=2$ ותנע צירי $100x$. העריכו את קצב הנקיפה האיטית. הציבו $x=8$
-          ונמקו את החישוב.
+        type: open
+        prompt: מצאו את המהירות הזוויתית המינימלית $\omega_{3,\min}$ כדי שהסביבון יהיה
+          יציב במצב אנכי ("סביבון ישן").
+        objectives:
+          - OBJ-7.7-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\Omega_p\simeq mgd/L_3$
           - kind: manipulation
-            text: $\Omega_p\simeq2/(100x)$
+            text: תנאי היציבות הוא $L_3^2>4I_1 mgd=4\cdot 1\cdot 2=8$, ולכן $L_3>2\sqrt2$.
+              מאחר ש־$L_3=I_3\omega_3=0.5\omega_3$, מחלקים ב־$0.5$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $0.0025$.
+            text: $\omega_{3,\min}=4\sqrt2\approx 5.66\,\text{rad/s}$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: *a7
-        prompt: מסובבים את $(x,2)$ ברבע סיבוב נגד כיוון השעון. מה הרכיב האנכי החדש?
-          הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: כעת נותנים לו $L_3=6$ (כלומר $\omega_3=12$) בזווית $\theta_0=60^\circ$.
+          מצאו את שני שורשי הנקיפה האחידה המדויקים והשוו את האיטי לקירוב
+          $mgd/L_3$.
+        objectives:
+          - OBJ-7.7-2
+        standalone: false
         solution:
-          - kind: law
-            text: $R^TR=I,\quad\det R=1$
           - kind: manipulation
-            text: $R(x,2)^T=(-2,x)^T$
+            text: המשוואה היא $(1\cdot 0.5)\Omega^2 - 6\Omega + 2 = 0$, כלומר
+              $\Omega^2-12\Omega+4=0$. השורשים הם $\Omega=6\pm\sqrt{32}=6\pm
+              4\sqrt2$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $9$.
+            text: $\Omega_{\rm slow}=6-4\sqrt2\approx 0.343$ (קרוב ל־$mgd/L_3=2/6=0.333$),
+              ו־$\Omega_{\rm fast}=6+4\sqrt2\approx 11.66$ (קרוב ל־$L_3/(I_1\cos
+              60^\circ)=12$).
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה

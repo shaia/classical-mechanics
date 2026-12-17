@@ -3,15 +3,211 @@ practice:
   - id: W-7.3-01
     objectives:
       - OBJ-7.3-1
+    level: basic
+    prompt: לסביבון $\dot\psi=5,\ \dot\phi=4$ ונטייה $\theta=60^\circ$. מהו $\omega_3$?
+    answer: $7$
+    solution:
+      - kind: reasoning
+        text: הציבו $\omega_3=\dot\psi+\dot\phi\cos 60^\circ$.
+      - kind: result
+        text: $5+4\cdot 0.5=7$.
+  - id: W-7.3-02
+    objectives:
+      - OBJ-7.3-1
+    level: basic
+    prompt: עבור $\dot\psi=4,\ \dot\phi=6$ ו־$\theta=90^\circ$, מהו $\omega_3$?
+    answer: $4$
+    solution:
+      - kind: reasoning
+        text: בזווית ישרה $\cos 90^\circ=0$.
+      - kind: result
+        text: $\omega_3=4+0=4$.
+  - id: W-7.3-03
+    objectives:
+      - OBJ-7.3-2
     level: mid
-    prompt: קצב הסחרור 3 וקצב הנקיפה $x$. הנטייה שישים מעלות. חשבו את רכיב המהירות
-      הזוויתית לאורך ציר הגוף. פתחו ביטוי כללי והציבו $x=7$.
-    answer: $6.5$
+    prompt: אם $\dot\theta=0,\ \dot\phi=6$ ו־$\theta=30^\circ$, מהו גודל המהירות
+      הרוחבית $\omega_\perp=\sqrt{\omega_1^2+\omega_2^2}$?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: חשבו $\lvert\dot\phi\rvert\sin 30^\circ$.
+      - kind: result
+        text: $6\cdot 0.5=3$.
+  - id: W-7.3-04
+    objectives:
+      - OBJ-7.3-2
+    level: bagrut
+    prompt: נתונים $\dot\theta=3,\ \dot\phi=4,\ \theta=90^\circ$. מהו
+      $\omega_\perp=\sqrt{\dot\theta^2+\dot\phi^2\sin^2\theta}$?
+    answer: $5$
+    solution:
+      - kind: reasoning
+        text: כאן $\sin\theta=1$ ולכן שלשה פיתגורית $(3,4,5)$.
+      - kind: result
+        text: $\sqrt{9+16}=5$.
+  - id: W-7.3-05
+    objectives:
+      - OBJ-7.3-2
+    level: bagrut
+    prompt: עבור $\theta=180^\circ$, $\dot\psi=5$ ו־$\dot\phi=2$, מהו $\omega_3$?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: כאן $\cos 180^\circ=-1$.
+      - kind: result
+        text: "$\\omega_3=5+2(-1)=3$: ציר הגוף הפוך לציר המעבדה."
+  - id: W-7.3-06
+    level: bagrut
+    objectives:
+      - OBJ-7.3-1
+      - OBJ-7.3-2
+    prompt: גוף צפיד מסתובב כך שבשלב מסוים $\theta=30^\circ,\ \psi=90^\circ$ עם
+      הקצבים $\dot\phi=4,\ \dot\theta=2,\ \dot\psi=1$ (ברדיאנים לשנייה). מצאו את
+      שלושת רכיבי המהירות הזוויתית $(\omega_1,\omega_2,\omega_3)$ במערכת הגוף.
+      חשבו את $\lvert\boldsymbol\omega\rvert^2$ בשתי דרכים (ישירות מן הרכיבים
+      ומתוך הנוסחה המצומצמת ל־$\omega_\perp^2+\omega_3^2$) ובדקו התאמה.
+    answer: $\boldsymbol\omega_{\rm body}=(2,\ -2,\ 1+2\sqrt3)$. שתי הדרכים נותנות
+      בדיוק $\lvert\boldsymbol\omega\rvert^2=21+4\sqrt3\approx
+      27.93\,\text{rad}^2/\text{s}^2$.
     solution:
       - kind: law
-        text: $\omega_3=\dot\psi+\dot\phi\cos\theta$
+        text: "כאן $\\sin\\theta=1/2,\\ \\cos\\theta=\\sqrt3/2,\\ \\sin\\psi=1,\\
+          \\cos\\psi=0$. מציבים: $\\omega_1=4(1/2)(1)+2(0)=2$,
+          $\\omega_2=4(1/2)(0)-2(1)=-2$,
+          ו־$\\omega_3=1+4(\\sqrt3/2)=1+2\\sqrt3$."
       - kind: manipulation
-        text: $\omega_3=3+x\cos(\pi/3)=3+x/2$
+        text: "$\\boldsymbol\\omega_{\\rm body}=(2,\\ -2,\\ 1+2\\sqrt3)$. ישירות:
+          $2^2+(-2)^2+(1+2\\sqrt3)^2=8+13+4\\sqrt3=21+4\\sqrt3$. מהנוסחה
+          המצומצמת:
+          $\\dot\\theta^2+\\dot\\phi^2\\sin^2\\theta+\\omega_3^2=4+16(1/4)+(1+2\
+          \\sqrt3)^2=8+13+4\\sqrt3$."
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $6.5$.
+        text: שתי הדרכים נותנות בדיוק $\lvert\boldsymbol\omega\rvert^2=21+4\sqrt3\approx
+          27.93\,\text{rad}^2/\text{s}^2$.
+  - prompt: בטאו את קואורדינטות ציר הגוף $\hat{\mathbf e}_3$ במערכת המעבדה מתוך
+      העמודה השלישית של $R=R_z(\phi)R_x(\theta)R_z(\psi)$.
+    level: mid
+    answer: "$\\hat{\\mathbf e}_3=(\\sin\\phi\\sin\\theta,\\
+      -\\cos\\phi\\sin\\theta,\\ \\cos\\theta)^T$: קואורדינטות ספריות של ציר
+      הסימטריה (עם הזזת $\\phi$ ב־$90^\\circ$)!"
+    solution:
+      - kind: law
+        text: מאחר ש־$R_z(\psi)\hat{\mathbf z}=\hat{\mathbf z}$, העמודה השלישית אינה
+          תלויה ב־$\psi$ כלל!
+      - kind: manipulation
+        text: מחשבים
+          $R_z(\phi)R_x(\theta)(0,0,1)^T=R_z(\phi)(0,-\sin\theta,\cos\theta)^T$.
+      - kind: result
+        text: "$\\hat{\\mathbf e}_3=(\\sin\\phi\\sin\\theta,\\
+          -\\cos\\phi\\sin\\theta,\\ \\cos\\theta)^T$: קואורדינטות ספריות של ציר
+          הסימטריה (עם הזזת $\\phi$ ב־$90^\\circ$)!"
+    id: W-7.3-07
+    objectives:
+      - OBJ-7.3-1
+      - OBJ-7.3-2
+  - prompt: רשמו את $T=\tfrac12 I_1(\omega_1^2+\omega_2^2)+\tfrac12 I_3\omega_3^2$
+      באמצעות זוויות אוילר ונגזרותיהן.
+    level: mid
+    answer: שימו לב שמקדם $\dot\phi^2$ הוא
+      $\tfrac12(I_1\sin^2\theta+I_3\cos^2\theta)$ — מומנט ההתמד האפקטיבי סביב
+      ציר $z$!
+    solution:
+      - kind: law
+        text: מציבים $\omega_1^2+\omega_2^2=\dot\theta^2+\dot\phi^2\sin^2\theta$
+          ו־$\omega_3=\dot\psi+\dot\phi\cos\theta$.
+      - kind: manipulation
+        text: $T=\tfrac12 I_1(\dot\theta^2+\dot\phi^2\sin^2\theta)+\tfrac12
+          I_3(\dot\psi+\dot\phi\cos\theta)^2$.
+      - kind: result
+        text: שימו לב שמקדם $\dot\phi^2$ הוא $\tfrac12(I_1\sin^2\theta+I_3\cos^2\theta)$
+          — מומנט ההתמד האפקטיבי סביב ציר $z$!
+    id: W-7.3-08
+    objectives:
+      - OBJ-7.3-1
+      - OBJ-7.3-2
+  - prompt: גזרו את התנעים הקנוניים $p_\psi=\partial T/\partial\dot\psi$
+      ו־$p_\phi=\partial T/\partial\dot\phi$ של סביבון סימטרי.
+    level: bagrut
+    answer: $p_\psi=L_3$ (היטל $\mathbf L$ על ציר הגוף) ו־$p_\phi=L_z$ (היטל
+      $\mathbf L$ על אנך המעבדה) — שתי האבנים הפינתיות של שיעור 7.7!
+    solution:
+      - kind: law
+        text: גוזרים ישירות את $T$ מהשאלה הקודמת.
+      - kind: manipulation
+        text: $p_\psi=I_3(\dot\psi+\dot\phi\cos\theta)=I_3\omega_3=L_3$,
+          ו־$p_\phi=I_1\dot\phi\sin^2\theta+I_3(\dot\psi+\dot\phi\cos\theta)\cos\theta$.
+      - kind: result
+        text: $p_\psi=L_3$ (היטל $\mathbf L$ על ציר הגוף) ו־$p_\phi=L_z$ (היטל $\mathbf
+          L$ על אנך המעבדה) — שתי האבנים הפינתיות של שיעור 7.7!
+    id: W-7.3-09
+    objectives:
+      - OBJ-7.3-1
+      - OBJ-7.3-2
+  - prompt: הראו כיצד מחלצים את $(\dot\phi,\dot\theta,\dot\psi)$ מתוך
+      $(\omega_1,\omega_2,\omega_3)$ והיכן הנוסחה מתפוצצת.
+    level: bagrut
+    answer: כאשר $\theta\to 0$ או $\pi$, המכנה $\sin\theta\to 0$
+      ו־$\dot\phi,\dot\psi$ מתבדרות גם עבור $\boldsymbol\omega$ קטנה לחלוטין —
+      זוהי הביטוי הדיפרנציאלי של נעילת גימבל!
+    solution:
+      - kind: law
+        text: "מהשתי המשוואות הראשונות:
+          $\\dot\\theta=\\omega_1\\cos\\psi-\\omega_2\\sin\\psi$,
+          ו־$\\dot\\phi\\sin\\theta=\\omega_1\\sin\\psi+\\omega_2\\cos\\psi$."
+      - kind: manipulation
+        text: "מחלקים ב־$\\sin\\theta$:
+          $\\dot\\phi=\\frac{\\omega_1\\sin\\psi+\\omega_2\\cos\\psi}{\\sin\\th\
+          eta}$ ו־$\\dot\\psi=\\omega_3-\\dot\\phi\\cos\\theta$."
+      - kind: result
+        text: כאשר $\theta\to 0$ או $\pi$, המכנה $\sin\theta\to 0$ ו־$\dot\phi,\dot\psi$
+          מתבדרות גם עבור $\boldsymbol\omega$ קטנה לחלוטין — זוהי הביטוי
+          הדיפרנציאלי של נעילת גימבל!
+    id: W-7.3-10
+    objectives:
+      - OBJ-7.3-1
+      - OBJ-7.3-2
+  - prompt: מה משתנה בנוסחאות $(\omega_1,\omega_2,\omega_3)$ אם מגדירים את הסיבוב
+      האמצעי סביב $y'$ (מוסכמת ZYZ, המקובלת במכניקת קוונטים) במקום סביב $x'$
+      (ZXZ)?
+    level: bagrut
+    answer: גם $\omega_1^2+\omega_2^2=\dot\theta^2+\dot\phi^2\sin^2\theta$ אינה
+      משתנה כלל — כל פיזיקת הסביבון הסימטרי זהה בשתי המוסכמות!
+    solution:
+      - kind: law
+        text: קו הקשרים עובר ל־$y'$ במקום $x'$, מה שמחליף את תפקידי הסינוס והקוסינוס
+          ב־$\omega_1,\omega_2$.
+      - kind: manipulation
+        text: "ב־ZYZ:
+          $\\omega_1=-\\dot\\phi\\sin\\theta\\cos\\psi+\\dot\\theta\\sin\\psi$,
+          $\\omega_2=\\dot\\phi\\sin\\theta\\sin\\psi+\\dot\\theta\\cos\\psi$,
+          ואילו $\\omega_3=\\dot\\psi+\\dot\\phi\\cos\\theta$ נשארת **זהה**!"
+      - kind: result
+        text: גם $\omega_1^2+\omega_2^2=\dot\theta^2+\dot\phi^2\sin^2\theta$ אינה משתנה
+          כלל — כל פיזיקת הסביבון הסימטרי זהה בשתי המוסכמות!
+    id: W-7.3-11
+    objectives:
+      - OBJ-7.3-1
+      - OBJ-7.3-2
+  - id: W-7.3-12
+    level: bagrut
+    objectives:
+      - OBJ-7.3-1
+      - OBJ-7.3-2
+    prompt: סביבון סימטרי ($I_1=2,\ I_3=1$) נמצא בזוויות אוילר $\theta=60^\circ,\
+      \psi=0^\circ$ עם הקצבים $\dot\phi=4,\ \dot\theta=3,\ \dot\psi=2$. מצאו את
+      רכיבי $\boldsymbol\omega$ במערכת הגוף, את התנעים הקנוניים $p_\psi,
+      p_\phi$, ואת האנרגיה הקינטית $T$.
+    answer: $\boldsymbol\omega=(3,2\sqrt3,4)$, $L_3=4$, $L_z=8$, ו־$T=29$.
+    solution:
+      - kind: law
+        text: "ב־$\\psi=0^\\circ$: $\\omega_1=\\dot\\theta=3$,
+          $\\omega_2=\\dot\\phi\\sin 60^\\circ=2\\sqrt3$,
+          $\\omega_3=\\dot\\psi+\\dot\\phi\\cos 60^\\circ=2+2=4$."
+      - kind: manipulation
+        text: $p_\psi=I_3\omega_3=4$, ו־$p_\phi=I_1\dot\phi\sin^2 60^\circ+p_\psi\cos
+          60^\circ=2(4)(3/4)+4(1/2)=6+2=8$. האנרגיה
+          $T=\tfrac12(2)(9+12)+\tfrac12(1)(16)=21+8=29$.
+      - kind: result
+        text: $\boldsymbol\omega=(3,2\sqrt3,4)$, $L_3=4$, $L_z=8$, ו־$T=29$.
 challenge: []

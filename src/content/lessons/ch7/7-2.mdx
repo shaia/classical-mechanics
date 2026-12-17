@@ -3,42 +3,446 @@ id: "7.2"
 chapter: 7
 order: 2
 title: מהירות זוויתית
-minutes: 5
+minutes: 95
 objectives:
   - id: OBJ-7.2-1
-    text: לפתור בעיה בנושא מהירות זוויתית ולהסביר את המעבר מהמשוואה לתוצאה
+    text: להגדיר את וקטור המהירות הזוויתית מתוך המטריצה האנטי־סימטרית ולחשב מהירות
+      של כל נקודה בגוף צפיד
+  - id: OBJ-7.2-2
+    text: להשתמש בכלל הנגזרת במערכת מסתובבת ולגזור מתוכו את התאוצות המדומות
+subtitle: גזירת מטריצת הסיבוב בזמן, הגדרת וקטור המהירות הזוויתית והעברת נגזרות
+  בין מערכת מעבדה למערכת גוף
+figures:
+  - fig-7-2-0
+  - fig-7-2-1
+  - fig-7-2-laba
 ---
 
-import Spread from '~/components/Spread.astro';
-import Formula from '~/components/Formula.astro';
-import Check from '~/components/Check.astro';
-import Curve from '~/sims/Curve';
+import MechanicsPlot from '~/sims/MechanicsPlot';
 
-<Spread fig="fig-7-2" n="7.2" caption="התוצאה בדוגמה כתלות בפרמטר. גררו את המחוון כדי לבדוק את החישוב.">
-<Curve slot="figure" client:load values={[4,4.4,4.8,5.2,5.6,6,6.4,6.8,7.2,7.6,8,8.4,8.8,9.2,9.6,10,10.4,10.8,11.2,11.6,12,12.4,12.8,13.2,13.6,14,14.4,14.8,15.2,15.6,16,16.4,16.8,17.2,17.6,18,18.4,18.8,19.2,19.6,20,20.4,20.8,21.2,21.6,22,22.4,22.8,23.2,23.6,24,24.4,24.8,25.2,25.6,26,26.4,26.8,27.2,27.6,28,28.4,28.8,29.2,29.6,30,30.4,30.8,31.2,31.6,32,32.4,32.8,33.2,33.6,34,34.4,34.8,35.2,35.6,36,36.4,36.8,37.2,37.6,38,38.4,38.8,39.2,39.6,40]} />
+import AngularVelocityLab from '~/sims/AngularVelocityLab';
 
-## הבעיה
+<details class="sheet worked-index">
+<summary>דוגמאות פתורות בשיעור (11)</summary>
+<ol>
+<li><a href="#study-7-2-1">חישוב ציר הסיבוב הרגעי ושדה המהירויות בגוף שטוח</a></li>
+<li><a href="#ex-7-2-6">הוכחת אנטי־סימטריה במערכת הגוף</a></li>
+<li><a href="#study-7-2-2">חרוט המתגלגל בלי החלקה על שולחן אופקי</a></li>
+<li><a href="#ex-7-2-7">גזירת תאוצת קוריוליס ותאוצה צנטריפוגלית</a></li>
+<li><a href="#case-7-2-1">טבעת מסתובבת שבתוכה מסתובב מוט — חיבור מהירויות זוויתיות</a></li>
+<li><a href="#case-7-2-2">שימוש בזהות אנטי־סימטרית לפתרון וקטורי</a></li>
+<li><a href="#case-7-2-3">מהירות אנרגיה קינטית של גוף המסתובב סביב נקודה קבועה</a></li>
+<li><a href="#study-7-2-3">שחזור וקטור המהירות הזוויתית ממדידת מהירות של שתי נקודות</a></li>
+<li><a href="#ex-7-2-8">משפט צ׳אסל (תנועת בורג)</a></li>
+<li><a href="#ex-7-2-9">מדוע המהירות הזוויתית היא פסאודו־וקטור?</a></li>
+<li><a href="#ex-7-2-10">נקודה קבועה על גלגל — האם התאוצה שלה אפס?</a></li>
+</ol>
+</details>
 
-ציר קבוע מסתובב במהירות זוויתית 4. מה מהירות נקודה במרחק ניצב $x$?
+<Spread fig="fig-7-2-0" n="7.2א" caption="מהירות נקודה על היקף גלגל מתגלגל לעומת מהירות המרכז">
+<MechanicsPlot slot="figure" client:load model="7.2-0" />
 
-## דרך הפתרון
+<Hook title="כיצד נקודה בגוף קשיח נעה בלי לשנות את מרחקה מן הציר">
 
-מפרידים בין תרגום נקודת ייחוס לבין סיבוב סביבה. רק המרחק הניצב לציר תורם למהירות הסיבובית. מכאן נובע שגם וקטור קבוע בגוף משתנה במעבדה.
+כשהגלגל של אופניים מתגלגל קדימה, נקודת המגע עם הכביש עומדת רגעית במקום, בעוד שיא הגלגל נע פי שניים ממהירות הרוכב! נוסחה אחת קצרה, $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$, קובעת את מהירות כל נקודה בגוף צפיד מכל מערכת צירים.
 
-<Formula label="מהירות זוויתית" tex="\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r" />
+</Hook>
 
-נציב את הנתונים ונשאיר את $x$ כפרמטר כדי לראות כיצד הוא משפיע על התוצאה.
+<Predict id="pred-7-2" title="לפני הניסוי" prompt="וקטור $\mathbf A$ קבוע במערכת הגוף ($\dot{\mathbf A}_{\rm body}=\mathbf 0$) של גוף המסתובב במהירות זוויתית $\boldsymbol\omega$. מהו קצב השינוי שלו במערכת המעבדה?" choices={["$\\boldsymbol\\omega\\times\\mathbf A$","$-\\boldsymbol\\omega\\times\\mathbf A$","$\\mathbf 0$"]} answer={0}>
 
-$$
-v=\omega r_\perp=4x
-$$
+מאחר ש־$\mathbf A_{\rm lab}(t)=R(t)\mathbf A_{\rm body}$ ו־$\mathbf A_{\rm body}$ קבוע, גזירה נותנת $\dot{\mathbf A}_{\rm lab}=\dot R R^T \mathbf A_{\rm lab}=\boldsymbol\omega\times\mathbf A_{\rm lab}$.
 
-בהצבת $x=3$ מתקבלת התוצאה $12$.
+</Predict>
 
-לפני הזזת המחוון נסו לחזות את התוצאה כאשר הפרמטר מוכפל. בדקו את התחזית בגרף.
+<Explore title="מנקודת מגע נחה אל שיא כפול־מהירות">
+
+קבעו יחס $V_O/(\omega R)=1$ (גלגול בלי החלקה) והזיזו את הזווית על ההיקף. באיזו זווית המהירות הכוללת מתאפסת לחלוטין, ובאיזו זווית היא מגיעה לפעמיים מהירות המרכז? כעת הקטינו את היחס ל־$0.5$ (החלקה): האם עדיין יש נקודה נחה על ההיקף?
+
+</Explore>
 
 </Spread>
 
+<Page>
 
+## מנגזרת של מטריצה אורתוגונלית אל המהירות הזוויתית
 
-<Check ids={["Q-7.2-concept","Q-7.2-calc0"]} />
+נגזור בזמן את זהות האורתוגונליות $R(t)R(t)^T=I$:
+
+$$
+\dot R R^T + R\dot R^T = 0
+\quad\Longrightarrow\quad
+\Omega \equiv \dot R R^T = -(\dot R R^T)^T = -\Omega^T.
+$$
+
+המטריצה $\Omega(t)$ היא **אנטי־סימטרית** ($3\times 3$): כל איברי האלכסון שלה אפס, ויש בה רק שלושה מספרים בלתי תלויים! נסמן אותם ב־$(\omega_x,\omega_y,\omega_z)$:
+
+$$
+\Omega = \begin{pmatrix}0 & -\omega_z & \omega_y\\ \omega_z & 0 & -\omega_x\\ -\omega_y & \omega_x & 0\end{pmatrix}.
+$$
+
+נבדוק כיצד $\Omega$ פועלת על כל וקטור $\mathbf r=(x,y,z)^T$:
+
+$$
+\Omega\mathbf r = \begin{pmatrix}\omega_y z-\omega_z y\\ \omega_z x-\omega_x z\\ \omega_x y-\omega_y x\end{pmatrix} = \boldsymbol\omega\times\mathbf r!
+$$
+
+כך נולד וקטור המהירות הזוויתית $\boldsymbol\omega$ ישירות מתוך $\mathrm{SO}(3)$! וכעת, אם נקודת ייחוס $O$ בגוף נמצאת ב־$\mathbf R_O(t)$ ונקודה כללית נמצאת ב־$\mathbf r_{\rm lab}(t)=\mathbf R_O(t)+R(t)\mathbf r_{\rm body}$ (עם $\mathbf r_{\rm body}$ קבוע בגוף), גזירה בזמן נותנת את נוסחת הקינמטיקה היסודית של גוף צפיד:
+
+$$
+\mathbf v = \dot{\mathbf R}_O + \dot R\mathbf r_{\rm body} = \mathbf V_O + \dot R R^T (\mathbf r_{\rm lab}-\mathbf R_O) = \mathbf V_O + \boldsymbol\omega\times\mathbf r.
+$$
+
+## כלל העברת הנגזרת בין מערכות ייחוס
+
+כעת תהי $\mathbf A(t)$ פונקציה וקטורית **כללית** (לאו דווקא קבועה בגוף — למשל $\mathbf L(t)$ או $\mathbf v(t)$): $\mathbf A_{\rm lab}(t)=R(t)\mathbf A_{\rm body}(t)$. נגזור לפי כלל המכפלה:
+
+$$
+\dot{\mathbf A}_{\rm lab} = R\dot{\mathbf A}_{\rm body} + \dot R\mathbf A_{\rm body}
+= \left(\frac{d\mathbf A}{dt}\right)_{\rm body} + \boldsymbol\omega\times\mathbf A.
+$$
+
+במיוחד, עבור $\mathbf A=\boldsymbol\omega$ עצמו מתקיים $\boldsymbol\omega\times\boldsymbol\omega=\mathbf 0$, ולכן **התאוצה הזוויתית זהה** במעבדה ובגוף: $\dot{\boldsymbol\omega}_{\rm lab}=\dot{\boldsymbol\omega}_{\rm body}$!
+
+## שני צופים, גוף אחד: מעקב אחר גלגל משופע וציר רגעי
+
+נתבונן בדיסקה המסתובבת ומחליקה, ובקרוסלה המסתובבת בחדר. בשלוש דוגמאות מדורגות נתרגל את הנוסחה $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$ ואת כלל העברת הנגזרת $\dot{\mathbf A}_{\rm lab}=\dot{\mathbf A}_{\rm body}+\boldsymbol\omega\times\mathbf A$.
+
+<Example id="study-7-2-1" title="חישוב ציר הסיבוב הרגעי ושדה המהירויות בגוף שטוח">
+
+דיסקה ברדיוס $R=2\,\text{m}$ נעה במישור $xy$. מרכזה $O$ נע במהירות $\mathbf V_O=(6,0,0)\,\text{m/s}$, והיא מסתובבת ב־$\boldsymbol\omega=(0,0,-2)\,\text{rad/s}$ (עם כיוון השעון). מצאו את מהירות הנקודה העליונה $(0,R,0)$ והתחתונה $(0,-R,0)$, ומצאו את הנקודה שמהירותה הרגעית אפס.
+
+<Solution guided>
+
+**שלב 1 — חישוב $\boldsymbol\omega\times\mathbf r$ בשתי הקצוות.**
+- בנקודה העליונה $\mathbf r_{\rm top}=(0,2,0)$: $\boldsymbol\omega\times\mathbf r_{\rm top}=(0,0,-2)\times(0,2,0)=(+4,0,0)$. לכן $\mathbf v_{\rm top}=(6+4,0,0)=(10,0,0)\,\text{m/s}$.
+- בנקודה התחתונה $\mathbf r_{\rm bot}=(0,-2,0)$: $\boldsymbol\omega\times\mathbf r_{\rm bot}=(-4,0,0)$. לכן $\mathbf v_{\rm bot}=(6-4,0,0)=(2,0,0)\,\text{m/s}$ — הגלגל מחליק קדימה!
+
+**שלב 2 — מציאת ציר הסיבוב הרגעי ($\mathbf v=\mathbf 0$).** נחפש $\mathbf r=(x,y,0)$ שבו $(6,0,0)+(0,0,-2)\times(x,y,0)=(6+2y,-2x,0)=\mathbf 0$.
+
+מכאן $x=0$ ו־$y=-3\,\text{m}$.
+
+**פירוש:** מרכז הסיבוב הרגעי נמצא מטר אחד **מתחת** להיקף הגלגל (מחוץ לגוף החומרי עצמו)! בגלגול בלי החלקה ($V_O=\omega R=4\,\text{m/s}$) הוא מתלכד בדיוק עם נקודת המגע $y=-2\,\text{m}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-7-2-6" title="הוכחת אנטי־סימטריה במערכת הגוף">
+
+הוכיחו כי גם מטריצת המהירות הזוויתית במערכת הגוף $\Omega_{\rm body}=R^T\dot R$ היא אנטי־סימטרית ומתקיים $\Omega_{\rm body}=R^T\Omega_{\rm lab}R$.
+
+<Solution>
+
+גוזרים את $R^T R=I$ ומקבלים $\dot R^T R+R^T\dot R=0$, ולכן $(R^T\dot R)^T=-R^T\dot R$.
+
+מכפילים את $\Omega_{\rm lab}=\dot R R^T$ משמאל ב־$R^T$ ומימין ב־$R$: $R^T(\dot R R^T)R=R^T\dot R$.
+
+הווקטור המתאים ל־$\Omega_{\rm body}$ הוא בדיוק $\boldsymbol\omega_{\rm body}=R^T\boldsymbol\omega_{\rm lab}$ — רכיבי אותו וקטור $\boldsymbol\omega$ לאורך צירי הגוף!
+
+</Solution>
+
+</Example>
+
+</Page>
+
+<Spread fig="fig-7-2-1" n="7.2ב" caption="מהירות סיבובית $\omega r\sin\theta$ לעומת המהירות המרבית $\omega r$">
+<MechanicsPlot slot="figure" client:load model="7.2-1" />
+
+## המרחק הניצב לציר הסיבוב והתלות בזווית
+
+במכפלה הווקטורית $\boldsymbol\omega\times\mathbf r$, הרכיב של $\mathbf r$ המקביל לציר הסיבוב $\boldsymbol\omega$ אינו תורם כלל למהירות. רק הרכיב הניצב $r_\perp=r\sin\theta$ קובע את המהירות:
+
+$$
+\lvert\boldsymbol\omega\times\mathbf r\rvert = \omega r\sin\theta = \omega r_\perp.
+$$
+
+בדקו בגרף השני כיצד המהירות הסיבובית מתאפסת על ציר הסיבוב ($\theta=0,\pi$) ומגיעה למקסימום $\omega r$ על "קו המשווה" ($\theta=\pi/2$). על כדור הארץ המסתובב ($\omega\approx 7.29\times 10^{-5}\,\text{rad/s}$), מהירות הקרקע בקו המשווה היא כ־$465\,\text{m/s}$, ואילו בקטבים היא אפס!
+
+</Spread>
+
+<Page>
+
+## חופש בחירת נקודת הייחוס $O$ וחיבור מהירויות זוויתיות
+
+האם $\boldsymbol\omega$ תלויה בנקודת הייחוס $O$ שבחרנו בגוף? **לא!** אם בוחרים נקודה אחרת $O'$ בגוף ($\mathbf r=\mathbf r'+\mathbf d$ עם $\mathbf d$ קבוע בגוף), אז $\mathbf V_{O'}=\mathbf V_O+\boldsymbol\omega\times\mathbf d$, ולכן
+
+$$
+\mathbf v = \mathbf V_O+\boldsymbol\omega\times(\mathbf r'+\mathbf d) = \mathbf V_{O'}+\boldsymbol\omega\times\mathbf r'.
+$$
+
+מהירות התרגום $\mathbf V_O$ משתנה כשמחליפים נקודת ייחוס, אבל **וקטור המהירות הזוויתית $\boldsymbol\omega$ הוא תכונה גלובלית אחת של כל הגוף**! בנוסף, אם גוף מסתובב ב־$R(t)=R_1(t)R_2(t)$, גזירה נותנת $\dot R R^T=\dot R_1 R_1^T+R_1(\dot R_2 R_2^T)R_1^T$, ולכן מהירויות זוויתיות **כן מתחברות כווקטורים**: $\boldsymbol\omega=\boldsymbol\omega_1+\boldsymbol\omega_2$!
+
+## חיבור וקטורי של שתי מהירויות זוויתיות בתלת־ממד
+
+העובדה שמהירויות זוויתיות מתחברות כווקטורים ($\boldsymbol\omega=\boldsymbol\omega_1+\boldsymbol\omega_2$) מאפשרת לפתור בעיות תלת־ממדיות שנראות מסובכות בשתי שורות — בלי לגזור מטריצות $3\times 3$!
+
+<Example id="study-7-2-2" title="חרוט המתגלגל בלי החלקה על שולחן אופקי">
+
+חרוט ישר בעל זווית פתיחה למחצה $\alpha$ מתגלגל בלי החלקה על שולחן אופקי ($xy$) כשקודקודו קבוע בראשית. ציר הסימטריה שלו מקיף את האנך $z$ במהירות זוויתית $\Omega$ (נקיפה). מצאו את כיוון וקטור המהירות הזוויתית הכולל $\boldsymbol\omega$, את קצב הסחרור $\omega_s$ סביב ציר הסימטריה, ואת גודל $\lvert\boldsymbol\omega\rvert$.
+
+<Solution>
+
+**ציר הסיבוב הרגעי:** כל קו המגע בין החרוט לשולחן נח רגעית ($\mathbf v=\mathbf 0$)! מאחר שנקודת הקודקוד גם היא נחה, **וקטור המהירות הזוויתית הכולל $\boldsymbol\omega$ חייב לשכב בדיוק לאורך קו המגע על השולחן**!
+
+**פירוק וקטורי:** נפרק $\boldsymbol\omega=\Omega\hat{\mathbf z}+\omega_s\hat{\mathbf e}_3$, כאשר $\hat{\mathbf e}_3$ מכוון לאורך ציר הסימטריה של החרוט (בזווית $\alpha$ מעל השולחן, כלומר $z$-רכיבו הוא $\sin\alpha$ והאופקי $\cos\alpha$).
+
+כדי ש־$\boldsymbol\omega$ יהיה אופקי לחלוטין (ללא רכיב $z$), דרוש:
+
+$$
+\Omega + \omega_s\sin\alpha = 0 \quad\Longrightarrow\quad \omega_s = -\frac{\Omega}{\sin\alpha}.
+$$
+
+והרכיב האופקי לאורך קו המגע הוא
+
+$$
+\lvert\boldsymbol\omega\rvert = \lvert\omega_s\rvert\cos\alpha = \Omega\cot\alpha.
+$$
+
+**בדיקת גבולות:** כש־$\alpha\to 0$ (חרוט דק מאוד כמו מחט), הוא צריך להסתובב מהר מאוד סביב צירו ($\omega_s\to\infty$) כדי להתגלגל בלי החלקה סביב מעגל גדול.
+
+</Solution>
+
+</Example>
+
+## טעות נפוצה: בלבול בין $\dot{\mathbf r}$ בגוף לבין $\mathbf v$ במעבדה
+
+כשמשתמשים בכלל $\dot{\mathbf A}_{\rm lab}=\dot{\mathbf A}_{\rm body}+\boldsymbol\omega\times\mathbf A$, זכרו ששני אגפי המשוואה הם וקטורים שניתן לרשום את רכיביהם **בכל בסיס שרוצים** (במיוחד בבסיס צירי הגוף!). הסימון $(\cdot)_{\rm body}$ אינו אומר "רשום בבסיס הגוף", אלא **"גוזרים את הרכיבים כאילו צירי הגוף קבועים"**! לכן מותר ונוח מאוד להטיל את המשוואה הווקטורית על צירי הגוף ולקבל $\dot A_i + (\boldsymbol\omega\times\mathbf A)_i$ — מה שנעשה בכל רגע בשיעורים 7.5–7.7.
+
+<Example id="ex-7-2-7" title="גזירת תאוצת קוריוליס ותאוצה צנטריפוגלית">
+
+השתמשו בכלל העברת הנגזרת פעמיים על $\mathbf r(t)$ כדי לקבל את הקשר בין $\mathbf a_{\rm lab}$ ל־$\mathbf a_{\rm body}$ עבור $\boldsymbol\omega$ קבועה.
+
+<Solution>
+
+גזירה ראשונה: $\mathbf v_{\rm lab}=\mathbf v_{\rm body}+\boldsymbol\omega\times\mathbf r$.
+
+גזירה שנייה מפעילה $(\frac{d}{dt})_{\rm body}+\boldsymbol\omega\times$ על כל הביטוי: $\mathbf a_{\rm lab}=\mathbf a_{\rm body}+2\boldsymbol\omega\times\mathbf v_{\rm body}+\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf r)$.
+
+מתקבלים אוטומטית כוח קוריוליס $-2m\boldsymbol\omega\times\mathbf v_{\rm body}$ והכוח הצנטריפוגלי $-m\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf r)$!
+
+</Solution>
+
+</Example>
+
+<Check ids={["Q-7.2-extra2","Q-7.2-concept"]} />
+
+</Page>
+
+<Page>
+
+## מעבדת המהירות הזוויתית והמהירות הכוללת בתלת־ממד
+
+באיור שלפניכם גוף המסתובב במהירות זוויתית $\boldsymbol\omega$ לאורך ציר $z$ תוך תרגום במהירות $\mathbf V_O$. הווקטור הירוק הוא $\mathbf r$, החץ הכחול המקווקו הוא המהירות הסיבובית הטהורה $\boldsymbol\omega\times\mathbf r$, והחץ הכתום הוא המהירות הכוללת $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$.
+
+</Page>
+
+<Spread fig="fig-7-2-laba" n="7.2ג" caption="נקודה בגוף צפיד במיקום $\mathbf r$ (ירוק) ביחס לנקודת הייחוס, המהירות הסיבובית $\boldsymbol\omega\times\mathbf r$ (כחול מקווקו) והמהירות הכוללת $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$ (כתום).">
+<AngularVelocityLab slot="figure" client:load id="fig-7-2-laba" />
+
+<Explore title="כיצד תלויה המהירות בזווית מציר הסיבוב ובמהירות התרגום">
+
+<Step fig="fig-7-2-laba" set={{ omega: 2.0, polarDeg: 0, v0: 0, t: 0 }}>
+
+קבעו זווית נטייה $0^\circ$ (הנקודה יושבת ממש על ציר הסיבוב) ו־$V_O=0$. ראו ש־$r_\perp=0$ ולכן $\lvert\boldsymbol\omega\times\mathbf r\rvert=0$: נקודות על ציר הסיבוב אינן זזות כלל בסיבוב טהור.
+
+</Step>
+
+<Step fig="fig-7-2-laba" set={{ omega: 2.0, polarDeg: 30, v0: 0, t: 0 }}>
+
+הטו את הווקטור ל־$30^\circ$ מציר הסיבוב. המרחק הניצב הוא $r_\perp=\sin 30^\circ=0.5$, והמהירות הסיבובית היא $\omega r_\perp=1.0$, משיקה למעגל האופקי המקווקו.
+
+</Step>
+
+<Step fig="fig-7-2-laba" set={{ omega: 2.0, polarDeg: 90, v0: 0, t: 0 }}>
+
+הורידו את הווקטור למישור המשווה ($90^\circ$). כעת $r_\perp=1$ והמהירות הסיבובית מגיעה לשיאה $\omega r=2.0$. לחצו "הפעלה" וצפו ב־$\mathbf v$ מסתובב תמיד בניצב ל־$\mathbf r$ ול־$\boldsymbol\omega$.
+
+</Step>
+
+<Step fig="fig-7-2-laba" set={{ omega: 2.0, polarDeg: 90, v0: 2.0, t: 0.78 }}>
+
+הוסיפו תרגום $V_O=2.0$ ובדקו נקודות שונות על המעגל. כאשר $\boldsymbol\omega\times\mathbf r$ מתיישר עם $\mathbf V_O$ המהירות כפולה ($4.0$); בצד הנגדי הם מבטלים זה את זה ומתקבלת נקודת מנוחה רגעית!
+
+</Step>
+
+<Step fig="fig-7-2-laba" set={{ omega: 0, polarDeg: 55, v0: 1.5, t: 0 }}>
+
+אפסו את $\omega=0$ עם $V_O=1.5$. החץ הכחול נעלם וכל נקודות הגוף נעות באותה מהירות $\mathbf V_O$ בדיוק (תרגום טהור).
+
+</Step>
+
+</Explore>
+
+<Explain title="פירוק אוניברסלי של תנועת גוף צפיד" id="chasles-decomp">
+
+<Step fig="fig-7-2-laba" set={{ omega: 3.0, polarDeg: 60, v0: 0.8, t: 0.4 }}>
+
+**אי־תלות ה־$\boldsymbol\omega$ בנקודת הייחוס.** אם היינו מודדים $\mathbf r$ מנקודה אחרת בגוף, גם $\mathbf V_O$ וגם $\boldsymbol\omega\times\mathbf r$ היו משתנים, אך סכומם $\mathbf v$ (החץ הכתום) נשאר זהה לחלוטין.
+
+</Step>
+
+<Step fig="fig-7-2-laba" set={{ omega: 2.5, polarDeg: 45, v0: 0, t: 1.2 }}>
+
+**מכפלה סקלרית עם $\mathbf r$ אפס.** בסיבוב טהור ($V_O=0$) מתקיים $\mathbf r\cdot\mathbf v=\mathbf r\cdot(\boldsymbol\omega\times\mathbf r)=0$, ולכן $\frac{d}{dt}(r^2)=2\mathbf r\cdot\mathbf v=0$: המרחק מן הראשית נשמר אוטומטית בכל רגע.
+
+</Step>
+
+<Step fig="fig-7-2-laba" set={{ omega: 4.0, polarDeg: 90, v0: 1.0, t: 0 }}>
+
+**שליטת הסיבוב במהירויות גבוהות.** הגדילו $\omega$ ל־$4.0$: כעת $\lvert\boldsymbol\omega\times\mathbf r\rvert\gg V_O$, ציר הסיבוב הרגעי קרוב מאוד לראשית $O$, והחץ הכתום כמעט מתלכד עם הכחול.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+## דוגמאות פתורות במהירות זוויתית ונגזרת במערכת מסתובבת
+
+<Example id="case-7-2-1" title="טבעת מסתובבת שבתוכה מסתובב מוט — חיבור מהירויות זוויתיות">
+
+חישוק מסתובב סביב ציר אנכי ($z$) במהירות זוויתית $\Omega$. בתוך מישור החישוק, מוט מסתובב סביב מרכז החישוק במהירות זוויתית $\omega_0$ (סביב ציר הניצב לחישוק, שנמצא ברגע $t=0$ לאורך ציר $x$). מצאו את $\boldsymbol\omega$ ואת התאוצה הזוויתית $\dot{\boldsymbol\omega}$ של המוט ברגע $t=0$.
+
+<Solution>
+
+**מהירות זוויתית כוללת:** $\boldsymbol\omega=\Omega\hat{\mathbf z}+\omega_0\hat{\mathbf e}_1(t)$, כאשר $\hat{\mathbf e}_1$ צמוד לחישוק המסתובב ב־$\Omega\hat{\mathbf z}$. ברגע $t=0$, $\boldsymbol\omega=(\omega_0,0,\Omega)$.
+
+**תאוצה זוויתית:** אף ששני הגדלים $\Omega,\omega_0$ קבועים, כיוון $\hat{\mathbf e}_1(t)$ מסתובב עם החישוק! לפי כלל העברת הנגזרת:
+
+$$
+\dot{\boldsymbol\omega}=\omega_0\frac{d\hat{\mathbf e}_1}{dt}=\omega_0(\Omega\hat{\mathbf z}\times\hat{\mathbf e}_1)=\Omega\omega_0\hat{\mathbf y}.
+$$
+
+**מסקנה חשובה:** לגוף המסתובב בשני צירים בקצבים קבועים יש תאוצה זוויתית שאינה אפס (ולכן דרוש מומנט כדי להחזיק אותו)!
+
+</Solution>
+
+</Example>
+
+<Example id="case-7-2-2" title="שימוש בזהות אנטי־סימטרית לפתרון וקטורי">
+
+הוכיחו כי עבור כל וקטור $\mathbf r$ ומהירות זוויתית קבועה $\boldsymbol\omega$, התאוצה $\mathbf a=\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf r)$ מקיימת $\mathbf a=-\omega^2\mathbf r_\perp$, כאשר $\mathbf r_\perp$ הוא ההיטל של $\mathbf r$ הניצב ל־$\boldsymbol\omega$.
+
+<Solution>
+
+**זהות המכפלה המשולשת (BAC-CAB):**
+
+$$
+\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf r)=\boldsymbol\omega(\boldsymbol\omega\cdot\mathbf r)-\omega^2\mathbf r
+=-\omega^2\left(\mathbf r-\frac{\boldsymbol\omega\cdot\mathbf r}{\omega^2}\boldsymbol\omega\right)=-\omega^2\mathbf r_\perp.
+$$
+
+התאוצה מכוונת תמיד ישירות אל הציר הקרוב ביותר על קו $\boldsymbol\omega$ (צנטריפטלית טהורה), ומתאפסת על הציר עצמו.
+
+</Solution>
+
+</Example>
+
+<Example id="case-7-2-3" title="מהירות אנרגיה קינטית של גוף המסתובב סביב נקודה קבועה">
+
+בטאו את $\lvert\boldsymbol\omega\times\mathbf r\rvert^2$ באמצעות $\omega^2$, $r^2$ ו־$(\boldsymbol\omega\cdot\mathbf r)^2$ והראו כיצד מכאן צומח טנזור ההתמד!
+
+<Solution>
+
+מזהות לגרנז׳ למכפלה וקטורית:
+
+$$
+\lvert\boldsymbol\omega\times\mathbf r\rvert^2 = \omega^2 r^2 - (\boldsymbol\omega\cdot\mathbf r)^2
+= \sum_{i,j}\omega_i\omega_j\left(r^2\delta_{ij}-r_i r_j\right).
+$$
+
+סיכום $\tfrac12 m_\alpha\lvert\boldsymbol\omega\times\mathbf r_\alpha\rvert^2$ על כל חלקיקי הגוף נותן מיד $T_{\rm rot}=\tfrac12\sum_{i,j}I_{ij}\omega_i\omega_j$ עם $I_{ij}=\sum_\alpha m_\alpha(r_\alpha^2\delta_{ij}-r_{\alpha i}r_{\alpha j})$ — ההגדרה המדויקת של טנזור ההתמד שנחקור בשיעור 7.4!
+
+</Solution>
+
+</Example>
+
+</Page>
+
+<Page>
+
+## קשר בין משפט העברת הנגזרת לדינמיקה של גוף צפיד
+
+בשיעורים הבאים (7.5–7.7) ניישם את כלל העברת הנגזרת $\left(\frac{d\mathbf A}{dt}\right)_{\rm lab}=\left(\frac{d\mathbf A}{dt}\right)_{\rm body}+\boldsymbol\omega\times\mathbf A$ דווקא על **וקטור התנע הזוויתי** $\mathbf A=\mathbf L$! במערכת המעבדה האינרציאלית חוק המומנטים הוא $\left(\frac{d\mathbf L}{dt}\right)_{\rm lab}=\boldsymbol\tau$, אבל שם טנזור ההתמד $I_{\rm lab}(t)=R(t)I_{\rm body}R(t)^T$ משתנה כל רגע בזמן. המעבר למערכת הגוף בעזרת כלל הנגזרת מקבע את טנזור ההתמד $I_{\rm body}$ להיות קבוע ואלכסוני, תמורת הוספת האיבר הפשוט $\boldsymbol\omega\times\mathbf L$ — וכך ייוולדו משוואות אוילר!
+
+<Example id="study-7-2-3" title="שחזור וקטור המהירות הזוויתית ממדידת מהירות של שתי נקודות">
+
+בגוף צפיד המסתובב סביב הראשית הקבועה ($\mathbf V_O=\mathbf 0$), נמדדו ברגע מסוים שתי מהירויות: בנקודה $\mathbf r_1=(1,0,0)$ נמדדה $\mathbf v_1=(0,2,-1)$, ובנקודה $\mathbf r_2=(0,1,0)$ נמדדה $\mathbf v_2=(-2,0,3)$. מצאו את $\boldsymbol\omega$ ובדקו שהנתונים עקביים עם תנועה צפידה.
+
+<Solution>
+
+מ־$\mathbf v_1=\boldsymbol\omega\times(1,0,0)=(0,\omega_z,-\omega_y)=(0,2,-1)$ קוראים מיד $\omega_z=2$ ו־$\omega_y=1$.
+
+מ־$\mathbf v_2=\boldsymbol\omega\times(0,1,0)=(-\omega_z,0,\omega_x)=(-2,0,3)$ קוראים $\omega_z=2$ (עקבי!) ו־$\omega_x=3$.
+
+**בדיקת צפידות:** המרחק בין שתי הנקודות נשמר אם ורק אם $(\mathbf v_1-\mathbf v_2)\cdot(\mathbf r_1-\mathbf r_2)=0$. נבדוק: $(2,2,-4)\cdot(1,-1,0)=2-2+0=0$ ✓! לכן $\boldsymbol\omega=(3,1,2)$.
+
+</Solution>
+
+</Example>
+
+## תרגול מעמיק
+
+<Example id="ex-7-2-8" title="משפט צ׳אסל (תנועת בורג)">
+
+הראו שלכל תנועת גוף צפיד עם $\boldsymbol\omega\ne\mathbf 0$ קיים ישר רגעי שכל נקודותיו נעות אך ורק במקביל ל־$\boldsymbol\omega$.
+
+<Solution>
+
+מפרקים $\mathbf V_O=\mathbf V_\parallel+\mathbf V_\perp$ (ביחס ל־$\boldsymbol\omega$).
+
+בוחרים הזזה $\mathbf d=\frac{\boldsymbol\omega\times\mathbf V_\perp}{\omega^2}$, ואז $\mathbf V_{O'}=\mathbf V_O+\boldsymbol\omega\times\mathbf d=\mathbf V_\parallel+\mathbf V_\perp-\mathbf V_\perp=\mathbf V_\parallel\parallel\boldsymbol\omega$.
+
+כל תנועה רגעית של גוף צפיד בתלת־ממד היא סיבוב סביב ציר והחלקה לאורכו (תנועת בורג)!
+
+</Solution>
+
+</Example>
+
+<Example id="ex-7-2-9" title="מדוע המהירות הזוויתית היא פסאודו־וקטור?">
+
+כיצד משתנה $\boldsymbol\omega$ תחת שיקוף מרחבי (היפוך $\mathbf r\to-\mathbf r$)?
+
+<Solution>
+
+תחת שיקוף גם $\mathbf r\to-\mathbf r$ וגם $\mathbf v\to-\mathbf v$.
+
+במשוואה $\mathbf v=\boldsymbol\omega\times\mathbf r$, כדי ששני האגפים יחליפו סימן, $\boldsymbol\omega$ חייב **לשמור על סימנו** ($\boldsymbol\omega\to+\boldsymbol\omega$)!
+
+וקטור ששומר על סימנו תחת היפוך נקרא וקטור צירי (פסאודו־וקטור); כך גם התנע הזוויתי $\mathbf L$ והשדה המגנטי $\mathbf B$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-7-2-10" title="נקודה קבועה על גלגל — האם התאוצה שלה אפס?">
+
+בנקודת המגע של גלגל המתגלגל בלי החלקה במהירות קבועה $V_O$, המהירות היא אפס. האם גם התאוצה אפס?
+
+<Solution>
+
+גוזרים את $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$ כאשר $\mathbf V_O,\boldsymbol\omega$ קבועים ו־$\mathbf r$ צמוד לגלגל.
+
+$\mathbf a=\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf r)=-\omega^2\mathbf r$, הפונה כלפי **מעלה** אל מרכז הגלגל בגודל $V_O^2/R$!
+
+מהירות רגעית אפס אינה גוררת תאוצה אפס: ציקלואידה יוצרת שפיץ חד שפונה מעלה.
+
+</Solution>
+
+</Example>
+
+<Revisit id="pred-7-2" />
+
+<Check ids={["Q-7.2-extra5","Q-7.2-extra3"]} />
+
+<Summary>
+
+<Term id="idea-7-2">מהירות זוויתית</Term> — הווקטור הצירי $\boldsymbol\omega$ המקודד את המטריצה האנטי־סימטרית $\Omega=\dot R R^T$, כך ש־$\Omega\mathbf r=\boldsymbol\omega\times\mathbf r$ לכל וקטור $\mathbf r$.
+
+כעת אנו יודעים לחבר מהירויות זוויתיות ולהעביר נגזרות בין מעבדה לגוף. בשיעור הבא נבנה מערכת קואורדינטות מפורשת לשלוש דרגות החופש של סיבוב תלת־ממדי — זוויות אוילר — ונבטא באמצעותן את רכיבי $\boldsymbol\omega$.
+
+</Summary>
+
+</Page>

@@ -3,15 +3,225 @@ practice:
   - id: W-7.2-01
     objectives:
       - OBJ-7.2-1
+    level: basic
+    prompt: גוף מסתובב סביב ציר קבוע ב־$\boldsymbol\omega=(0,0,3)$. מהו גודל המהירות
+      של נקודה ב־$\mathbf r=(4,0,5)$?
+    answer: $12$
+    solution:
+      - kind: reasoning
+        text: רכיב $z$ מקביל לציר הסיבוב ואינו תורם.
+      - kind: result
+        text: $\boldsymbol\omega\times\mathbf r=(0,12,0)$, שגודלו $12$.
+  - id: W-7.2-02
+    objectives:
+      - OBJ-7.2-1
+    level: basic
+    prompt: גלגל מתגלגל בלי החלקה במהירות מרכז $V_O=5\,\text{m/s}$. מהי מהירות
+      הנקודה העליונה ביותר בגלגל?
+    answer: $10$
+    solution:
+      - kind: reasoning
+        text: בגלגול בלי החלקה $\omega R=V_O$, ובשיא שתי המהירויות באותו כיוון.
+      - kind: result
+        text: $v_{\rm top}=V_O+\omega R=2V_O=10\,\text{m/s}$.
+  - id: W-7.2-03
+    objectives:
+      - OBJ-7.2-2
     level: mid
-    prompt: ציר קבוע מסתובב במהירות זוויתית 4. מה מהירות נקודה במרחק ניצב $x$? פתחו
-      ביטוי כללי והציבו $x=7$.
-    answer: $28$
+    prompt: עבור אותו גלגל מתגלגל בלי החלקה ($V_O=5$), מהי מהירות נקודת המגע עם הקרקע?
+    answer: $0$
+    solution:
+      - kind: reasoning
+        text: בתחתית $\boldsymbol\omega\times\mathbf r$ הפוכה ל־$\mathbf V_O$.
+      - kind: result
+        text: $v_{\rm bot}=V_O-\omega R=0$ (ציר הסיבוב הרגעי).
+  - id: W-7.2-04
+    objectives:
+      - OBJ-7.2-2
+    level: bagrut
+    prompt: נתונים $\boldsymbol\omega=(1,2,0)$ ו־$\mathbf r=(0,0,3)$. מהו הרכיב השני
+      ($y$) של $\mathbf v=\boldsymbol\omega\times\mathbf r$?
+    answer: $-3$
+    solution:
+      - kind: reasoning
+        text: חשבו $(\omega_z r_x-\omega_x r_z)$.
+      - kind: result
+        text: $0\cdot 0-1\cdot 3=-3$.
+  - id: W-7.2-05
+    objectives:
+      - OBJ-7.2-2
+    level: bagrut
+    prompt: גוף מסתובב במהירות זוויתית קבועה $\omega=2$ סביב ציר קבוע. מהו גודל
+      התאוצה של נקודה במרחק ניצב $r_\perp=3$?
+    answer: $12$
+    solution:
+      - kind: reasoning
+        text: "גוזרים שנית: $\\mathbf
+          a=\\boldsymbol\\omega\\times(\\boldsymbol\\omega\\times\\mathbf r)$
+          בגודל $\\omega^2 r_\\perp$."
+      - kind: result
+        text: $2^2\cdot 3=12$.
+  - id: W-7.2-06
+    level: bagrut
+    objectives:
+      - OBJ-7.2-1
+      - OBJ-7.2-2
+    prompt: מטריצת הסיבוב של גוף סביב ציר $z$ היא $R(t)=R_z(\phi(t))$, ובתוך מערכת
+      הגוף וקטור נע לפי $\mathbf A_{\rm body}(t)=(\cos(\Omega t),\sin(\Omega
+      t),0)^T$. חשבו ישירות את $\Omega_{\rm lab}=\dot R R^T$ ומצאו את
+      $\boldsymbol\omega$. מצאו את $\dot{\mathbf A}_{\rm lab}$ בעזרת כלל העברת
+      הנגזרת ובדקו זאת על ידי גזירה ישירה של $\mathbf A_{\rm
+      lab}(t)=(\cos(\phi+\Omega t),\sin(\phi+\Omega t),0)^T$.
+    answer: "$\\boldsymbol\\omega=(0,0,\\dot\\phi)^T$. $\\dot{\\mathbf A}_{\\rm
+      lab}=(\\dot\\phi+\\Omega)(-\\sin(\\phi+\\Omega t),\\cos(\\phi+\\Omega
+      t),0)^T$: חיבור וקטורי מלא של המהירויות הזוויתיות."
     solution:
       - kind: law
-        text: $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$
+        text: $\dot
+          R_z(\phi)=\dot\phi\begin{pmatrix}-\sin\phi&-\cos\phi&0\\\cos\phi&-\sin\phi&0\\0&0&0\end{pmatrix}$.
+          כפל ב־$R_z(\phi)^T$ נותן $\Omega_{\rm
+          lab}=\dot\phi\begin{pmatrix}0&-1&0\\1&0&0\\0&0&0\end{pmatrix}$.
       - kind: manipulation
-        text: $v=\omega r_\perp=4x$
+        text: $\boldsymbol\omega=(0,0,\dot\phi)^T$. בגוף $\dot{\mathbf A}_{\rm
+          body}=\Omega\hat{\mathbf z}\times\mathbf A_{\rm body}$, ולכן במעבדה
+          $\dot{\mathbf A}_{\rm lab}=(\Omega+\dot\phi)\hat{\mathbf
+          z}\times\mathbf A_{\rm lab}$. גזירה ישירה של $\cos(\phi+\Omega t)$
+          ו־$\sin(\phi+\Omega t)$ נותנת בדיוק אותו מקדם $(\dot\phi+\Omega)$!
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $28$.
+        text: "$\\dot{\\mathbf A}_{\\rm lab}=(\\dot\\phi+\\Omega)(-\\sin(\\phi+\\Omega
+          t),\\cos(\\phi+\\Omega t),0)^T$: חיבור וקטורי מלא של המהירויות
+          הזוויתיות."
+  - prompt: הוכיחו כי גם מטריצת המהירות הזוויתית במערכת הגוף $\Omega_{\rm
+      body}=R^T\dot R$ היא אנטי־סימטרית ומתקיים $\Omega_{\rm
+      body}=R^T\Omega_{\rm lab}R$.
+    level: mid
+    answer: הווקטור המתאים ל־$\Omega_{\rm body}$ הוא בדיוק $\boldsymbol\omega_{\rm
+      body}=R^T\boldsymbol\omega_{\rm lab}$ — רכיבי אותו וקטור
+      $\boldsymbol\omega$ לאורך צירי הגוף!
+    solution:
+      - kind: law
+        text: גוזרים את $R^T R=I$ ומקבלים $\dot R^T R+R^T\dot R=0$, ולכן $(R^T\dot
+          R)^T=-R^T\dot R$.
+      - kind: manipulation
+        text: "מכפילים את $\\Omega_{\\rm lab}=\\dot R R^T$ משמאל ב־$R^T$ ומימין ב־$R$:
+          $R^T(\\dot R R^T)R=R^T\\dot R$."
+      - kind: result
+        text: הווקטור המתאים ל־$\Omega_{\rm body}$ הוא בדיוק $\boldsymbol\omega_{\rm
+          body}=R^T\boldsymbol\omega_{\rm lab}$ — רכיבי אותו וקטור
+          $\boldsymbol\omega$ לאורך צירי הגוף!
+    id: W-7.2-07
+    objectives:
+      - OBJ-7.2-1
+      - OBJ-7.2-2
+  - prompt: השתמשו בכלל העברת הנגזרת פעמיים על $\mathbf r(t)$ כדי לקבל את הקשר בין
+      $\mathbf a_{\rm lab}$ ל־$\mathbf a_{\rm body}$ עבור $\boldsymbol\omega$
+      קבועה.
+    level: mid
+    answer: מתקבלים אוטומטית כוח קוריוליס $-2m\boldsymbol\omega\times\mathbf v_{\rm
+      body}$ והכוח הצנטריפוגלי
+      $-m\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf r)$!
+    solution:
+      - kind: law
+        text: "גזירה ראשונה: $\\mathbf v_{\\rm lab}=\\mathbf v_{\\rm
+          body}+\\boldsymbol\\omega\\times\\mathbf r$."
+      - kind: manipulation
+        text: "גזירה שנייה מפעילה $(\\frac{d}{dt})_{\\rm
+          body}+\\boldsymbol\\omega\\times$ על כל הביטוי: $\\mathbf a_{\\rm
+          lab}=\\mathbf a_{\\rm body}+2\\boldsymbol\\omega\\times\\mathbf
+          v_{\\rm
+          body}+\\boldsymbol\\omega\\times(\\boldsymbol\\omega\\times\\mathbf
+          r)$."
+      - kind: result
+        text: מתקבלים אוטומטית כוח קוריוליס $-2m\boldsymbol\omega\times\mathbf v_{\rm
+          body}$ והכוח הצנטריפוגלי
+          $-m\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf r)$!
+    id: W-7.2-08
+    objectives:
+      - OBJ-7.2-1
+      - OBJ-7.2-2
+  - prompt: הראו שלכל תנועת גוף צפיד עם $\boldsymbol\omega\ne\mathbf 0$ קיים ישר
+      רגעי שכל נקודותיו נעות אך ורק במקביל ל־$\boldsymbol\omega$.
+    level: bagrut
+    answer: כל תנועה רגעית של גוף צפיד בתלת־ממד היא סיבוב סביב ציר והחלקה לאורכו
+      (תנועת בורג)!
+    solution:
+      - kind: law
+        text: מפרקים $\mathbf V_O=\mathbf V_\parallel+\mathbf V_\perp$ (ביחס
+          ל־$\boldsymbol\omega$).
+      - kind: manipulation
+        text: בוחרים הזזה $\mathbf d=\frac{\boldsymbol\omega\times\mathbf
+          V_\perp}{\omega^2}$, ואז $\mathbf V_{O'}=\mathbf
+          V_O+\boldsymbol\omega\times\mathbf d=\mathbf V_\parallel+\mathbf
+          V_\perp-\mathbf V_\perp=\mathbf
+          V_\parallel\parallel\boldsymbol\omega$.
+      - kind: result
+        text: כל תנועה רגעית של גוף צפיד בתלת־ממד היא סיבוב סביב ציר והחלקה לאורכו
+          (תנועת בורג)!
+    id: W-7.2-09
+    objectives:
+      - OBJ-7.2-1
+      - OBJ-7.2-2
+  - prompt: כיצד משתנה $\boldsymbol\omega$ תחת שיקוף מרחבי (היפוך $\mathbf
+      r\to-\mathbf r$)?
+    level: bagrut
+    answer: וקטור ששומר על סימנו תחת היפוך נקרא וקטור צירי (פסאודו־וקטור); כך גם
+      התנע הזוויתי $\mathbf L$ והשדה המגנטי $\mathbf B$.
+    solution:
+      - kind: law
+        text: תחת שיקוף גם $\mathbf r\to-\mathbf r$ וגם $\mathbf v\to-\mathbf v$.
+      - kind: manipulation
+        text: במשוואה $\mathbf v=\boldsymbol\omega\times\mathbf r$, כדי ששני האגפים
+          יחליפו סימן, $\boldsymbol\omega$ חייב **לשמור על סימנו**
+          ($\boldsymbol\omega\to+\boldsymbol\omega$)!
+      - kind: result
+        text: וקטור ששומר על סימנו תחת היפוך נקרא וקטור צירי (פסאודו־וקטור); כך גם התנע
+          הזוויתי $\mathbf L$ והשדה המגנטי $\mathbf B$.
+    id: W-7.2-10
+    objectives:
+      - OBJ-7.2-1
+      - OBJ-7.2-2
+  - prompt: בנקודת המגע של גלגל המתגלגל בלי החלקה במהירות קבועה $V_O$, המהירות היא
+      אפס. האם גם התאוצה אפס?
+    level: bagrut
+    answer: "מהירות רגעית אפס אינה גוררת תאוצה אפס: ציקלואידה יוצרת שפיץ חד שפונה
+      מעלה."
+    solution:
+      - kind: law
+        text: גוזרים את $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$ כאשר
+          $\mathbf V_O,\boldsymbol\omega$ קבועים ו־$\mathbf r$ צמוד לגלגל.
+      - kind: manipulation
+        text: $\mathbf a=\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf
+          r)=-\omega^2\mathbf r$, הפונה כלפי **מעלה** אל מרכז הגלגל בגודל
+          $V_O^2/R$!
+      - kind: result
+        text: "מהירות רגעית אפס אינה גוררת תאוצה אפס: ציקלואידה יוצרת שפיץ חד שפונה
+          מעלה."
+    id: W-7.2-11
+    objectives:
+      - OBJ-7.2-1
+      - OBJ-7.2-2
+  - id: W-7.2-12
+    level: bagrut
+    objectives:
+      - OBJ-7.2-1
+      - OBJ-7.2-2
+    prompt: מוט באורך $\ell$ מסתובב סביב ציר אנכי דרך אחד מקצותיו במהירות זוויתית
+      קבועה $\Omega$ ובזווית קבועה $\theta$ מן האנך. מצאו את מהירות הקצה החופשי
+      ואת תאוצתו בעזרת $\boldsymbol\omega\times\mathbf r$
+      ו־$\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf r)$, והראו
+      שהתאוצה אופקית.
+    answer: $v=\Omega\ell\sin\theta$ ו־$a=\Omega^2\ell\sin\theta$ (ניצב לציר $z$, לא
+      למוט!).
+    solution:
+      - kind: law
+        text: הווקטור לקצה הוא $\mathbf r=\ell(\sin\theta,0,\cos\theta)$ ברגע $t=0$
+          ו־$\boldsymbol\omega=(0,0,\Omega)$.
+      - kind: manipulation
+        text: $\mathbf v=\boldsymbol\omega\times\mathbf r=(0,\Omega\ell\sin\theta,0)$
+          בגודל $\Omega\ell\sin\theta$, ו־$\mathbf
+          a=\boldsymbol\omega\times\mathbf v=(-\Omega^2\ell\sin\theta,0,0)$
+          הפונה אופקית אל ציר $z$.
+      - kind: result
+        text: $v=\Omega\ell\sin\theta$ ו־$a=\Omega^2\ell\sin\theta$ (ניצב לציר $z$, לא
+          למוט!).
 challenge: []

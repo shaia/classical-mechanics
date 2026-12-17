@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-7.7-1
+      - OBJ-7.7-2
     qualitative: true
     prompt: נתון $mgd=2$ ותנע צירי $100x$. העריכו את קצב הנקיפה האיטית. איזו משוואה
       מתאימה כנקודת מוצא?
@@ -26,6 +27,47 @@ questions:
     explanation: בסחרור מהיר התנע הזוויתי כמעט מקביל לציר הסימטריה. מומנט הכובד מסיט
       את כיוונו. בנקיפה איטית אחידה משווים את המומנט לקצב שינוי התנע. תנודה
       נוספת בזווית הנטייה נקראת נוטציה.
+  - type: numeric
+    id: Q-7.7-calc0
+    objectives: *a1
+    level: basic
+    prompt: נתון $mgd=2$ ותנע צירי $100x$. העריכו את קצב הנקיפה האיטית. הציבו $x=2$.
+    answer: 0.01
+    unit: ""
+    hints:
+      - $\Omega_p\simeq mgd/L_3$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $0.01$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\Omega_p\simeq2/(100x)$.
+    explanation: $\Omega_p\simeq mgd/L_3$ $\Omega_p\simeq2/(100x)$ בהצבת $x=2$
+      מתקבלת התוצאה $0.01$.
+  - id: Q-7.7-extra1
+    type: numeric
+    objectives:
+      - OBJ-7.7-1
+    prompt: לסביבון מהיר $mgd=4$ ותנע סחרור $L_3=20$. מהו קצב הנקיפה האיטית
+      $\Omega_{\rm slow}\simeq mgd/L_3$?
+    answer: 0.2
+    unit: ""
+    hints:
+      - חלקו $mgd$ ב־$L_3$.
+    level: basic
+    correctFeedback: נכון. $4/20=0.2\,\text{rad/s}$.
+    wrongFeedback: חלקו $mgd$ ב־$L_3$.
+    explanation: $4/20=0.2\,\text{rad/s}$.
+  - id: Q-7.7-extra2
+    type: numeric
+    objectives:
+      - OBJ-7.7-1
+    prompt: לסביבון $I_1=2,\ mgd=8$. מהו תנע הסחרור המינימלי $L_{3,\min}=2\sqrt{I_1
+      mgd}$ ליציבות אנכית?
+    answer: 8
+    unit: ""
+    hints:
+      - חשבו $2\sqrt{2\cdot 8}$.
+    level: basic
+    correctFeedback: נכון. $2\sqrt{16}=8$.
+    wrongFeedback: חשבו $2\sqrt{2\cdot 8}$.
+    explanation: $2\sqrt{16}=8$.
   - id: Q-7.7-concept
     objectives: *a1
     type: mc
@@ -44,19 +86,6 @@ questions:
           מומנט הכובד מסיט את כיוונו. בנקיפה איטית אחידה משווים את המומנט לקצב
           שינוי התנע. תנודה נוספת בזווית הנטייה נקראת נוטציה.
   - type: numeric
-    id: Q-7.7-calc0
-    objectives: *a1
-    level: basic
-    prompt: נתון $mgd=2$ ותנע צירי $100x$. העריכו את קצב הנקיפה האיטית. הציבו $x=2$.
-    answer: 0.01
-    unit: ""
-    hints:
-      - $\Omega_p\simeq mgd/L_3$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $0.01$.
-    wrongFeedback: בדקו את ההצבה בביטוי $\Omega_p\simeq2/(100x)$.
-    explanation: $\Omega_p\simeq mgd/L_3$ $\Omega_p\simeq2/(100x)$ בהצבת $x=2$
-      מתקבלת התוצאה $0.01$.
-  - type: numeric
     id: Q-7.7-calc1
     objectives: *a1
     level: mid
@@ -69,6 +98,20 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $\Omega_p\simeq2/(100x)$.
     explanation: $\Omega_p\simeq mgd/L_3$ $\Omega_p\simeq2/(100x)$ בהצבת $x=5$
       מתקבלת התוצאה $0.004$.
+  - id: Q-7.7-extra3
+    type: numeric
+    objectives:
+      - OBJ-7.7-2
+    prompt: סביבון בנטייה אופקית $\theta_0=90^\circ$ ($\cos\theta_0=0$) עם $mgd=6,\
+      L_3=12$. מהו קצב הנקיפה האחידה המדויק $\Omega_p$?
+    answer: 0.5
+    unit: ""
+    hints:
+      - כאשר $\cos\theta_0=0$, האיבר הריבועי מתאפס!
+    level: mid
+    correctFeedback: נכון. $-L_3\Omega_p+mgd=0\Rightarrow\Omega_p=6/12=0.5$ בדיוק (ללא קירוב)!
+    wrongFeedback: כאשר $\cos\theta_0=0$, האיבר הריבועי מתאפס!
+    explanation: $-L_3\Omega_p+mgd=0\Rightarrow\Omega_p=6/12=0.5$ בדיוק (ללא קירוב)!
   - type: numeric
     id: Q-7.7-change
     objectives: *a1
@@ -80,3 +123,31 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $\Omega_p\simeq2/(100x)$ הערך הסופי הוא $0.00333333$ וההתחלתי $0.02$.
+  - id: Q-7.7-extra4
+    type: numeric
+    objectives:
+      - OBJ-7.7-2
+    prompt: סביבון בעל $L_3=10$ משוחרר בנטייה $\theta_0=60^\circ$ עם $\dot\phi_0=0$.
+      מהו $L_z$?
+    answer: 5
+    unit: ""
+    hints:
+      - הציבו $L_z=L_3\cos 60^\circ$.
+    level: bagrut
+    correctFeedback: נכון. $10\cdot 0.5=5$.
+    wrongFeedback: הציבו $L_z=L_3\cos 60^\circ$.
+    explanation: $10\cdot 0.5=5$.
+  - id: Q-7.7-extra5
+    type: numeric
+    objectives:
+      - OBJ-7.7-2
+    prompt: אם הופכים את כיוון הסחרור $L_3\to -L_3$ בסביבון מהיר, פי כמה מוכפל קצב
+      הנקיפה האיטית $\Omega_{\rm slow}$?
+    answer: -1
+    unit: ""
+    hints:
+      - $\Omega_{\rm slow}\simeq mgd/L_3$.
+    level: bagrut
+    correctFeedback: נכון. הנקיפה הופכת את כיוונה בדיוק ($\times(-1)$)!
+    wrongFeedback: $\Omega_{\rm slow}\simeq mgd/L_3$.
+    explanation: הנקיפה הופכת את כיוונה בדיוק ($\times(-1)$)!

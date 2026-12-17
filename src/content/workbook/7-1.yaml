@@ -3,15 +3,203 @@ practice:
   - id: W-7.1-01
     objectives:
       - OBJ-7.1-1
+    level: basic
+    prompt: למטריצת סיבוב $R\in\mathrm{SO}(3)$ עקבה $\operatorname{tr}(R)=2$. מהי
+      זווית הסיבוב $\Phi$ במעלות?
+    answer: $60$
+    solution:
+      - kind: reasoning
+        text: פתרו $1+2\cos\Phi=2$.
+      - kind: result
+        text: $\cos\Phi=1/2$, כלומר $\Phi=60^\circ$.
+  - id: W-7.1-02
+    objectives:
+      - OBJ-7.1-1
+    level: basic
+    prompt: מהי העקבה של מטריצת סיבוב בזווית $180^\circ$ סביב ציר כלשהו בתלת־ממד?
+    answer: $-1$
+    solution:
+      - kind: reasoning
+        text: הציבו $\Phi=\pi$ ב־$1+2\cos\Phi$.
+      - kind: result
+        text: $1+2(-1)=-1$, ללא תלות בכיוון הציר!
+  - id: W-7.1-03
+    objectives:
+      - OBJ-7.1-2
     level: mid
-    prompt: מסובבים את $(x,2)$ ברבע סיבוב נגד כיוון השעון. מה הרכיב האנכי החדש? פתחו
-      ביטוי כללי והציבו $x=7$.
-    answer: $7$
+    prompt: חשבו את $\operatorname{tr}\!\left(R_x(\pi/2)R_z(\pi/2)\right)$ ומצאו את
+      זווית הסיבוב השקול $\Phi$ במעלות.
+    answer: $120$
+    solution:
+      - kind: reasoning
+        text: "כפלו את שתי המטריצות וקראו את האלכסון: $(0,0,0)$ ולכן העקבה $0$."
+      - kind: result
+        text: $1+2\cos\Phi=0\Rightarrow\cos\Phi=-1/2$, כלומר $\Phi=120^\circ$!
+  - id: W-7.1-04
+    objectives:
+      - OBJ-7.1-2
+    level: bagrut
+    prompt: הווקטור $(3,4,0)^T$ עובר סיבוב פעיל על ידי מטריצה $R\in\mathrm{SO}(3)$.
+      מהו אורך הווקטור החדש?
+    answer: $5$
+    solution:
+      - kind: reasoning
+        text: סיבוב אורתוגונלי שומר על נורמת כל וקטור.
+      - kind: result
+        text: $\sqrt{3^2+4^2+0^2}=5$ לכל $R\in\mathrm{SO}(3)$.
+  - id: W-7.1-05
+    objectives:
+      - OBJ-7.1-2
+    level: bagrut
+    prompt: אם $R_x(\epsilon)R_y(\epsilon)-R_y(\epsilon)R_x(\epsilon)\simeq
+      \epsilon^2 C$ עבור $\epsilon=0.1$, מהו גודל איבר האלכסון המשני $C_{12}$
+      (כלומר רכיב הסיבוב סביב $z$) כפול $\epsilon^2$?
+    answer: $-0.01$
+    solution:
+      - kind: reasoning
+        text: בקירוב שני $R_x(\epsilon)\simeq I+\epsilon J_x+\tfrac12\epsilon^2 J_x^2$
+          ו־$[J_x,J_y]=J_z$.
+      - kind: result
+        text: "$(J_z)_{12}=-1$, ולכן $\\epsilon^2(J_z)_{12}=-0.01$: אי־החילופיות של $x$
+          ו־$y$ מייצרת סיבוב קטן סביב $z$!"
+  - id: W-7.1-06
+    level: bagrut
+    objectives:
+      - OBJ-7.1-1
+      - OBJ-7.1-2
+    prompt: נתונה המטריצה
+      $R=\frac13\begin{pmatrix}2&-2&1\\1&2&2\\-2&-1&2\end{pmatrix}$. בדקו
+      ש־$R\in\mathrm{SO}(3)$ ומצאו את זווית הסיבוב $\Phi$. מצאו את ציר אוילר
+      המנורמל $\hat{\mathbf n}$ של $R$ ובדקו ש־$R\hat{\mathbf n}=\hat{\mathbf
+      n}$.
+    answer: $R\in\mathrm{SO}(3)$ וזווית הסיבוב היא $\Phi=60^\circ$ ($\pi/3$).
+      $\hat{\mathbf n}=\frac1{\sqrt3}(-1,1,1)^T$.
     solution:
       - kind: law
-        text: $R^TR=I,\quad\det R=1$
+        text: כל עמודה באורך $\sqrt{(4+1+4)/9}=1$, ומכפלת כל שתי עמודות שונות מתאפסת
+          (למשל $(-4+2+2)/9=0$). הדטרמיננטה $+1$. העקבה היא
+          $\operatorname{tr}(R)=(2+2+2)/3=2$, לכן $1+2\cos\Phi=2$.
       - kind: manipulation
-        text: $R(x,2)^T=(-2,x)^T$
+        text: "$R\\in\\mathrm{SO}(3)$ וזווית הסיבוב היא $\\Phi=60^\\circ$ ($\\pi/3$).
+          מהחלק האנטי־סימטרי
+          $R-R^T=\\frac13\\begin{pmatrix}0&-3&3\\\\3&0&3\\\\-3&-3&0\\end{pmatri\
+          x}$ מקבלים $n_1\\propto R_{32}-R_{23}=-1$, $n_2\\propto
+          R_{13}-R_{31}=1$, $n_3\\propto R_{21}-R_{12}=1$. בדיקה:
+          $R(-1,1,1)^T=\\frac13(-3,3,3)^T=(-1,1,1)^T$."
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $7$.
+        text: $\hat{\mathbf n}=\frac1{\sqrt3}(-1,1,1)^T$.
+  - prompt: מצאו את ציר הסיבוב $\hat{\mathbf n}$ של $R=R_x(\pi/2)R_z(\pi/2)$.
+    level: mid
+    answer: "$\\hat{\\mathbf n}=\\frac1{\\sqrt3}(1,-1,1)^T$ עם זווית $120^\\circ$:
+      סיבוב ציקלי של הצירים!"
+    solution:
+      - kind: law
+        text: "כופלים: $R=\\begin{pmatrix}0&-1&0\\\\0&0&-1\\\\1&0&0\\end{pmatrix}$
+          ובודקים $R\\mathbf n=\\mathbf n$."
+      - kind: manipulation
+        text: מהמשוואות $-n_2=n_1,\ -n_3=n_2,\ n_1=n_3$ מקבלים $n_1=-n_2=n_3$.
+      - kind: result
+        text: "$\\hat{\\mathbf n}=\\frac1{\\sqrt3}(1,-1,1)^T$ עם זווית $120^\\circ$:
+          סיבוב ציקלי של הצירים!"
+    id: W-7.1-07
+    objectives:
+      - OBJ-7.1-1
+      - OBJ-7.1-2
+  - prompt: בדקו אם המטריצה $A=\mathrm{diag}(-1,-1,-1)$ (היפוך מרחבי) היא סיבוב קשיח
+      אפשרי של גוף צפיד.
+    level: mid
+    answer: אינה שייכת ל־$\mathrm{SO}(3)$! אי אפשר להפוך כפפה ימנית לשמאלית באמצעות
+      סיבוב במרחב תלת־ממדי (לעומת $\mathrm{diag}(-1,-1,1)$ שהיא סיבוב
+      ב־$180^\circ$ סביב $z$).
+    solution:
+      - kind: law
+        text: מחשבים את $A^T A$ ואת $\det A$.
+      - kind: manipulation
+        text: $A^T A=I$, אך $\det A=(-1)^3=-1$.
+      - kind: result
+        text: אינה שייכת ל־$\mathrm{SO}(3)$! אי אפשר להפוך כפפה ימנית לשמאלית באמצעות
+          סיבוב במרחב תלת־ממדי (לעומת $\mathrm{diag}(-1,-1,1)$ שהיא סיבוב
+          ב־$180^\circ$ סביב $z$).
+    id: W-7.1-08
+    objectives:
+      - OBJ-7.1-1
+      - OBJ-7.1-2
+  - prompt: סובבו את הווקטור $\mathbf r=(1,0,0)^T$ בזווית $120^\circ$ סביב
+      $\hat{\mathbf n}=\frac1{\sqrt3}(1,1,1)^T$.
+    level: bagrut
+    answer: "מתקבל $(0,1,0)^T$: סיבוב ב־$120^\\circ$ סביב האלכסון הראשי מעביר
+      $\\hat{\\mathbf x}\\to\\hat{\\mathbf y}\\to\\hat{\\mathbf
+      z}\\to\\hat{\\mathbf x}$!"
+    solution:
+      - kind: law
+        text: מחשבים $\hat{\mathbf n}\cdot\mathbf r=1/\sqrt3$ ו־$\hat{\mathbf
+          n}\times\mathbf r=\frac1{\sqrt3}(0,1,-1)^T$.
+      - kind: manipulation
+        text: "מציבים ברודריגז עם $\\cos 120^\\circ=-1/2,\\ \\sin 120^\\circ=\\sqrt3/2$:
+          $(-\\tfrac12,0,0)+(0,\\tfrac12,-\\tfrac12)+(\\tfrac12,\\tfrac12,\\tfr\
+          ac12)$."
+      - kind: result
+        text: "מתקבל $(0,1,0)^T$: סיבוב ב־$120^\\circ$ סביב האלכסון הראשי מעביר
+          $\\hat{\\mathbf x}\\to\\hat{\\mathbf y}\\to\\hat{\\mathbf
+          z}\\to\\hat{\\mathbf x}$!"
+    id: W-7.1-09
+    objectives:
+      - OBJ-7.1-1
+      - OBJ-7.1-2
+  - prompt: אם $\mathbf L_{\rm lab}=R\mathbf L_{\rm body}$ ו־$\boldsymbol\omega_{\rm
+      lab}=R\boldsymbol\omega_{\rm body}$, כיצד מתמיר טנזור ההתמד $I$ כשעוברים
+      ממערכת הגוף למעבדה?
+    level: bagrut
+    answer: "$I_{\\rm lab}=R I_{\\rm body} R^T$: זוהי התמרת דמיון אורתוגונלית השומרת
+      על הערכים העצמיים של הטנזור."
+    solution:
+      - kind: law
+        text: מציבים ב־$\mathbf L_{\rm body}=I_{\rm body}\boldsymbol\omega_{\rm body}$
+          ומכפילים משמאל ב־$R$.
+      - kind: manipulation
+        text: $\mathbf L_{\rm lab}=R I_{\rm body} R^T \boldsymbol\omega_{\rm lab}$.
+      - kind: result
+        text: "$I_{\\rm lab}=R I_{\\rm body} R^T$: זוהי התמרת דמיון אורתוגונלית השומרת
+          על הערכים העצמיים של הטנזור."
+    id: W-7.1-10
+    objectives:
+      - OBJ-7.1-1
+      - OBJ-7.1-2
+  - prompt: סטודנט טען ש־$R^T R=I$ מטיל $9$ משוואות על $9$ איברי $R$, ולכן אין בכלל
+      דרגות חופש לסיבוב. היכן הטעות?
+    level: bagrut
+    answer: יש רק $3+3=6$ אילוצים בלתי תלויים, ונותרות $9-6=3$ דרגות חופש בדיוק.
+    solution:
+      - kind: law
+        text: "המטריצה $R^T R$ היא סימטרית תמיד: $(R^T R)^T=R^T R$."
+      - kind: manipulation
+        text: לכן השוויון מחוץ לאלכסון ב־$(i,j)$ זהה אוטומטית לשוויון ב־$(j,i)$.
+      - kind: result
+        text: יש רק $3+3=6$ אילוצים בלתי תלויים, ונותרות $9-6=3$ דרגות חופש בדיוק.
+    id: W-7.1-11
+    objectives:
+      - OBJ-7.1-1
+      - OBJ-7.1-2
+  - id: W-7.1-12
+    level: bagrut
+    objectives:
+      - OBJ-7.1-1
+      - OBJ-7.1-2
+    prompt: נתונה המטריצה $R=\begin{pmatrix}0&0&1\\0&-1&0\\1&0&0\end{pmatrix}$. בדקו
+      אם $R\in\mathrm{SO}(3)$, מצאו את זווית הסיבוב $\Phi$ מתוך העקבה, ואת ציר
+      אוילר $\hat{\mathbf n}$ (שימו לב שכאן $\Phi=180^\circ$ ולכן $R-R^T=0$!).
+    answer: "$\\Phi=180^\\circ$ סביב הציר $\\hat{\\mathbf
+      n}=\\frac1{\\sqrt2}(1,0,1)^T$: חצי סיבוב המחליף את $x$ ו־$z$ והופך את
+      $y$."
+    solution:
+      - kind: law
+        text: עמודות $R$ אורתונורמליות ו־$\det R=+1$, ולכן $R\in\mathrm{SO}(3)$. העקבה
+          היא $\operatorname{tr}(R)=-1=1+2\cos\Phi\Rightarrow\Phi=180^\circ$.
+      - kind: manipulation
+        text: "כאשר $\\Phi=180^\\circ$, המטריצה סימטרית ($R=R^T$) ולכן יש לפתור ישירות
+          $R\\mathbf n=\\mathbf n$: $n_3=n_1,\\ -n_2=n_2\\Rightarrow n_2=0$."
+      - kind: result
+        text: "$\\Phi=180^\\circ$ סביב הציר $\\hat{\\mathbf
+          n}=\\frac1{\\sqrt2}(1,0,1)^T$: חצי סיבוב המחליף את $x$ ו־$z$ והופך את
+          $y$."
 challenge: []

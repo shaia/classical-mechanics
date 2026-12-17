@@ -1,0 +1,81 @@
+## שלוש זוויות על אותו סביבון: מהקואורדינטות אל התנע הזוויתי
+
+נבחן סביבון סימטרי בעל $I_1=I_2,\ I_3$ ונראה כיצד זוויות אוילר מתרגמות מיד את התיאור התלת־ממדי של הגוף אל לגרנז׳יאן אלגברי נקי ואל שני גדלים שמורים.
+
+<Example id="study-7-3-1" title="גזירה ישירה של נוסחאות אוילר הקינמטיות מתוך הטלות">
+
+עקבו שלב אחר שלב אחר הטלת $\hat{\mathbf z}$ על צירי הגוף $(\hat{\mathbf e}_1,\hat{\mathbf e}_2,\hat{\mathbf e}_3)$ כדי להוכיח ללא שינון כי $\omega_1=\dot\phi\sin\theta\sin\psi+\dot\theta\cos\psi$, $\omega_2=\dot\phi\sin\theta\cos\psi-\dot\theta\sin\psi$, ו־$\omega_3=\dot\psi+\dot\phi\cos\theta$.
+
+<Solution guided>
+
+**שלב 1 — שתי שלשות ביניים.** לאחר סיבוב הנקיפה $\phi$ סביב $\hat{\mathbf z}$, ציר $x$ החדש הוא קו הקשרים $\hat{\mathbf N}$, ו־$\hat{\mathbf z}$ לא זז. לאחר סיבוב הנטייה $\theta$ סביב $\hat{\mathbf N}$:
+- הציר הראשון עדיין $\hat{\mathbf N}$.
+- הציר השלישי הופך ל־$\hat{\mathbf e}_3$.
+- במישור הניצב ל־$\hat{\mathbf N}$, הווקטור $\hat{\mathbf z}$ יוצר זווית $\theta$ עם $\hat{\mathbf e}_3$ וזווית $\frac\pi2-\theta$ עם הציר השני $\hat{\mathbf M}=\hat{\mathbf e}_3\times\hat{\mathbf N}$:
+  $$\hat{\mathbf z} = \sin\theta\,\hat{\mathbf M} + \cos\theta\,\hat{\mathbf e}_3.$$
+
+**שלב 2 — סיבוב סחרור $\psi$ סביב $\hat{\mathbf e}_3$.** צירי הגוף הסופיים מתקבלים מסיבוב $(\hat{\mathbf N},\hat{\mathbf M})$ בזווית $\psi$:
+$$\hat{\mathbf e}_1 = \cos\psi\,\hat{\mathbf N} + \sin\psi\,\hat{\mathbf M},\qquad \hat{\mathbf e}_2 = -\sin\psi\,\hat{\mathbf N} + \cos\psi\,\hat{\mathbf M}.$$
+
+הופכים (סיבוב ב־$-\psi$):
+$$\hat{\mathbf N} = \cos\psi\,\hat{\mathbf e}_1 - \sin\psi\,\hat{\mathbf e}_2,\qquad \hat{\mathbf M} = \sin\psi\,\hat{\mathbf e}_1 + \cos\psi\,\hat{\mathbf e}_2.$$
+
+**שלב 3 — הצבה ב־$\boldsymbol\omega=\dot\phi\hat{\mathbf z}+\dot\theta\hat{\mathbf N}+\dot\psi\hat{\mathbf e}_3$.** אוספים את מקדמי $\hat{\mathbf e}_1,\hat{\mathbf e}_2,\hat{\mathbf e}_3$ ומקבלים מיד את שלוש הנוסחאות — בלי להכפיל אפילו מטריצה אחת $3\times 3$!
+
+</Solution>
+
+</Example>
+@@
+## שגיאה נפוצה: מדוע $p_\psi$ ו־$p_\phi$ אינם שווים ל־$I_3\dot\psi$ ו־$I_1\dot\phi$
+
+סטודנטים שוכחים לעתים את האיבר המעורב ב־$\omega_3^2=(\dot\psi+\dot\phi\cos\theta)^2$ וכותבים $p_\psi=I_3\dot\psi$. אבל כפי שראינו בשיעור 2.6 ובפרק 6, כשיש איבר מעורב במהירויות ($I_3\cos\theta\,\dot\phi\dot\psi$), התנע הקנוני הצמוד ל־$\psi$ כולל גם את תרומת $\dot\phi$!
+
+<Example id="study-7-3-2" title="חישוב משמעותו של רכיב התנע הצמוד לנקיפה">
+
+עבור סביבון סימטרי ($I_1=I_2, I_3$), הראו ישירות מן ההגדרה הווקטורית $\mathbf L=I_1(\omega_1\hat{\mathbf e}_1+\omega_2\hat{\mathbf e}_2)+I_3\omega_3\hat{\mathbf e}_3$ כי המכפלה הסקלרית $L_z=\mathbf L\cdot\hat{\mathbf z}$ זהה בדיוק ל־$p_\phi=\partial T/\partial\dot\phi$.
+
+<Solution>
+
+מ־study-7-3-1 ידוע ש־$\hat{\mathbf z}=(\sin\theta\sin\psi,\ \sin\theta\cos\psi,\ \cos\theta)_{\rm body}$. נחשב את המכפלה הסקלרית:
+
+$$
+\mathbf L\cdot\hat{\mathbf z} = I_1(\omega_1\sin\theta\sin\psi + \omega_2\sin\theta\cos\psi) + I_3\omega_3\cos\theta.
+$$
+
+נציב את נוסחאות אוילר בתוך הסוגריים:
+
+$$
+\omega_1\sin\psi+\omega_2\cos\psi = \dot\phi\sin\theta(\sin^2\psi+\cos^2\psi) + \dot\theta(\cos\psi\sin\psi-\sin\psi\cos\psi) = \dot\phi\sin\theta.
+$$
+
+לכן
+
+$$
+L_z = I_1\dot\phi\sin^2\theta + I_3(\dot\psi+\dot\phi\cos\theta)\cos\theta = \frac{\partial T}{\partial\dot\phi} = p_\phi!
+$$
+
+תוצאה זו אינה מקרית: לפי משפט נתר (פרק 3), הזזה ב־$\phi$ היא סיבוב אינפיניטסימלי סביב ציר המעבדה $\hat{\mathbf z}$, ולכן התנע הצמוד לה חייב להיות $L_z$!
+
+</Solution>
+
+</Example>
+
+## בדיקה מהירה: מתי מותר להניח $\omega_3\approx\dot\psi$?
+
+בסביבון מהיר מאוד ($\lvert\dot\psi\rvert\gg\lvert\dot\phi\rvert$), לעתים קרובות מקרבים $\omega_3=\dot\psi+\dot\phi\cos\theta\approx\dot\psi$. זהו קירוב סביר רק בנקיפה איטית; בנקיפה מהירה (או בגלגול חרוט כמו ב־study-7-2-2) ההבדל בין $\omega_3$ ל־$\dot\psi$ הוא דרמטי ואפילו הופך סימן. הקפידו תמיד לשמור על $\omega_3=\dot\psi+\dot\phi\cos\theta$ המדויק!
+@@
+<Example id="study-7-3-3" title="מה קורה לתנע הזוויתי כאשר הגוף הפוך בזווית מאה ושמונים מעלות?">
+
+לסביבון סימטרי ($I_1=2, I_3=1$) זווית נטייה $\theta=180^\circ$, ו־$\dot\psi=5,\ \dot\phi=2,\ \dot\theta=0$. חשבו את $L_3$, את $L_z$ ואת האנרגיה הקינטית $T$.
+
+<Solution>
+
+ב־$\theta=180^\circ$: $\sin\theta=0,\ \cos\theta=-1$. לכן $\omega_1=\omega_2=0$ ו־$\omega_3=\dot\psi-\dot\phi=5-2=3$.
+
+- $L_3 = I_3\omega_3 = 1\cdot 3 = 3$.
+- $L_z = I_1\dot\phi(0)+L_3(-1) = -3$ (הפוך ל־$L_3$, כי ציר הגוף $\hat{\mathbf e}_3$ פונה כלפי $-\hat{\mathbf z}$!).
+- $T = \tfrac12 I_3\omega_3^2 = \tfrac12\cdot 1\cdot 9 = 4.5$.
+
+</Solution>
+
+</Example>

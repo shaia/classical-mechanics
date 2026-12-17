@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-7.2-1
+      - OBJ-7.2-2
     qualitative: true
     prompt: ציר קבוע מסתובב במהירות זוויתית 4. מה מהירות נקודה במרחק ניצב $x$? איזו
       משוואה מתאימה כנקודת מוצא?
@@ -24,6 +25,48 @@ questions:
           הראשיים. בסיבוב סביב אחד מהם התנע מקביל למהירות הזוויתית.
     explanation: מפרידים בין תרגום נקודת ייחוס לבין סיבוב סביבה. רק המרחק הניצב לציר
       תורם למהירות הסיבובית. מכאן נובע שגם וקטור קבוע בגוף משתנה במעבדה.
+  - type: numeric
+    id: Q-7.2-calc0
+    objectives: *a1
+    level: basic
+    prompt: ציר קבוע מסתובב במהירות זוויתית 4. מה מהירות נקודה במרחק ניצב $x$? הציבו
+      $x=2$.
+    answer: 8
+    unit: ""
+    hints:
+      - $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $8$.
+    wrongFeedback: בדקו את ההצבה בביטוי $v=\omega r_\perp=4x$.
+    explanation: $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$ $v=\omega
+      r_\perp=4x$ בהצבת $x=2$ מתקבלת התוצאה $8$.
+  - id: Q-7.2-extra1
+    type: numeric
+    objectives:
+      - OBJ-7.2-1
+    prompt: גוף מסתובב סביב ציר קבוע ב־$\boldsymbol\omega=(0,0,3)$. מהו גודל המהירות
+      של נקודה ב־$\mathbf r=(4,0,5)$?
+    answer: 12
+    unit: ""
+    hints:
+      - רכיב $z$ מקביל לציר הסיבוב ואינו תורם.
+    level: basic
+    correctFeedback: נכון. $\boldsymbol\omega\times\mathbf r=(0,12,0)$, שגודלו $12$.
+    wrongFeedback: רכיב $z$ מקביל לציר הסיבוב ואינו תורם.
+    explanation: $\boldsymbol\omega\times\mathbf r=(0,12,0)$, שגודלו $12$.
+  - id: Q-7.2-extra2
+    type: numeric
+    objectives:
+      - OBJ-7.2-1
+    prompt: גלגל מתגלגל בלי החלקה במהירות מרכז $V_O=5\,\text{m/s}$. מהי מהירות
+      הנקודה העליונה ביותר בגלגל?
+    answer: 10
+    unit: ""
+    hints:
+      - בגלגול בלי החלקה $\omega R=V_O$, ובשיא שתי המהירויות באותו כיוון.
+    level: basic
+    correctFeedback: נכון. $v_{\rm top}=V_O+\omega R=2V_O=10\,\text{m/s}$.
+    wrongFeedback: בגלגול בלי החלקה $\omega R=V_O$, ובשיא שתי המהירויות באותו כיוון.
+    explanation: $v_{\rm top}=V_O+\omega R=2V_O=10\,\text{m/s}$.
   - id: Q-7.2-concept
     objectives: *a1
     type: mc
@@ -41,20 +84,6 @@ questions:
           המרחק הניצב לציר תורם למהירות הסיבובית. מכאן נובע שגם וקטור קבוע בגוף
           משתנה במעבדה.
   - type: numeric
-    id: Q-7.2-calc0
-    objectives: *a1
-    level: basic
-    prompt: ציר קבוע מסתובב במהירות זוויתית 4. מה מהירות נקודה במרחק ניצב $x$? הציבו
-      $x=2$.
-    answer: 8
-    unit: ""
-    hints:
-      - $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $8$.
-    wrongFeedback: בדקו את ההצבה בביטוי $v=\omega r_\perp=4x$.
-    explanation: $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$ $v=\omega
-      r_\perp=4x$ בהצבת $x=2$ מתקבלת התוצאה $8$.
-  - type: numeric
     id: Q-7.2-calc1
     objectives: *a1
     level: mid
@@ -68,6 +97,19 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $v=\omega r_\perp=4x$.
     explanation: $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$ $v=\omega
       r_\perp=4x$ בהצבת $x=5$ מתקבלת התוצאה $20$.
+  - id: Q-7.2-extra3
+    type: numeric
+    objectives:
+      - OBJ-7.2-2
+    prompt: עבור אותו גלגל מתגלגל בלי החלקה ($V_O=5$), מהי מהירות נקודת המגע עם הקרקע?
+    answer: 0
+    unit: ""
+    hints:
+      - בתחתית $\boldsymbol\omega\times\mathbf r$ הפוכה ל־$\mathbf V_O$.
+    level: mid
+    correctFeedback: נכון. $v_{\rm bot}=V_O-\omega R=0$ (ציר הסיבוב הרגעי).
+    wrongFeedback: בתחתית $\boldsymbol\omega\times\mathbf r$ הפוכה ל־$\mathbf V_O$.
+    explanation: $v_{\rm bot}=V_O-\omega R=0$ (ציר הסיבוב הרגעי).
   - type: numeric
     id: Q-7.2-change
     objectives: *a1
@@ -79,3 +121,35 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $v=\omega r_\perp=4x$ הערך הסופי הוא $24$ וההתחלתי $4$.
+  - id: Q-7.2-extra4
+    type: numeric
+    objectives:
+      - OBJ-7.2-2
+    prompt: נתונים $\boldsymbol\omega=(1,2,0)$ ו־$\mathbf r=(0,0,3)$. מהו הרכיב השני
+      ($y$) של $\mathbf v=\boldsymbol\omega\times\mathbf r$?
+    answer: -3
+    unit: ""
+    hints:
+      - חשבו $(\omega_z r_x-\omega_x r_z)$.
+    level: bagrut
+    correctFeedback: נכון. $0\cdot 0-1\cdot 3=-3$.
+    wrongFeedback: חשבו $(\omega_z r_x-\omega_x r_z)$.
+    explanation: $0\cdot 0-1\cdot 3=-3$.
+  - id: Q-7.2-extra5
+    type: numeric
+    objectives:
+      - OBJ-7.2-2
+    prompt: גוף מסתובב במהירות זוויתית קבועה $\omega=2$ סביב ציר קבוע. מהו גודל
+      התאוצה של נקודה במרחק ניצב $r_\perp=3$?
+    answer: 12
+    unit: ""
+    hints:
+      - "גוזרים שנית: $\\mathbf
+        a=\\boldsymbol\\omega\\times(\\boldsymbol\\omega\\times\\mathbf r)$
+        בגודל $\\omega^2 r_\\perp$."
+    level: bagrut
+    correctFeedback: נכון. $2^2\cdot 3=12$.
+    wrongFeedback: "גוזרים שנית: $\\mathbf
+      a=\\boldsymbol\\omega\\times(\\boldsymbol\\omega\\times\\mathbf r)$ בגודל
+      $\\omega^2 r_\\perp$."
+    explanation: $2^2\cdot 3=12$.

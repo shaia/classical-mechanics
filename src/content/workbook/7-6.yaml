@@ -3,15 +3,212 @@ practice:
   - id: W-7.6-01
     objectives:
       - OBJ-7.6-1
+    level: basic
+    prompt: לסביבון סימטרי $I_1=2,\ I_3=3$ ו־$\omega_3=6$. מהו $\Omega_b$?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: חשבו $\Omega_b=\frac{I_3-I_1}{I_1}\omega_3$.
+      - kind: result
+        text: $\frac{3-2}{2}\cdot 6=3$.
+  - id: W-7.6-02
+    objectives:
+      - OBJ-7.6-1
+    level: basic
+    prompt: לסביבון מאורך $I_1=4,\ I_3=2$ ו־$\omega_3=6$. מהו $\Omega_b$?
+    answer: $-3$
+    solution:
+      - kind: reasoning
+        text: שימו לב ש־$I_3<I_1$.
+      - kind: result
+        text: $\frac{2-4}{4}\cdot 6=-3$.
+  - id: W-7.6-03
+    objectives:
+      - OBJ-7.6-2
     level: mid
-    prompt: עבור $I_1=I_2=2,I_3=5$ והרכיב השלישי $x$ חשבו קצב סיבוב במערכת הגוף.
-      פתחו ביטוי כללי והציבו $x=7$.
-    answer: $10.5$
+    prompt: לסביבון $I_1=2,\ I_3=4$ יש $\omega_3=3,\ \omega_\perp=4$. מהו קצב הנקיפה
+      במרחב $\Omega_s=L/I_1$?
+    answer: $7.211$
+    solution:
+      - kind: reasoning
+        text: חשבו $L=\sqrt{(I_1\omega_\perp)^2+(I_3\omega_3)^2}$ וחלקו ב־$I_1$.
+      - kind: result
+        text: $L=\sqrt{8^2+12^2}=\sqrt{208}\approx 14.422$, ולכן
+          $\Omega_s=14.422/2\approx 7.211$.
+  - id: W-7.6-04
+    objectives:
+      - OBJ-7.6-2
+    level: bagrut
+    prompt: לדיסקה דקה ($I_3=2I_1$) זווית $\beta=45^\circ$ (כלומר $\tan\beta=1$).
+      מהו $\tan\alpha$?
+    answer: $0.5$
+    solution:
+      - kind: reasoning
+        text: השתמשו ב־$\tan\alpha=(I_1/I_3)\tan\beta$.
+      - kind: result
+        text: $\frac12\cdot 1=0.5$ ($\alpha\approx 26.57^\circ$).
+  - id: W-7.6-05
+    objectives:
+      - OBJ-7.6-2
+    level: bagrut
+    prompt: לדיסקה דקה ($I_3=2I_1$) בנטייה קטנה מאוד ($\omega_\perp\ll\omega_3$),
+      מהו היחס $\Omega_s/\omega_3$?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: בזווית קטנה $L\simeq I_3\omega_3$.
+      - kind: result
+        text: "$\\Omega_s=L/I_1\\simeq (I_3/I_1)\\omega_3=2\\omega_3$: הנקיפה מהירה פי
+          שניים מהסחרור!"
+  - id: W-7.6-06
+    level: bagrut
+    objectives:
+      - OBJ-7.6-1
+      - OBJ-7.6-2
+    prompt: גליל אחיד בעל $I_1=I_2=4$ ו־$I_3=2$ (מאורך) נזרק בחלל עם
+      $\boldsymbol\omega(0)=(3,0,4)$ במערכת הצירים הראשיים שלו. חשבו את $L$, את
+      זוויות החרוטים $\alpha$ ו־$\beta$ (דרך הטנגנס), ואת $\Omega_b$
+      ו־$\Omega_s$. בדקו את קצבי זוויות אוילר $\dot\phi,\dot\psi$ ואת הזהות
+      $\omega_3=\dot\psi+\dot\phi\cos\alpha$.
+    answer: "$\\tan\\beta=0.75$ ($\\beta\\approx 36.9^\\circ$), $\\tan\\alpha=1.5$
+      ($\\alpha\\approx 56.3^\\circ$), $\\Omega_b=-2$,
+      $\\Omega_s=\\sqrt{13}\\approx 3.61$. ההתאמה מושלמת:
+      $\\dot\\phi=\\sqrt{13},\\ \\dot\\psi=2$, ו־$\\dot\\theta=0$."
     solution:
       - kind: law
-        text: $\Omega_b=(I_3-I_1)\omega_3/I_1$
+        text: $L_1=I_1\omega_1=12,\ L_3=I_3\omega_3=8$, ולכן
+          $L=\sqrt{144+64}=\sqrt{208}=4\sqrt{13}$.
+          $\tan\beta=\omega_\perp/\omega_3=3/4$,
+          ו־$\tan\alpha=L_\perp/L_3=12/8=3/2$. $\Omega_b=\frac{2-4}{4}\cdot
+          4=-2$, ו־$\Omega_s=L/I_1=\sqrt{13}$.
       - kind: manipulation
-        text: $\Omega_b=(5-2)x/2$
+        text: "$\\tan\\beta=0.75$ ($\\beta\\approx 36.9^\\circ$), $\\tan\\alpha=1.5$
+          ($\\alpha\\approx 56.3^\\circ$), $\\Omega_b=-2$,
+          $\\Omega_s=\\sqrt{13}\\approx 3.61$.
+          $\\dot\\phi=\\Omega_s=\\sqrt{13}$, $\\dot\\psi=-\\Omega_b=+2$,
+          ו־$\\cos\\alpha=L_3/L=8/(4\\sqrt{13})=2/\\sqrt{13}$. מציבים:
+          $\\dot\\psi+\\dot\\phi\\cos\\alpha=2+\\sqrt{13}\\cdot(2/\\sqrt{13})=2\
+          +2=4=\\omega_3$!"
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $10.5$.
+        text: "ההתאמה מושלמת: $\\dot\\phi=\\sqrt{13},\\ \\dot\\psi=2$,
+          ו־$\\dot\\theta=0$."
+  - prompt: בטאו את הזווית $\gamma=\lvert\beta-\alpha\rvert$ בין $\boldsymbol\omega$
+      ל־$\mathbf L$ עבור סביבון סימטרי והראו מתי היא מתאפסת.
+    level: mid
+    answer: הזווית מתאפסת רק כש־$\beta=0$ (סחרור טהור), $\beta=90^\circ$ (סיבוב
+      במישור המשווה), או $I_3=I_1$ (סביבון כדורי).
+    solution:
+      - kind: law
+        text: משתמשים ב־$\tan\alpha=(I_1/I_3)\tan\beta$.
+      - kind: manipulation
+        text: לכן
+          $\tan(\beta-\alpha)=\frac{\tan\beta-\tan\alpha}{1+\tan\alpha\tan\beta}=\frac{(I_3-I_1)\tan\beta}{I_3+I_1\tan^2\beta}$.
+      - kind: result
+        text: הזווית מתאפסת רק כש־$\beta=0$ (סחרור טהור), $\beta=90^\circ$ (סיבוב במישור
+          המשווה), או $I_3=I_1$ (סביבון כדורי).
+    id: W-7.6-07
+    objectives:
+      - OBJ-7.6-1
+      - OBJ-7.6-2
+  - prompt: בחרו את ציר המעבדה $\hat{\mathbf z}$ לאורך התנע הקבוע $\mathbf L$. מצאו
+      את קצבי זוויות אוילר $(\dot\phi,\dot\theta,\dot\psi)$ של סביבון סימטרי
+      חופשי!
+    level: mid
+    answer: $\dot\phi=\Omega_s=L/I_1$
+      ו־$\dot\psi=-\Omega_b=\frac{I_1-I_3}{I_1}\omega_3$! קצב הסחרור של אוילר
+      $\dot\psi$ שווה למינוס $\Omega_b$!
+    solution:
+      - kind: law
+        text: הזווית $\theta$ בין $\hat{\mathbf z}=\hat{\mathbf L}$ ל־$\hat{\mathbf
+          e}_3$ היא בדיוק $\alpha$ הקבועה, ולכן $\dot\theta=0$.
+      - kind: manipulation
+        text: מ־$\boldsymbol\omega=\Omega_s\hat{\mathbf L}-\Omega_b\hat{\mathbf
+          e}_3=\dot\phi\hat{\mathbf z}+\dot\psi\hat{\mathbf e}_3$ משווים מקדמים.
+      - kind: result
+        text: $\dot\phi=\Omega_s=L/I_1$
+          ו־$\dot\psi=-\Omega_b=\frac{I_1-I_3}{I_1}\omega_3$! קצב הסחרור של
+          אוילר $\dot\psi$ שווה למינוס $\Omega_b$!
+    id: W-7.6-08
+    objectives:
+      - OBJ-7.6-1
+      - OBJ-7.6-2
+  - prompt: בסיפורו המפורסם נזכר ריצ׳רד פיינמן כי ראה צלחת בקפיטריה מתנדנדת בקצב
+      **כפול** מהסחרור (או חצי ממנו, תלוי בסימן המדידה). בדקו את היחס בין
+      $\dot\phi$ ל־$\omega_3$ לעומת היחס בין $\dot\phi$ ל־$\dot\psi$!
+    level: bagrut
+    answer: סמל על שפת הצלחת משלים סיבוב במעבדה בקצב $\dot\phi+\dot\psi\simeq
+      \omega_3$, בעוד תנודת הנקיפה היא בקצב $\dot\phi\simeq 2\omega_3$ — בדיוק
+      פי שניים מהר יותר!
+    solution:
+      - kind: law
+        text: "עבור דיסקה דקה ($I_3=2I_1$) בזווית קטנה: $\\dot\\phi=\\Omega_s\\simeq
+          2\\omega_3$, ואילו $\\dot\\psi=-\\Omega_b=-\\omega_3$!"
+      - kind: manipulation
+        text: "שימו לב: $\\omega_3=\\dot\\psi+\\dot\\phi\\cos\\alpha\\simeq
+          -\\omega_3+2\\omega_3=+\\omega_3$ ✓!"
+      - kind: result
+        text: סמל על שפת הצלחת משלים סיבוב במעבדה בקצב $\dot\phi+\dot\psi\simeq
+          \omega_3$, בעוד תנודת הנקיפה היא בקצב $\dot\phi\simeq 2\omega_3$ —
+          בדיוק פי שניים מהר יותר!
+    id: W-7.6-09
+    objectives:
+      - OBJ-7.6-1
+      - OBJ-7.6-2
+  - prompt: בטאו את $T$ באמצעות $L$ ו־$\omega_3$ (או באמצעות $L$ וזווית $\alpha$).
+    level: bagrut
+    answer: "רואים מיד: לפחוס ($I_3>I_1$) המינימום של $T$ הוא ב־$\\alpha=0$, ולמאורך
+      ($I_3<I_1$) המינימום הוא ב־$\\alpha=90^\\circ$!"
+    solution:
+      - kind: law
+        text: מ־$L_\perp=L\sin\alpha$ ו־$L_3=L\cos\alpha$ מציבים
+          ב־$T=\frac{L_\perp^2}{2I_1}+\frac{L_3^2}{2I_3}$.
+      - kind: manipulation
+        text: $T=\frac{L^2}{2I_1}\sin^2\alpha+\frac{L^2}{2I_3}\cos^2\alpha=\frac{L^2}{2I_1}+\frac{L^2}{2}\left(\frac1{I_3}-\frac1{I_1}\right)\cos^2\alpha$.
+      - kind: result
+        text: "רואים מיד: לפחוס ($I_3>I_1$) המינימום של $T$ הוא ב־$\\alpha=0$, ולמאורך
+          ($I_3<I_1$) המינימום הוא ב־$\\alpha=90^\\circ$!"
+    id: W-7.6-10
+    objectives:
+      - OBJ-7.6-1
+      - OBJ-7.6-2
+  - prompt: בדקו עבור כדור פוטבול מאורך ($I_3=\tfrac13 I_1$) בזווית קטנה מהם
+      $\Omega_b/\omega_3$ ו־$\Omega_s/\omega_3$.
+    level: bagrut
+    answer: בכדור פוטבול הנקיפה במרחב איטית פי שלושה מהסחרור (לעומת פי שניים מהירה
+      יותר בצלחת)!
+    solution:
+      - kind: law
+        text: מציבים $I_3/I_1=1/3$.
+      - kind: manipulation
+        text: $\Omega_b/\omega_3=1/3-1=-2/3$ ו־$\Omega_s/\omega_3\simeq I_3/I_1=1/3$.
+      - kind: result
+        text: בכדור פוטבול הנקיפה במרחב איטית פי שלושה מהסחרור (לעומת פי שניים מהירה
+          יותר בצלחת)!
+    id: W-7.6-11
+    objectives:
+      - OBJ-7.6-1
+      - OBJ-7.6-2
+  - id: W-7.6-12
+    level: bagrut
+    objectives:
+      - OBJ-7.6-1
+      - OBJ-7.6-2
+    prompt: חללית בצורת גליל אחיד ברדיוס $R$ ואורך $h=2R$ (לכן $I_3=\tfrac12 mR^2$
+      ו־$I_1=\tfrac14 mR^2+\tfrac1{12}mh^2=\tfrac{7}{12}mR^2$) מבצעת נקיפה
+      חופשית בחלל בנטייה קטנה עם $\omega_3=7\,\text{rad/s}$. מצאו את קצב הנקיפה
+      בגוף $\Omega_b$, את קצב הנקיפה במרחב $\Omega_s$, וקבעו אם היא פחוסה או
+      מאורכת.
+    answer: "חללית מאורכת: $\\Omega_b=-1\\,\\text{rad/s}$ (הפוך לסחרור)
+      ו־$\\Omega_s\\simeq 6\\,\\text{rad/s}$."
+    solution:
+      - kind: law
+        text: היחס הוא $I_3/I_1=\frac{1/2}{7/12}=\frac67<1$, ולכן החללית **מאורכת**!
+      - kind: manipulation
+        text: $\Omega_b=\frac{I_3-I_1}{I_1}\omega_3=(\frac67-1)\cdot
+          7=-1\,\text{rad/s}$. בנטייה קטנה
+          $\Omega_s\simeq\frac{I_3}{I_1}\omega_3=\frac67\cdot
+          7=6\,\text{rad/s}$.
+      - kind: result
+        text: "חללית מאורכת: $\\Omega_b=-1\\,\\text{rad/s}$ (הפוך לסחרור)
+          ו־$\\Omega_s\\simeq 6\\,\\text{rad/s}$."
 challenge: []

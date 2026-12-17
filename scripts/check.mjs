@@ -21,7 +21,7 @@ for(const {n,lessons} of chapters){
   const f=models[i++]
   for(let t=10;t<=100;t++)assert.ok(Number.isFinite(f(t/10)))
   const {questions}=read('questions/ch'+n+'/'+slug)
-  if(n<=6){
+  if(n<=7){
    const examples=Array.from(text.matchAll(/<Example id="([^"]+)"/g),m=>m[1])
    assert.ok(examples.length>=6,id)
    if(n>=2){

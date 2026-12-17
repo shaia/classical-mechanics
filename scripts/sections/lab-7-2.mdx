@@ -1,0 +1,134 @@
+import AngularVelocityLab from '~/sims/AngularVelocityLab';
+
+<Page>
+
+## מעבדת המהירות הזוויתית והמהירות הכוללת בתלת־ממד
+
+באיור שלפניכם גוף המסתובב במהירות זוויתית $\boldsymbol\omega$ לאורך ציר $z$ תוך תרגום במהירות $\mathbf V_O$. הווקטור הירוק הוא $\mathbf r$, החץ הכחול המקווקו הוא המהירות הסיבובית הטהורה $\boldsymbol\omega\times\mathbf r$, והחץ הכתום הוא המהירות הכוללת $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$.
+
+</Page>
+
+<Spread fig="fig-7-2-laba" n="7.2ג" caption="נקודה בגוף צפיד במיקום $\mathbf r$ (ירוק) ביחס לנקודת הייחוס, המהירות הסיבובית $\boldsymbol\omega\times\mathbf r$ (כחול מקווקו) והמהירות הכוללת $\mathbf v=\mathbf V_O+\boldsymbol\omega\times\mathbf r$ (כתום).">
+<AngularVelocityLab slot="figure" client:load id="fig-7-2-laba" />
+
+<Explore title="כיצד תלויה המהירות בזווית מציר הסיבוב ובמהירות התרגום">
+
+<Step fig="fig-7-2-laba" set={{ omega: 2.0, polarDeg: 0, v0: 0, t: 0 }}>
+
+קבעו זווית נטייה $0^\circ$ (הנקודה יושבת ממש על ציר הסיבוב) ו־$V_O=0$. ראו ש־$r_\perp=0$ ולכן $\lvert\boldsymbol\omega\times\mathbf r\rvert=0$: נקודות על ציר הסיבוב אינן זזות כלל בסיבוב טהור.
+
+</Step>
+
+<Step fig="fig-7-2-laba" set={{ omega: 2.0, polarDeg: 30, v0: 0, t: 0 }}>
+
+הטו את הווקטור ל־$30^\circ$ מציר הסיבוב. המרחק הניצב הוא $r_\perp=\sin 30^\circ=0.5$, והמהירות הסיבובית היא $\omega r_\perp=1.0$, משיקה למעגל האופקי המקווקו.
+
+</Step>
+
+<Step fig="fig-7-2-laba" set={{ omega: 2.0, polarDeg: 90, v0: 0, t: 0 }}>
+
+הורידו את הווקטור למישור המשווה ($90^\circ$). כעת $r_\perp=1$ והמהירות הסיבובית מגיעה לשיאה $\omega r=2.0$. לחצו "הפעלה" וצפו ב־$\mathbf v$ מסתובב תמיד בניצב ל־$\mathbf r$ ול־$\boldsymbol\omega$.
+
+</Step>
+
+<Step fig="fig-7-2-laba" set={{ omega: 2.0, polarDeg: 90, v0: 2.0, t: 0.78 }}>
+
+הוסיפו תרגום $V_O=2.0$ ובדקו נקודות שונות על המעגל. כאשר $\boldsymbol\omega\times\mathbf r$ מתיישר עם $\mathbf V_O$ המהירות כפולה ($4.0$); בצד הנגדי הם מבטלים זה את זה ומתקבלת נקודת מנוחה רגעית!
+
+</Step>
+
+<Step fig="fig-7-2-laba" set={{ omega: 0, polarDeg: 55, v0: 1.5, t: 0 }}>
+
+אפסו את $\omega=0$ עם $V_O=1.5$. החץ הכחול נעלם וכל נקודות הגוף נעות באותה מהירות $\mathbf V_O$ בדיוק (תרגום טהור).
+
+</Step>
+
+</Explore>
+
+<Explain title="פירוק אוניברסלי של תנועת גוף צפיד" id="chasles-decomp">
+
+<Step fig="fig-7-2-laba" set={{ omega: 3.0, polarDeg: 60, v0: 0.8, t: 0.4 }}>
+
+**אי־תלות ה־$\boldsymbol\omega$ בנקודת הייחוס.** אם היינו מודדים $\mathbf r$ מנקודה אחרת בגוף, גם $\mathbf V_O$ וגם $\boldsymbol\omega\times\mathbf r$ היו משתנים, אך סכומם $\mathbf v$ (החץ הכתום) נשאר זהה לחלוטין.
+
+</Step>
+
+<Step fig="fig-7-2-laba" set={{ omega: 2.5, polarDeg: 45, v0: 0, t: 1.2 }}>
+
+**מכפלה סקלרית עם $\mathbf r$ אפס.** בסיבוב טהור ($V_O=0$) מתקיים $\mathbf r\cdot\mathbf v=\mathbf r\cdot(\boldsymbol\omega\times\mathbf r)=0$, ולכן $\frac{d}{dt}(r^2)=2\mathbf r\cdot\mathbf v=0$: המרחק מן הראשית נשמר אוטומטית בכל רגע.
+
+</Step>
+
+<Step fig="fig-7-2-laba" set={{ omega: 4.0, polarDeg: 90, v0: 1.0, t: 0 }}>
+
+**שליטת הסיבוב במהירויות גבוהות.** הגדילו $\omega$ ל־$4.0$: כעת $\lvert\boldsymbol\omega\times\mathbf r\rvert\gg V_O$, ציר הסיבוב הרגעי קרוב מאוד לראשית $O$, והחץ הכתום כמעט מתלכד עם הכחול.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+## דוגמאות פתורות במהירות זוויתית ונגזרת במערכת מסתובבת
+
+<Example id="case-7-2-1" title="טבעת מסתובבת שבתוכה מסתובב מוט — חיבור מהירויות זוויתיות">
+
+חישוק מסתובב סביב ציר אנכי ($z$) במהירות זוויתית $\Omega$. בתוך מישור החישוק, מוט מסתובב סביב מרכז החישוק במהירות זוויתית $\omega_0$ (סביב ציר הניצב לחישוק, שנמצא ברגע $t=0$ לאורך ציר $x$). מצאו את $\boldsymbol\omega$ ואת התאוצה הזוויתית $\dot{\boldsymbol\omega}$ של המוט ברגע $t=0$.
+
+<Solution>
+
+**מהירות זוויתית כוללת:** $\boldsymbol\omega=\Omega\hat{\mathbf z}+\omega_0\hat{\mathbf e}_1(t)$, כאשר $\hat{\mathbf e}_1$ צמוד לחישוק המסתובב ב־$\Omega\hat{\mathbf z}$. ברגע $t=0$, $\boldsymbol\omega=(\omega_0,0,\Omega)$.
+
+**תאוצה זוויתית:** אף ששני הגדלים $\Omega,\omega_0$ קבועים, כיוון $\hat{\mathbf e}_1(t)$ מסתובב עם החישוק! לפי כלל העברת הנגזרת:
+
+$$
+\dot{\boldsymbol\omega}=\omega_0\frac{d\hat{\mathbf e}_1}{dt}=\omega_0(\Omega\hat{\mathbf z}\times\hat{\mathbf e}_1)=\Omega\omega_0\hat{\mathbf y}.
+$$
+
+**מסקנה חשובה:** לגוף המסתובב בשני צירים בקצבים קבועים יש תאוצה זוויתית שאינה אפס (ולכן דרוש מומנט כדי להחזיק אותו)!
+
+</Solution>
+
+</Example>
+
+<Example id="case-7-2-2" title="שימוש בזהות אנטי־סימטרית לפתרון וקטורי">
+
+הוכיחו כי עבור כל וקטור $\mathbf r$ ומהירות זוויתית קבועה $\boldsymbol\omega$, התאוצה $\mathbf a=\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf r)$ מקיימת $\mathbf a=-\omega^2\mathbf r_\perp$, כאשר $\mathbf r_\perp$ הוא ההיטל של $\mathbf r$ הניצב ל־$\boldsymbol\omega$.
+
+<Solution>
+
+**זהות המכפלה המשולשת (BAC-CAB):**
+
+$$
+\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf r)=\boldsymbol\omega(\boldsymbol\omega\cdot\mathbf r)-\omega^2\mathbf r
+=-\omega^2\left(\mathbf r-\frac{\boldsymbol\omega\cdot\mathbf r}{\omega^2}\boldsymbol\omega\right)=-\omega^2\mathbf r_\perp.
+$$
+
+התאוצה מכוונת תמיד ישירות אל הציר הקרוב ביותר על קו $\boldsymbol\omega$ (צנטריפטלית טהורה), ומתאפסת על הציר עצמו.
+
+</Solution>
+
+</Example>
+
+<Example id="case-7-2-3" title="מהירות אנרגיה קינטית של גוף המסתובב סביב נקודה קבועה">
+
+בטאו את $\lvert\boldsymbol\omega\times\mathbf r\rvert^2$ באמצעות $\omega^2$, $r^2$ ו־$(\boldsymbol\omega\cdot\mathbf r)^2$ והראו כיצד מכאן צומח טנזור ההתמד!
+
+<Solution>
+
+מזהות לגרנז׳ למכפלה וקטורית:
+
+$$
+\lvert\boldsymbol\omega\times\mathbf r\rvert^2 = \omega^2 r^2 - (\boldsymbol\omega\cdot\mathbf r)^2
+= \sum_{i,j}\omega_i\omega_j\left(r^2\delta_{ij}-r_i r_j\right).
+$$
+
+סיכום $\tfrac12 m_\alpha\lvert\boldsymbol\omega\times\mathbf r_\alpha\rvert^2$ על כל חלקיקי הגוף נותן מיד $T_{\rm rot}=\tfrac12\sum_{i,j}I_{ij}\omega_i\omega_j$ עם $I_{ij}=\sum_\alpha m_\alpha(r_\alpha^2\delta_{ij}-r_{\alpha i}r_{\alpha j})$ — ההגדרה המדויקת של טנזור ההתמד שנחקור בשיעור 7.4!
+
+</Solution>
+
+</Example>
+
+</Page>

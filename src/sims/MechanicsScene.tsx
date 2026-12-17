@@ -216,6 +216,60 @@ function scene(model:ModelId,x:number,b:number):[string,preact.JSX.Element]|null
    {line(200-90*x,86-46*well(x),200+90*x,86-46*well(x),accent)}
   </g>]
  }
+ case '7.1-0':{
+  const c=cos(x),s=sin(x)
+  return ['סיבוב וקטור יחידה במישור בזווית α',<g>
+   <circle cx="200" cy="54" r="36" stroke="currentColor" opacity=".25" fill="none"/>
+   {arrow(200,54,236,54,'#888')}{arrow(200,54,200+36*c,54-36*s,ink)}
+   {arrow(200,54,200+36*cos(x+b),54-36*sin(x+b),accent)}
+  </g>]
+ }
+ case '7.2-0':{
+  const px=200+34*cos(x),py=54-34*sin(x)
+  return ['נקודה על היקף גלגל מתגלגל ווקטור מהירותה',<g>
+   {line(70,88,330,88)}<circle cx="200" cy="54" r="34" stroke={ink} strokeWidth="2" fill="none"/>
+   {dot(200,54,4)}{dot(px,py,5,accent)}
+   {arrow(px,py,px+20*(b-sin(x)),py-20*cos(x),accent)}
+  </g>]
+ }
+ case '7.3-0':{
+  const u=200+40*sin(x),v=82-40*cos(x)
+  return ['ציר הסימטריה של סביבון בנטייה θ והיטל הנקיפה',<g>
+   {line(200,14,200,88,'#888')}{line(200,82,u,v,ink)}{dot(u,v,6,accent)}
+   {arrow(u,v,u+14*b*cos(x)*sin(x),v-14*b*cos(x)*cos(x),accent)}
+  </g>]
+ }
+ case '7.4-0':{
+  const wx=200+42*sin(x),wy=84-42*cos(x)
+  const Lx=sin(x),Lz=b*cos(x),Ln=Math.hypot(Lx,Lz)||1
+  return ['אי־המקבילות בין המהירות הזוויתית (ירוק) לתנע הזוויתי (כתום)',<g>
+   {line(200,16,200,88,'#888')}{line(140,84,260,84,'#888')}
+   {arrow(200,84,wx,wy,ink)}{arrow(200,84,200+48*Lx/Ln,84-48*Lz/Ln,accent)}
+  </g>]
+ }
+ case '7.5-0':{
+  const unstable=x>1&&x<4
+  return [unstable?'בתחום הביניים: ציר הסיבוב מתערער והגוף מתהפך':'מחוץ לתחום הביניים: הסיבוב יציב',<g>
+   <rect x="155" y="34" width="90" height="36" rx="5" fill="none" stroke={unstable?accent:ink} strokeWidth="2.5"/>
+   {line(200,14,200,90,'#888')}{dot(200,52,5,unstable?accent:ink)}
+  </g>]
+ }
+ case '7.6-0':{
+  const a=Math.atan(.5/x),be=Math.atan(.5)
+  return ['השוואת זווית L (כחול), ציר הסימטריה (ירוק) ו־ω (כתום)',<g>
+   {line(200,88,200,16,'#2d6a9f')}
+   {arrow(200,88,200+56*sin(a),88-56*cos(a),ink)}
+   {arrow(200,88,200+56*sin(a-be),88-56*cos(a-be),accent)}
+  </g>]
+ }
+ case '7.7-0':{
+  const w=b/(.5*(x+Math.sqrt(x*x-2*b)))
+  return ['סביבון כבד בנקיפה איטית סביב האנך',<g>
+   {line(200,16,200,88,'#888')}{line(200,88,236,34,ink)}
+   <ellipse cx="236" cy="34" rx="22" ry="7" fill="none" stroke={accent} strokeWidth="2" transform="rotate(34 236 34)"/>
+   {arrow(200,26,200+26*Math.min(1.6,w),26,accent)}
+  </g>]
+ }
  default:return null
  }
 }

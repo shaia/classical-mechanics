@@ -1,0 +1,132 @@
+import RotationLab from '~/sims/RotationLab';
+
+<Page>
+
+## מעבדת אי־החילופיות של סיבובים בתלת־ממד
+
+באיור הבא מסובבים שני עותקים זהים של ספר קשיח באותן שתי זוויות $\alpha$ (סביב $x$) ו־$\beta$ (סביב $z$), אך בסדר הפוך: משמאל $R_x(\alpha)R_z(\beta)$ (בירוק) ומימין $R_z(\beta)R_x(\alpha)$ (בכתום). החץ הירוק הקטן מסמן את ציר $\hat{\mathbf e}_1$ של הספר והחץ הכתום הקטן את הנורמל $\hat{\mathbf e}_3$ לכריכה העליונה.
+
+</Page>
+
+<Spread fig="fig-7-1-laba" n="7.1ג" caption="השוואת המנח הסופי של ספר קשיח תחת $R_x(\alpha)R_z(\beta)$ (משמאל) לעומת $R_z(\beta)R_x(\alpha)$ (מימין), וזווית הסיבוב השקול $\Phi$ של כל הרכבה.">
+<RotationLab slot="figure" client:load id="fig-7-1-laba" />
+
+<Explore title="בודקים מתי סדר הסיבובים משנה ומתי לא">
+
+<Step fig="fig-7-1-laba" set={{ alphaDeg: 0, betaDeg: 90 }}>
+
+התחילו ב־$\alpha=0^\circ,\ \beta=90^\circ$. כאשר סיבוב אחד הוא אפס, שני הספרים מסיימים בדיוק באותו מנח וזווית הפער $\Delta=0^\circ$.
+
+</Step>
+
+<Step fig="fig-7-1-laba" set={{ alphaDeg: 90, betaDeg: 90 }}>
+
+הציבו $\alpha=90^\circ,\ \beta=90^\circ$ (ניסוי הספר). משמאל הכריכה העליונה פונה אלינו והחץ הירוק מצביע מעלה; מימין הכריכה פונה ימינה והחץ הירוק אופקי — פער של $\Delta=90^\circ$! ושימו לב שזווית הסיבוב השקול היא $\Phi=120^\circ$ ולא $180^\circ$.
+
+</Step>
+
+<Step fig="fig-7-1-laba" set={{ alphaDeg: 15, betaDeg: 15 }}>
+
+הקטינו את שתי הזוויות ל־$15^\circ$. ראו שזווית הפער $\Delta$ צונחת ל־$3.88^\circ$ בלבד: בקירוב קטן הפער קטן כמו $\alpha\beta\approx(0.26)^2\approx 0.068\,\text{rad}\approx 3.9^\circ$!
+
+</Step>
+
+<Step fig="fig-7-1-laba" set={{ alphaDeg: 180, betaDeg: 180 }}>
+
+בדקו מקרה מפתיע: $\alpha=180^\circ,\ \beta=180^\circ$. זווית הפער חוזרת בדיוק ל־$\Delta=0^\circ$! שני חצאי סיבוב סביב צירים ניצבים **כן** מתחלפים זה עם זה (ושניהם נותנים $R_y(180^\circ)$!).
+
+</Step>
+
+<Step fig="fig-7-1-laba" set={{ alphaDeg: 180, betaDeg: 90 }}>
+
+כעת שנו ל־$\alpha=180^\circ,\ \beta=90^\circ$. שני הספרים שוב שונים לחלוטין ($\Delta=180^\circ$!): משמאל החץ הירוק פונה אחורה ומימין קדימה. ובכל זאת זווית הסיבוב השקול של שניהם היא $\Phi=180^\circ$!
+
+</Step>
+
+</Explore>
+
+<Explain title="אינווריאנטים של הרכבת סיבובים" id="so3-invariants">
+
+<Step fig="fig-7-1-laba" set={{ alphaDeg: 60, betaDeg: 120 }}>
+
+**למה $\Phi$ תמיד שווה בשני הסדרים?** בדקו את המספרים מתחת לשני הספרים עבור $\alpha=60^\circ,\ \beta=120^\circ$: בשניהם $\Phi=138.59^\circ$ בדיוק! הסיבה אלגברית ויפה: $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ לכל שתי מטריצות, ולכן $\operatorname{tr}(R_x R_z)=\operatorname{tr}(R_z R_x)$ תמיד. שתי ההרכבות מסובבות באותה זווית $\Phi$, אך סביב **צירי אוילר שונים**!
+
+</Step>
+
+<Step fig="fig-7-1-laba" set={{ alphaDeg: 45, betaDeg: 45 }}>
+
+**דמיון בין $R_x R_z$ ל־$R_z R_x$.** שימו לב ש־$R_z R_x = R_z (R_x R_z) R_z^T$. לכן ציר אוילר של $R_z R_x$ מתקבל מסיבוב ציר אוילר של $R_x R_z$ בזווית $\beta$ סביב ציר $z$.
+
+</Step>
+
+<Step fig="fig-7-1-laba" set={{ alphaDeg: 90, betaDeg: 180 }}>
+
+**שמירת האוריינטציה.** בכל כיוון שתבחרו במחוונים, $\det(R)=1$ בדיוק: אף הרכבה של סיבובים אינה יכולה להפוך גוף צפיד לתמונת המראה שלו.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+## דוגמאות פתורות במטריצות סיבוב
+
+<Example id="case-7-1-1" title="הרכבת סיבובים סביב אותו ציר">
+
+הוכיחו כי $R_z(\alpha)R_z(\beta)=R_z(\alpha+\beta)$ והסבירו מדוע תת־החבורה של סיבובים סביב ציר קבוע היא חילופית.
+
+<Solution>
+
+**חישוב ישיר:**
+
+$$
+R_z(\alpha)R_z(\beta)=\begin{pmatrix}\cos\alpha\cos\beta-\sin\alpha\sin\beta & -(\cos\alpha\sin\beta+\sin\alpha\cos\beta) & 0\\ \sin\alpha\cos\beta+\cos\alpha\sin\beta & \cos\alpha\cos\beta-\sin\alpha\sin\beta & 0\\ 0&0&1\end{pmatrix}=R_z(\alpha+\beta).
+$$
+
+מאחר ש־$\alpha+\beta=\beta+\alpha$, סיבובים סביב אותו ציר מתחלפים ומתחברים כמספרים (זו החבורה $\mathrm{SO}(2)$). אי־החילופיות מופיעה אך ורק כשמשנים את כיוון ציר הסיבוב בין צעד לצעד.
+
+</Solution>
+
+</Example>
+
+<Example id="case-7-1-2" title="סיבוב שמרכז אותו משיקוף כפול">
+
+מציבים שתי מראות מישוריות הנפגשות בזווית $\theta$ לאורך ציר $z$. הוכיחו כי שיקוף ראשון במראה א ולאחריו שיקוף במראה ב שקול לסיבוב ב־$\mathrm{SO}(3)$ בזווית $2\theta$ סביב ציר $z$.
+
+<Solution>
+
+**ייצוג מראות:** שיקוף במישור $xz$ הוא $M_1=\mathrm{diag}(1,-1,1)$, ושיקוף במראה הנטויה בזווית $\theta$ הוא $M_2=R_z(\theta)M_1 R_z(-\theta)$.
+
+**מכפלה:** מאחר ש־$M_1 R_z(-\theta) M_1 = R_z(+\theta)$ (שיקוף הופך כיוון סיבוב), מתקבל
+
+$$
+M_2 M_1 = R_z(\theta)\left(M_1 R_z(-\theta) M_1\right) = R_z(\theta)R_z(\theta)=R_z(2\theta).
+$$
+
+**בדיקת דטרמיננטה:** $\det(M_2 M_1)=(-1)(-1)=+1$, ולכן הרכבת שני שיקופים היא תמיד סיבוב חוקי ב־$\mathrm{SO}(3)$!
+
+</Solution>
+
+</Example>
+
+<Example id="case-7-1-3" title="מציאת זווית הסיבוב המקסימלית בין שני צירים">
+
+מצאו את המטריצה $R\in\mathrm{SO}(3)$ שמעבירה את $\hat{\mathbf x}$ ל־$\hat{\mathbf y}$, את $\hat{\mathbf y}$ ל־$\hat{\mathbf z}$, ואת $\hat{\mathbf z}$ ל־$\hat{\mathbf x}$, ואת ציר אוילר וזווית הסיבוב שלה.
+
+<Solution>
+
+עמודות $R$ הן תמונות וקטורי הבסיס:
+
+$$
+R=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}.
+$$
+
+**בדיקה:** $\det R=+1$, $\operatorname{tr}(R)=0=1+2\cos\Phi\Rightarrow\Phi=120^\circ$. הציר מקיים $n_3=n_1,\ n_1=n_2,\ n_2=n_3$, ולכן $\hat{\mathbf n}=\frac1{\sqrt3}(1,1,1)^T$. אכן, $R^3=I$ כי שלושה שלישי סיבוב משלימים סיבוב מלא!
+
+</Solution>
+
+</Example>
+
+</Page>

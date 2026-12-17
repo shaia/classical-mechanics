@@ -3,15 +3,207 @@ practice:
   - id: W-7.7-01
     objectives:
       - OBJ-7.7-1
+    level: basic
+    prompt: לסביבון מהיר $mgd=4$ ותנע סחרור $L_3=20$. מהו קצב הנקיפה האיטית
+      $\Omega_{\rm slow}\simeq mgd/L_3$?
+    answer: $0.2$
+    solution:
+      - kind: reasoning
+        text: חלקו $mgd$ ב־$L_3$.
+      - kind: result
+        text: $4/20=0.2\,\text{rad/s}$.
+  - id: W-7.7-02
+    objectives:
+      - OBJ-7.7-1
+    level: basic
+    prompt: לסביבון $I_1=2,\ mgd=8$. מהו תנע הסחרור המינימלי $L_{3,\min}=2\sqrt{I_1
+      mgd}$ ליציבות אנכית?
+    answer: $8$
+    solution:
+      - kind: reasoning
+        text: חשבו $2\sqrt{2\cdot 8}$.
+      - kind: result
+        text: $2\sqrt{16}=8$.
+  - id: W-7.7-03
+    objectives:
+      - OBJ-7.7-2
     level: mid
-    prompt: נתון $mgd=2$ ותנע צירי $100x$. העריכו את קצב הנקיפה האיטית. פתחו ביטוי
-      כללי והציבו $x=7$.
-    answer: $0.00285714$
+    prompt: סביבון בנטייה אופקית $\theta_0=90^\circ$ ($\cos\theta_0=0$) עם $mgd=6,\
+      L_3=12$. מהו קצב הנקיפה האחידה המדויק $\Omega_p$?
+    answer: $0.5$
+    solution:
+      - kind: reasoning
+        text: כאשר $\cos\theta_0=0$, האיבר הריבועי מתאפס!
+      - kind: result
+        text: $-L_3\Omega_p+mgd=0\Rightarrow\Omega_p=6/12=0.5$ בדיוק (ללא קירוב)!
+  - id: W-7.7-04
+    objectives:
+      - OBJ-7.7-2
+    level: bagrut
+    prompt: סביבון בעל $L_3=10$ משוחרר בנטייה $\theta_0=60^\circ$ עם $\dot\phi_0=0$.
+      מהו $L_z$?
+    answer: $5$
+    solution:
+      - kind: reasoning
+        text: הציבו $L_z=L_3\cos 60^\circ$.
+      - kind: result
+        text: $10\cdot 0.5=5$.
+  - id: W-7.7-05
+    objectives:
+      - OBJ-7.7-2
+    level: bagrut
+    prompt: אם הופכים את כיוון הסחרור $L_3\to -L_3$ בסביבון מהיר, פי כמה מוכפל קצב
+      הנקיפה האיטית $\Omega_{\rm slow}$?
+    answer: $-1$
+    solution:
+      - kind: reasoning
+        text: $\Omega_{\rm slow}\simeq mgd/L_3$.
+      - kind: result
+        text: הנקיפה הופכת את כיוונה בדיוק ($\times(-1)$)!
+  - id: W-7.7-06
+    level: bagrut
+    objectives:
+      - OBJ-7.7-1
+      - OBJ-7.7-2
+    prompt: לסביבון סימטרי $I_1=I_2=1,\ I_3=0.5$ ו־$mgd=2$ (ביחידות מתאימות). מצאו
+      את המהירות הזוויתית המינימלית $\omega_{3,\min}$ כדי שהסביבון יהיה יציב
+      במצב אנכי ("סביבון ישן"). כעת נותנים לו $L_3=6$ (כלומר $\omega_3=12$)
+      בזווית $\theta_0=60^\circ$. מצאו את שני שורשי הנקיפה האחידה המדויקים והשוו
+      את האיטי לקירוב $mgd/L_3$.
+    answer: $\omega_{3,\min}=4\sqrt2\approx 5.66\,\text{rad/s}$. $\Omega_{\rm
+      slow}=6-4\sqrt2\approx 0.343$ (קרוב ל־$mgd/L_3=2/6=0.333$), ו־$\Omega_{\rm
+      fast}=6+4\sqrt2\approx 11.66$ (קרוב ל־$L_3/(I_1\cos 60^\circ)=12$).
     solution:
       - kind: law
-        text: $\Omega_p\simeq mgd/L_3$
+        text: תנאי היציבות הוא $L_3^2>4I_1 mgd=4\cdot 1\cdot 2=8$, ולכן $L_3>2\sqrt2$.
+          מאחר ש־$L_3=I_3\omega_3=0.5\omega_3$, מחלקים ב־$0.5$.
       - kind: manipulation
-        text: $\Omega_p\simeq2/(100x)$
+        text: $\omega_{3,\min}=4\sqrt2\approx 5.66\,\text{rad/s}$. המשוואה היא $(1\cdot
+          0.5)\Omega^2 - 6\Omega + 2 = 0$, כלומר $\Omega^2-12\Omega+4=0$.
+          השורשים הם $\Omega=6\pm\sqrt{32}=6\pm 4\sqrt2$.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $0.00285714$.
+        text: $\Omega_{\rm slow}=6-4\sqrt2\approx 0.343$ (קרוב ל־$mgd/L_3=2/6=0.333$),
+          ו־$\Omega_{\rm fast}=6+4\sqrt2\approx 11.66$ (קרוב ל־$L_3/(I_1\cos
+          60^\circ)=12$).
+  - prompt: מדוע מומנט הכובד, המושך את קצה הסביבון **למטה**, גורם לו לזוז דווקא
+      **הצידה**?
+    level: mid
+    answer: לכן קצה וקטור $\mathbf L$ (ואיתו ציר הסביבון המהיר) זז בכיוון אופקי בקצב
+      $\Omega_p=\frac{\tau}{L\sin\theta}=\frac{mgd\sin\theta}{L_3\sin\theta}=\frac{mgd}{L_3}$!
+    solution:
+      - kind: law
+        text: מומנט הכובד הוא $\boldsymbol\tau=\mathbf d\times m\mathbf g$, שכיוונו
+          אופקי (משיק למעגל האופקי)!
+      - kind: manipulation
+        text: לפי $\dot{\mathbf L}=\boldsymbol\tau$, השינוי $d\mathbf
+          L=\boldsymbol\tau\,dt$ הוא אופקי וניצב ל־$\mathbf L\simeq
+          L_3\hat{\mathbf e}_3$.
+      - kind: result
+        text: לכן קצה וקטור $\mathbf L$ (ואיתו ציר הסביבון המהיר) זז בכיוון אופקי בקצב
+          $\Omega_p=\frac{\tau}{L\sin\theta}=\frac{mgd\sin\theta}{L_3\sin\theta}=\frac{mgd}{L_3}$!
+    id: W-7.7-07
+    objectives:
+      - OBJ-7.7-1
+      - OBJ-7.7-2
+  - prompt: מה קורה לשני שורשי המשוואה
+      $I_1\cos\theta_0\,\Omega_p^2-L_3\Omega_p+mgd=0$ כאשר ציר הסביבון מוטה
+      **מתחת** לאופק ($\cos\theta_0<0$)?
+    level: mid
+    answer: "מתחת לאופק אין סף מינימלי לסחרור: נקיפה אחידה קיימת לכל $L_3$ (כולל
+      מטוטלת חרוטית ב־$L_3=0$)!"
+    solution:
+      - kind: law
+        text: כאן $A=I_1\cos\theta_0<0$ ו־$C=mgd>0$, ולכן $L_3^2-4AC=L_3^2+4I_1
+          mgd\lvert\cos\theta_0\rvert>0$ תמיד!
+      - kind: manipulation
+        text: מכפלת השורשים $C/A<0$, ולכן תמיד יש שורש חיובי אחד ושורש שלילי אחד
+          (רטרוגרדי).
+      - kind: result
+        text: "מתחת לאופק אין סף מינימלי לסחרור: נקיפה אחידה קיימת לכל $L_3$ (כולל
+          מטוטלת חרוטית ב־$L_3=0$)!"
+    id: W-7.7-08
+    objectives:
+      - OBJ-7.7-1
+      - OBJ-7.7-2
+  - prompt: סביבון מהיר ($L_3\gg\sqrt{4I_1 mgd}$) משוחרר מ־$\dot\phi_0=0$ בזווית
+      $\theta_0$. מהי תדירות הנוטציה $\omega_{\rm nut}$ ומהו עומק הירידה המרבי
+      $\Delta\theta$?
+    level: bagrut
+    answer: 'הירידה המרבית היא $\Delta\theta = \frac{2 I_1 mgd\sin\theta_0}{L_3^2}
+      \propto 1/L_3^2$: ככל שהסביבון מהיר יותר, ה"רעד" של הנוטציה קטן בריבוע
+      ומהיר יותר!'
+    solution:
+      - kind: law
+        text: "מפתחים את $U_{\\rm eff}(\\theta)$ סביב $\\theta_0$ בקירוב
+          $\\theta=\\theta_0+\\delta$: $U_{\\rm eff}\\simeq
+          \\frac{L_3^2}{2I_1}\\delta^2 - mgd\\sin\\theta_0\\,\\delta$."
+      - kind: manipulation
+        text: זוהי תנודה הרמונית עם קשיחות $k_{\rm eff}=L_3^2/I_1$ ומסה $I_1$, ולכן
+          $\omega_{\rm nut}=L_3/I_1$ (מהירה מאוד!).
+      - kind: result
+        text: 'הירידה המרבית היא $\Delta\theta = \frac{2 I_1 mgd\sin\theta_0}{L_3^2}
+          \propto 1/L_3^2$: ככל שהסביבון מהיר יותר, ה"רעד" של הנוטציה קטן בריבוע
+          ומהיר יותר!'
+    id: W-7.7-09
+    objectives:
+      - OBJ-7.7-1
+      - OBJ-7.7-2
+  - prompt: סביבון קהה־קצה שמסתחרר מהר נוטה תחילה אך לעתים **מתרומם** חזרה לאנך
+      ($\theta\to 0$). מה מספק את המומנט שמרים אותו?
+    level: bagrut
+    answer: כשהסחרור נחלש מתחת לסף הסביבון הישן, האנך מאבד יציבות והסביבון נופל.
+    solution:
+      - kind: law
+        text: נקודת המגע אינה נקודה מתמטית אלא כיפה קטנה שמתחככת בשולחן ומחליקה הצידה.
+      - kind: manipulation
+        text: כוח החיכוך הקינטי בנקודת המגע יוצר מומנט אופקי המאיץ את הנקיפה (ולכן מפעיל
+          מומנט הרמה לעבר האנך), תוך הקטנת האנרגיה המכנית עד $\theta=0$ (אך רק
+          כל עוד $L_3>2\sqrt{I_1 mgd}$)!
+      - kind: result
+        text: כשהסחרור נחלש מתחת לסף הסביבון הישן, האנך מאבד יציבות והסביבון נופל.
+    id: W-7.7-10
+    objectives:
+      - OBJ-7.7-1
+      - OBJ-7.7-2
+  - prompt: סטודנט השתמש ב־$\Omega_p=mgd/L_3$ עבור סביבון עם $I_1=1, mgd=4,
+      \theta_0=60^\circ$ ו־$L_3=2$. מדוע התשובה $\Omega_p=2$ שגויה לחלוטין?
+    level: bagrut
+    answer: אין כלל נקיפה אחידה בסחרור איטי זה — הסביבון פשוט קורס מטה! תמיד בדקו
+      $L_3^2\ge 4I_1 mgd\cos\theta_0$ לפני הקירוב.
+    solution:
+      - kind: law
+        text: בודקים את תנאי הקיום $L_3^2\ge 4 I_1 mgd\cos 60^\circ$.
+      - kind: manipulation
+        text: כאן $L_3^2=4$, ואילו $4(1)(4)(0.5)=8>4$! הדיסקרימיננטה שלילית.
+      - kind: result
+        text: אין כלל נקיפה אחידה בסחרור איטי זה — הסביבון פשוט קורס מטה! תמיד בדקו
+          $L_3^2\ge 4I_1 mgd\cos\theta_0$ לפני הקירוב.
+    id: W-7.7-11
+    objectives:
+      - OBJ-7.7-1
+      - OBJ-7.7-2
+  - id: W-7.7-12
+    level: bagrut
+    objectives:
+      - OBJ-7.7-1
+      - OBJ-7.7-2
+    prompt: סביבון כבד ($I_1=2,\ I_3=1,\ mgd=6$) מסתחרר
+      ב־$\omega_3=10\,\text{rad/s}$. בדקו אם הוא יכול "לישון" במצב אנכי
+      ($\theta=0$). אם מניחים אותו ב־$\theta_0=60^\circ$, מצאו את שתי מהירויות
+      הנקיפה האחידה המדויקות.
+    answer: יציב כסביבון ישן ($10>6.93$), ושתי מהירויות הנקיפה ב־$60^\circ$ הן
+      $\Omega_{\rm slow}=5-\sqrt{19}\approx 0.641$ ו־$\Omega_{\rm
+      fast}=5+\sqrt{19}\approx 9.36$.
+    solution:
+      - kind: law
+        text: סף הסביבון הישן הוא $L_{3,\min}=2\sqrt{I_1 mgd}=2\sqrt{12}=4\sqrt3\approx
+          6.93$. מאחר ש־$L_3=I_3\omega_3=10>6.93$, הסביבון **כן** יציב אנכית!
+      - kind: manipulation
+        text: "ב־$\\theta_0=60^\\circ$ ($\\cos\\theta_0=1/2$): $(2\\cdot
+          0.5)\\Omega^2-10\\Omega+6=0$, כלומר $\\Omega^2-10\\Omega+6=0$, ששורשיה
+          $5\\pm\\sqrt{19}$."
+      - kind: result
+        text: יציב כסביבון ישן ($10>6.93$), ושתי מהירויות הנקיפה ב־$60^\circ$ הן
+          $\Omega_{\rm slow}=5-\sqrt{19}\approx 0.641$ ו־$\Omega_{\rm
+          fast}=5+\sqrt{19}\approx 9.36$.
 challenge: []

@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-7.5-1
+      - OBJ-7.5-2
     qualitative: true
     prompt: המומנטים הראשיים הם 2, 3, 4 לפי הסדר. ללא מומנט חיצוני ועם
       $\omega_2=x,\omega_3=2$ חשבו את נגזרת הרכיב הראשון. איזו משוואה מתאימה
@@ -27,6 +28,48 @@ questions:
     explanation: גם אם התנע קבוע במעבדה רכיביו בגוף משתנים בגלל סיבוב הבסיס.
       ליניאריזציה סביב ציר הביניים נותנת הפרעה הגדלה מעריכית, בעוד שסביב הצירים
       הקיצוניים ההפרעות הקטנות מתנודדות.
+  - type: numeric
+    id: Q-7.5-calc0
+    objectives: *a1
+    level: basic
+    prompt: המומנטים הראשיים הם 2, 3, 4 לפי הסדר. ללא מומנט חיצוני ועם
+      $\omega_2=x,\omega_3=2$ חשבו את נגזרת הרכיב הראשון. הציבו $x=2$.
+    answer: -2
+    unit: ""
+    hints:
+      - $I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3+\tau_1$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $-2$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\dot\omega_1=(3-4)2x/2=-x$.
+    explanation: $I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3+\tau_1$
+      $\dot\omega_1=(3-4)2x/2=-x$ בהצבת $x=2$ מתקבלת התוצאה $-2$.
+  - id: Q-7.5-extra1
+    type: numeric
+    objectives:
+      - OBJ-7.5-1
+    prompt: לגוף $I=(1,3,5)$ ללא מומנט ועם $\boldsymbol\omega=(0,2,1)$. מהי
+      $\dot\omega_1$?
+    answer: -4
+    unit: ""
+    hints:
+      - הציבו $I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3$.
+    level: basic
+    correctFeedback: נכון. $(3-5)\cdot 2\cdot 1/1=-4$.
+    wrongFeedback: הציבו $I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3$.
+    explanation: $(3-5)\cdot 2\cdot 1/1=-4$.
+  - id: Q-7.5-extra2
+    type: numeric
+    objectives:
+      - OBJ-7.5-1
+    prompt: לגוף $I=(1,2,4)$ המסובב סביב ציר $2$ במהירות $\Omega=2$, מהו ריבוע קצב
+      הצמיחה $\lambda^2$?
+    answer: 2
+    unit: ""
+    hints:
+      - חשבו $\frac{(I_3-I_2)(I_2-I_1)}{I_1 I_3}\Omega^2$.
+    level: basic
+    correctFeedback: נכון. $\frac{(4-2)(2-1)}{1\cdot 4}\cdot 4 = 2$.
+    wrongFeedback: חשבו $\frac{(I_3-I_2)(I_2-I_1)}{I_1 I_3}\Omega^2$.
+    explanation: $\frac{(4-2)(2-1)}{1\cdot 4}\cdot 4 = 2$.
   - id: Q-7.5-concept
     objectives: *a1
     type: mc
@@ -45,20 +88,6 @@ questions:
           הבסיס. ליניאריזציה סביב ציר הביניים נותנת הפרעה הגדלה מעריכית, בעוד
           שסביב הצירים הקיצוניים ההפרעות הקטנות מתנודדות.
   - type: numeric
-    id: Q-7.5-calc0
-    objectives: *a1
-    level: basic
-    prompt: המומנטים הראשיים הם 2, 3, 4 לפי הסדר. ללא מומנט חיצוני ועם
-      $\omega_2=x,\omega_3=2$ חשבו את נגזרת הרכיב הראשון. הציבו $x=2$.
-    answer: -2
-    unit: ""
-    hints:
-      - $I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3+\tau_1$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $-2$.
-    wrongFeedback: בדקו את ההצבה בביטוי $\dot\omega_1=(3-4)2x/2=-x$.
-    explanation: $I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3+\tau_1$
-      $\dot\omega_1=(3-4)2x/2=-x$ בהצבת $x=2$ מתקבלת התוצאה $-2$.
-  - type: numeric
     id: Q-7.5-calc1
     objectives: *a1
     level: mid
@@ -72,6 +101,20 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $\dot\omega_1=(3-4)2x/2=-x$.
     explanation: $I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3+\tau_1$
       $\dot\omega_1=(3-4)2x/2=-x$ בהצבת $x=5$ מתקבלת התוצאה $-5$.
+  - id: Q-7.5-extra3
+    type: numeric
+    objectives:
+      - OBJ-7.5-2
+    prompt: לגוף $I=(1,2,4)$ המסובב סביב הציר הגדול $I_3=4$ ב־$\Omega=1$, מהו ריבוע
+      תדירות ההפרעה $\omega_{\rm osc}^2$?
+    answer: 3
+    unit: ""
+    hints:
+      - חשבו $\frac{(I_3-I_1)(I_3-I_2)}{I_1 I_2}\Omega^2$.
+    level: mid
+    correctFeedback: נכון. $\frac{(4-1)(4-2)}{1\cdot 2}\cdot 1 = 3$.
+    wrongFeedback: חשבו $\frac{(I_3-I_1)(I_3-I_2)}{I_1 I_2}\Omega^2$.
+    explanation: $\frac{(4-1)(4-2)}{1\cdot 2}\cdot 1 = 3$.
   - type: numeric
     id: Q-7.5-change
     objectives: *a1
@@ -84,3 +127,34 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $\dot\omega_1=(3-4)2x/2=-x$ הערך הסופי הוא $-6$ וההתחלתי $-1$.
+  - id: Q-7.5-extra4
+    type: numeric
+    objectives:
+      - OBJ-7.5-2
+    prompt: לגוף $I=(1,2,4)$ בתנע זוויתי $L=4$, מהי האנרגיה הקינטית $T$ על הספרטריקס
+      ($2T/L^2=1/I_2$)?
+    answer: 4
+    unit: ""
+    hints:
+      - חשבו $T=L^2/(2I_2)$.
+    level: bagrut
+    correctFeedback: נכון. $16/(2\cdot 2)=4$.
+    wrongFeedback: חשבו $T=L^2/(2I_2)$.
+    explanation: $16/(2\cdot 2)=4$.
+  - id: Q-7.5-extra5
+    type: numeric
+    objectives:
+      - OBJ-7.5-2
+    prompt: לגוף $I=(1,2,4)$ מאלצים מהירות זוויתית קבועה $\boldsymbol\omega=(1,1,1)$
+      (לכן $\dot{\boldsymbol\omega}=\mathbf 0$). מהו רכיב המומנט החיצוני
+      $\tau_1$?
+    answer: 2
+    unit: ""
+    hints:
+      - "ב־$\\dot{\\boldsymbol\\omega}=\\mathbf 0$:
+        $\\tau_1=(I_3-I_2)\\omega_2\\omega_3$."
+    level: bagrut
+    correctFeedback: נכון. $(4-2)\cdot 1\cdot 1=+2$.
+    wrongFeedback: "ב־$\\dot{\\boldsymbol\\omega}=\\mathbf 0$:
+      $\\tau_1=(I_3-I_2)\\omega_2\\omega_3$."
+    explanation: $(4-2)\cdot 1\cdot 1=+2$.

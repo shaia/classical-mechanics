@@ -1,0 +1,122 @@
+import EulerAnglesLab from '~/sims/EulerAnglesLab';
+
+<Page>
+
+## מעבדת זוויות אוילר (ZXZ) ונעילת הגימבל
+
+באיור שלפניכם מוצגים צירי המעבדה האפורים המקווקווים $(x,y,z)$, קו הקשרים הסגול $N$, וצירי הגוף $(\mathbf e_1, \mathbf e_2, \mathbf e_3)$ יחד עם מישור המשווה של הגוף (הדיסקה הירוקה). הזיזו כל אחת משלוש הזוויות בנפרד וראו כיצד הן בונות את המנח ואת רכיבי $\boldsymbol\omega_{\rm body}$.
+
+</Page>
+
+<Spread fig="fig-7-3-laba" n="7.3ג" caption="שלשת המעבדה $(x,y,z)$, קו הקשרים $N$ (סגול מקווקו) ושלשת הגוף $(\mathbf e_1,\mathbf e_2,\mathbf e_3)$ תחת זוויות אוילר $(\phi,\theta,\psi)$.">
+<EulerAnglesLab slot="figure" client:load id="fig-7-3-laba" />
+
+<Explore title="מפרידים בין נקיפה, נטייה וסחרור">
+
+<Step fig="fig-7-3-laba" set={{ phiDeg: 0, thetaDeg: 0, psiDeg: 0, phiDot: 2.0 }}>
+
+התחילו במצב היחידה ($\phi=\theta=\psi=0^\circ$). שלשת הגוף מתלכדת עם שלשת המעבדה, מופיעה אזהרת נעילת הגימבל, ו־$\omega_3=\dot\psi+\dot\phi=3+2=5$.
+
+</Step>
+
+<Step fig="fig-7-3-laba" set={{ phiDeg: 45, thetaDeg: 0, psiDeg: 0, phiDot: 2.0 }}>
+
+סובבו רק את הנקיפה $\phi=45^\circ$ (כאשר $\theta=0^\circ$). שימו לב שמישור המשווה נשאר אופקי לגמרי — במצב זה סיבוב ב־$\phi$ זהה בדיוק לסיבוב ב־$\psi$!
+
+</Step>
+
+<Step fig="fig-7-3-laba" set={{ phiDeg: 45, thetaDeg: 55, psiDeg: 0, phiDot: 2.0 }}>
+
+הטו כעת את הגוף ל־$\theta=55^\circ$ סביב קו הקשרים הסגול $N$ (עם $\psi=0^\circ$). שימו לב ש־$\mathbf e_1$ (ירוק) עדיין שוכב בדיוק על קו הקשרים $N$, בעוד $\mathbf e_3$ (כתום) נוטה ב־$55^\circ$ מ־$z$.
+
+</Step>
+
+<Step fig="fig-7-3-laba" set={{ phiDeg: 45, thetaDeg: 55, psiDeg: 90, phiDot: 2.0 }}>
+
+כעת סחררו את הגוף ב־$\psi=90^\circ$ סביב $\mathbf e_3$. ראו כי ציר $\mathbf e_3$ וקו הקשרים $N$ **אינם זזים כלל** — רק הדיסקה הירוקה מסתובבת בתוך מישורה כך ש־$\mathbf e_1$ ו־$\mathbf e_2$ מתחלפים! גם $\omega_3$ אינו משתנה, אבל $(\omega_1,\omega_2)$ מתחלפים.
+
+</Step>
+
+<Step fig="fig-7-3-laba" set={{ phiDeg: 45, thetaDeg: 90, psiDeg: 40, phiDot: 2.0 }}>
+
+הביאו את הנטייה ל־$\theta=90^\circ$. הדיסקה הופכת אנכית, $\mathbf e_3$ שוכב במישור $xy$, ובפלט מתקבל $\omega_3=3.0$ בדיוק — שווה ל־$\dot\psi$ בלבד ללא שום תרומה מ־$\dot\phi$!
+
+</Step>
+
+</Explore>
+
+<Explain title="איך לקרוא את רכיבי המהירות הזוויתית מן הגאומטריה" id="euler-kinematics">
+
+<Step fig="fig-7-3-laba" set={{ phiDeg: 35, thetaDeg: 60, psiDeg: 0, phiDot: 2.0 }}>
+
+**בדיקת $\psi=0^\circ$.** כאן $\mathbf e_1$ שוכב על קו הקשרים $N$ (הניצב ל־$z$), ולכן ל־$\dot\phi\hat{\mathbf z}$ אין שום היטל על $\mathbf e_1$: בפלט $\omega_1=0$, כל הרכיב הרוחבי $\dot\phi\sin 60^\circ=\sqrt3\approx 1.73$ יושב ב־$\omega_2$, ו־$\omega_3=3+2(0.5)=4$.
+
+</Step>
+
+<Step fig="fig-7-3-laba" set={{ phiDeg: 35, thetaDeg: 60, psiDeg: 90, phiDot: 2.0 }}>
+
+**בדיקת $\psi=90^\circ$.** כעת $\mathbf e_2$ שוכב לאורך $-N$, וכל הרכיב הרוחבי עבר אל $\omega_1=1.73$ בעוד $\omega_2=0$. סכום הריבועים $\omega_1^2+\omega_2^2=3$ נשאר שמור!
+
+</Step>
+
+<Step fig="fig-7-3-laba" set={{ phiDeg: 35, thetaDeg: 180, psiDeg: 40, phiDot: 2.0 }}>
+
+**נעילת הגימבל התחתונה ($\theta=180^\circ$).** ציר הגוף $\mathbf e_3$ פונה ישר מטה ($-\hat{\mathbf z}$), קו הקשרים שוב מאבד ייחודיות, ומתקבל $\omega_3=\dot\psi-\dot\phi=3-2=1$.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+## דוגמאות פתורות בזוויות אוילר
+
+<Example id="case-7-3-1" title="מציאת זוויות אוילר של סיבוב נתון סביב ציר y">
+
+מצאו את שלשת זוויות אוילר ZXZ $(\phi,\theta,\psi)$ המתאימה לסיבוב פשוט בזווית $\alpha\in(0,\pi)$ סביב ציר המעבדה $y$, כלומר $R=R_y(\alpha)$.
+
+<Solution>
+
+**רעיון גאומטרי:** במוסכמת ZXZ הנטייה מתבצעת סביב ציר $x'$ (קו הקשרים). כדי שציר $x'$ יתלכד עם ציר $y$, נסובב תחילה ב־$\phi=90^\circ$ סביב $z$, נבצע נטייה $\theta=\alpha$ סביב $x'=y$, ונחזיר את מישור הגוף בסיבוב $\psi=-90^\circ$ (או $270^\circ$) סביב $z''$!
+
+**בדיקה מטריצית:** $R_z(\pi/2)R_x(\alpha)R_z(-\pi/2)$: מאחר ש־$R_z(\pi/2)$ מעביר $\hat{\mathbf x}\to\hat{\mathbf y}$, ההצמדה הופכת סיבוב סביב $x$ לסיבוב בדיוק בזווית $\alpha$ סביב $y$, כלומר $R_y(\alpha)$ ✓!
+
+</Solution>
+
+</Example>
+
+<Example id="case-7-3-2" title="זוויות אוילר של גוף ללא סחרור עצמי">
+
+ציר של טלסקופ עוקב אחרי כוכב בזוויות קוטביות $(\theta(t),\phi(t))$ בלי להסתובב סביב הציר האופטי שלו ביחס לקו הקשרים ($\psi\equiv 0$). מהו וקטור המהירות הזוויתית במערכת הטלסקופ?
+
+<Solution>
+
+מציבים $\psi=0,\ \dot\psi=0$ בנוסחאות אוילר:
+
+$$
+\omega_1=\dot\theta,\qquad \omega_2=\dot\phi\sin\theta,\qquad \omega_3=\dot\phi\cos\theta.
+$$
+
+שימו לב לעובדה המפתיעה: אף ש־$\dot\psi=0$, רכיב הסיבוב סביב הציר האופטי $\omega_3=\dot\phi\cos\theta$ **אינו אפס**! לכן שדה הכוכבים מסתובב בעינית של טלסקופ אלט־אזימוטלי, ונדרש מנוע סיבוב מצלמה (field derotator) בקצב $\dot\psi=-\dot\phi\cos\theta$ כדי לבטל את $\omega_3$!
+
+</Solution>
+
+</Example>
+
+<Example id="case-7-3-3" title="אי־אפשרות להגיע לקצב נוטציה מבלי להזיז צירים">
+
+האם לגוף שבו $\phi(t)=\Omega t,\ \theta=\theta_0$ (קבועה) ו־$\psi=0$ יש תאוצה זוויתית? בדקו במערכת המעבדה ובמערכת הגוף.
+
+<Solution>
+
+כאן $\dot\theta=0,\ \dot\psi=0,\ \dot\phi=\Omega$ קבוע. לכן $\boldsymbol\omega=\Omega\hat{\mathbf z}$ **קבוע במעבדה**!
+
+נבדוק במערכת הגוף: $\omega_1=0,\ \omega_2=\Omega\sin\theta_0,\ \omega_3=\Omega\cos\theta_0$ — שלושתם קבועים גם במערכת הגוף! ואכן $\dot{\boldsymbol\omega}_{\rm lab}=\dot{\boldsymbol\omega}_{\rm body}=\mathbf 0$. לעומת זאת אם גם $\dot\psi\ne 0$ (כמו בסביבון בנקיפה קבועה), $\boldsymbol\omega_{\rm lab}=\Omega\hat{\mathbf z}+\dot\psi\hat{\mathbf e}_3(t)$ מסתובב ולכן יש לו תאוצה זוויתית $\dot{\boldsymbol\omega}=\Omega\dot\psi(\hat{\mathbf z}\times\hat{\mathbf e}_3)\ne\mathbf 0$.
+
+</Solution>
+
+</Example>
+
+</Page>

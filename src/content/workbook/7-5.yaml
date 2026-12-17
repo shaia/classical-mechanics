@@ -3,16 +3,210 @@ practice:
   - id: W-7.5-01
     objectives:
       - OBJ-7.5-1
+    level: basic
+    prompt: לגוף $I=(1,3,5)$ ללא מומנט ועם $\boldsymbol\omega=(0,2,1)$. מהי
+      $\dot\omega_1$?
+    answer: $-4$
+    solution:
+      - kind: reasoning
+        text: הציבו $I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3$.
+      - kind: result
+        text: $(3-5)\cdot 2\cdot 1/1=-4$.
+  - id: W-7.5-02
+    objectives:
+      - OBJ-7.5-1
+    level: basic
+    prompt: לגוף $I=(1,2,4)$ המסובב סביב ציר $2$ במהירות $\Omega=2$, מהו ריבוע קצב
+      הצמיחה $\lambda^2$?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: חשבו $\frac{(I_3-I_2)(I_2-I_1)}{I_1 I_3}\Omega^2$.
+      - kind: result
+        text: $\frac{(4-2)(2-1)}{1\cdot 4}\cdot 4 = 2$.
+  - id: W-7.5-03
+    objectives:
+      - OBJ-7.5-2
     level: mid
-    prompt: המומנטים הראשיים הם 2, 3, 4 לפי הסדר. ללא מומנט חיצוני ועם
-      $\omega_2=x,\omega_3=2$ חשבו את נגזרת הרכיב הראשון. פתחו ביטוי כללי והציבו
-      $x=7$.
-    answer: $-7$
+    prompt: לגוף $I=(1,2,4)$ המסובב סביב הציר הגדול $I_3=4$ ב־$\Omega=1$, מהו ריבוע
+      תדירות ההפרעה $\omega_{\rm osc}^2$?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: חשבו $\frac{(I_3-I_1)(I_3-I_2)}{I_1 I_2}\Omega^2$.
+      - kind: result
+        text: $\frac{(4-1)(4-2)}{1\cdot 2}\cdot 1 = 3$.
+  - id: W-7.5-04
+    objectives:
+      - OBJ-7.5-2
+    level: bagrut
+    prompt: לגוף $I=(1,2,4)$ בתנע זוויתי $L=4$, מהי האנרגיה הקינטית $T$ על הספרטריקס
+      ($2T/L^2=1/I_2$)?
+    answer: $4$
+    solution:
+      - kind: reasoning
+        text: חשבו $T=L^2/(2I_2)$.
+      - kind: result
+        text: $16/(2\cdot 2)=4$.
+  - id: W-7.5-05
+    objectives:
+      - OBJ-7.5-2
+    level: bagrut
+    prompt: לגוף $I=(1,2,4)$ מאלצים מהירות זוויתית קבועה $\boldsymbol\omega=(1,1,1)$
+      (לכן $\dot{\boldsymbol\omega}=\mathbf 0$). מהו רכיב המומנט החיצוני
+      $\tau_1$?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: "ב־$\\dot{\\boldsymbol\\omega}=\\mathbf 0$:
+          $\\tau_1=(I_3-I_2)\\omega_2\\omega_3$."
+      - kind: result
+        text: $(4-2)\cdot 1\cdot 1=+2$.
+  - id: W-7.5-06
+    level: bagrut
+    objectives:
+      - OBJ-7.5-1
+      - OBJ-7.5-2
+    prompt: לתיבה קשיחה מומנטים ראשיים $I_1=1,\ I_2=2,\ I_3=3$ (ביחידות מתאימות) ללא
+      מומנט חיצוני. התיבה משוחררת במהירות זוויתית
+      $\boldsymbol\omega(0)=(2,1,0)$. חשבו את $T$, את $L^2$, והחליטו לאיזה ציר
+      ראשי שייך המסלול הסגור שלה (ציר $1$ או ציר $3$). חשבו את הערך המרבי של
+      $\lvert\omega_3\rvert$ שמושג לאורך תנועה זו.
+    answer: $T=3,\ L^2=8$; מאחר ש־$2T/L^2=3/4 > 1/2=1/I_2$, המסלול מקיף באופן סגור
+      את ציר $1$ (הקטן ביותר) ו־$\omega_1$ לעולם אינה מתאפסת!
+      $\omega_{3,\max}=\sqrt{2/6}=1/\sqrt3\approx 0.577$ (ובאותו רגע
+      $\omega_1=\sqrt5$).
     solution:
       - kind: law
-        text: $I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3+\tau_1$
+        text: $T=\tfrac12(1\cdot 4+2\cdot 1)=3$, ו־$L^2=(1\cdot 2)^2+(2\cdot
+          1)^2=4+4=8$. בודקים את היחס $2T/L^2=6/8=3/4$, ומשווים לספרטריקס
+          $1/I_2=1/2$.
       - kind: manipulation
-        text: $\dot\omega_1=(3-4)2x/2=-x$
+        text: "$T=3,\\ L^2=8$; מאחר ש־$2T/L^2=3/4 > 1/2=1/I_2$, המסלול מקיף באופן סגור
+          את ציר $1$ (הקטן ביותר) ו־$\\omega_1$ לעולם אינה מתאפסת! מחלצים
+          $\\omega_1^2$ מ־$2T=6$ ומ־$L^2=8$: $I_1(I_2-I_1)\\omega_2^2 +
+          I_1(I_3-I_1)\\omega_3^2$ — או ישירות מ־$L^2-2I_1 T =
+          I_2(I_2-I_1)\\omega_2^2+I_3(I_3-I_1)\\omega_3^2$, כלומר
+          $8-6=2=2\\omega_2^2+6\\omega_3^2$. השיא של $\\omega_3^2$ מושג
+          כש־$\\omega_2=0$."
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $-7$.
+        text: $\omega_{3,\max}=\sqrt{2/6}=1/\sqrt3\approx 0.577$ (ובאותו רגע
+          $\omega_1=\sqrt5$).
+  - prompt: לוויין בחלל (כמו אקספלורר 1 בשנת 1958) סובב סביב הציר הקטן ביותר $I_1$
+      (מוט ארוך), אך אחרי זמן קצר עבר להתגלגל סביב הציר הגדול $I_3$! הסבירו דרך
+      $T$ ו־$L$.
+    level: mid
+    answer: סביב $I_1$ הסיבוב יציב בגוף קשיח אידיאלי, אך אינו יציב תחת דיסיפציה
+      פנימית; רק $I_3$ יציב אסימפטוטית!
+    solution:
+      - kind: law
+        text: ללא מומנט חיצוני $L$ נשמר במדויק, אך גמישות פנימית (אנטנות, דלק) שוחקת את
+          האנרגיה הקינטית $T$.
+      - kind: manipulation
+        text: מכיוון ש־$T\ge \frac{L^2}{2I_3}$ והמינימום הגלובלי של $T$ ב־$L$ קבוע מושג
+          אך ורק ב־$I_3$, דליפת אנרגיה מושכת את המערכת מן המקסימום $1/I_1$ אל
+          המינימום $1/I_3$!
+      - kind: result
+        text: סביב $I_1$ הסיבוב יציב בגוף קשיח אידיאלי, אך אינו יציב תחת דיסיפציה
+          פנימית; רק $I_3$ יציב אסימפטוטית!
+    id: W-7.5-07
+    objectives:
+      - OBJ-7.5-1
+      - OBJ-7.5-2
+  - prompt: מהם כל פתרונות שיווי המשקל ($\dot{\boldsymbol\omega}=\mathbf 0$) של
+      משוואות אוילר החופשיות כאשר $I_1<I_2<I_3$?
+    level: mid
+    answer: הסיבובים הקבועים היחידים של גוף אסימטרי חופשי הם סביב שלושת הצירים
+      הראשיים בלבד.
+    solution:
+      - kind: law
+        text: דורשים $\omega_2\omega_3=\omega_3\omega_1=\omega_1\omega_2=0$.
+      - kind: manipulation
+        text: לכן לפחות שניים משלושת הרכיבים חייבים להתאפס!
+      - kind: result
+        text: הסיבובים הקבועים היחידים של גוף אסימטרי חופשי הם סביב שלושת הצירים הראשיים
+          בלבד.
+    id: W-7.5-08
+    objectives:
+      - OBJ-7.5-1
+      - OBJ-7.5-2
+  - prompt: בדקו שהחלפת
+      $(\omega_1,\omega_2,\omega_3)\to(-\omega_1,-\omega_2,+\omega_3)$ משאירה את
+      משוואות אוילר החופשיות אינווריאנטיות.
+    level: bagrut
+    answer: לכן מסלול הספרטריקס שיוצא מ־$+\Omega\hat{\mathbf e}_2$ מגיע בדיוק
+      ל־$-\Omega\hat{\mathbf e}_2$, והפרעה זעירה גורמת לו להשלים מחזור היפוכים
+      אינסופי!
+    solution:
+      - kind: law
+        text: מציבים את הסימנים החדשים בכל שלוש המשוואות.
+      - kind: manipulation
+        text: בשתי הראשונות שני האגפים מחליפים סימן; בשלישית $(-1)(-1)=+1$ ולכן שני
+          האגפים נשמרים.
+      - kind: result
+        text: לכן מסלול הספרטריקס שיוצא מ־$+\Omega\hat{\mathbf e}_2$ מגיע בדיוק
+          ל־$-\Omega\hat{\mathbf e}_2$, והפרעה זעירה גורמת לו להשלים מחזור
+          היפוכים אינסופי!
+    id: W-7.5-09
+    objectives:
+      - OBJ-7.5-1
+      - OBJ-7.5-2
+  - prompt: מה קורה ל־$\omega_3$ ול־$(\omega_1,\omega_2)$ כאשר $I_1=I_2$ וללא מומנט?
+    level: bagrut
+    answer: זהו המעבר הישיר אל פתרון הסביבון הסימטרי החופשי בשיעור 7.6!
+    solution:
+      - kind: law
+        text: המשוואה השלישית הופכת ל־$I_3\dot\omega_3=(I_1-I_2)\omega_1\omega_2=0$,
+          כלומר $\omega_3=\text{const}$ בדיוק (לא רק בקירוב!).
+      - kind: manipulation
+        text: "שתי המשוואות הנותרות הופכות למערכת ליניארית מדויקת:
+          $\\dot\\omega_1=-\\Omega_b\\omega_2,\\
+          \\dot\\omega_2=+\\Omega_b\\omega_1$ עם
+          $\\Omega_b=\\frac{I_3-I_1}{I_1}\\omega_3$."
+      - kind: result
+        text: זהו המעבר הישיר אל פתרון הסביבון הסימטרי החופשי בשיעור 7.6!
+    id: W-7.5-10
+    objectives:
+      - OBJ-7.5-1
+      - OBJ-7.5-2
+  - prompt: באפקט דז׳ניבקוב רואים בחללית אום כנף מתהפך ב־$180^\circ$ כל שנייה. האם
+      התנע הזוויתי $\mathbf L$ של האום מתהפך בחלל?
+    level: bagrut
+    answer: לכן רכיב $L_2=\mathbf L\cdot\hat{\mathbf e}_2$ מחליף סימן מ־$+L$ ל־$-L$
+      כי $\hat{\mathbf e}_2$ מתהפך ב־$180^\circ$.
+    solution:
+      - kind: law
+        text: לא! אין שום מומנט חיצוני על האום המרחף.
+      - kind: manipulation
+        text: וקטור $\mathbf L$ קבוע לחלוטין בכיוונו ובגודלו במעבדה — מי שמתהפך הוא
+          **הגוף עצמו** ביחס ל־$\mathbf L$!
+      - kind: result
+        text: לכן רכיב $L_2=\mathbf L\cdot\hat{\mathbf e}_2$ מחליף סימן מ־$+L$ ל־$-L$ כי
+          $\hat{\mathbf e}_2$ מתהפך ב־$180^\circ$.
+    id: W-7.5-11
+    objectives:
+      - OBJ-7.5-1
+      - OBJ-7.5-2
+  - id: W-7.5-12
+    level: bagrut
+    objectives:
+      - OBJ-7.5-1
+      - OBJ-7.5-2
+    prompt: גוף אסימטרי ($I_1=2,\ I_2=3,\ I_3=6$) נע בחלל ללא מומנט חיצוני. נמדדו
+      ברגע מסוים $T=24$ ו־$L=12$. קבעו סביב איזה ציר ראשי נסגר הפולהוד (או אם
+      הוא על הספרטריקס), ומצאו את קצב הצמיחה הליניארי $\lambda$ אם מסובבים אותו
+      סביב ציר הביניים ב־$\Omega=3$.
+    answer: המערכת על הספרטריקס ($2T/L^2=1/I_2=1/3$) וקצב הצמיחה סביב $I_2$ הוא
+      $\lambda=1.5\,\text{s}^{-1}$.
+    solution:
+      - kind: law
+        text: מחשבים $2T/L^2=48/144=1/3$, ומשווים ל־$1/I_2=1/3$ — המערכת נמצאת בדיוק על
+          הספרטריקס!
+      - kind: manipulation
+        text: קצב הצמיחה הליניארי סביב $I_2=3$ הוא
+          $\lambda=\sqrt{\frac{(6-3)(3-2)}{2\cdot
+          6}}\Omega=\sqrt{\frac{3}{12}}\cdot 3=\frac12\cdot 3=1.5$.
+      - kind: result
+        text: המערכת על הספרטריקס ($2T/L^2=1/I_2=1/3$) וקצב הצמיחה סביב $I_2$ הוא
+          $\lambda=1.5\,\text{s}^{-1}$.
 challenge: []

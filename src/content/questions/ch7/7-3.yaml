@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-7.3-1
+      - OBJ-7.3-2
     qualitative: true
     prompt: קצב הסחרור 3 וקצב הנקיפה $x$. הנטייה שישים מעלות. חשבו את רכיב המהירות
       הזוויתית לאורך ציר הגוף. איזו משוואה מתאימה כנקודת מוצא?
@@ -26,6 +27,46 @@ questions:
     explanation: בסדר הסיבובים המקובל לסביבון, נקיפה סביב האנך תורמת לסיבוב סביב ציר
       הגוף דרך ההיטל שלה. שינוי זווית הנטייה מתרחש סביב ציר מאונך לציר הגוף ולכן
       אינו תורם לרכיב זה.
+  - type: numeric
+    id: Q-7.3-calc0
+    objectives: *a1
+    level: basic
+    prompt: קצב הסחרור 3 וקצב הנקיפה $x$. הנטייה שישים מעלות. חשבו את רכיב המהירות
+      הזוויתית לאורך ציר הגוף. הציבו $x=2$.
+    answer: 4
+    unit: ""
+    hints:
+      - $\omega_3=\dot\psi+\dot\phi\cos\theta$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $4$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\omega_3=3+x\cos(\pi/3)=3+x/2$.
+    explanation: $\omega_3=\dot\psi+\dot\phi\cos\theta$
+      $\omega_3=3+x\cos(\pi/3)=3+x/2$ בהצבת $x=2$ מתקבלת התוצאה $4$.
+  - id: Q-7.3-extra1
+    type: numeric
+    objectives:
+      - OBJ-7.3-1
+    prompt: לסביבון $\dot\psi=5,\ \dot\phi=4$ ונטייה $\theta=60^\circ$. מהו $\omega_3$?
+    answer: 7
+    unit: ""
+    hints:
+      - הציבו $\omega_3=\dot\psi+\dot\phi\cos 60^\circ$.
+    level: basic
+    correctFeedback: נכון. $5+4\cdot 0.5=7$.
+    wrongFeedback: הציבו $\omega_3=\dot\psi+\dot\phi\cos 60^\circ$.
+    explanation: $5+4\cdot 0.5=7$.
+  - id: Q-7.3-extra2
+    type: numeric
+    objectives:
+      - OBJ-7.3-1
+    prompt: עבור $\dot\psi=4,\ \dot\phi=6$ ו־$\theta=90^\circ$, מהו $\omega_3$?
+    answer: 4
+    unit: ""
+    hints:
+      - בזווית ישרה $\cos 90^\circ=0$.
+    level: basic
+    correctFeedback: נכון. $\omega_3=4+0=4$.
+    wrongFeedback: בזווית ישרה $\cos 90^\circ=0$.
+    explanation: $\omega_3=4+0=4$.
   - id: Q-7.3-concept
     objectives: *a1
     type: mc
@@ -44,20 +85,6 @@ questions:
           נקיפה סביב האנך תורמת לסיבוב סביב ציר הגוף דרך ההיטל שלה. שינוי זווית
           הנטייה מתרחש סביב ציר מאונך לציר הגוף ולכן אינו תורם לרכיב זה.
   - type: numeric
-    id: Q-7.3-calc0
-    objectives: *a1
-    level: basic
-    prompt: קצב הסחרור 3 וקצב הנקיפה $x$. הנטייה שישים מעלות. חשבו את רכיב המהירות
-      הזוויתית לאורך ציר הגוף. הציבו $x=2$.
-    answer: 4
-    unit: ""
-    hints:
-      - $\omega_3=\dot\psi+\dot\phi\cos\theta$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $4$.
-    wrongFeedback: בדקו את ההצבה בביטוי $\omega_3=3+x\cos(\pi/3)=3+x/2$.
-    explanation: $\omega_3=\dot\psi+\dot\phi\cos\theta$
-      $\omega_3=3+x\cos(\pi/3)=3+x/2$ בהצבת $x=2$ מתקבלת התוצאה $4$.
-  - type: numeric
     id: Q-7.3-calc1
     objectives: *a1
     level: mid
@@ -71,6 +98,20 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $\omega_3=3+x\cos(\pi/3)=3+x/2$.
     explanation: $\omega_3=\dot\psi+\dot\phi\cos\theta$
       $\omega_3=3+x\cos(\pi/3)=3+x/2$ בהצבת $x=5$ מתקבלת התוצאה $5.5$.
+  - id: Q-7.3-extra3
+    type: numeric
+    objectives:
+      - OBJ-7.3-2
+    prompt: אם $\dot\theta=0,\ \dot\phi=6$ ו־$\theta=30^\circ$, מהו גודל המהירות
+      הרוחבית $\omega_\perp=\sqrt{\omega_1^2+\omega_2^2}$?
+    answer: 3
+    unit: ""
+    hints:
+      - חשבו $\lvert\dot\phi\rvert\sin 30^\circ$.
+    level: mid
+    correctFeedback: נכון. $6\cdot 0.5=3$.
+    wrongFeedback: חשבו $\lvert\dot\phi\rvert\sin 30^\circ$.
+    explanation: $6\cdot 0.5=3$.
   - type: numeric
     id: Q-7.3-change
     objectives: *a1
@@ -83,3 +124,30 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $\omega_3=3+x\cos(\pi/3)=3+x/2$ הערך הסופי הוא $6$ וההתחלתי $3.5$.
+  - id: Q-7.3-extra4
+    type: numeric
+    objectives:
+      - OBJ-7.3-2
+    prompt: נתונים $\dot\theta=3,\ \dot\phi=4,\ \theta=90^\circ$. מהו
+      $\omega_\perp=\sqrt{\dot\theta^2+\dot\phi^2\sin^2\theta}$?
+    answer: 5
+    unit: ""
+    hints:
+      - כאן $\sin\theta=1$ ולכן שלשה פיתגורית $(3,4,5)$.
+    level: bagrut
+    correctFeedback: נכון. $\sqrt{9+16}=5$.
+    wrongFeedback: כאן $\sin\theta=1$ ולכן שלשה פיתגורית $(3,4,5)$.
+    explanation: $\sqrt{9+16}=5$.
+  - id: Q-7.3-extra5
+    type: numeric
+    objectives:
+      - OBJ-7.3-2
+    prompt: עבור $\theta=180^\circ$, $\dot\psi=5$ ו־$\dot\phi=2$, מהו $\omega_3$?
+    answer: 3
+    unit: ""
+    hints:
+      - כאן $\cos 180^\circ=-1$.
+    level: bagrut
+    correctFeedback: "נכון. $\\omega_3=5+2(-1)=3$: ציר הגוף הפוך לציר המעבדה."
+    wrongFeedback: כאן $\cos 180^\circ=-1$.
+    explanation: "$\\omega_3=5+2(-1)=3$: ציר הגוף הפוך לציר המעבדה."

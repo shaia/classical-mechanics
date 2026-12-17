@@ -3,15 +3,210 @@ practice:
   - id: W-7.4-01
     objectives:
       - OBJ-7.4-1
+    level: basic
+    prompt: מסה $m=2$ נמצאת בנקודה $(1,2,3)$. מהו איבר האלכסון $I_{xx}$ ביחס לראשית?
+    answer: $26$
+    solution:
+      - kind: reasoning
+        text: חשבו $m(y^2+z^2)$.
+      - kind: result
+        text: $2(4+9)=26$.
+  - id: W-7.4-02
+    objectives:
+      - OBJ-7.4-1
+    level: basic
+    prompt: עבור אותה מסה $m=2$ בנקודה $(1,2,3)$, מהו האיבר מחוץ לאלכסון $I_{xy}$?
+    answer: $-4$
+    solution:
+      - kind: reasoning
+        text: חשבו $-m x y$ (שימו לב לסימן המינוס!).
+      - kind: result
+        text: $-2\cdot 1\cdot 2=-4$.
+  - id: W-7.4-03
+    objectives:
+      - OBJ-7.4-2
     level: mid
-    prompt: שתי מסות נקודתיות שוות 2 נמצאות במרחק $x$ כל אחת מן הציר. חשבו מומנט
-      התמד. פתחו ביטוי כללי והציבו $x=7$.
-    answer: $196$
+    prompt: לגוף מומנטים ראשיים $(1,2,4)$ ומהירות זוויתית במערכת הצירים הראשיים
+      $\boldsymbol\omega=(2,1,1)$. מהי האנרגיה הקינטית $T_{\rm rot}$?
+    answer: $5$
+    solution:
+      - kind: reasoning
+        text: חשבו $\tfrac12(I_1\omega_1^2+I_2\omega_2^2+I_3\omega_3^2)$.
+      - kind: result
+        text: $\tfrac12(1\cdot 4+2\cdot 1+4\cdot 1)=5$.
+  - id: W-7.4-04
+    objectives:
+      - OBJ-7.4-2
+    level: bagrut
+    prompt: האם קיים גוף צפיד ממשי בעל מומנטים ראשיים $(2,3,6)$? הזינו $1$ אם כן או
+      $0$ אם לא.
+    answer: $0$
+    solution:
+      - kind: reasoning
+        text: בדקו את אי־שוויון המשולש $I_1+I_2\ge I_3$.
+      - kind: result
+        text: $2+3=5<6$, בלתי אפשרי לכל התפלגות מסה אי־שלילית!
+  - id: W-7.4-05
+    objectives:
+      - OBJ-7.4-2
+    level: bagrut
+    prompt: לקובייה אחידה במסה $M=6$ וצלע $a=1$, $I^{\rm cm}_{zz}=\frac16 M a^2=1$.
+      מהו $I_{zz}$ סביב מקצוע (מרחק $d^2=a^2/2=0.5$ ממרכז המסה)?
+    answer: $4$
+    solution:
+      - kind: reasoning
+        text: השתמשו במשפט שטיינר $I=I_{\rm cm}+Md^2$.
+      - kind: result
+        text: $1+6\cdot 0.5=4$.
+  - id: W-7.4-06
+    level: bagrut
+    objectives:
+      - OBJ-7.4-1
+      - OBJ-7.4-2
+    prompt: שתי מסות זהות $m=1$ נמצאות בנקודות $(1,1,0)$ ו־$(-1,-1,0)$ ושתי מסות
+      נוספות $m=1$ בנקודות $(1,-1,0)$ ו־$(-1,1,0)$ — אלא שכעת נותנים לזוג הראשון
+      מסה $m_A=2$ ולזוג השני מסה $m_B=1$. חשבו את כל איברי טנזור ההתמד $I$ ביחס
+      לראשית. מצאו את שלושת המומנטים הראשיים ואת שלושת הצירים הראשיים, ובדקו את
+      משפט הצירים הניצבים.
+    answer: $I=\begin{pmatrix}6&-2&0\\-2&6&0\\0&0&12\end{pmatrix}$. המומנטים הראשיים
+      הם $(4,8,12)$ לאורך האלכסונים וציר $z$.
     solution:
       - kind: law
-        text: $\mathbf L=I\boldsymbol\omega$
+        text: "בזוג $A$ (מסה כוללת $4$): $x^2=y^2=1, xy=+1$, תורם $I_{xx}=4, I_{yy}=4,
+          I_{zz}=8, I_{xy}=-4$. בזוג $B$ (מסה כוללת $2$): $x^2=y^2=1, xy=-1$,
+          תורם $I_{xx}=2, I_{yy}=2, I_{zz}=4, I_{xy}=+2$. מסכמים את שני הזוגות."
       - kind: manipulation
-        text: $I=\sum m_i r_{\perp i}^2=4x^2$
+        text: "$I=\\begin{pmatrix}6&-2&0\\\\-2&6&0\\\\0&0&12\\end{pmatrix}$. ציר $z$ הוא
+          כבר ציר ראשי עם $I_3=12$. בבלוק $2\\times 2$ הסימטרי
+          $\\begin{pmatrix}6&-2\\\\-2&6\\end{pmatrix}$ הווקטורים העצמיים הם
+          $\\frac1{\\sqrt2}(1,1,0)$ (עם $I_1=4$) ו־$\\frac1{\\sqrt2}(1,-1,0)$
+          (עם $I_2=8$). בדיקה: $I_1+I_2=4+8=12=I_3$!"
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $196$.
+        text: המומנטים הראשיים הם $(4,8,12)$ לאורך האלכסונים וציר $z$.
+  - prompt: לקובייה אחידה במסה $M$ וצלע $a$ בוחרים ראשית באחת הפינות כך שהקובייה
+      ב־$[0,a]^3$. מצאו את טנזור ההתמד ואת שלושת המומנטים הראשיים שלה.
+    level: mid
+    answer: האלכסון $(1,1,1)$ הוא ציר סימטריה עם $I_{\rm diag}=\frac23
+      Ma^2-2(\frac14 Ma^2)=\frac16 Ma^2$, ושני הצירים הניצבים לו מקבלים
+      $I_\perp=\frac23 Ma^2+\frac14 Ma^2=\frac{11}{12}Ma^2$!
+    solution:
+      - kind: law
+        text: מעבירים מ־$I^{\rm cm}=\frac16 Ma^2 I$ באמצעות שטיינר עם $\mathbf d=(\tfrac
+          a2,\tfrac a2,\tfrac a2)$.
+      - kind: manipulation
+        text: $I_{ii}=\frac16 Ma^2+M(\frac{a^2}{2})=\frac23 Ma^2$,
+          ו־$I_{ij}=-M\frac{a^2}{4}$ לכל $i\ne j$.
+      - kind: result
+        text: האלכסון $(1,1,1)$ הוא ציר סימטריה עם $I_{\rm diag}=\frac23 Ma^2-2(\frac14
+          Ma^2)=\frac16 Ma^2$, ושני הצירים הניצבים לו מקבלים $I_\perp=\frac23
+          Ma^2+\frac14 Ma^2=\frac{11}{12}Ma^2$!
+    id: W-7.4-07
+    objectives:
+      - OBJ-7.4-1
+      - OBJ-7.4-2
+  - prompt: הוכיחו כי מומנט ההתמד הסקלרי של גוף סביב ציר יחידה $\hat{\mathbf n}$
+      העובר בראשית הוא $I_n=\hat{\mathbf n}^T I\hat{\mathbf n}$.
+    level: mid
+    answer: "$I_n=\\sum_{i,j}n_i I_{ij}n_j$: בפרט $I_{\\min}\\le I_n\\le I_{\\max}$
+      לכל כיוון $\\hat{\\mathbf n}$ (מנת ריילי)!"
+    solution:
+      - kind: law
+        text: מציבים $\boldsymbol\omega=\omega\hat{\mathbf n}$ באנרגיה הקינטית
+          $T=\tfrac12\boldsymbol\omega^T I\boldsymbol\omega$.
+      - kind: manipulation
+        text: מתקבל $T=\tfrac12(\hat{\mathbf n}^T I\hat{\mathbf n})\omega^2$, שמשווים
+          ל־$\tfrac12 I_n\omega^2$.
+      - kind: result
+        text: "$I_n=\\sum_{i,j}n_i I_{ij}n_j$: בפרט $I_{\\min}\\le I_n\\le I_{\\max}$
+          לכל כיוון $\\hat{\\mathbf n}$ (מנת ריילי)!"
+    id: W-7.4-08
+    objectives:
+      - OBJ-7.4-1
+      - OBJ-7.4-2
+  - prompt: שתי מסות $m$ בקצוות מוט באורך $2\ell$ הנטוי בזווית $\theta$ ביחס לציר
+      $z$ מסתובבות ב־$\boldsymbol\omega=\omega\hat{\mathbf z}$ קבועה. מצאו את
+      מומנט התגובה שהמיסבים מפעילים.
+    level: bagrut
+    answer: "$\\boldsymbol\\tau=\\omega\\hat{\\mathbf z}\\times(L_x\\hat{\\mathbf
+      x}+L_z\\hat{\\mathbf z})=-m\\ell^2\\omega^2\\sin(2\\theta)\\hat{\\mathbf
+      y}$: מומנט זה מתאפס רק ב־$\\theta=0$ או $90^\\circ$ (הצירים הראשיים)!"
+    solution:
+      - kind: law
+        text: בסיבוב אחיד $\mathbf L$ מסתובב עם הגוף סביב $z$, ולכן
+          $\boldsymbol\tau=\dot{\mathbf L}=\boldsymbol\omega\times\mathbf L$.
+      - kind: manipulation
+        text: "ברגע שהמוט במישור $xz$: $\\mathbf
+          r=\\pm\\ell(\\sin\\theta,0,\\cos\\theta)$, ולכן
+          $I_{xz}=-2m\\ell^2\\sin\\theta\\cos\\theta$
+          ו־$L_x=I_{xz}\\omega=-m\\ell^2\\omega\\sin(2\\theta)$."
+      - kind: result
+        text: "$\\boldsymbol\\tau=\\omega\\hat{\\mathbf z}\\times(L_x\\hat{\\mathbf
+          x}+L_z\\hat{\\mathbf
+          z})=-m\\ell^2\\omega^2\\sin(2\\theta)\\hat{\\mathbf y}$: מומנט זה
+          מתאפס רק ב־$\\theta=0$ או $90^\\circ$ (הצירים הראשיים)!"
+    id: W-7.4-09
+    objectives:
+      - OBJ-7.4-1
+      - OBJ-7.4-2
+  - prompt: הראו שלכל קובייה מלאה (מסה $M$, צלע $a$) טנזור ההתמד במרכזה הוא
+      $I=\frac16 M a^2 I_3$, ולכן **כל** ציר דרך המרכז הוא ציר ראשי.
+    level: bagrut
+    answer: לכן גם סיבוב קובייה סביב האלכסון הראשי שלה נותן בדיוק אותו מומנט התמד
+      $\frac16 Ma^2$ כמו סביב ציר ניצב לפאה!
+    solution:
+      - kind: law
+        text: מסימטריית החלפת הצירים $I_{xx}=I_{yy}=I_{zz}$, ומסימטריית שיקוף
+          $I_{xy}=I_{xz}=I_{yz}=0$.
+      - kind: manipulation
+        text: מחשבים
+          $I_{zz}=\frac{M}{a^3}\int_{-a/2}^{a/2}\int_{-a/2}^{a/2}\int_{-a/2}^{a/2}(x^2+y^2)\,dx\,dy\,dz=\frac16
+          Ma^2$.
+      - kind: result
+        text: לכן גם סיבוב קובייה סביב האלכסון הראשי שלה נותן בדיוק אותו מומנט התמד
+          $\frac16 Ma^2$ כמו סביב ציר ניצב לפאה!
+    id: W-7.4-10
+    objectives:
+      - OBJ-7.4-1
+      - OBJ-7.4-2
+  - prompt: סטודנט השתמש ב־$I_{\rm cm}=I_{\rm pivot}+Md^2$ במקום לחסר. איזו תכונה
+      בסיסית של מרכז המסה סותרת מיד את הנוסחה שלו?
+    level: bagrut
+    answer: הוספת $Md^2$ כשעוברים אל מרכז המסה הייתה מפרה את המינימום; המעבר ל־CM
+      תמיד מקטין את המומנט.
+    solution:
+      - kind: law
+        text: במשפט שטיינר $I_{\rm pivot}=I_{\rm cm}+Md^2\ge I_{\rm cm}$ תמיד.
+      - kind: manipulation
+        text: מרכז המסה הוא הנקודה שסביבה מומנט ההתמד (בכיוון נתון) הוא **המינימלי**
+          האפשרי!
+      - kind: result
+        text: הוספת $Md^2$ כשעוברים אל מרכז המסה הייתה מפרה את המינימום; המעבר ל־CM תמיד
+          מקטין את המומנט.
+    id: W-7.4-11
+    objectives:
+      - OBJ-7.4-1
+      - OBJ-7.4-2
+  - id: W-7.4-12
+    level: bagrut
+    objectives:
+      - OBJ-7.4-1
+      - OBJ-7.4-2
+    prompt: מוט אחיד במסה $M$ ואורך $L$ מונח במישור $xy$ בזווית $\alpha$ מציר $x$
+      כשמרכזו בראשית. מצאו את טנזור ההתמד $I$ שלו במערכת $(x,y,z)$ על ידי סיבוב
+      הטנזור האלכסוני, ובדקו ש־$\det I$ ו־$\operatorname{tr}(I)$ אינם תלויים
+      ב־$\alpha$.
+    answer: $\operatorname{tr}(I)=\frac{ML^2}{6}$ ו־$\det I=0$ לכל $\alpha$ (כצפוי
+      למוט חד־ממדי).
+    solution:
+      - kind: law
+        text: "במערכת המוט $I_0=\\frac{ML^2}{12}\\mathrm{diag}(0,1,1)$. מסובבים
+          ב־$R_z(\\alpha)$: $I=R_z(\\alpha)I_0 R_z(\\alpha)^T$."
+      - kind: manipulation
+        text: מתקבל $I_{xx}=\frac{ML^2}{12}\sin^2\alpha$,
+          $I_{yy}=\frac{ML^2}{12}\cos^2\alpha$,
+          $I_{xy}=-\frac{ML^2}{12}\sin\alpha\cos\alpha$,
+          $I_{zz}=\frac{ML^2}{12}$.
+      - kind: result
+        text: $\operatorname{tr}(I)=\frac{ML^2}{6}$ ו־$\det I=0$ לכל $\alpha$ (כצפוי
+          למוט חד־ממדי).
 challenge: []

@@ -1,0 +1,119 @@
+import FreeTopLab from '~/sims/FreeTopLab';
+
+<Page>
+
+## מעבדת הסביבון הסימטרי החופשי: פחוס מול מאורך
+
+באיור הבא צופים במערכת המעבדה שבו התנע הזוויתי $\mathbf L$ (כחול) קבוע לאורך ציר $z$. ציר הסימטריה $\mathbf e_3$ (ירוק) מתווה את **חרוט המרחב** בזווית $\alpha$, ווקטור המהירות הזוויתית $\boldsymbol\omega$ (כתום) נע באותו מישור יחד עם $\mathbf e_3$ ו־$\mathbf L$.
+
+</Page>
+
+<Spread fig="fig-7-6-laba" n="7.6ג" caption="תנועת הסביבון הסימטרי החופשי במערכת המעבדה: התנע הזוויתי הקבוע $\mathbf L$ (כחול), ציר הסימטריה $\mathbf e_3$ (ירוק) והמהירות הזוויתית $\boldsymbol\omega$ (כתום).">
+<FreeTopLab slot="figure" client:load id="fig-7-6-laba" />
+
+<Explore title="רואים כיצד היחס I₃/I₁ הופך את סדר הווקטורים">
+
+<Step fig="fig-7-6-laba" set={{ ratio: 1.8, betaDeg: 30, t: 0 }}>
+
+התחילו בסביבון פחוס ($I_3/I_1=1.8$, קרוב לדיסקה) בזווית $\beta=30^\circ$. ראו את סדר הווקטורים: $\mathbf L$ (כחול) יושב **בין** $\mathbf e_3$ (ירוק) ל־$\boldsymbol\omega$ (כתום), ו־$\alpha=17.8^\circ<\beta=30^\circ$. לחצו "הפעלה" וצפו בהם סובבים יחד סביב $\mathbf L$.
+
+</Step>
+
+<Step fig="fig-7-6-laba" set={{ ratio: 2.0, betaDeg: 10, t: 0 }}>
+
+בדקו את צלחת פיינמן: דיסקה דקה ($I_3/I_1=2.0$) בנטייה קטנה $\beta=10^\circ$. ראו בפלט ש־$\Omega_s\approx 3.95$ כפול כמעט בדיוק מ־$\Omega_b\approx 1.97$, ושזווית $\alpha\approx 5^\circ$ היא בדיוק חצי מ־$\beta$!
+
+</Step>
+
+<Step fig="fig-7-6-laba" set={{ ratio: 1.0, betaDeg: 30, t: 0 }}>
+
+הורידו את היחס ל־$I_3/I_1=1.0$ (סביבון כדורי). כעת $\alpha=\beta=30^\circ$, הווקטור הכתום $\boldsymbol\omega$ מתלכד בדיוק עם $\mathbf L$ הכחול, ו־$\Omega_b=0$: אין שום נקיפה של $\boldsymbol\omega$ בגוף!
+
+</Step>
+
+<Step fig="fig-7-6-laba" set={{ ratio: 0.4, betaDeg: 30, t: 0 }}>
+
+הורידו אל מתחת ל־$1$: סביבון מאורך ($I_3/I_1=0.4$, כמו כדור פוטבול). ראו את ההיפוך הדרמטי: כעת $\alpha=55.3^\circ>\beta=30^\circ$, כך ש־$\boldsymbol\omega$ (כתום) יושב **בין** $\mathbf L$ ל־$\mathbf e_3$, ו־$\Omega_b=-1.04$ הפך שלילי!
+
+</Step>
+
+<Step fig="fig-7-6-laba" set={{ ratio: 0.25, betaDeg: 45, t: 0 }}>
+
+בסביבון מאורך מאוד ($I_3/I_1=0.25, \beta=45^\circ$), זווית ציר הסימטריה $\alpha\approx 76^\circ$ כמעט שטוחה בעוד $\boldsymbol\omega$ נוטה רק ב־$31^\circ$ מ־$\mathbf L$: סיבוב "מגלגל" רחב אופייני למחט או לטיל.
+
+</Step>
+
+</Explore>
+
+<Explain title="קשר כפול: זוויות החרוטים וקצבי הנקיפה" id="cones-relation">
+
+<Step fig="fig-7-6-laba" set={{ ratio: 1.5, betaDeg: 45, t: 1.2 }}>
+
+**שלושה וקטורים במישור אחד.** בכל רגע $t$, ציר הסימטריה $\mathbf e_3$, התנע $\mathbf L$ והמהירות הזוויתית $\boldsymbol\omega$ נשארים מישוריים (coplanar), והמישור שלהם מסתובב סביב $\mathbf L$ במהירות זוויתית קבועה $\Omega_s=L/I_1$.
+
+</Step>
+
+<Step fig="fig-7-6-laba" set={{ ratio: 1.2, betaDeg: 20, t: 0 }}>
+
+**קרוב לסביבון כדורי.** כאשר $I_3/I_1=1.2$, הנקיפה בגוף איטית ($\Omega_b=0.2\omega_3$) לעומת הנקיפה במרחב ($\Omega_s\approx 1.2\omega_3$). בגבול כדור הארץ ($I_3/I_1=1.0033$), הנקיפה במרחב היא יומית ($24$ שעות) ואילו הנקיפה בגוף אורכת $305$ ימים!
+
+</Step>
+
+<Step fig="fig-7-6-laba" set={{ ratio: 1.8, betaDeg: 60, t: 0 }}>
+
+**זווית גדולה $\beta=60^\circ$.** גם בנטייה גדולה מאוד, הפתרון המדויק נשאר הרמוני טהור — שלא כמו בסביבון אסימטרי שבו תנודות גדולות דורשות פונקציות אליפטיות.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+## דוגמאות פתורות בסביבון סימטרי חופשי
+
+<Example id="case-7-6-1" title="מציאת יחס המומנטים ממדידת נקיפה של צלחת">
+
+צלחת סימטרית מסתובבת חופשית באוויר. מצלמה מהירה מודדת שקצב הנקיפה של ציר הסימטריה במרחב הוא $\Omega_s=3\omega_3$ עבור זווית נטייה קטנה מאוד. האם תוצאה כזו אפשרית לגוף צפיד אמיתי?
+
+<Solution>
+
+בזווית קטנה מתקיים $\Omega_s/ \omega_3 \simeq I_3/I_1$. לכן מדידה של $3$ דורשת $I_3 = 3 I_1$.
+
+אבל לפי **אי־שוויון המשולש** מ־7.4: $I_3 \le I_1 + I_2 = 2 I_1$ לכל גוף צפיד ממשי!
+
+**מסקנה:** בלתי אפשרי פיזיקלית! הערך המרבי של $\Omega_s/\omega_3$ בזווית קטנה הוא $2$ (דיסקה שטוחה אידיאלית). אם נמדד יחס גדול מ־$2$, או שהזווית אינה קטנה או שפועל מומנט אווירודינמי חיצוני!
+
+</Solution>
+
+</Example>
+
+<Example id="case-7-6-2" title="מוט דק בגבול מומנט צירי אפס ומסלולו החופשי">
+
+מה קורה למשוואות הסביבון הסימטרי החופשי עבור מוט דק אידיאלי שבו $I_3=0$ ו־$I_1=I_2=\frac1{12}M\ell^2$?
+
+<Solution>
+
+מ־$L_3=I_3\omega_3=0$ נובע ש־$\mathbf L$ תמיד **ניצב** למוט ($\alpha=90^\circ$)! לכן המוט מסתובב במישור הניצב ל־$\mathbf L$ בקצב $\Omega_s=L/I_1$. אין שום משמעות לסיבוב של מוט חד־ממדי סביב צירו האורכי.
+
+</Solution>
+
+</Example>
+
+<Example id="case-7-6-3" title="שחזור המהירות הזוויתית הכוללת במעבדה">
+
+סביבון סימטרי ($I_1=1,\ I_3=1.5$) מסתובב חופשית עם $\omega_3=4$ ו־$\omega_\perp=3$. חשבו את גודל $\boldsymbol\omega$, את גודל $\mathbf L$, ואת הזווית המדויקת ביניהם.
+
+<Solution>
+
+- $\lvert\boldsymbol\omega\rvert=\sqrt{3^2+4^2}=5$.
+- $L_\perp=I_1\omega_\perp=3$, $L_3=I_3\omega_3=6$, ולכן $L=\sqrt{9+36}=\sqrt{45}=3\sqrt5$.
+- $\boldsymbol\omega\cdot\mathbf L = 3\cdot 3 + 4\cdot 6 = 33$ ($=2T$).
+- $\cos\gamma = \frac{\boldsymbol\omega\cdot\mathbf L}{\omega L}=\frac{33}{5\cdot 3\sqrt5}=\frac{11}{5\sqrt5}\approx 0.9839 \Rightarrow \gamma\approx 10.3^\circ$.
+
+</Solution>
+
+</Example>
+
+</Page>
