@@ -1,0 +1,98 @@
+## משוואות התנועה של כוח מרכזי מתוך סוגרים
+
+נחזור לבעיית הכוח המרכזי של פרק 5 ונראה שכל משוואות התנועה מתקבלות מחישוב סוגרים. אין צורך לזכור אילו נגזרות מופיעות עם סימן מינוס: די בסוגרים היסודיים ובכלל לייבניץ.
+
+<Example id="study-8-5-1" title="ארבע משוואות המילטון בקואורדינטות קוטביות">
+
+חלקיק במסה $m$ נע במישור בפוטנציאל $V(r)$, וההמילטוניאן בקואורדינטות קוטביות הוא
+
+$$
+H=\frac{p_r^2}{2m}+\frac{p_\theta^2}{2mr^2}+V(r).
+$$
+
+כתבו את $\dot r,\ \dot\theta,\ \dot p_r,\ \dot p_\theta$ כסוגרים עם $H$, חשבו אותם, וזהו את הכוח הצנטריפוגלי ואת חוק השימור.
+
+<Solution guided>
+
+**שלב א — הסוגרים עם המקומות.** לפי $\{q_i,g\}=\partial g/\partial p_i$, רק האיברים התלויים ב־$p_r$ או ב־$p_\theta$ תורמים:
+
+$$
+\dot r=\{r,H\}=\frac{\partial H}{\partial p_r}=\frac{p_r}{m},\qquad
+\dot\theta=\{\theta,H\}=\frac{\partial H}{\partial p_\theta}=\frac{p_\theta}{mr^2}.
+$$
+
+**שלב ב — הסוגר של התנע הרדיאלי.** לפי $\{p_i,g\}=-\partial g/\partial q_i$, נגזור את $H$ לפי $r$. האנרגיה הקינטית הזוויתית תלויה ב־$r$ דרך $r^{-2}$:
+
+$$
+\dot p_r=\{p_r,H\}=-\frac{\partial H}{\partial r}=\frac{p_\theta^2}{mr^3}-V'(r).
+$$
+
+האיבר הראשון הוא הכוח הצנטריפוגלי $mr\dot\theta^2$, אחרי הצבת $p_\theta=mr^2\dot\theta$.
+
+**שלב ג — הסוגר של התנע הזוויתי.** ההמילטוניאן אינו תלוי ב־$\theta$, ולכן
+
+$$
+\dot p_\theta=\{p_\theta,H\}=-\frac{\partial H}{\partial\theta}=0.
+$$
+
+**סיכום:** $\theta$ היא קואורדינטה ציקלית, $p_\theta=L$ נשמר, והמשוואה הרדיאלית $m\ddot r=L^2/(mr^3)-V'(r)$ היא התנועה בפוטנציאל האפקטיבי של שיעור 5.1. ארבע משוואות מסדר ראשון החליפו שתי משוואות מסדר שני.
+
+</Solution>
+
+</Example>
+@@
+## לולאת מתיחה והזזה: פער מדויק בכל סדר
+
+במעבדה ראינו שהלולאה של מתיחה והזזת מקום מזיזה כל נקודה באותו וקטור. נחשב את הפער המדויק ונשווה אותו לתחזית מן הסוגר.
+
+<Example id="study-8-5-2" title="הפער המדויק בלולאת מתיחה והזזה">
+
+$A=qp$ מחולל את המתיחה $(q,p)\to(qe^s,pe^{-s})$, ו־$B=p$ מחולל את ההזזה $(q,p)\to(q+s,p)$. בצעו את הלולאה $A(\varepsilon),B(\varepsilon),A(-\varepsilon),B(-\varepsilon)$ מנקודה כלשהי, מצאו את הפער המדויק והשוו ל־$\varepsilon^2X_{\{B,A\}}$.
+
+<Solution>
+
+נעקוב אחר רכיב המקום (התנע חוזר לערכו, כי המתיחה והמתיחה ההפוכה מבטלות זו את זו וההזזה אינה משנה אותו):
+
+$$
+q\ \to\ qe^{\varepsilon}\ \to\ qe^{\varepsilon}+\varepsilon\ \to\ \left(qe^{\varepsilon}+\varepsilon\right)e^{-\varepsilon}=q+\varepsilon e^{-\varepsilon}\ \to\ q+\varepsilon e^{-\varepsilon}-\varepsilon.
+$$
+
+הפער המדויק הוא $\Delta q=-\varepsilon\left(1-e^{-\varepsilon}\right)=-\varepsilon^2+\tfrac12\varepsilon^3-\cdots$ ו־$\Delta p=0$, ללא תלות בנקודת ההתחלה.
+
+**התחזית:** $\{B,A\}=\{p,qp\}=-\partial_q(qp)=-p$, והשדה שלו הוא $X_{-p}=(\partial_p(-p),-\partial_q(-p))=(-1,0)$. לכן $\varepsilon^2X_{\{B,A\}}=(-\varepsilon^2,0)$, בהתאמה לאיבר המוביל. עבור $\varepsilon=0.3$ מתקבל פער מדויק $-0.0778$ לעומת תחזית $-0.09$, כמו במעבדה.
+
+</Solution>
+
+</Example>
+
+## אזהרה: ערך הסוגר בנקודה אינו קובע את הפער
+
+קל לחשוב שאם $\{A,B\}=0$ בנקודה מסוימת, הלולאה תיסגר שם. זה אינו נכון. הפער נקבע על ידי השדה $X_{\{B,A\}}$, כלומר על ידי **הנגזרות** של הסוגר. בסיבוב ובסחיפה מן הנקודה $(1,0)$ הסוגר $\{B,A\}=-qp$ מתאפס, אבל השדה שלו $(-q,p)=(-1,0)$ אינו מתאפס, והלולאה נפתחת. שתי זרימות מתחלפות בכל מקום רק אם הסוגר שלהן קבוע בכל המרחב.
+@@
+<Example id="study-8-5-3" title="סוגרים יסודיים בקואורדינטות קוטביות">
+
+במישור מגדירים $r=\sqrt{x^2+y^2}$, $\theta=\operatorname{atan2}(y,x)$, התנע הרדיאלי $p_r=(xp_x+yp_y)/r$ והתנע הזוויתי $L_z=xp_y-yp_x$. חשבו בקואורדינטות קרטזיות את $\{r,p_r\}$, $\{\theta,p_r\}$, $\{r,L_z\}$ ו־$\{\theta,L_z\}$.
+
+<Solution>
+
+$r$ ו־$\theta$ אינם תלויים בתנעים, ולכן בכל סוגר נשאר רק החלק $\sum_i\partial_{x_i}f\,\partial_{p_i}g$. הנגזרות הדרושות:
+
+$$
+\frac{\partial r}{\partial x}=\frac xr,\quad \frac{\partial r}{\partial y}=\frac yr,\quad
+\frac{\partial\theta}{\partial x}=-\frac{y}{r^2},\quad \frac{\partial\theta}{\partial y}=\frac{x}{r^2},\quad
+\frac{\partial p_r}{\partial p_x}=\frac xr,\quad \frac{\partial p_r}{\partial p_y}=\frac yr,\quad
+\frac{\partial L_z}{\partial p_x}=-y,\quad \frac{\partial L_z}{\partial p_y}=x.
+$$
+
+מכאן
+
+$$
+\{r,p_r\}=\frac{x^2+y^2}{r^2}=1,\qquad \{\theta,p_r\}=\frac{-xy+xy}{r^3}=0,\qquad
+\{r,L_z\}=\frac{-xy+xy}{r}=0,\qquad \{\theta,L_z\}=\frac{y^2+x^2}{r^2}=1.
+$$
+
+בדיקה דומה נותנת גם $\{r,\theta\}=0$ ו־$\{p_r,L_z\}=0$ (התנע הרדיאלי אינו משתנה בסיבוב). הזוגות $(r,p_r)$ ו־$(\theta,L_z)$ מקיימים את אותם סוגרים יסודיים כמו $(x,p_x)$ ו־$(y,p_y)$. לכן משוואות המילטון שומרות על צורתן גם בקואורדינטות הקוטביות, כפי שהנחנו בדוגמה הראשונה. החלפת משתנים ששומרת על הסוגרים היסודיים נקראת **קנונית**, והיא הנושא של פרק 9.
+
+</Solution>
+
+</Example>

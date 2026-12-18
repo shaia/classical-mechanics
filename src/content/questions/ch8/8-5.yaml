@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-8.5-1
+      - OBJ-8.5-2
     qualitative: true
     prompt: חשבו $\{q^2,p^2\}$ בנקודה $q=x,p=2$. איזו משוואה מתאימה כנקודת מוצא?
     choices:
@@ -25,6 +26,46 @@ questions:
     explanation: מבצעים שתי גזירות צולבות ומחסרים. החלפת סדר הפונקציות מחליפה סימן.
       סוגר של פונקציה עם עצמה מתאפס ולכן ההמילטוניאן אינו משנה את עצמו דרך
       הזרימה.
+  - type: numeric
+    id: Q-8.5-calc0
+    objectives: *a1
+    level: basic
+    prompt: חשבו $\{q^2,p^2\}$ בנקודה $q=x,p=2$. הציבו $x=2$.
+    answer: 16
+    unit: ""
+    hints:
+      - $\{f,g\}=f_qg_p-f_pg_q$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $16$.
+    wrongFeedback: בדקו את ההצבה בביטוי $2q\cdot2p-0=8x$.
+    explanation: $\{f,g\}=f_qg_p-f_pg_q$ $2q\cdot2p-0=8x$ בהצבת $x=2$ מתקבלת התוצאה $16$.
+  - id: Q-8.5-extra1
+    type: numeric
+    objectives:
+      - OBJ-8.5-1
+    prompt: חשבו את $\{q^2,p\}$ בנקודה $q=3$.
+    answer: 6
+    unit: ""
+    hints:
+      - "השתמשו ב־$\\{q,g\\}=\\partial_pg$ או בכלל לייבניץ:
+        $\\{q^2,p\\}=2q\\{q,p\\}$."
+    level: basic
+    correctFeedback: נכון. $\{q^2,p\}=2q=6$.
+    wrongFeedback: "השתמשו ב־$\\{q,g\\}=\\partial_pg$ או בכלל לייבניץ:
+      $\\{q^2,p\\}=2q\\{q,p\\}$."
+    explanation: $\{q^2,p\}=2q=6$.
+  - id: Q-8.5-extra2
+    type: numeric
+    objectives:
+      - OBJ-8.5-1
+    prompt: חשבו את $\{qp,q\}$ בנקודה $q=2,\ p=5$.
+    answer: -2
+    unit: ""
+    hints:
+      - לפי האנטי־סימטריה $\{qp,q\}=-\{q,qp\}=-\partial_p(qp)$.
+    level: basic
+    correctFeedback: נכון. $\{qp,q\}=-q=-2$, ללא תלות בתנע.
+    wrongFeedback: לפי האנטי־סימטריה $\{qp,q\}=-\{q,qp\}=-\partial_p(qp)$.
+    explanation: $\{qp,q\}=-q=-2$, ללא תלות בתנע.
   - id: Q-8.5-concept
     objectives: *a1
     type: mc
@@ -43,18 +84,6 @@ questions:
           מחליפה סימן. סוגר של פונקציה עם עצמה מתאפס ולכן ההמילטוניאן אינו משנה
           את עצמו דרך הזרימה.
   - type: numeric
-    id: Q-8.5-calc0
-    objectives: *a1
-    level: basic
-    prompt: חשבו $\{q^2,p^2\}$ בנקודה $q=x,p=2$. הציבו $x=2$.
-    answer: 16
-    unit: ""
-    hints:
-      - $\{f,g\}=f_qg_p-f_pg_q$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $16$.
-    wrongFeedback: בדקו את ההצבה בביטוי $2q\cdot2p-0=8x$.
-    explanation: $\{f,g\}=f_qg_p-f_pg_q$ $2q\cdot2p-0=8x$ בהצבת $x=2$ מתקבלת התוצאה $16$.
-  - type: numeric
     id: Q-8.5-calc1
     objectives: *a1
     level: mid
@@ -66,6 +95,19 @@ questions:
     correctFeedback: נכון. בהצבת $x=5$ מתקבלת התוצאה $40$.
     wrongFeedback: בדקו את ההצבה בביטוי $2q\cdot2p-0=8x$.
     explanation: $\{f,g\}=f_qg_p-f_pg_q$ $2q\cdot2p-0=8x$ בהצבת $x=5$ מתקבלת התוצאה $40$.
+  - id: Q-8.5-extra3
+    type: numeric
+    objectives:
+      - OBJ-8.5-2
+    prompt: במישור $L_z=xp_y-yp_x$. חשבו את $\{L_z,x\}$ בנקודה $x=1,\ y=3$.
+    answer: 3
+    unit: ""
+    hints:
+      - $\{x,L_z\}=\partial L_z/\partial p_x=-y$ והחלפת הסדר הופכת סימן.
+    level: mid
+    correctFeedback: נכון. $\{L_z,x\}=y=3$.
+    wrongFeedback: $\{x,L_z\}=\partial L_z/\partial p_x=-y$ והחלפת הסדר הופכת סימן.
+    explanation: $\{L_z,x\}=y=3$.
   - type: numeric
     id: Q-8.5-change
     objectives: *a1
@@ -77,3 +119,29 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $2q\cdot2p-0=8x$ הערך הסופי הוא $48$ וההתחלתי $8$.
+  - id: Q-8.5-extra4
+    type: numeric
+    objectives:
+      - OBJ-8.5-2
+    prompt: עבור $H=p^2/2+q^4/4$ חשבו את $\{p,H\}$ בנקודה $q=2$.
+    answer: -8
+    unit: ""
+    hints:
+      - $\{p,H\}=-\partial_qH$.
+    level: bagrut
+    correctFeedback: נכון. $\{p,H\}=-q^3=-8$, וזהו בדיוק $\dot p$.
+    wrongFeedback: $\{p,H\}=-\partial_qH$.
+    explanation: $\{p,H\}=-q^3=-8$, וזהו בדיוק $\dot p$.
+  - id: Q-8.5-extra5
+    type: numeric
+    objectives:
+      - OBJ-8.5-2
+    prompt: חשבו את $\{q^3,p^2\}$ בנקודה $q=1,\ p=2$.
+    answer: 12
+    unit: ""
+    hints:
+      - "רק האיבר הראשון בהגדרה שורד: $\\partial_q(q^3)\\,\\partial_p(p^2)$."
+    level: bagrut
+    correctFeedback: נכון. $3q^2\cdot2p=3\cdot1\cdot4=12$.
+    wrongFeedback: "רק האיבר הראשון בהגדרה שורד: $\\partial_q(q^3)\\,\\partial_p(p^2)$."
+    explanation: $3q^2\cdot2p=3\cdot1\cdot4=12$.

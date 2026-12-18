@@ -2,225 +2,255 @@ chapter: 8
 questions:
   - id: Q-8-bagrut-1
     type: bagrut
-    title: התמרת לז׳נדר
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: חלקיק יחסותי חופשי במסה $m$ מתואר ביחידות $c=1$ בלגרנז׳יאן
+      $L=-m\sqrt{1-v^2}$.
+    title: לגרנז׳יאן של חלקיק יחסותי
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: &a6
+        type: open
+        prompt: חשבו את התנע הקנוני $p$, הביעו את $v$ באמצעות $p$ והראו שמהירות החלקיק
+          קטנה מאחת לכל תנע.
+        objectives:
           - OBJ-8.1-1
-        prompt: התמירו את $f(v)=v^2$ וחשבו את ערך ההתמרה עבור $p=x$. הציבו $x=8$ ונמקו
-          את החישוב.
+        standalone: true
         solution:
-          - kind: law
-            text: $g(p)=pv-f(v),\quad p=f'(v)$
           - kind: manipulation
-            text: $v=p/2\Rightarrow g=p^2/2-p^2/4=x^2/4$
+            text: "$p=\\partial L/\\partial v=mv/\\sqrt{1-v^2}$. מעלים בריבוע:
+              $p^2(1-v^2)=m^2v^2$, ולכן $v^2=p^2/(m^2+p^2)$."
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $16$.
+            text: $v=p/\sqrt{m^2+p^2}$. מכיוון ש־$p^2<m^2+p^2$, ערכה המוחלט של המהירות קטן
+              מאחת.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a1
-          - OBJ-8.2-1
-        prompt: עבור $L=v^2+2v$ חשבו המילטוניאן כאשר $p=x$. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: חשבו את התמרת לז׳נדר $g(p)=pv-L$ ובדקו ש־$dg/dp=v$.
+        objectives:
+          - OBJ-8.1-2
+        standalone: false
         solution:
-          - kind: law
-            text: $H=\sum_i p_i\dot q_i-L$
           - kind: manipulation
-            text: $p=2v+2\Rightarrow H=(x-2)^2/4$
+            text: $\sqrt{1-v^2}=m/\sqrt{m^2+p^2}$, ולכן
+              $g=p^2/\sqrt{m^2+p^2}+m^2/\sqrt{m^2+p^2}$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $12.25$.
+            text: $g=\sqrt{m^2+p^2}$, האנרגיה היחסותית (ובמנוחה $g=m$). הנגזרת היא
+              $dg/dp=p/\sqrt{m^2+p^2}=v$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-8-bagrut-2
     type: bagrut
-    title: בניית המילטוניאן
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: חרוז במסה $m$ מושחל על חישוק ברדיוס $R$ המסתובב סביב הקוטר האנכי במהירות
+      זוויתית קבועה $\Omega$. הזווית $\theta$ נמדדת מן התחתית.
+    title: חרוז על חישוק מסתובב
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a1
-        prompt: עבור $L=v^2+2v$ חשבו המילטוניאן כאשר $p=x$. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: בנו את ההמילטוניאן $H(\theta,p_\theta)$ ובדקו אם הוא שווה לאנרגיה
+          הכוללת.
+        objectives:
+          - OBJ-8.2-1
+        standalone: true
         solution:
-          - kind: law
-            text: $H=\sum_i p_i\dot q_i-L$
           - kind: manipulation
-            text: $p=2v+2\Rightarrow H=(x-2)^2/4$
+            text: $L=\tfrac12mR^2(\dot\theta^2+\Omega^2\sin^2\theta)+mgR\cos\theta$, ולכן
+              $p_\theta=mR^2\dot\theta$ ו־$H=p_\theta\dot\theta-L$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $9$.
+            text: $H=\frac{p_\theta^2}{2mR^2}-\tfrac12mR^2\Omega^2\sin^2\theta-mgR\cos\theta$.
+              הוא שונה מ־$E$ בגודל $mR^2\Omega^2\sin^2\theta$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a2
-          - OBJ-8.3-1
-        prompt: עבור $H=p^2/4+3q^2$ חשבו את קצב שינוי התנע כאשר $q=x$. הציבו $x=9$ ונמקו
-          את החישוב.
+        type: open
+        prompt: קבעו אילו גדלים נשמרים ומצאו את נקודות שיווי המשקל.
+        objectives:
+          - OBJ-8.2-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\dot q=H_p,\quad\dot p=-H_q$
           - kind: manipulation
-            text: $\dot p=-\partial_q(3q^2)=-6x$
+            text: $\partial H/\partial t=0$ ולכן $H$ נשמר. $E$ אינו נשמר כי המנוע מפעיל
+              מומנט. נגזרת הפוטנציאל האפקטיבי מתאפסת כאשר
+              $\sin\theta\,(g-R\Omega^2\cos\theta)=0$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $-54$.
+            text: $H$ נשמר ו־$E$ לא. נקודות שיווי המשקל הן $\theta=0$ ו־$\theta=\pi$, ואם
+              $\Omega^2>g/R$ גם $\cos\theta^*=g/(R\Omega^2)$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-8-bagrut-3
     type: bagrut
-    title: משוואות המילטון
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: חרוז במסה $m$ נע ללא חיכוך על מוט אופקי שמסתובב במהירות זוויתית קבועה
+      $\omega$ סביב ציר אנכי דרך קצהו. הקואורדינטה היא המרחק $r$ מן הציר,
+      והלגרנז׳יאן הוא $L=\tfrac12m(\dot r^2+\omega^2r^2)$.
+    title: חרוז על מוט מסתובב
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a2
-        prompt: עבור $H=p^2/4+3q^2$ חשבו את קצב שינוי התנע כאשר $q=x$. הציבו $x=8$ ונמקו
-          את החישוב.
+        type: open
+        prompt: בנו את ההמילטוניאן, כתבו את משוואות המילטון ופתרו אותן כשהחרוז משוחרר
+          ממנוחה יחסית למוט במרחק $r_0$.
+        objectives:
+          - OBJ-8.3-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\dot q=H_p,\quad\dot p=-H_q$
           - kind: manipulation
-            text: $\dot p=-\partial_q(3q^2)=-6x$
+            text: $p=m\dot r$ ולכן $H=\frac{p^2}{2m}-\tfrac12m\omega^2r^2$. המשוואות הן
+              $\dot r=p/m$ ו־$\dot p=m\omega^2r$, ולכן $\ddot r=\omega^2r$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $-48$.
+            text: "$r(t)=r_0\\cosh\\omega t$ ו־$p(t)=m\\omega r_0\\sinh\\omega t$: החרוז
+              מתרחק מן הציר בקצב מעריכי."
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a3
-          - OBJ-8.4-1
-        prompt: נתון $H=(p^2+q^2)/2$. מה רדיוס עקומת האנרגיה $x$? הציבו $x=9$ ונמקו את
-          החישוב.
+        type: open
+        prompt: בדקו אם $H$ נשמר ואם האנרגיה הקינטית $E=\tfrac12m(\dot r^2+\omega^2r^2)$
+          נשמרת. הסבירו את ההבדל.
+        objectives:
+          - OBJ-8.3-2
+        standalone: false
         solution:
-          - kind: law
-            text: $X_H=(\partial_pH,-\partial_qH)$
           - kind: manipulation
-            text: $p^2+q^2=2x\Rightarrow R=\sqrt{2x}$
+            text: $H$ אינו תלוי במפורש בזמן, ולכן $dH/dt=\partial H/\partial t=0$. לעומת זאת
+              $E=H+m\omega^2r^2$, ו־$r$ גדל בזמן.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $4.24264$.
+            text: $H=-\tfrac12m\omega^2r_0^2$ קבוע, אבל
+              $E=\tfrac12m\omega^2r_0^2\cosh2\omega t$ גדלה. המנוע שמסובב את
+              המוט מפעיל כוח ניצב על החרוז ומבצע עליו עבודה, ולכן ההמילטוניאן
+              השמור אינו האנרגיה.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-8-bagrut-4
     type: bagrut
-    title: זרימה במרחב הפאזה
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: מטוטלת שעליה פועל מומנט קבוע מתוארת על ידי $H=\frac{p^2}{2}-\cos q-\tau
+      q$, ביחידות שבהן $g/\ell=1$. נתון $\tau=0.5$.
+    title: מטוטלת עם מומנט קבוע
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a3
-        prompt: נתון $H=(p^2+q^2)/2$. מה רדיוס עקומת האנרגיה $x$? הציבו $x=8$ ונמקו את
-          החישוב.
+        type: open
+        prompt: מצאו את נקודות השבת בתחום $0\le q<2\pi$, סווגו אותן וחשבו את התדירות או
+          את קצב ההתרחקות בכל אחת.
+        objectives:
+          - OBJ-8.4-1
+        standalone: true
         solution:
-          - kind: law
-            text: $X_H=(\partial_pH,-\partial_qH)$
           - kind: manipulation
-            text: $p^2+q^2=2x\Rightarrow R=\sqrt{2x}$
+            text: $p=0$ ו־$\sin q=\tau$, ולכן $q_1=\arcsin0.5=\pi/6$
+              ו־$q_2=\pi-\pi/6=5\pi/6$. ההסיאן הוא $\mathrm{diag}(\cos q,1)$.
+              ב־$q_1$ הדטרמיננטה $\cos(\pi/6)>0$ וב־$q_2$ היא $-\cos(\pi/6)<0$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $4$.
+            text: $(\pi/6,0)$ היא מרכז עם $\omega=\sqrt{\cos(\pi/6)}\approx0.931$,
+              ו־$(5\pi/6,0)$ היא אוכף עם $\lambda\approx0.931$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a4
-          - OBJ-8.5-1
-        prompt: חשבו $\{q^2,p^2\}$ בנקודה $q=x,p=2$. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: המטוטלת משוחררת ממנוחה ב־$q=0$. האם היא נשארת כלואה סביב המרכז? מצאו את
+          נקודת המפנה השנייה שלה.
+        objectives:
+          - OBJ-8.4-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\{f,g\}=f_qg_p-f_pg_q$
           - kind: manipulation
-            text: $2q\cdot2p-0=8x$
+            text: האנרגיה ההתחלתית היא $H=-1$. האנרגיה של האוכף היא
+              $H(5\pi/6,0)=-\cos(5\pi/6)-0.5\cdot5\pi/6\approx-0.443$. מכיוון
+              ש־$-1<-0.443$ והמטוטלת מתחילה משמאל לאוכף, היא כלואה. נקודת המפנה
+              מקיימת $-\cos q-0.5q=-1$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $72$.
+            text: המטוטלת מתנודדת בין $q=0$ ל־$q\approx1.109\,\text{rad}$ ($63.5^\circ$)
+              סביב שיווי המשקל הנטוי $q=\pi/6$. כאשר $\tau>1$ אין נקודות שבת
+              כלל, והמטוטלת מסתובבת בלי הפסקה.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-8-bagrut-5
     type: bagrut
-    title: סוגרי פואסון
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: חלקיק נע במרחב התלת־ממדי ותנעו הזוויתי הוא $\mathbf L=\mathbf
+      r\times\mathbf p$, כלומר $L_x=yp_z-zp_y,\ L_y=zp_x-xp_z,\ L_z=xp_y-yp_x$.
+    title: אלגברת התנע הזוויתי
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a4
-        prompt: חשבו $\{q^2,p^2\}$ בנקודה $q=x,p=2$. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: חשבו את $\{L_x,L_y\}$ באמצעות כלל לייבניץ והסוגרים היסודיים.
+        objectives:
+          - OBJ-8.5-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\{f,g\}=f_qg_p-f_pg_q$
           - kind: manipulation
-            text: $2q\cdot2p-0=8x$
+            text: "מתוך ארבעה זוגות איברים שורדים שניים בלבד:
+              $\\{yp_z,zp_x\\}=y\\{p_z,z\\}p_x=-yp_x$
+              ו־$\\{zp_y,xp_z\\}=x\\{z,p_z\\}p_y=xp_y$. בכל שאר הזוגות אין מקום
+              ותנע מצומדים."
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $64$.
+            text: $\{L_x,L_y\}=xp_y-yp_x=L_z$, ובחילוף מעגלי $\{L_y,L_z\}=L_x,\
+              \{L_z,L_x\}=L_y$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a5
-          - OBJ-8.6-1
-        prompt: עבור חלקיק חופשי ביחידת מסה ו־$f=q+2t$ חשבו נגזרת מלאה כאשר $p=x$. הציבו
-          $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: הוכיחו ש־$\{L_z,L^2\}=0$ כאשר $L^2=L_x^2+L_y^2+L_z^2$.
+        objectives:
+          - OBJ-8.5-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\dot f=\{f,H\}+\partial_t f$
           - kind: manipulation
-            text: $\dot f=p+2=x+2$
+            text: לפי כלל לייבניץ $\{L_z,L_x^2\}=2L_x\{L_z,L_x\}=2L_xL_y$
+              ו־$\{L_z,L_y^2\}=2L_y\{L_z,L_y\}=-2L_yL_x$, ו־$\{L_z,L_z^2\}=0$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $11$.
+            text: הסכום מתאפס, ולכן $\{L_z,L^2\}=0$. רכיב אחד של התנע הזוויתי וגודלו
+              מתחלפים, אך שני רכיבים שונים אינם מתחלפים.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-8-bagrut-6
     type: bagrut
-    title: גדלים שמורים והתפתחות בזמן
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: חלקיק במסה $m$ נע לאורך ציר אנכי בשדה כובד אחיד, $H=p^2/2m+mgq$.
+    title: שני קבועי תנועה בשדה כובד אחיד
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a5
-        prompt: עבור חלקיק חופשי ביחידת מסה ו־$f=q+2t$ חשבו נגזרת מלאה כאשר $p=x$. הציבו
-          $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: הוכיחו ש־$G=p+mgt$ הוא קבוע תנועה ופרשו את ערכו.
+        objectives:
+          - OBJ-8.6-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\dot f=\{f,H\}+\partial_t f$
           - kind: manipulation
-            text: $\dot f=p+2=x+2$
+            text: $\{G,H\}=\{p,H\}=-\partial_qH=-mg$ ו־$\partial_tG=mg$, ולכן $\dot G=0$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $10$.
+            text: "$G=p(0)$: התנע ההתחלתי. התנע קטן בקצב $mg$, והתלות המפורשת בזמן מפצה
+              בדיוק על כך."
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: *a6
-        prompt: התמירו את $f(v)=v^2$ וחשבו את ערך ההתמרה עבור $p=x$. הציבו $x=9$ ונמקו
-          את החישוב.
+        type: open
+        prompt: מצאו קבוע תנועה $K$ התלוי במקום ובזמן שערכו $q(0)$, וחשבו את $\{G,K\}$.
+        objectives:
+          - OBJ-8.6-2
+        standalone: false
         solution:
-          - kind: law
-            text: $g(p)=pv-f(v),\quad p=f'(v)$
           - kind: manipulation
-            text: $v=p/2\Rightarrow g=p^2/2-p^2/4=x^2/4$
+            text: ננחש $K=q-pt/m-\tfrac12gt^2$. אז $\{K,H\}=p/m+gt$ ו־$\partial_tK=-p/m-gt$,
+              ולכן $\dot K=0$. בנוסף $\{G,K\}=-\partial_qK=-1$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $20.25$.
+            text: $K=q(0)$ ו־$\{G,K\}=-1$. לפי משפט פואסון הסוגר הוא קבוע תנועה, אבל כאן הוא
+              קבוע מספרי ואינו מוסיף מידע.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה

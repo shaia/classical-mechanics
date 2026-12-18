@@ -3,15 +3,193 @@ practice:
   - id: W-8.1-01
     objectives:
       - OBJ-8.1-1
+    level: basic
+    prompt: התמירו את $f(v)=\tfrac32v^2$, כלומר מסה $m=3$. מהו ערך ההתמרה $g(p)$
+      עבור $p=6$?
+    answer: $6$
+    solution:
+      - kind: reasoning
+        text: השיפוע הוא $p=3v$, ולכן $v=p/3$.
+      - kind: result
+        text: $v=2$ ולכן $g=6\cdot2-\tfrac32\cdot4=12-6=6$, בהתאם לנוסחה
+          $g=p^2/(2m)=36/6$.
+  - id: W-8.1-02
+    objectives:
+      - OBJ-8.1-1
+    level: basic
+    prompt: לחלקיק יחסותי חופשי ביחידות $m=c=1$ נתון $f(v)=-\sqrt{1-v^2}$. מהי
+      המהירות $v$ כאשר התנע הוא $p=0.75$?
+    answer: $0.6$
+    solution:
+      - kind: reasoning
+        text: פתרו את $p=v/\sqrt{1-v^2}$ עבור $v$ וקבלו $v=p/\sqrt{1+p^2}$.
+      - kind: result
+        text: $v=0.75/\sqrt{1.5625}=0.75/1.25=0.6$. אותה תוצאה מתקבלת
+          מ־$g'(p)=p/\sqrt{1+p^2}$, והמהירות קטנה מאחת לכל תנע.
+  - id: W-8.1-03
+    objectives:
+      - OBJ-8.1-2
     level: mid
-    prompt: התמירו את $f(v)=v^2$ וחשבו את ערך ההתמרה עבור $p=x$. פתחו ביטוי כללי
-      והציבו $x=7$.
-    answer: $12.25$
+    prompt: התמירו את $f(v)=v^4/4$. מהו $g(p)$ עבור $p=8$?
+    answer: $12$
+    solution:
+      - kind: reasoning
+        text: מן הקשר $p=v^3$ מקבלים $v=2$.
+      - kind: result
+        text: $g=8\cdot2-16/4=16-4=12$. בנוסחה הכללית
+          $g=\tfrac34p^{4/3}=\tfrac34\cdot16=12$.
+  - id: W-8.1-04
+    objectives:
+      - OBJ-8.1-2
+    level: bagrut
+    prompt: נתון $g(p)=p^2/4$. התמירו אותה שוב לפי $p$ וחשבו את ערך הפונקציה המתקבלת
+      עבור $v=3$.
+    answer: $9$
+    solution:
+      - kind: reasoning
+        text: מן הקשר $v=g'(p)=p/2$ מקבלים $p=2v$.
+      - kind: result
+        text: $f=pv-g=2v^2-v^2=v^2$, ולכן $f(3)=9$. ההתמרה הכפולה מחזירה את $f(v)=v^2$.
+  - id: W-8.1-05
+    objectives:
+      - OBJ-8.1-2
+    level: bagrut
+    prompt: עבור $f(v,x)=\tfrac12v^2-2x^2$ מתמירים רק לפי $v$. חשבו את $\partial
+      g/\partial x$ בנקודה $x=1.5$.
+    answer: $6$
+    solution:
+      - kind: reasoning
+        text: משתנה פסיבי מקיים $\partial g/\partial x=-\partial f/\partial x$.
+      - kind: result
+        text: $-\partial f/\partial x=4x=6$. בבדיקה ישירה $g=\tfrac12p^2+2x^2$, ולכן
+          $\partial g/\partial x=4x=6$.
+  - id: W-8.1-06
+    level: bagrut
+    objectives:
+      - OBJ-8.1-1
+      - OBJ-8.1-2
+    prompt: חלקיק יחסותי חופשי במסה $m$ מתואר ביחידות $c=1$ בלגרנז׳יאן
+      $L=-m\sqrt{1-v^2}$. חשבו את התנע הקנוני $p$, הביעו את $v$ באמצעות $p$
+      והראו שמהירות החלקיק קטנה מאחת לכל תנע. חשבו את התמרת לז׳נדר $g(p)=pv-L$
+      ובדקו ש־$dg/dp=v$.
+    answer: $v=p/\sqrt{m^2+p^2}$. מכיוון ש־$p^2<m^2+p^2$, ערכה המוחלט של המהירות קטן
+      מאחת. $g=\sqrt{m^2+p^2}$, האנרגיה היחסותית (ובמנוחה $g=m$). הנגזרת היא
+      $dg/dp=p/\sqrt{m^2+p^2}=v$.
     solution:
       - kind: law
-        text: $g(p)=pv-f(v),\quad p=f'(v)$
+        text: "$p=\\partial L/\\partial v=mv/\\sqrt{1-v^2}$. מעלים בריבוע:
+          $p^2(1-v^2)=m^2v^2$, ולכן $v^2=p^2/(m^2+p^2)$."
       - kind: manipulation
-        text: $v=p/2\Rightarrow g=p^2/2-p^2/4=x^2/4$
+        text: $v=p/\sqrt{m^2+p^2}$. מכיוון ש־$p^2<m^2+p^2$, ערכה המוחלט של המהירות קטן
+          מאחת. $\sqrt{1-v^2}=m/\sqrt{m^2+p^2}$, ולכן
+          $g=p^2/\sqrt{m^2+p^2}+m^2/\sqrt{m^2+p^2}$.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $12.25$.
+        text: $g=\sqrt{m^2+p^2}$, האנרגיה היחסותית (ובמנוחה $g=m$). הנגזרת היא
+          $dg/dp=p/\sqrt{m^2+p^2}=v$.
+  - prompt: מצאו את התמרת לז׳נדר של $f(v)=e^v$ ובדקו ש־$g'(p)=v$.
+    level: mid
+    answer: $g(p)=p\ln p-p$ עבור $p>0$ ו־$g'(p)=\ln p=v$. התחום של $g$ הוא טווח
+      השיפועים של $f$ בלבד.
+    solution:
+      - kind: law
+        text: השיפוע $p=e^v$ חיובי תמיד, ולכן $v=\ln p$ מוגדר עבור $p>0$.
+      - kind: manipulation
+        text: $g(p)=p\ln p-e^{\ln p}=p\ln p-p$, ובגזירה $g'(p)=\ln p+1-1=\ln p$.
+      - kind: result
+        text: $g(p)=p\ln p-p$ עבור $p>0$ ו־$g'(p)=\ln p=v$. התחום של $g$ הוא טווח
+          השיפועים של $f$ בלבד.
+    id: W-8.1-07
+    objectives:
+      - OBJ-8.1-1
+      - OBJ-8.1-2
+  - prompt: התמירו את $f(v_1,v_2)=v_1^2+v_1v_2+\tfrac12v_2^2$ לפי שתי המהירויות.
+    level: mid
+    answer: $g=\tfrac12p_1^2-p_1p_2+p_2^2$. מטריצת הנגזרות השניות של $g$ היא
+      $M^{-1}$, ההפכית של המטריצה של $f$.
+    solution:
+      - kind: law
+        text: $f=\tfrac12\mathbf v^TM\mathbf v$ עם
+          $M=\begin{pmatrix}2&1\\1&1\end{pmatrix}$, ולכן $\mathbf p=M\mathbf v$
+          ו־$\det M=1\ne0$.
+      - kind: manipulation
+        text: $M^{-1}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$ ו־$g=\mathbf p^T\mathbf
+          v-\tfrac12\mathbf v^TM\mathbf v=\tfrac12\mathbf p^TM^{-1}\mathbf p$.
+      - kind: result
+        text: $g=\tfrac12p_1^2-p_1p_2+p_2^2$. מטריצת הנגזרות השניות של $g$ היא $M^{-1}$,
+          ההפכית של המטריצה של $f$.
+    id: W-8.1-08
+    objectives:
+      - OBJ-8.1-1
+      - OBJ-8.1-2
+  - prompt: עבור $f(v)=v^4/4-v^2/2$ מצאו את כל המהירויות שבהן השיפוע הוא $p=0$ ואת
+      ערכי $pv-f$ בהן.
+    level: bagrut
+    answer: "שלושה ענפים עם הערכים $0.25$, $0$ ו־$0.25$: ההתמרה אינה חד־ערכית. התמרת
+      לז׳נדר־פנשל בוחרת את הערך העליון $0.25$ ומאבדת את המידע על הגבעה שבמרכז."
+    solution:
+      - kind: law
+        text: $f'(v)=v^3-v=v(v-1)(v+1)$, ולכן השיפוע מתאפס ב־$v=-1$, ב־$v=0$ וב־$v=1$.
+      - kind: manipulation
+        text: כאן $pv-f=-f$. בנקודות $v=\pm1$ מתקבל $-(\tfrac14-\tfrac12)=\tfrac14$,
+          ובנקודה $v=0$ מתקבל $0$.
+      - kind: result
+        text: "שלושה ענפים עם הערכים $0.25$, $0$ ו־$0.25$: ההתמרה אינה חד־ערכית. התמרת
+          לז׳נדר־פנשל בוחרת את הערך העליון $0.25$ ומאבדת את המידע על הגבעה
+          שבמרכז."
+    id: W-8.1-09
+    objectives:
+      - OBJ-8.1-1
+      - OBJ-8.1-2
+  - prompt: נסו להתמיר את $f(v)=cv$ עם $c$ קבוע. מה משתבש?
+    level: bagrut
+    answer: "ההתמרה מנוונת: היא מוגדרת רק בנקודה $p=c$, ושם $g=0$. זהו המקרה הפשוט
+      ביותר של לגרנז׳יאן לא־רגולרי, שבו התנע מקיים אילוץ $p-c=0$ במקום להיות
+      משתנה חופשי."
+    solution:
+      - kind: law
+        text: השיפוע $p=f'(v)=c$ קבוע לכל $v$, ו־$f''(v)=0$.
+      - kind: manipulation
+        text: השיפוע אינו תלוי במהירות, ולכן אי אפשר לבטא את $v$ באמצעות $p$. הביטוי
+          $pv-f=(p-c)v$ חסום רק כאשר $p=c$.
+      - kind: result
+        text: "ההתמרה מנוונת: היא מוגדרת רק בנקודה $p=c$, ושם $g=0$. זהו המקרה הפשוט
+          ביותר של לגרנז׳יאן לא־רגולרי, שבו התנע מקיים אילוץ $p-c=0$ במקום להיות
+          משתנה חופשי."
+    id: W-8.1-10
+    objectives:
+      - OBJ-8.1-1
+      - OBJ-8.1-2
+  - prompt: לגוף תרמודינמי מודל צעצוע $U(S)=S^2/2$ בנפח קבוע. הגדירו $T=dU/dS$, חשבו
+      $F(T)=U-TS$ ובדקו ש־$dF/dT=-S$.
+    level: bagrut
+    answer: "$F(T)=-T^2/2$ ו־$dF/dT=-S$: זהו מבנה התמרת לז׳נדר עם סימן הפוך לפי
+      המוסכמה התרמודינמית."
+    solution:
+      - kind: law
+        text: $T=U'(S)=S$, ו־$F=U-TS$ הוא מינוס התמרת לז׳נדר של $U$.
+      - kind: manipulation
+        text: $F=\tfrac12T^2-T\cdot T=-\tfrac12T^2$, ולכן $dF/dT=-T=-S$.
+      - kind: result
+        text: "$F(T)=-T^2/2$ ו־$dF/dT=-S$: זהו מבנה התמרת לז׳נדר עם סימן הפוך לפי
+          המוסכמה התרמודינמית."
+    id: W-8.1-11
+    objectives:
+      - OBJ-8.1-1
+      - OBJ-8.1-2
+  - id: W-8.1-12
+    level: bagrut
+    objectives:
+      - OBJ-8.1-1
+      - OBJ-8.1-2
+    prompt: התמירו את $f(v)=v\ln v$ עבור $v>0$, בדקו ש־$g'(p)=v$
+      וש־$g''(p)f''(v)=1$, וחשבו את $g(1)$ ואת המהירות המתאימה.
+    answer: $g(p)=e^{p-1}$. עבור $p=1$ מתקבלים $v=1$ ו־$g(1)=1$.
+    solution:
+      - kind: law
+        text: $p=f'(v)=\ln v+1$ ו־$g(p)=pv-f(v)$.
+      - kind: manipulation
+        text: "$v=e^{p-1}$, ולכן $g=pe^{p-1}-e^{p-1}(p-1)=e^{p-1}$. גזירה:
+          $g'=e^{p-1}=v$, ו־$g''f''=e^{p-1}\\cdot\\frac1v=1$."
+      - kind: result
+        text: $g(p)=e^{p-1}$. עבור $p=1$ מתקבלים $v=1$ ו־$g(1)=1$.
 challenge: []

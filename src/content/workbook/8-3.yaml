@@ -3,15 +3,230 @@ practice:
   - id: W-8.3-01
     objectives:
       - OBJ-8.3-1
+    level: basic
+    prompt: עבור $H=p^2/(2m)+V(q)$ עם $m=2$ ו־$p=6$, מהו $\dot q$?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: $\dot q=\partial H/\partial p=p/m$.
+      - kind: result
+        text: "$\\dot q=6/2=3$: המשוואה הראשונה מחזירה את הקשר בין התנע למהירות."
+  - id: W-8.3-02
+    objectives:
+      - OBJ-8.3-1
+    level: basic
+    prompt: עבור $H=p^2/2+5q^2$, מהו $\dot p$ בנקודה $q=0.4$?
+    answer: $-4$
+    solution:
+      - kind: reasoning
+        text: $\dot p=-\partial H/\partial q=-10q$.
+      - kind: result
+        text: $\dot p=-10\cdot0.4=-4$. הסימן המינוס הופך את שיפוע הפוטנציאל לכוח המחזיר.
+  - id: W-8.3-03
+    objectives:
+      - OBJ-8.3-2
     level: mid
-    prompt: עבור $H=p^2/4+3q^2$ חשבו את קצב שינוי התנע כאשר $q=x$. פתחו ביטוי כללי
-      והציבו $x=7$.
-    answer: $-42$
+    prompt: חלקיק במסה $1$ נע עם $H=\frac{p_r^2}{2}+\frac{p_\phi^2}{2r^2}-\frac1r$.
+      נתון $p_\phi=2$ ו־$r=4$. מהי המהירות הזוויתית $\dot\phi$?
+    answer: $0.125$
+    solution:
+      - kind: reasoning
+        text: $\dot\phi=\partial H/\partial p_\phi=p_\phi/r^2$.
+      - kind: result
+        text: $\dot\phi=2/16=0.125$. מכיוון ש־$\phi$ אינה מופיעה ב־$H$, גם $\dot
+          p_\phi=0$ והתנע הזוויתי נשמר.
+  - id: W-8.3-04
+    objectives:
+      - OBJ-8.3-2
+    level: bagrut
+    prompt: מריצים מתנד $H=(p^2+q^2)/2$ בשיטת אוילר המפורשת בצעד $\Delta t=0.1$. פי
+      כמה גדלה האנרגיה אחרי $100$ צעדים?
+    answer: $2.705$
+    solution:
+      - kind: reasoning
+        text: בכל צעד $q^2+p^2$ מוכפל ב־$1+\Delta t^2$.
+      - kind: result
+        text: "$(1.01)^{100}\\approx2.705$: אחרי $10$ יחידות זמן בלבד האנרגיה כמעט פי
+          שלושה."
+  - id: W-8.3-05
+    objectives:
+      - OBJ-8.3-2
+    level: bagrut
+    prompt: נתון $H=\frac{p^2}{2}+\frac12k(t)q^2$ עם $k(t)=1+t$. מהו $dH/dt$ לאורך
+      התנועה ברגע שבו $q=2$?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: לאורך פתרון $dH/dt=\partial H/\partial t=\tfrac12\dot k\,q^2$.
+      - kind: result
+        text: $\tfrac12\cdot1\cdot2^2=2$. התרומות של שינוי $q$ ו־$p$ מתבטלות זו בזו,
+          ונשארת רק התלות המפורשת.
+  - id: W-8.3-06
+    level: bagrut
+    objectives:
+      - OBJ-8.3-1
+      - OBJ-8.3-2
+    prompt: חרוז במסה $m$ נע ללא חיכוך על מוט אופקי שמסתובב במהירות זוויתית קבועה
+      $\omega$ סביב ציר אנכי דרך קצהו. הקואורדינטה היא המרחק $r$ מן הציר,
+      והלגרנז׳יאן הוא $L=\tfrac12m(\dot r^2+\omega^2r^2)$. בנו את ההמילטוניאן,
+      כתבו את משוואות המילטון ופתרו אותן כשהחרוז משוחרר ממנוחה יחסית למוט במרחק
+      $r_0$. בדקו אם $H$ נשמר ואם האנרגיה הקינטית $E=\tfrac12m(\dot
+      r^2+\omega^2r^2)$ נשמרת. הסבירו את ההבדל.
+    answer: "$r(t)=r_0\\cosh\\omega t$ ו־$p(t)=m\\omega r_0\\sinh\\omega t$: החרוז
+      מתרחק מן הציר בקצב מעריכי. $H=-\\tfrac12m\\omega^2r_0^2$ קבוע, אבל
+      $E=\\tfrac12m\\omega^2r_0^2\\cosh2\\omega t$ גדלה. המנוע שמסובב את המוט
+      מפעיל כוח ניצב על החרוז ומבצע עליו עבודה, ולכן ההמילטוניאן השמור אינו
+      האנרגיה."
     solution:
       - kind: law
-        text: $\dot q=H_p,\quad\dot p=-H_q$
+        text: $p=m\dot r$ ולכן $H=\frac{p^2}{2m}-\tfrac12m\omega^2r^2$. המשוואות הן
+          $\dot r=p/m$ ו־$\dot p=m\omega^2r$, ולכן $\ddot r=\omega^2r$.
       - kind: manipulation
-        text: $\dot p=-\partial_q(3q^2)=-6x$
+        text: "$r(t)=r_0\\cosh\\omega t$ ו־$p(t)=m\\omega r_0\\sinh\\omega t$: החרוז
+          מתרחק מן הציר בקצב מעריכי. $H$ אינו תלוי במפורש בזמן, ולכן
+          $dH/dt=\\partial H/\\partial t=0$. לעומת זאת $E=H+m\\omega^2r^2$,
+          ו־$r$ גדל בזמן."
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $-42$.
+        text: $H=-\tfrac12m\omega^2r_0^2$ קבוע, אבל
+          $E=\tfrac12m\omega^2r_0^2\cosh2\omega t$ גדלה. המנוע שמסובב את המוט
+          מפעיל כוח ניצב על החרוז ומבצע עליו עבודה, ולכן ההמילטוניאן השמור אינו
+          האנרגיה.
+  - prompt: למטוטלת במסה $m$ ובאורך $\ell$ הלגרנז׳יאן הוא
+      $L=\tfrac12m\ell^2\dot\theta^2+mg\ell\cos\theta$. בנו את $H$, כתבו את
+      משוואות המילטון וגזרו מהן משוואה מסדר שני.
+    level: mid
+    answer: "$\\ddot\\theta=-\\frac g\\ell\\sin\\theta$: משוואת המטוטלת מפרק 2,
+      מפוצלת לשתי משוואות מסדר ראשון."
+    solution:
+      - kind: law
+        text: $p_\theta=m\ell^2\dot\theta$ ולכן
+          $H=\frac{p_\theta^2}{2m\ell^2}-mg\ell\cos\theta$.
+      - kind: manipulation
+        text: $\dot\theta=\frac{p_\theta}{m\ell^2}$ ו־$\dot p_\theta=-mg\ell\sin\theta$.
+          גוזרים את המשוואה הראשונה לפי הזמן ומציבים בה את השנייה.
+      - kind: result
+        text: "$\\ddot\\theta=-\\frac g\\ell\\sin\\theta$: משוואת המטוטלת מפרק 2, מפוצלת
+          לשתי משוואות מסדר ראשון."
+    id: W-8.3-07
+    objectives:
+      - OBJ-8.3-1
+      - OBJ-8.3-2
+  - prompt: חלקיק במסה $m$ בפוטנציאל $V(r)$ מתואר על ידי
+      $H=\frac{p_r^2}{2m}+\frac{p_\phi^2}{2mr^2}+V(r)$. כתבו את ארבע משוואות
+      המילטון וזהו את הכוח הצנטריפוגלי.
+    level: mid
+    answer: עם $\ell=p_\phi$ קבוע מתקבל $m\ddot r=\frac{\ell^2}{mr^3}-V'(r)$,
+      המשוואה הרדיאלית מפרק 5. האיבר $\ell^2/(mr^3)$ הוא הכוח הצנטריפוגלי שנובע
+      מן הפוטנציאל האפקטיבי.
+    solution:
+      - kind: law
+        text: $\dot q_i=\partial H/\partial p_i$ ו־$\dot p_i=-\partial H/\partial q_i$
+          לכל אחד מהזוגות $(r,p_r)$ ו־$(\phi,p_\phi)$.
+      - kind: manipulation
+        text: $\dot r=p_r/m$, $\dot\phi=p_\phi/(mr^2)$, $\dot p_\phi=0$ ו־$\dot
+          p_r=\frac{p_\phi^2}{mr^3}-V'(r)$.
+      - kind: result
+        text: עם $\ell=p_\phi$ קבוע מתקבל $m\ddot r=\frac{\ell^2}{mr^3}-V'(r)$, המשוואה
+          הרדיאלית מפרק 5. האיבר $\ell^2/(mr^3)$ הוא הכוח הצנטריפוגלי שנובע מן
+          הפוטנציאל האפקטיבי.
+    id: W-8.3-08
+    objectives:
+      - OBJ-8.3-1
+      - OBJ-8.3-2
+  - prompt: עבור $H=\frac{(\mathbf p-e\mathbf A)^2}{2m}$ עם $\mathbf
+      A=\tfrac12B(-y,x,0)$, מצאו את $\dot x$, $\dot y$ ו־$\dot p_x$ והראו שמתקבל
+      כוח לורנץ.
+    level: bagrut
+    answer: $m\ddot x=\frac{d}{dt}(p_x+\tfrac12eBy)=\tfrac12eB\dot y+\tfrac12eB\dot
+      y=eB\dot y$, שהוא רכיב $x$ של $e\mathbf v\times\mathbf B$. התנע הקנוני
+      $p_x$ אינו התנע המכני $m\dot x$.
+    solution:
+      - kind: law
+        text: $\dot x=\partial H/\partial p_x$ ו־$\dot p_x=-\partial H/\partial x$, כאשר
+          $H=\frac{(p_x+\frac12eBy)^2+(p_y-\frac12eBx)^2+p_z^2}{2m}$.
+      - kind: manipulation
+        text: $\dot x=(p_x+\tfrac12eBy)/m$ ו־$\dot y=(p_y-\tfrac12eBx)/m$. רק האיבר השני
+          תלוי ב־$x$, ולכן $\dot
+          p_x=\frac{1}{m}(p_y-\tfrac12eBx)\cdot\tfrac12eB=\tfrac12eB\dot y$.
+      - kind: result
+        text: $m\ddot x=\frac{d}{dt}(p_x+\tfrac12eBy)=\tfrac12eB\dot y+\tfrac12eB\dot
+          y=eB\dot y$, שהוא רכיב $x$ של $e\mathbf v\times\mathbf B$. התנע הקנוני
+          $p_x$ אינו התנע המכני $m\dot x$.
+    id: W-8.3-09
+    objectives:
+      - OBJ-8.3-1
+      - OBJ-8.3-2
+  - prompt: נתון $H=\frac{p^2}{2m}+\frac12m\omega^2q^2-qF\cos\Omega t$. חשבו את
+      $dH/dt$ לאורך התנועה בשתי דרכים.
+    level: bagrut
+    answer: $\frac{dH}{dt}=qF\Omega\sin\Omega t$. ההמילטוניאן משתנה רק דרך הכוח
+      החיצוני שתלוי בזמן. שימו לב שזה אינו ההספק $F\cos\Omega t\,\dot q$ של
+      הכוח, כי $H$ כולל גם את האיבר $-qF\cos\Omega t$.
+    solution:
+      - kind: law
+        text: $\frac{dH}{dt}=\frac{\partial H}{\partial q}\dot q+\frac{\partial
+          H}{\partial p}\dot p+\frac{\partial H}{\partial t}$.
+      - kind: manipulation
+        text: "מציבים את משוואות המילטון: $\\frac{\\partial H}{\\partial
+          q}\\frac{\\partial H}{\\partial p}+\\frac{\\partial H}{\\partial
+          p}\\left(-\\frac{\\partial H}{\\partial q}\\right)=0$. נשאר רק
+          $\\frac{\\partial H}{\\partial t}=qF\\Omega\\sin\\Omega t$."
+      - kind: result
+        text: $\frac{dH}{dt}=qF\Omega\sin\Omega t$. ההמילטוניאן משתנה רק דרך הכוח
+          החיצוני שתלוי בזמן. שימו לב שזה אינו ההספק $F\cos\Omega t\,\dot q$ של
+          הכוח, כי $H$ כולל גם את האיבר $-qF\cos\Omega t$.
+    id: W-8.3-10
+    objectives:
+      - OBJ-8.3-1
+      - OBJ-8.3-2
+  - prompt: הראו שדרישת סטציונריות של $S=\int_{t_1}^{t_2}(p\dot q-H)\,dt$ לשינויים
+      בלתי תלויים של $p$ ו־$q$, כאשר רק $\delta q(t_1)=\delta q(t_2)=0$, נותנת
+      את משוואות המילטון.
+    level: bagrut
+    answer: $\delta S=\int\left[\delta p\left(\dot q-\frac{\partial H}{\partial
+      p}\right)-\delta q\left(\dot p+\frac{\partial H}{\partial
+      q}\right)\right]dt=0$ לכל $\delta p$ ו־$\delta q$, ולכן $\dot q=\partial
+      H/\partial p$ ו־$\dot p=-\partial H/\partial q$.
+    solution:
+      - kind: law
+        text: $\delta S=\int\left[\delta p\,\dot q+p\,\delta\dot q-\frac{\partial
+          H}{\partial q}\delta q-\frac{\partial H}{\partial p}\delta
+          p\right]dt$.
+      - kind: manipulation
+        text: אינטגרציה בחלקים נותנת $\int p\,\delta\dot q\,dt=\big[p\,\delta
+          q\big]_{t_1}^{t_2}-\int\dot p\,\delta q\,dt$, ואיבר הקצה מתאפס.
+      - kind: result
+        text: $\delta S=\int\left[\delta p\left(\dot q-\frac{\partial H}{\partial
+          p}\right)-\delta q\left(\dot p+\frac{\partial H}{\partial
+          q}\right)\right]dt=0$ לכל $\delta p$ ו־$\delta q$, ולכן $\dot
+          q=\partial H/\partial p$ ו־$\dot p=-\partial H/\partial q$.
+    id: W-8.3-11
+    objectives:
+      - OBJ-8.3-1
+      - OBJ-8.3-2
+  - id: W-8.3-12
+    level: bagrut
+    objectives:
+      - OBJ-8.3-1
+      - OBJ-8.3-2
+    prompt: חלקיק טעון במסה $m$ ובמטען $e$ נע במישור $xy$ בשדה מגנטי אחיד
+      $B\hat{\mathbf z}$ בכיול לנדאו $\mathbf A=(-By,0,0)$, ולכן
+      $H=\frac{(p_x+eBy)^2+p_y^2}{2m}$. כתבו את משוואות המילטון, הראו ש־$p_x$
+      נשמר ומצאו את תדירות התנועה ואת מרכז המסלול $y_0$.
+    answer: "התנועה ב־$y$ היא תנודה הרמונית בתדירות הציקלוטרון $\\omega_c=eB/m$ סביב
+      $y_0=-p_x/(eB)$, ו־$\\dot x=\\omega_c(y-y_0)$: מסלול מעגלי שמרכזו נקבע על
+      ידי התנע הקנוני השמור $p_x$, שאינו $m\\dot x$."
+    solution:
+      - kind: law
+        text: $\dot q_i=\partial H/\partial p_i$ ו־$\dot p_i=-\partial H/\partial q_i$;
+          קואורדינטה שאינה מופיעה ב־$H$ היא ציקלית.
+      - kind: manipulation
+        text: $x$ אינה מופיעה ב־$H$, ולכן $\dot p_x=0$. $\dot y=p_y/m$ ו־$\dot
+          p_y=-\frac{eB}{m}(p_x+eBy)$, ולכן $\ddot
+          y=-\left(\frac{eB}{m}\right)^2\left(y+\frac{p_x}{eB}\right)$. בנוסף
+          $\dot x=\frac{p_x+eBy}{m}$.
+      - kind: result
+        text: "התנועה ב־$y$ היא תנודה הרמונית בתדירות הציקלוטרון $\\omega_c=eB/m$ סביב
+          $y_0=-p_x/(eB)$, ו־$\\dot x=\\omega_c(y-y_0)$: מסלול מעגלי שמרכזו נקבע
+          על ידי התנע הקנוני השמור $p_x$, שאינו $m\\dot x$."
 challenge: []

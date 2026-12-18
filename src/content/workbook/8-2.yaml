@@ -3,14 +3,206 @@ practice:
   - id: W-8.2-01
     objectives:
       - OBJ-8.2-1
+    level: basic
+    prompt: עבור $L=\tfrac12m\dot q^2-\tfrac12kq^2$ עם $m=2$ ו־$k=8$ חשבו את $H$
+      בנקודה $q=1$, $p=4$.
+    answer: $8$
+    solution:
+      - kind: reasoning
+        text: $p=m\dot q$, ולכן $H=p^2/2m+kq^2/2$.
+      - kind: result
+        text: $H=16/4+8/2=4+4=8$.
+  - id: W-8.2-02
+    objectives:
+      - OBJ-8.2-1
+    level: basic
+    prompt: חלקיק במסה $m=2$ נע במישור. ברגע מסוים $r=3$ ו־$\dot\phi=0.5$. מהו התנע
+      הקנוני $p_\phi$?
+    answer: $9$
+    solution:
+      - kind: reasoning
+        text: $p_\phi=\partial L/\partial\dot\phi=mr^2\dot\phi$.
+      - kind: result
+        text: $p_\phi=2\cdot9\cdot0.5=9$. התנע הקנוני הצמוד לזווית הוא התנע הזוויתי.
+  - id: W-8.2-03
+    objectives:
+      - OBJ-8.2-2
     level: mid
-    prompt: עבור $L=v^2+2v$ חשבו המילטוניאן כאשר $p=x$. פתחו ביטוי כללי והציבו $x=7$.
-    answer: $6.25$
+    prompt: עבור $L=\tfrac12\dot q^2+3\dot q$ במסה יחידה חשבו את המהירות כאשר התנע
+      הקנוני הוא $p=5$.
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: $p=\dot q+3$.
+      - kind: result
+        text: $\dot q=p-3=2$. התנע הקנוני גדול מן התנע המכני $m\dot q=2$ בשלוש יחידות.
+  - id: W-8.2-04
+    objectives:
+      - OBJ-8.2-2
+    level: bagrut
+    prompt: חרוז במסה 1 על חישוק ברדיוס 1 המסתובב במהירות זוויתית $\Omega=2$. חשבו
+      $E-H$ כאשר $\theta=\pi/2$.
+    answer: $4$
+    solution:
+      - kind: reasoning
+        text: $E-H=2T_0=mR^2\Omega^2\sin^2\theta$.
+      - kind: result
+        text: $E-H=1\cdot1\cdot4\cdot1=4$.
+  - id: W-8.2-05
+    objectives:
+      - OBJ-8.2-2
+    level: bagrut
+    prompt: חרוז על חישוק מסתובב עם $g/R=1$ ו־$\Omega^2=2$. מהי זווית שיווי המשקל
+      שאינה בתחתית, במעלות?
+    answer: $60$
+    solution:
+      - kind: reasoning
+        text: "גזרו את הפוטנציאל האפקטיבי:
+          $\\sin\\theta\\,(g/R-\\Omega^2\\cos\\theta)=0$."
+      - kind: result
+        text: $\cos\theta^*=g/(R\Omega^2)=1/2$, ולכן $\theta^*=60^\circ$.
+  - id: W-8.2-06
+    level: bagrut
+    objectives:
+      - OBJ-8.2-1
+      - OBJ-8.2-2
+    prompt: חרוז במסה $m$ מושחל על חישוק ברדיוס $R$ המסתובב סביב הקוטר האנכי במהירות
+      זוויתית קבועה $\Omega$. הזווית $\theta$ נמדדת מן התחתית. בנו את
+      ההמילטוניאן $H(\theta,p_\theta)$ ובדקו אם הוא שווה לאנרגיה הכוללת. קבעו
+      אילו גדלים נשמרים ומצאו את נקודות שיווי המשקל.
+    answer: $H=\frac{p_\theta^2}{2mR^2}-\tfrac12mR^2\Omega^2\sin^2\theta-mgR\cos\theta$.
+      הוא שונה מ־$E$ בגודל $mR^2\Omega^2\sin^2\theta$. $H$ נשמר ו־$E$ לא. נקודות
+      שיווי המשקל הן $\theta=0$ ו־$\theta=\pi$, ואם $\Omega^2>g/R$ גם
+      $\cos\theta^*=g/(R\Omega^2)$.
     solution:
       - kind: law
-        text: $H=\sum_i p_i\dot q_i-L$
+        text: $L=\tfrac12mR^2(\dot\theta^2+\Omega^2\sin^2\theta)+mgR\cos\theta$, ולכן
+          $p_\theta=mR^2\dot\theta$ ו־$H=p_\theta\dot\theta-L$.
       - kind: manipulation
-        text: $p=2v+2\Rightarrow H=(x-2)^2/4$
+        text: $H=\frac{p_\theta^2}{2mR^2}-\tfrac12mR^2\Omega^2\sin^2\theta-mgR\cos\theta$.
+          הוא שונה מ־$E$ בגודל $mR^2\Omega^2\sin^2\theta$. $\partial H/\partial
+          t=0$ ולכן $H$ נשמר. $E$ אינו נשמר כי המנוע מפעיל מומנט. נגזרת
+          הפוטנציאל האפקטיבי מתאפסת כאשר
+          $\sin\theta\,(g-R\Omega^2\cos\theta)=0$.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $6.25$.
+        text: $H$ נשמר ו־$E$ לא. נקודות שיווי המשקל הן $\theta=0$ ו־$\theta=\pi$, ואם
+          $\Omega^2>g/R$ גם $\cos\theta^*=g/(R\Omega^2)$.
+  - prompt: "חלקיק במסה $m$ על כדור ברדיוס $\\ell$ בשדה כובד:
+      $L=\\tfrac12m\\ell^2(\\dot\\theta^2+\\sin^2\\theta\\,\\dot\\phi^2)+mg\\ell\
+      \\cos\\theta$. בנו את $H$."
+    level: mid
+    answer: $H=\frac{p_\theta^2}{2m\ell^2}+\frac{p_\phi^2}{2m\ell^2\sin^2\theta}-mg\ell\cos\theta$.
+      הזווית $\phi$ ציקלית, $p_\phi$ נשמר, והבעיה מצטמצמת לדרגת חופש אחת.
+    solution:
+      - kind: law
+        text: $p_\theta=m\ell^2\dot\theta$ ו־$p_\phi=m\ell^2\sin^2\theta\,\dot\phi$.
+          האנרגיה הקינטית ריבועית והאילוץ אינו תלוי בזמן.
+      - kind: manipulation
+        text: "נהפוך: $\\dot\\theta=p_\\theta/m\\ell^2$
+          ו־$\\dot\\phi=p_\\phi/(m\\ell^2\\sin^2\\theta)$, ולכן $H=T+V$."
+      - kind: result
+        text: $H=\frac{p_\theta^2}{2m\ell^2}+\frac{p_\phi^2}{2m\ell^2\sin^2\theta}-mg\ell\cos\theta$.
+          הזווית $\phi$ ציקלית, $p_\phi$ נשמר, והבעיה מצטמצמת לדרגת חופש אחת.
+    id: W-8.2-07
+    objectives:
+      - OBJ-8.2-1
+      - OBJ-8.2-2
+  - prompt: בכיול $\mathbf A=\tfrac12B(-y,x,0)$ הלגרנז׳יאן הוא $L=\tfrac12m(\dot
+      x^2+\dot y^2)+\tfrac12eB(x\dot y-y\dot x)$. בנו את $H$.
+    level: mid
+    answer: $H=\frac{(p_x+\frac12eBy)^2+(p_y-\frac12eBx)^2}{2m}$. זוהי האנרגיה
+      הקינטית בלבד, כי הכוח המגנטי אינו מבצע עבודה.
+    solution:
+      - kind: law
+        text: $p_x=m\dot x-\tfrac12eBy$ ו־$p_y=m\dot y+\tfrac12eBx$.
+      - kind: manipulation
+        text: $\dot x=(p_x+\tfrac12eBy)/m$ ו־$\dot y=(p_y-\tfrac12eBx)/m$. האיבר
+          הליניארי מתבטל בהפרש $p_x\dot x+p_y\dot y-L$.
+      - kind: result
+        text: $H=\frac{(p_x+\frac12eBy)^2+(p_y-\frac12eBx)^2}{2m}$. זוהי האנרגיה הקינטית
+          בלבד, כי הכוח המגנטי אינו מבצע עבודה.
+    id: W-8.2-08
+    objectives:
+      - OBJ-8.2-1
+      - OBJ-8.2-2
+  - prompt: נתון $L=\tfrac12(3\dot q_1^2+2\dot q_1\dot q_2+\dot q_2^2)-V(q_1,q_2)$.
+      בנו את $H$.
+    level: bagrut
+    answer: $H=\tfrac14\big(p_1^2-2p_1p_2+3p_2^2\big)+V(q_1,q_2)$. הצימוד הקינטי בין
+      המהירויות הופך לצימוד בסימן הפוך בין התנעים.
+    solution:
+      - kind: law
+        text: $\mathbf p=M\dot{\mathbf q}$ עם $M=\begin{pmatrix}3&1\\1&1\end{pmatrix}$
+          ו־$\det M=2\ne0$.
+      - kind: manipulation
+        text: $M^{-1}=\tfrac12\begin{pmatrix}1&-1\\-1&3\end{pmatrix}$
+          ו־$H=\tfrac12\mathbf p^TM^{-1}\mathbf p+V$.
+      - kind: result
+        text: $H=\tfrac14\big(p_1^2-2p_1p_2+3p_2^2\big)+V(q_1,q_2)$. הצימוד הקינטי בין
+          המהירויות הופך לצימוד בסימן הפוך בין התנעים.
+    id: W-8.2-09
+    objectives:
+      - OBJ-8.2-1
+      - OBJ-8.2-2
+  - prompt: נתון $L=\dot q_1q_2-\tfrac12(q_1^2+q_2^2)$, ליניארי במהירות. נסו לבנות $H$.
+    level: bagrut
+    answer: "הלגרנז׳יאן מנוון: ההמילטוניאן מוגדר רק יחד עם אילוצים על מרחב הפאזה,
+      וזו שיטת דיראק. כך קורה בכל לגרנז׳יאן מסדר ראשון במהירויות."
+    solution:
+      - kind: law
+        text: $p_1=q_2$ ו־$p_2=0$. התנעים אינם תלויים במהירויות ומטריצת הנגזרות השניות
+          היא אפס.
+      - kind: manipulation
+        text: אי אפשר לבטא את $\dot q_1$ באמצעות התנעים. הביטוי $p_1\dot
+          q_1-L=\tfrac12(q_1^2+q_2^2)$ אמנם אינו תלוי במהירות, אבל מתווספים לו
+          האילוצים $p_1-q_2=0$ ו־$p_2=0$.
+      - kind: result
+        text: "הלגרנז׳יאן מנוון: ההמילטוניאן מוגדר רק יחד עם אילוצים על מרחב הפאזה, וזו
+          שיטת דיראק. כך קורה בכל לגרנז׳יאן מסדר ראשון במהירויות."
+    id: W-8.2-10
+    objectives:
+      - OBJ-8.2-1
+      - OBJ-8.2-2
+  - prompt: "חלקיק חופשי במסה $m$ מתואר בקואורדינטות של מערכת המסתובבת במהירות
+      זוויתית $\\Omega$: $L=\\tfrac12m\\big[(\\dot x-\\Omega y)^2+(\\dot
+      y+\\Omega x)^2\\big]$. בנו את $H$ והשוו לאנרגיה."
+    level: bagrut
+    answer: $H=E-\Omega L_z$ עם $L_z=xp_y-yp_x$. ההמילטוניאן הנשמר במערכת המסתובבת
+      הוא צירוף של האנרגיה והתנע הזוויתי.
+    solution:
+      - kind: law
+        text: $p_x=m(\dot x-\Omega y)$ ו־$p_y=m(\dot y+\Omega x)$. אלה רכיבי התנע
+          במעבדה.
+      - kind: manipulation
+        text: $\dot x=p_x/m+\Omega y$ ו־$\dot y=p_y/m-\Omega x$, ולכן $H=p_x\dot
+          x+p_y\dot y-L=\frac{p_x^2+p_y^2}{2m}+\Omega(yp_x-xp_y)$.
+      - kind: result
+        text: $H=E-\Omega L_z$ עם $L_z=xp_y-yp_x$. ההמילטוניאן הנשמר במערכת המסתובבת הוא
+          צירוף של האנרגיה והתנע הזוויתי.
+    id: W-8.2-11
+    objectives:
+      - OBJ-8.2-1
+      - OBJ-8.2-2
+  - id: W-8.2-12
+    level: bagrut
+    objectives:
+      - OBJ-8.2-1
+      - OBJ-8.2-2
+    prompt: חלקיק במסה $m$ נע בלי חיכוך על משטח הפרבולואיד $z=\tfrac12ar^2$ בשדה
+      כובד אחיד. בנו את $H(r,\phi,p_r,p_\phi)$, מצאו את הגדלים הנשמרים ואת
+      הרדיוס של מסלול מעגלי עם תנע זוויתי $p_\phi$.
+    answer: $H=\frac{p_r^2}{2m(1+a^2r^2)}+\frac{p_\phi^2}{2mr^2}+\tfrac12mgar^2$.
+      נשמרים $H$ ו־$p_\phi$, והמסלול המעגלי הוא ברדיוס $r^4=p_\phi^2/(m^2ga)$.
+    solution:
+      - kind: law
+        text: $L=\tfrac12m\big[(1+a^2r^2)\dot r^2+r^2\dot\phi^2\big]-\tfrac12mgar^2$,
+          ולכן $p_r=m(1+a^2r^2)\dot r$ ו־$p_\phi=mr^2\dot\phi$.
+      - kind: manipulation
+        text: "האילוץ אינו תלוי בזמן ולכן $H=T+V$. במסלול מעגלי $p_r=0$ ונגזרת הפוטנציאל
+          האפקטיבי $\\frac{p_\\phi^2}{2mr^2}+\\tfrac12mgar^2$ מתאפסת:
+          $-\\frac{p_\\phi^2}{mr^3}+mgar=0$."
+      - kind: result
+        text: $H=\frac{p_r^2}{2m(1+a^2r^2)}+\frac{p_\phi^2}{2mr^2}+\tfrac12mgar^2$.
+          נשמרים $H$ ו־$p_\phi$, והמסלול המעגלי הוא ברדיוס
+          $r^4=p_\phi^2/(m^2ga)$.
 challenge: []

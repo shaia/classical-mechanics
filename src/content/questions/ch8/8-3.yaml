@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-8.3-1
+      - OBJ-8.3-2
     qualitative: true
     prompt: עבור $H=p^2/4+3q^2$ חשבו את קצב שינוי התנע כאשר $q=x$. איזו משוואה
       מתאימה כנקודת מוצא?
@@ -26,6 +27,46 @@ questions:
     explanation: בדיפרנציאל של התמרת לז׳נדר מתבטלים האיברים המכילים שינוי במהירות.
       מקדם שינוי התנע הוא המהירות ומקדם שינוי המקום הוא מינוס קצב שינוי התנע. כך
       מתקבל זוג משוואות מסדר ראשון.
+  - type: numeric
+    id: Q-8.3-calc0
+    objectives: *a1
+    level: basic
+    prompt: עבור $H=p^2/4+3q^2$ חשבו את קצב שינוי התנע כאשר $q=x$. הציבו $x=2$.
+    answer: -12
+    unit: ""
+    hints:
+      - $\dot q=H_p,\quad\dot p=-H_q$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $-12$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\dot p=-\partial_q(3q^2)=-6x$.
+    explanation: $\dot q=H_p,\quad\dot p=-H_q$ $\dot p=-\partial_q(3q^2)=-6x$ בהצבת
+      $x=2$ מתקבלת התוצאה $-12$.
+  - id: Q-8.3-extra1
+    type: numeric
+    objectives:
+      - OBJ-8.3-1
+    prompt: עבור $H=p^2/(2m)+V(q)$ עם $m=2$ ו־$p=6$, מהו $\dot q$?
+    answer: 3
+    unit: ""
+    hints:
+      - $\dot q=\partial H/\partial p=p/m$.
+    level: basic
+    correctFeedback: "נכון. $\\dot q=6/2=3$: המשוואה הראשונה מחזירה את הקשר בין התנע למהירות."
+    wrongFeedback: $\dot q=\partial H/\partial p=p/m$.
+    explanation: "$\\dot q=6/2=3$: המשוואה הראשונה מחזירה את הקשר בין התנע למהירות."
+  - id: Q-8.3-extra2
+    type: numeric
+    objectives:
+      - OBJ-8.3-1
+    prompt: עבור $H=p^2/2+5q^2$, מהו $\dot p$ בנקודה $q=0.4$?
+    answer: -4
+    unit: ""
+    hints:
+      - $\dot p=-\partial H/\partial q=-10q$.
+    level: basic
+    correctFeedback: נכון. $\dot p=-10\cdot0.4=-4$. הסימן המינוס הופך את שיפוע
+      הפוטנציאל לכוח המחזיר.
+    wrongFeedback: $\dot p=-\partial H/\partial q=-10q$.
+    explanation: $\dot p=-10\cdot0.4=-4$. הסימן המינוס הופך את שיפוע הפוטנציאל לכוח המחזיר.
   - id: Q-8.3-concept
     objectives: *a1
     type: mc
@@ -44,19 +85,6 @@ questions:
           במהירות. מקדם שינוי התנע הוא המהירות ומקדם שינוי המקום הוא מינוס קצב
           שינוי התנע. כך מתקבל זוג משוואות מסדר ראשון.
   - type: numeric
-    id: Q-8.3-calc0
-    objectives: *a1
-    level: basic
-    prompt: עבור $H=p^2/4+3q^2$ חשבו את קצב שינוי התנע כאשר $q=x$. הציבו $x=2$.
-    answer: -12
-    unit: ""
-    hints:
-      - $\dot q=H_p,\quad\dot p=-H_q$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $-12$.
-    wrongFeedback: בדקו את ההצבה בביטוי $\dot p=-\partial_q(3q^2)=-6x$.
-    explanation: $\dot q=H_p,\quad\dot p=-H_q$ $\dot p=-\partial_q(3q^2)=-6x$ בהצבת
-      $x=2$ מתקבלת התוצאה $-12$.
-  - type: numeric
     id: Q-8.3-calc1
     objectives: *a1
     level: mid
@@ -69,6 +97,22 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $\dot p=-\partial_q(3q^2)=-6x$.
     explanation: $\dot q=H_p,\quad\dot p=-H_q$ $\dot p=-\partial_q(3q^2)=-6x$ בהצבת
       $x=5$ מתקבלת התוצאה $-30$.
+  - id: Q-8.3-extra3
+    type: numeric
+    objectives:
+      - OBJ-8.3-2
+    prompt: חלקיק במסה $1$ נע עם $H=\frac{p_r^2}{2}+\frac{p_\phi^2}{2r^2}-\frac1r$.
+      נתון $p_\phi=2$ ו־$r=4$. מהי המהירות הזוויתית $\dot\phi$?
+    answer: 0.125
+    unit: ""
+    hints:
+      - $\dot\phi=\partial H/\partial p_\phi=p_\phi/r^2$.
+    level: mid
+    correctFeedback: נכון. $\dot\phi=2/16=0.125$. מכיוון ש־$\phi$ אינה מופיעה ב־$H$,
+      גם $\dot p_\phi=0$ והתנע הזוויתי נשמר.
+    wrongFeedback: $\dot\phi=\partial H/\partial p_\phi=p_\phi/r^2$.
+    explanation: $\dot\phi=2/16=0.125$. מכיוון ש־$\phi$ אינה מופיעה ב־$H$, גם $\dot
+      p_\phi=0$ והתנע הזוויתי נשמר.
   - type: numeric
     id: Q-8.3-change
     objectives: *a1
@@ -80,3 +124,35 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $\dot p=-\partial_q(3q^2)=-6x$ הערך הסופי הוא $-36$ וההתחלתי $-6$.
+  - id: Q-8.3-extra4
+    type: numeric
+    objectives:
+      - OBJ-8.3-2
+    prompt: מריצים מתנד $H=(p^2+q^2)/2$ בשיטת אוילר המפורשת בצעד $\Delta t=0.1$. פי
+      כמה גדלה האנרגיה אחרי $100$ צעדים?
+    answer: 2.705
+    unit: ""
+    hints:
+      - בכל צעד $q^2+p^2$ מוכפל ב־$1+\Delta t^2$.
+    level: bagrut
+    correctFeedback: "נכון. $(1.01)^{100}\\approx2.705$: אחרי $10$ יחידות זמן בלבד
+      האנרגיה כמעט פי שלושה."
+    wrongFeedback: בכל צעד $q^2+p^2$ מוכפל ב־$1+\Delta t^2$.
+    explanation: "$(1.01)^{100}\\approx2.705$: אחרי $10$ יחידות זמן בלבד האנרגיה
+      כמעט פי שלושה."
+  - id: Q-8.3-extra5
+    type: numeric
+    objectives:
+      - OBJ-8.3-2
+    prompt: נתון $H=\frac{p^2}{2}+\frac12k(t)q^2$ עם $k(t)=1+t$. מהו $dH/dt$ לאורך
+      התנועה ברגע שבו $q=2$?
+    answer: 2
+    unit: ""
+    hints:
+      - לאורך פתרון $dH/dt=\partial H/\partial t=\tfrac12\dot k\,q^2$.
+    level: bagrut
+    correctFeedback: נכון. $\tfrac12\cdot1\cdot2^2=2$. התרומות של שינוי $q$ ו־$p$
+      מתבטלות זו בזו, ונשארת רק התלות המפורשת.
+    wrongFeedback: לאורך פתרון $dH/dt=\partial H/\partial t=\tfrac12\dot k\,q^2$.
+    explanation: $\tfrac12\cdot1\cdot2^2=2$. התרומות של שינוי $q$ ו־$p$ מתבטלות זו
+      בזו, ונשארת רק התלות המפורשת.

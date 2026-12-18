@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-8.2-1
+      - OBJ-8.2-2
     qualitative: true
     prompt: עבור $L=v^2+2v$ חשבו המילטוניאן כאשר $p=x$. איזו משוואה מתאימה כנקודת מוצא?
     choices:
@@ -26,6 +27,48 @@ questions:
     explanation: מחשבים את התנעים וגוזרים מהם את המהירויות כאשר מטריצת הנגזרות
       השניות לפי המהירויות הפיכה. בנוכחות איבר ליניארי במהירות התנע הקנוני מוזז
       ביחס למכני.
+  - type: numeric
+    id: Q-8.2-calc0
+    objectives: *a1
+    level: basic
+    prompt: עבור $L=v^2+2v$ חשבו המילטוניאן כאשר $p=x$. הציבו $x=2$.
+    answer: 0
+    unit: ""
+    hints:
+      - $H=\sum_i p_i\dot q_i-L$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $0$.
+    wrongFeedback: בדקו את ההצבה בביטוי $p=2v+2\Rightarrow H=(x-2)^2/4$.
+    explanation: $H=\sum_i p_i\dot q_i-L$ $p=2v+2\Rightarrow H=(x-2)^2/4$ בהצבת
+      $x=2$ מתקבלת התוצאה $0$.
+  - id: Q-8.2-extra1
+    type: numeric
+    objectives:
+      - OBJ-8.2-1
+    prompt: עבור $L=\tfrac12m\dot q^2-\tfrac12kq^2$ עם $m=2$ ו־$k=8$ חשבו את $H$
+      בנקודה $q=1$, $p=4$.
+    answer: 8
+    unit: ""
+    hints:
+      - $p=m\dot q$, ולכן $H=p^2/2m+kq^2/2$.
+    level: basic
+    correctFeedback: נכון. $H=16/4+8/2=4+4=8$.
+    wrongFeedback: $p=m\dot q$, ולכן $H=p^2/2m+kq^2/2$.
+    explanation: $H=16/4+8/2=4+4=8$.
+  - id: Q-8.2-extra2
+    type: numeric
+    objectives:
+      - OBJ-8.2-1
+    prompt: חלקיק במסה $m=2$ נע במישור. ברגע מסוים $r=3$ ו־$\dot\phi=0.5$. מהו התנע
+      הקנוני $p_\phi$?
+    answer: 9
+    unit: ""
+    hints:
+      - $p_\phi=\partial L/\partial\dot\phi=mr^2\dot\phi$.
+    level: basic
+    correctFeedback: נכון. $p_\phi=2\cdot9\cdot0.5=9$. התנע הקנוני הצמוד לזווית הוא
+      התנע הזוויתי.
+    wrongFeedback: $p_\phi=\partial L/\partial\dot\phi=mr^2\dot\phi$.
+    explanation: $p_\phi=2\cdot9\cdot0.5=9$. התנע הקנוני הצמוד לזווית הוא התנע הזוויתי.
   - id: Q-8.2-concept
     objectives: *a1
     type: mc
@@ -44,19 +87,6 @@ questions:
           הנגזרות השניות לפי המהירויות הפיכה. בנוכחות איבר ליניארי במהירות התנע
           הקנוני מוזז ביחס למכני.
   - type: numeric
-    id: Q-8.2-calc0
-    objectives: *a1
-    level: basic
-    prompt: עבור $L=v^2+2v$ חשבו המילטוניאן כאשר $p=x$. הציבו $x=2$.
-    answer: 0
-    unit: ""
-    hints:
-      - $H=\sum_i p_i\dot q_i-L$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $0$.
-    wrongFeedback: בדקו את ההצבה בביטוי $p=2v+2\Rightarrow H=(x-2)^2/4$.
-    explanation: $H=\sum_i p_i\dot q_i-L$ $p=2v+2\Rightarrow H=(x-2)^2/4$ בהצבת
-      $x=2$ מתקבלת התוצאה $0$.
-  - type: numeric
     id: Q-8.2-calc1
     objectives: *a1
     level: mid
@@ -69,6 +99,21 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $p=2v+2\Rightarrow H=(x-2)^2/4$.
     explanation: $H=\sum_i p_i\dot q_i-L$ $p=2v+2\Rightarrow H=(x-2)^2/4$ בהצבת
       $x=5$ מתקבלת התוצאה $2.25$.
+  - id: Q-8.2-extra3
+    type: numeric
+    objectives:
+      - OBJ-8.2-2
+    prompt: עבור $L=\tfrac12\dot q^2+3\dot q$ במסה יחידה חשבו את המהירות כאשר התנע
+      הקנוני הוא $p=5$.
+    answer: 2
+    unit: ""
+    hints:
+      - $p=\dot q+3$.
+    level: mid
+    correctFeedback: נכון. $\dot q=p-3=2$. התנע הקנוני גדול מן התנע המכני $m\dot
+      q=2$ בשלוש יחידות.
+    wrongFeedback: $p=\dot q+3$.
+    explanation: $\dot q=p-3=2$. התנע הקנוני גדול מן התנע המכני $m\dot q=2$ בשלוש יחידות.
   - type: numeric
     id: Q-8.2-change
     objectives: *a1
@@ -80,3 +125,33 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $p=2v+2\Rightarrow H=(x-2)^2/4$ הערך הסופי הוא $4$ וההתחלתי $0.25$.
+  - id: Q-8.2-extra4
+    type: numeric
+    objectives:
+      - OBJ-8.2-2
+    prompt: חרוז במסה 1 על חישוק ברדיוס 1 המסתובב במהירות זוויתית $\Omega=2$. חשבו
+      $E-H$ כאשר $\theta=\pi/2$.
+    answer: 4
+    unit: ""
+    hints:
+      - $E-H=2T_0=mR^2\Omega^2\sin^2\theta$.
+    level: bagrut
+    correctFeedback: נכון. $E-H=1\cdot1\cdot4\cdot1=4$.
+    wrongFeedback: $E-H=2T_0=mR^2\Omega^2\sin^2\theta$.
+    explanation: $E-H=1\cdot1\cdot4\cdot1=4$.
+  - id: Q-8.2-extra5
+    type: numeric
+    objectives:
+      - OBJ-8.2-2
+    prompt: חרוז על חישוק מסתובב עם $g/R=1$ ו־$\Omega^2=2$. מהי זווית שיווי המשקל
+      שאינה בתחתית, במעלות?
+    answer: 60
+    unit: ""
+    hints:
+      - "גזרו את הפוטנציאל האפקטיבי:
+        $\\sin\\theta\\,(g/R-\\Omega^2\\cos\\theta)=0$."
+    level: bagrut
+    correctFeedback: נכון. $\cos\theta^*=g/(R\Omega^2)=1/2$, ולכן $\theta^*=60^\circ$.
+    wrongFeedback: "גזרו את הפוטנציאל האפקטיבי:
+      $\\sin\\theta\\,(g/R-\\Omega^2\\cos\\theta)=0$."
+    explanation: $\cos\theta^*=g/(R\Omega^2)=1/2$, ולכן $\theta^*=60^\circ$.

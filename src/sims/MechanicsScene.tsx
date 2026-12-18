@@ -270,6 +270,61 @@ function scene(model:ModelId,x:number,b:number):[string,preact.JSX.Element]|null
    {arrow(200,26,200+26*Math.min(1.6,w),26,accent)}
   </g>]
  }
+ case '8.1-0':{
+  const v=b,k=40*v/Math.sqrt(1-v*v)/110,cx=200+110*v,cy=60+40*Math.sqrt(1-v*v)
+  return ['הגרף של f(v)=−√(1−v²) והמשיק בשיפוע p (כתום)',<g>
+   {path(t=>{const u=-.97+1.94*t;return [200+110*u,60+40*Math.sqrt(1-u*u)]},ink)}
+   {line(cx-60,cy+60*k,cx+60,cy-60*k,accent)}
+   {dot(cx,cy,5,accent)}
+  </g>]
+ }
+ case '8.2-0':{
+  const u=200+36*sin(x),v=52+36*cos(x)
+  return ['חרוז על חישוק המסתובב סביב הציר האנכי',<g>
+   {line(200,6,200,98,'#888')}
+   <ellipse cx="200" cy="52" rx={36*Math.abs(cos(b))+6} ry="36" fill="none" stroke={ink} strokeWidth="2"/>
+   {dot(u,v,6,accent)}{arrow(232,12,232+10*Math.min(3,b),12,accent)}
+  </g>]
+ }
+ case '8.3-0':{
+  const n=Math.min(60,Math.floor(x/b))
+  const pts:number[][]=[]
+  let q=1,p=0
+  for(let i=0;i<=n;i++){pts.push([200+28*q,52-28*p]);const pn=p-b*q;q=q+b*p;p=pn}
+  return ['מסלול אוילר המפורש מתפתל החוצה ממעגל האנרגיה',<g>
+   <circle cx="200" cy="52" r="28" fill="none" stroke={ink} strokeWidth="2"/>
+   <polyline fill="none" stroke={accent} strokeWidth="2" points={pts.map(p=>p.join(',')).join(' ')}/>
+  </g>]
+ }
+ case '8.4-0':{
+  const e=b
+  return ['עקומת האנרגיה במישור הפאזה של המטוטלת',<g>
+   {line(40,52,360,52,'#888')}
+   {path(t=>{const q=-PI+2*PI*t;return [200+50*q,52-14*2*cos(q/2)]},'#888')}
+   {path(t=>{const q=-PI+2*PI*t;return [200+50*q,52-14*Math.sqrt(2*Math.max(0,e+cos(q)))]},ink)}
+   {path(t=>{const q=-PI+2*PI*t;return [200+50*q,52+14*Math.sqrt(2*Math.max(0,e+cos(q)))]},ink)}
+   {dot(200+50*x,52-14*Math.sqrt(2*Math.max(0,e+cos(x))),5,accent)}
+  </g>]
+ }
+ case '8.5-0':{
+  const pts:number[][]=[]
+  let q=b,p=1
+  const k=60
+  pts.push([q,p]);q+=x*p;pts.push([q,p]);p-=x*q;pts.push([q,p]);q-=x*p;pts.push([q,p]);p+=x*q;pts.push([q,p])
+  return ['לולאת סחיפה ובעיטה שאינה נסגרת',<g>
+   <polyline fill="none" stroke={ink} strokeWidth="2" points={pts.map(([u,v])=>(200+k*(u-b))+','+(70-k*(v-1))).join(' ')}/>
+   {dot(200,70,5,'#888')}{dot(200+k*(q-b),70-k*(p-1),5,accent)}
+  </g>]
+ }
+ case '8.6-0':{
+  const w=b,c=cos(w*x),s=Math.abs(w*x)<1e-8?x:sin(w*x)/w
+  const q=c+.5*s,p=.5*c-w*w*s
+  return ['מצב המתנד (ירוק) ומטען הבוסט K על ציר המקום (כתום)',<g>
+   {line(60,52,340,52,'#888')}{line(200,10,200,94,'#888')}
+   {dot(200+40*Math.max(-3.4,Math.min(3.4,q)),52-20*Math.max(-2,Math.min(2,p)),6,ink)}
+   {dot(200+40*Math.max(-3.4,Math.min(3.4,q-p*x)),52,5,accent)}
+  </g>]
+ }
  default:return null
  }
 }

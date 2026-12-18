@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-8.1-1
+      - OBJ-8.1-2
     qualitative: true
     prompt: התמירו את $f(v)=v^2$ וחשבו את ערך ההתמרה עבור $p=x$. איזו משוואה מתאימה
       כנקודת מוצא?
@@ -27,6 +28,51 @@ questions:
     explanation: מחליפים את המשתנה בשיפוע הגרף. כאשר הקשר הפיך פותרים תחילה עבור
       המשתנה המקורי ורק אז מציבים בהפרש. נגזרת ההתמרה לפי השיפוע מחזירה את
       המשתנה המקורי.
+  - type: numeric
+    id: Q-8.1-calc0
+    objectives: *a1
+    level: basic
+    prompt: התמירו את $f(v)=v^2$ וחשבו את ערך ההתמרה עבור $p=x$. הציבו $x=2$.
+    answer: 1
+    unit: ""
+    hints:
+      - $g(p)=pv-f(v),\quad p=f'(v)$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $1$.
+    wrongFeedback: בדקו את ההצבה בביטוי $v=p/2\Rightarrow g=p^2/2-p^2/4=x^2/4$.
+    explanation: $g(p)=pv-f(v),\quad p=f'(v)$ $v=p/2\Rightarrow g=p^2/2-p^2/4=x^2/4$
+      בהצבת $x=2$ מתקבלת התוצאה $1$.
+  - id: Q-8.1-extra1
+    type: numeric
+    objectives:
+      - OBJ-8.1-1
+    prompt: התמירו את $f(v)=\tfrac32v^2$, כלומר מסה $m=3$. מהו ערך ההתמרה $g(p)$
+      עבור $p=6$?
+    answer: 6
+    unit: ""
+    hints:
+      - השיפוע הוא $p=3v$, ולכן $v=p/3$.
+    level: basic
+    correctFeedback: נכון. $v=2$ ולכן $g=6\cdot2-\tfrac32\cdot4=12-6=6$, בהתאם
+      לנוסחה $g=p^2/(2m)=36/6$.
+    wrongFeedback: השיפוע הוא $p=3v$, ולכן $v=p/3$.
+    explanation: $v=2$ ולכן $g=6\cdot2-\tfrac32\cdot4=12-6=6$, בהתאם לנוסחה
+      $g=p^2/(2m)=36/6$.
+  - id: Q-8.1-extra2
+    type: numeric
+    objectives:
+      - OBJ-8.1-1
+    prompt: לחלקיק יחסותי חופשי ביחידות $m=c=1$ נתון $f(v)=-\sqrt{1-v^2}$. מהי
+      המהירות $v$ כאשר התנע הוא $p=0.75$?
+    answer: 0.6
+    unit: ""
+    hints:
+      - פתרו את $p=v/\sqrt{1-v^2}$ עבור $v$ וקבלו $v=p/\sqrt{1+p^2}$.
+    level: basic
+    correctFeedback: נכון. $v=0.75/\sqrt{1.5625}=0.75/1.25=0.6$. אותה תוצאה מתקבלת
+      מ־$g'(p)=p/\sqrt{1+p^2}$, והמהירות קטנה מאחת לכל תנע.
+    wrongFeedback: פתרו את $p=v/\sqrt{1-v^2}$ עבור $v$ וקבלו $v=p/\sqrt{1+p^2}$.
+    explanation: $v=0.75/\sqrt{1.5625}=0.75/1.25=0.6$. אותה תוצאה מתקבלת
+      מ־$g'(p)=p/\sqrt{1+p^2}$, והמהירות קטנה מאחת לכל תנע.
   - id: Q-8.1-concept
     objectives: *a1
     type: mc
@@ -45,19 +91,6 @@ questions:
           הקשר הפיך פותרים תחילה עבור המשתנה המקורי ורק אז מציבים בהפרש. נגזרת
           ההתמרה לפי השיפוע מחזירה את המשתנה המקורי.
   - type: numeric
-    id: Q-8.1-calc0
-    objectives: *a1
-    level: basic
-    prompt: התמירו את $f(v)=v^2$ וחשבו את ערך ההתמרה עבור $p=x$. הציבו $x=2$.
-    answer: 1
-    unit: ""
-    hints:
-      - $g(p)=pv-f(v),\quad p=f'(v)$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $1$.
-    wrongFeedback: בדקו את ההצבה בביטוי $v=p/2\Rightarrow g=p^2/2-p^2/4=x^2/4$.
-    explanation: $g(p)=pv-f(v),\quad p=f'(v)$ $v=p/2\Rightarrow g=p^2/2-p^2/4=x^2/4$
-      בהצבת $x=2$ מתקבלת התוצאה $1$.
-  - type: numeric
     id: Q-8.1-calc1
     objectives: *a1
     level: mid
@@ -70,6 +103,21 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $v=p/2\Rightarrow g=p^2/2-p^2/4=x^2/4$.
     explanation: $g(p)=pv-f(v),\quad p=f'(v)$ $v=p/2\Rightarrow g=p^2/2-p^2/4=x^2/4$
       בהצבת $x=5$ מתקבלת התוצאה $6.25$.
+  - id: Q-8.1-extra3
+    type: numeric
+    objectives:
+      - OBJ-8.1-2
+    prompt: התמירו את $f(v)=v^4/4$. מהו $g(p)$ עבור $p=8$?
+    answer: 12
+    unit: ""
+    hints:
+      - מן הקשר $p=v^3$ מקבלים $v=2$.
+    level: mid
+    correctFeedback: נכון. $g=8\cdot2-16/4=16-4=12$. בנוסחה הכללית
+      $g=\tfrac34p^{4/3}=\tfrac34\cdot16=12$.
+    wrongFeedback: מן הקשר $p=v^3$ מקבלים $v=2$.
+    explanation: $g=8\cdot2-16/4=16-4=12$. בנוסחה הכללית
+      $g=\tfrac34p^{4/3}=\tfrac34\cdot16=12$.
   - type: numeric
     id: Q-8.1-change
     objectives: *a1
@@ -82,3 +130,34 @@ questions:
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $v=p/2\Rightarrow g=p^2/2-p^2/4=x^2/4$ הערך הסופי הוא $9$
       וההתחלתי $0.25$.
+  - id: Q-8.1-extra4
+    type: numeric
+    objectives:
+      - OBJ-8.1-2
+    prompt: נתון $g(p)=p^2/4$. התמירו אותה שוב לפי $p$ וחשבו את ערך הפונקציה המתקבלת
+      עבור $v=3$.
+    answer: 9
+    unit: ""
+    hints:
+      - מן הקשר $v=g'(p)=p/2$ מקבלים $p=2v$.
+    level: bagrut
+    correctFeedback: נכון. $f=pv-g=2v^2-v^2=v^2$, ולכן $f(3)=9$. ההתמרה הכפולה
+      מחזירה את $f(v)=v^2$.
+    wrongFeedback: מן הקשר $v=g'(p)=p/2$ מקבלים $p=2v$.
+    explanation: $f=pv-g=2v^2-v^2=v^2$, ולכן $f(3)=9$. ההתמרה הכפולה מחזירה את $f(v)=v^2$.
+  - id: Q-8.1-extra5
+    type: numeric
+    objectives:
+      - OBJ-8.1-2
+    prompt: עבור $f(v,x)=\tfrac12v^2-2x^2$ מתמירים רק לפי $v$. חשבו את $\partial
+      g/\partial x$ בנקודה $x=1.5$.
+    answer: 6
+    unit: ""
+    hints:
+      - משתנה פסיבי מקיים $\partial g/\partial x=-\partial f/\partial x$.
+    level: bagrut
+    correctFeedback: נכון. $-\partial f/\partial x=4x=6$. בבדיקה ישירה
+      $g=\tfrac12p^2+2x^2$, ולכן $\partial g/\partial x=4x=6$.
+    wrongFeedback: משתנה פסיבי מקיים $\partial g/\partial x=-\partial f/\partial x$.
+    explanation: $-\partial f/\partial x=4x=6$. בבדיקה ישירה $g=\tfrac12p^2+2x^2$,
+      ולכן $\partial g/\partial x=4x=6$.

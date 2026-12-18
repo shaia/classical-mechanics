@@ -3,15 +3,217 @@ practice:
   - id: W-8.4-01
     objectives:
       - OBJ-8.4-1
+    level: basic
+    prompt: עבור $H=p^2/2+q^4/4$, מהו הרכיב $\dot p$ של השדה $X_H$ בנקודה
+      $(q,p)=(2,1)$?
+    answer: $-8$
+    solution:
+      - kind: reasoning
+        text: $\dot p=-\partial H/\partial q=-q^3$.
+      - kind: result
+        text: $\dot p=-2^3=-8$. הרכיב השני הוא $\dot q=p=1$, והחץ מצביע בעיקר כלפי מטה.
+  - id: W-8.4-02
+    objectives:
+      - OBJ-8.4-1
+    level: basic
+    prompt: עבור $H=\frac{p^2}{2}+\frac{q^4}{4}-\frac{q^2}{2}$, מהי התדירות הזוויתית
+      של תנודות קטנות סביב נקודת השבת $(q,p)=(1,0)$?
+    answer: $1.414$
+    solution:
+      - kind: reasoning
+        text: במרכז $\omega^2=\det\mathcal H=V''(q)\cdot1$.
+      - kind: result
+        text: $V''=3q^2-1=2$ ב־$q=1$, ולכן $\omega=\sqrt2\approx1.414$.
+  - id: W-8.4-03
+    objectives:
+      - OBJ-8.4-2
     level: mid
-    prompt: נתון $H=(p^2+q^2)/2$. מה רדיוס עקומת האנרגיה $x$? פתחו ביטוי כללי והציבו
-      $x=7$.
-    answer: $3.74166$
+    prompt: למטוטלת $H=\frac{p^2}{2m\ell^2}-mg\ell\cos q$ עם $g/\ell=4$, מהו קצב
+      ההתרחקות המעריכי $\lambda$ מנקודת השבת $q=\pi$?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: $\lambda^2=-\det\mathcal H$, ובנקודה העליונה
+          $H_{qq}=mg\ell\cos\pi=-mg\ell$.
+      - kind: result
+        text: $\lambda^2=mg\ell\cdot\frac{1}{m\ell^2}=g/\ell=4$, ולכן $\lambda=2$.
+  - id: W-8.4-04
+    objectives:
+      - OBJ-8.4-2
+    level: bagrut
+    prompt: במטוטלת $H=p^2/2-\cos q$, מהו התנע בנקודה התחתונה $q=0$ על המסלול המפריד?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: "על המסלול המפריד האנרגיה שווה לאנרגיה בנקודה העליונה: $H(\\pi,0)=1$."
+      - kind: result
+        text: $p^2/2-1=1$ ולכן $p=2$, בהתאם ל־$2\cos(q/2)$ ב־$q=0$.
+  - id: W-8.4-05
+    objectives:
+      - OBJ-8.4-2
+    level: bagrut
+    prompt: בזרימה של $H=(p^2-q^2)/2$, פי כמה נמתח קטע קטן בכיוון $p=q$ אחרי זמן
+      $t=\ln3$?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: בכיוון הלא יציב $u=p+q$ מקיים $\dot u=u$.
+      - kind: result
+        text: $u(t)=u_0e^{t}=3u_0$. באותו זמן קטע בכיוון $p=-q$ מתכווץ פי $3$, והשטח
+          נשמר.
+  - id: W-8.4-06
+    level: bagrut
+    objectives:
+      - OBJ-8.4-1
+      - OBJ-8.4-2
+    prompt: מטוטלת שעליה פועל מומנט קבוע מתוארת על ידי $H=\frac{p^2}{2}-\cos q-\tau
+      q$, ביחידות שבהן $g/\ell=1$. נתון $\tau=0.5$. מצאו את נקודות השבת בתחום
+      $0\le q<2\pi$, סווגו אותן וחשבו את התדירות או את קצב ההתרחקות בכל אחת.
+      המטוטלת משוחררת ממנוחה ב־$q=0$. האם היא נשארת כלואה סביב המרכז? מצאו את
+      נקודת המפנה השנייה שלה.
+    answer: $(\pi/6,0)$ היא מרכז עם $\omega=\sqrt{\cos(\pi/6)}\approx0.931$,
+      ו־$(5\pi/6,0)$ היא אוכף עם $\lambda\approx0.931$. המטוטלת מתנודדת בין
+      $q=0$ ל־$q\approx1.109\,\text{rad}$ ($63.5^\circ$) סביב שיווי המשקל הנטוי
+      $q=\pi/6$. כאשר $\tau>1$ אין נקודות שבת כלל, והמטוטלת מסתובבת בלי הפסקה.
     solution:
       - kind: law
-        text: $X_H=(\partial_pH,-\partial_qH)$
+        text: $p=0$ ו־$\sin q=\tau$, ולכן $q_1=\arcsin0.5=\pi/6$
+          ו־$q_2=\pi-\pi/6=5\pi/6$. ההסיאן הוא $\mathrm{diag}(\cos q,1)$.
+          ב־$q_1$ הדטרמיננטה $\cos(\pi/6)>0$ וב־$q_2$ היא $-\cos(\pi/6)<0$.
       - kind: manipulation
-        text: $p^2+q^2=2x\Rightarrow R=\sqrt{2x}$
+        text: $(\pi/6,0)$ היא מרכז עם $\omega=\sqrt{\cos(\pi/6)}\approx0.931$,
+          ו־$(5\pi/6,0)$ היא אוכף עם $\lambda\approx0.931$. האנרגיה ההתחלתית היא
+          $H=-1$. האנרגיה של האוכף היא
+          $H(5\pi/6,0)=-\cos(5\pi/6)-0.5\cdot5\pi/6\approx-0.443$. מכיוון
+          ש־$-1<-0.443$ והמטוטלת מתחילה משמאל לאוכף, היא כלואה. נקודת המפנה
+          מקיימת $-\cos q-0.5q=-1$.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $3.74166$.
+        text: המטוטלת מתנודדת בין $q=0$ ל־$q\approx1.109\,\text{rad}$ ($63.5^\circ$)
+          סביב שיווי המשקל הנטוי $q=\pi/6$. כאשר $\tau>1$ אין נקודות שבת כלל,
+          והמטוטלת מסתובבת בלי הפסקה.
+  - prompt: מצאו וסווגו את נקודות השבת של $H=\frac{p^2}2+\frac{q^4}4-\frac{q^2}2$.
+    level: mid
+    answer: $(0,0)$ היא אוכף (היפרבולית, $\lambda=\pm1$), ו־$(\pm1,0)$ הן מרכזים
+      (אליפטיות, $\omega=\sqrt2$). המסלול המפריד $H=0$ יוצא מן האוכף ומקיף כל
+      אחד מן הבורות.
+    solution:
+      - kind: law
+        text: נקודת שבת מקיימת $\partial H/\partial q=\partial H/\partial p=0$, וסוגה
+          נקבע לפי הסימן של $\det\mathcal H$.
+      - kind: manipulation
+        text: $p=0$ ו־$q^3-q=0$, ולכן $q=0,\pm1$. ההסיאן הוא $\mathrm{diag}(3q^2-1,1)$,
+          והדטרמיננטה שלו $-1$ ב־$q=0$ ו־$2$ ב־$q=\pm1$.
+      - kind: result
+        text: $(0,0)$ היא אוכף (היפרבולית, $\lambda=\pm1$), ו־$(\pm1,0)$ הן מרכזים
+          (אליפטיות, $\omega=\sqrt2$). המסלול המפריד $H=0$ יוצא מן האוכף ומקיף
+          כל אחד מן הבורות.
+    id: W-8.4-07
+    objectives:
+      - OBJ-8.4-1
+      - OBJ-8.4-2
+  - prompt: מצאו את משוואת המסלול המפריד של $H=\frac{p^2}2+\frac{q^4}4-\frac{q^2}2$
+      ואת התנע המרבי עליו.
+    level: mid
+    answer: $p_{\max}=\sqrt{1-\tfrac12}=1/\sqrt2\approx0.707$, בדיוק מעל מרכזי
+      הבורות. המסלול המפריד נראה כמו הספרה שמונה השוכבת על צדה.
+    solution:
+      - kind: law
+        text: המסלול המפריד עובר דרך האוכף, ולכן האנרגיה עליו היא $H(0,0)=0$.
+      - kind: manipulation
+        text: $p^2=q^2-\tfrac12q^4$, כלומר $p=\pm q\sqrt{1-q^2/2}$ עבור $\lvert
+          q\rvert\le\sqrt2$. המקסימום של $q^2-q^4/2$ מתקבל כאשר $2q-2q^3=0$,
+          כלומר ב־$q=\pm1$.
+      - kind: result
+        text: $p_{\max}=\sqrt{1-\tfrac12}=1/\sqrt2\approx0.707$, בדיוק מעל מרכזי הבורות.
+          המסלול המפריד נראה כמו הספרה שמונה השוכבת על צדה.
+    id: W-8.4-08
+    objectives:
+      - OBJ-8.4-1
+      - OBJ-8.4-2
+  - prompt: הראו שבמערכת $H=\frac{p^2}{2m}+V(q)$ עם $m>0$ המסלולים סביב מינימום של
+      $V$ מסתובבים עם כיוון השעון במישור שבו $q$ אופקי ו־$p$ אנכי.
+    level: bagrut
+    answer: "תנועה ימינה למעלה ושמאלה למטה היא סיבוב עם כיוון השעון. הכיוון נקבע
+      בגלל הסימן המינוס במשוואה $\\dot p=-\\partial H/\\partial q$: אילו היה
+      הסימן הפוך, הסיבוב היה נגד כיוון השעון."
+    solution:
+      - kind: law
+        text: $\dot q=\partial H/\partial p=p/m$.
+      - kind: manipulation
+        text: בחצי העליון ($p>0$) מתקיים $\dot q>0$ והנקודה נעה ימינה. בחצי התחתון היא
+          נעה שמאלה.
+      - kind: result
+        text: "תנועה ימינה למעלה ושמאלה למטה היא סיבוב עם כיוון השעון. הכיוון נקבע בגלל
+          הסימן המינוס במשוואה $\\dot p=-\\partial H/\\partial q$: אילו היה
+          הסימן הפוך, הסיבוב היה נגד כיוון השעון."
+    id: W-8.4-09
+    objectives:
+      - OBJ-8.4-1
+      - OBJ-8.4-2
+  - prompt: סטודנט מצייר דיוקן פאזה של מערכת אוטונומית שבו שני מסלולים נחתכים בנקודה
+      שאינה נקודת שבת. הסבירו מדוע זה בלתי אפשרי ומה משתנה כאשר $H$ תלוי בזמן.
+    level: bagrut
+    answer: במערכת אוטונומית מסלולים אינם נחתכים, ואת נקודות השבת משיגים רק בזמן
+      אינסופי. במערכת תלוית זמן ההיטל על המישור יכול לחתוך את עצמו, אבל במרחב
+      המורחב $(q,p,t)$ המסלולים אינם נחתכים.
+    solution:
+      - kind: law
+        text: "משפט הקיום והיחידות: למשוואה $\\dot{\\mathbf x}=X_H(\\mathbf x)$ עם $X_H$
+          גזיר ברציפות יש פתרון יחיד דרך כל נקודה."
+      - kind: manipulation
+        text: בנקודת חיתוך היו נדרשים שני וקטורי מהירות שונים, אבל השדה קובע וקטור אחד
+          בכל נקודה. במערכת תלוית זמן השדה תלוי גם ב־$t$, ולכן אותה נקודה יכולה
+          להיחצות ברגעים שונים בכיוונים שונים.
+      - kind: result
+        text: במערכת אוטונומית מסלולים אינם נחתכים, ואת נקודות השבת משיגים רק בזמן
+          אינסופי. במערכת תלוית זמן ההיטל על המישור יכול לחתוך את עצמו, אבל
+          במרחב המורחב $(q,p,t)$ המסלולים אינם נחתכים.
+    id: W-8.4-10
+    objectives:
+      - OBJ-8.4-1
+      - OBJ-8.4-2
+  - prompt: הראו שההתבדרות של $X_H$ מתאפסת לכל $H(q,p)$ חלקה, והסבירו מה המשמעות
+      לגבי השטח של חבילת מצבים קטנה.
+    level: bagrut
+    answer: "$\\dot A=0$: חבילת מצבים יכולה להימתח ולהתעוות, אבל שטחה קבוע. זהו מקרה
+      פרטי של משפט ליוביל שנוכיח בשיעור 9.5."
+    solution:
+      - kind: law
+        text: $\nabla\cdot X_H=\frac{\partial}{\partial q}\frac{\partial H}{\partial
+          p}+\frac{\partial}{\partial p}\left(-\frac{\partial H}{\partial
+          q}\right)$.
+      - kind: manipulation
+        text: לנגזרות מעורבות רציפות $H_{pq}=H_{qp}$, ולכן הסכום אפס. קצב שינוי השטח של
+          אזור $A$ הנישא עם הזרימה הוא $\dot A=\int_A\nabla\cdot X_H\,dq\,dp$.
+      - kind: result
+        text: "$\\dot A=0$: חבילת מצבים יכולה להימתח ולהתעוות, אבל שטחה קבוע. זהו מקרה
+          פרטי של משפט ליוביל שנוכיח בשיעור 9.5."
+    id: W-8.4-11
+    objectives:
+      - OBJ-8.4-1
+      - OBJ-8.4-2
+  - id: W-8.4-12
+    level: bagrut
+    objectives:
+      - OBJ-8.4-1
+      - OBJ-8.4-2
+    prompt: עבור הבור הכפול $H=\frac{p^2}2+\frac{q^4}4-\frac{q^2}2$ מצאו את השטח
+      שמקיפה כל אחת משתי האונות של המסלול המפריד, והשוו לשטח שמקיף מסלול קטן
+      סביב מרכז הבור באנרגיה $E=-\tfrac14+\epsilon$.
+    answer: כל אונה מקיפה שטח $4/3$, ומסלול קטן סביב המרכז מקיף
+      $\sqrt2\,\pi\epsilon$. לפי $dA/dE=T$ זמן המחזור ליד המרכז הוא
+      $2\pi/\sqrt2=\pi\sqrt2$, והוא גדל לאינסוף כשהמסלול מתקרב לאונה.
+    solution:
+      - kind: law
+        text: על המסלול המפריד $H=0$, ולכן $p=\pm q\sqrt{1-q^2/2}$ עבור $0\le
+          q\le\sqrt2$. השטח הוא $A=\oint p\,dq$.
+      - kind: manipulation
+        text: $A=2\int_0^{\sqrt2}q\sqrt{1-q^2/2}\,dq$. בהצבה $u=1-q^2/2$, $du=-q\,dq$,
+          מתקבל $A=2\int_0^1\sqrt u\,du=\frac43$. ליד המרכז
+          $\omega=\sqrt{V''(1)}=\sqrt2$ והמסלול אליפסה בשטח
+          $2\pi\epsilon/\omega$.
+      - kind: result
+        text: כל אונה מקיפה שטח $4/3$, ומסלול קטן סביב המרכז מקיף $\sqrt2\,\pi\epsilon$.
+          לפי $dA/dE=T$ זמן המחזור ליד המרכז הוא $2\pi/\sqrt2=\pi\sqrt2$, והוא
+          גדל לאינסוף כשהמסלול מתקרב לאונה.
 challenge: []
