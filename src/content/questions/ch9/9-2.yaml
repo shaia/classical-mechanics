@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-9.2-1
+      - OBJ-9.2-2
     qualitative: true
     prompt: עבור $Q=2q+p,\ P=xq+3p$ חשבו את הדטרמיננטה ובדקו מתי ההעתקה קנונית.
       הזינו את הדטרמיננטה. איזו משוואה מתאימה כנקודת מוצא?
@@ -26,6 +27,45 @@ questions:
           אוטונומית.
     explanation: מטריצת הנגזרות של העתקה קנונית משמרת את הצורה הסימפלקטית. בזוג יחיד
       התנאי שקול לדטרמיננטה אחת. ביותר מזוג אחד שימור נפח לבדו אינו מספיק.
+  - type: numeric
+    id: Q-9.2-calc0
+    objectives: *a1
+    level: basic
+    prompt: עבור $Q=2q+p,\ P=xq+3p$ חשבו את הדטרמיננטה ובדקו מתי ההעתקה קנונית.
+      הזינו את הדטרמיננטה. הציבו $x=2$.
+    answer: 4
+    unit: ""
+    hints:
+      - $M^TJM=J$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $4$.
+    wrongFeedback: בדקו את ההצבה בביטוי $D=2\cdot3-x=6-x$.
+    explanation: $M^TJM=J$ $D=2\cdot3-x=6-x$ בהצבת $x=2$ מתקבלת התוצאה $4$.
+  - id: Q-9.2-extra1
+    type: numeric
+    objectives:
+      - OBJ-9.2-1
+    prompt: עבור $Q=2q+p,\ P=xq+3p$, באיזה ערך של $x$ ההעתקה קנונית?
+    answer: 5
+    unit: ""
+    hints:
+      - בזוג אחד התנאי הוא $\det M=1$.
+    level: basic
+    correctFeedback: נכון. $\det M=6-x=1$, ולכן $x=5$.
+    wrongFeedback: בזוג אחד התנאי הוא $\det M=1$.
+    explanation: $\det M=6-x=1$, ולכן $x=5$.
+  - id: Q-9.2-extra2
+    type: numeric
+    objectives:
+      - OBJ-9.2-1
+    prompt: חשבו את הדטרמיננטה של $Q=3q+p,\ P=q+p$.
+    answer: 2
+    unit: ""
+    hints:
+      - $\det M=\alpha\delta-\beta\gamma$.
+    level: basic
+    correctFeedback: נכון. $\det M=3\cdot1-1\cdot1=2$. השטח מוכפל ב־$2$, וההעתקה אינה קנונית.
+    wrongFeedback: $\det M=\alpha\delta-\beta\gamma$.
+    explanation: $\det M=3\cdot1-1\cdot1=2$. השטח מוכפל ב־$2$, וההעתקה אינה קנונית.
   - id: Q-9.2-concept
     objectives: *a1
     type: mc
@@ -43,19 +83,6 @@ questions:
           משמרת את הצורה הסימפלקטית. בזוג יחיד התנאי שקול לדטרמיננטה אחת. ביותר
           מזוג אחד שימור נפח לבדו אינו מספיק.
   - type: numeric
-    id: Q-9.2-calc0
-    objectives: *a1
-    level: basic
-    prompt: עבור $Q=2q+p,\ P=xq+3p$ חשבו את הדטרמיננטה ובדקו מתי ההעתקה קנונית.
-      הזינו את הדטרמיננטה. הציבו $x=2$.
-    answer: 4
-    unit: ""
-    hints:
-      - $M^TJM=J$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $4$.
-    wrongFeedback: בדקו את ההצבה בביטוי $D=2\cdot3-x=6-x$.
-    explanation: $M^TJM=J$ $D=2\cdot3-x=6-x$ בהצבת $x=2$ מתקבלת התוצאה $4$.
-  - type: numeric
     id: Q-9.2-calc1
     objectives: *a1
     level: mid
@@ -68,6 +95,20 @@ questions:
     correctFeedback: נכון. בהצבת $x=5$ מתקבלת התוצאה $1$.
     wrongFeedback: בדקו את ההצבה בביטוי $D=2\cdot3-x=6-x$.
     explanation: $M^TJM=J$ $D=2\cdot3-x=6-x$ בהצבת $x=5$ מתקבלת התוצאה $1$.
+  - id: Q-9.2-extra3
+    type: numeric
+    objectives:
+      - OBJ-9.2-2
+    prompt: באוילר המפורש עבור המתנד $H=(q^2+p^2)/2$ עם $\Delta t=0.2$, פי כמה גדל
+      שטח במישור הפאזה בצעד אחד?
+    answer: 1.04
+    unit: ""
+    hints:
+      - $\det\begin{pmatrix}1&\Delta t\\-\Delta t&1\end{pmatrix}=1+\Delta t^2$.
+    level: mid
+    correctFeedback: נכון. $1+0.04=1.04$. אחרי $100$ צעדים השטח גדל פי $1.04^{100}\approx50$.
+    wrongFeedback: $\det\begin{pmatrix}1&\Delta t\\-\Delta t&1\end{pmatrix}=1+\Delta t^2$.
+    explanation: $1+0.04=1.04$. אחרי $100$ צעדים השטח גדל פי $1.04^{100}\approx50$.
   - type: numeric
     id: Q-9.2-change
     objectives: *a1
@@ -80,3 +121,31 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $D=2\cdot3-x=6-x$ הערך הסופי הוא $0$ וההתחלתי $5$.
+  - id: Q-9.2-extra4
+    type: numeric
+    objectives:
+      - OBJ-9.2-2
+    prompt: מצאו את $c$ שעבורו $Q=q+p,\ P=cq+2p$ קנונית.
+    answer: 1
+    unit: ""
+    hints:
+      - $\det M=1\cdot2-1\cdot c$.
+    level: bagrut
+    correctFeedback: נכון. $2-c=1$, ולכן $c=1$.
+    wrongFeedback: $\det M=1\cdot2-1\cdot c$.
+    explanation: $2-c=1$, ולכן $c=1$.
+  - id: Q-9.2-extra5
+    type: numeric
+    objectives:
+      - OBJ-9.2-2
+    prompt: בהעתקה $Q_1=3q_1,\ P_1=3p_1,\ Q_2=q_2/3,\ P_2=p_2/3$ חשבו את $\{Q_1,P_1\}$.
+    answer: 9
+    unit: ""
+    hints:
+      - $\{Q_1,P_1\}=\frac{\partial Q_1}{\partial q_1}\frac{\partial
+        P_1}{\partial p_1}$.
+    level: bagrut
+    correctFeedback: נכון. $\{Q_1,P_1\}=3\cdot3=9$, אף שהנפח הארבע־ממדי נשמר.
+    wrongFeedback: $\{Q_1,P_1\}=\frac{\partial Q_1}{\partial q_1}\frac{\partial
+      P_1}{\partial p_1}$.
+    explanation: $\{Q_1,P_1\}=3\cdot3=9$, אף שהנפח הארבע־ממדי נשמר.

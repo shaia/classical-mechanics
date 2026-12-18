@@ -3,15 +3,225 @@ practice:
   - id: W-9.6-01
     objectives:
       - OBJ-9.6-1
+    level: basic
+    prompt: נתון $V=q^2-2xq$ עם $x=3$. מה ערכו המזערי של הפוטנציאל לאחר ההזזה $Q=q-x$?
+    answer: $-9$
+    solution:
+      - kind: reasoning
+        text: "השלמה לריבוע: $q^2-2xq=(q-x)^2-x^2$."
+      - kind: result
+        text: $V=Q^2-9$, ולכן המינימום $-9$ ב־$Q=0$, כלומר ב־$q=3$.
+  - id: W-9.6-02
+    objectives:
+      - OBJ-9.6-1
+    level: basic
+    prompt: משקולת במסה $m=2$ תלויה על קפיץ עם $k=50$, ו־$g=10$. נמדוד את $q$ כלפי
+      מטה מן האורך הרפוי, כך ש־$H=\frac{p^2}{2m}+\frac12kq^2-mgq$. מהי ההזזה
+      $q_0$ לשיווי המשקל?
+    answer: $0.4$
+    solution:
+      - kind: reasoning
+        text: $q_0=F/k$ עם $F=mg$.
+      - kind: result
+        text: $q_0=20/50=0.4$. סביב $q_0$ הקפיץ מתנודד בתדירות $\omega=\sqrt{k/m}=5$,
+          בדיוק כמו בלי כוח הכובד.
+  - id: W-9.6-03
+    objectives:
+      - OBJ-9.6-2
     level: mid
-    prompt: נתון $V=q^2-2xq$. מה ערך הפוטנציאל המזערי לאחר ההזזה $Q=q-x$? פתחו ביטוי
-      כללי והציבו $x=7$.
-    answer: $-49$
+    prompt: למתנד עם $m=1$ ו־$\omega=2$ יש אנרגיה $E=6$. מהי הפעולה $P$?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: $K=\omega P$ שווה לאנרגיה.
+      - kind: result
+        text: $P=E/\omega=6/2=3$, והשטח שמקיף המסלול הוא $2\pi\cdot3\approx18.85$.
+  - id: W-9.6-04
+    objectives:
+      - OBJ-9.6-2
+    level: bagrut
+    prompt: למתנד עם $m=2$ ו־$\omega=0.5$ יש פעולה $P=4$. מהי המשרעת במקום?
+    answer: $2.828$
+    solution:
+      - kind: reasoning
+        text: $q=\sqrt{2P/m\omega}\,\sin Q$.
+      - kind: result
+        text: $\sqrt{2\cdot4/(2\cdot0.5)}=\sqrt8\approx2.828$.
+  - id: W-9.6-05
+    objectives:
+      - OBJ-9.6-2
+    level: bagrut
+    prompt: למתנד עם כוח קבוע $m=1$, $\omega=2$ ו־$F=4$ מתקבל $K=\omega P+c$. מהו
+      הקבוע $c$?
+    answer: $-2$
+    solution:
+      - kind: reasoning
+        text: $c=-F^2/(2m\omega^2)$, ערך הפוטנציאל בשיווי המשקל.
+      - kind: result
+        text: $c=-16/(2\cdot1\cdot4)=-2$. זו האנרגיה של מצב המנוחה
+          ב־$q_0=F/m\omega^2=1$.
+  - id: W-9.6-06
+    level: bagrut
+    objectives:
+      - OBJ-9.6-1
+      - OBJ-9.6-2
+    prompt: משקולת במסה $m=0.5\,\text{kg}$ תלויה על קפיץ עם $k=8\,\text{N/m}$,
+      ו־$g=10\,\text{m/s}^2$. מודדים את $q$ כלפי מטה מן האורך הרפוי,
+      ו־$H=\frac{p^2}{2m}+\frac12kq^2-mgq$. המשקולת משתחררת ממנוחה ב־$q=0$. מצאו
+      את ההזזה לשיווי המשקל, את הפעולה $P$ ואת $K$. מצאו את $q(t)$, את המתיחה
+      המרבית ואת זמן המחזור.
+    answer: $q_0=5/8=0.625\,\text{m}$,
+      $P=\tfrac12\cdot8\cdot0.625^2/4\approx0.391\,\text{J}\cdot\text{s}$,
+      ו־$K=1.5625-1.5625=0$, בהתאם ל־$H(0,0)=0$.
+      $q(t)=0.625(1-\cos4t)\,\text{m}$. המתיחה המרבית היא $1.25\,\text{m}$,
+      פעמיים ההזזה, וזמן המחזור $\pi/2\approx1.571\,\text{s}$.
     solution:
       - kind: law
-        text: $K(Q,P)=H(q(Q,P),p(Q,P))$
+        text: $\omega=\sqrt{k/m}=4$ ו־$q_0=mg/k$. סביב שיווי המשקל האנרגיה היא
+          $\tfrac12kq_0^2$ ו־$P$ שווה לה חלקי $\omega$. $K=\omega
+          P-\frac{(mg)^2}{2k}$.
       - kind: manipulation
-        text: $V=Q^2-x^2\Rightarrow V_{\min}=-x^2$
+        text: $q_0=5/8=0.625\,\text{m}$,
+          $P=\tfrac12\cdot8\cdot0.625^2/4\approx0.391\,\text{J}\cdot\text{s}$,
+          ו־$K=1.5625-1.5625=0$, בהתאם ל־$H(0,0)=0$. המשרעת היא
+          $\sqrt{2P/m\omega}=0.625$, ו־$Q_0=-\pi/2$ כי בהתחלה $q-q_0<0$ ו־$p=0$.
+          $Q=\omega t-\pi/2$.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $-49$.
+        text: $q(t)=0.625(1-\cos4t)\,\text{m}$. המתיחה המרבית היא $1.25\,\text{m}$,
+          פעמיים ההזזה, וזמן המחזור $\pi/2\approx1.571\,\text{s}$.
+  - prompt: מתנד עם $m=1$, $\omega=2$ ו־$F=4$ משתחרר ממנוחה ב־$q=0$. מצאו את $P$, את
+      $Q_0$ ואת $q(t)$ באמצעות הזזה ומשתני פעולה־זווית.
+    level: mid
+    answer: $q(t)=1+\sin(2t-\pi/2)=1-\cos2t$. המשקולת מתנודדת בין $0$ ל־$2$,
+      ו־$K=2-2=0$ שווה ל־$H(0,0)=0$ כנדרש.
+    solution:
+      - kind: law
+        text: $q_0=F/m\omega^2$, $x=q-q_0=\sqrt{2P/m\omega}\sin Q$,
+          $p=\sqrt{2Pm\omega}\cos Q$, ו־$K=\omega P-F^2/2m\omega^2$.
+      - kind: manipulation
+        text: $q_0=1$ ולכן בהתחלה $x=-1$ ו־$p=0$. האנרגיה סביב שיווי המשקל היא
+          $\tfrac12m\omega^2x^2=2$, ולכן $P=2/\omega=1$. מ־$p=0$ נובע $\cos
+          Q_0=0$, ומ־$x<0$ נובע $Q_0=-\pi/2$.
+      - kind: result
+        text: $q(t)=1+\sin(2t-\pi/2)=1-\cos2t$. המשקולת מתנודדת בין $0$ ל־$2$,
+          ו־$K=2-2=0$ שווה ל־$H(0,0)=0$ כנדרש.
+    id: W-9.6-07
+    objectives:
+      - OBJ-9.6-1
+      - OBJ-9.6-2
+  - prompt: מתנד עם $H=\frac{p^2}{2m}+\frac{m\omega^2q^2}2-Fq$ נע באנרגיה $E$. חשבו
+      את הפעולה $P=\frac1{2\pi}\oint p\,dq$ ישירות מן השטח של המסלול, והראו שהיא
+      מתאימה ל־$K=\omega P-\frac{F^2}{2m\omega^2}$.
+    level: mid
+    answer: $P=\left(E+\frac{F^2}{2m\omega^2}\right)/\omega$, ולכן $\omega
+      P-\frac{F^2}{2m\omega^2}=E=K$. הפעולה מודדת את גודל התנודה סביב שיווי
+      המשקל, לא את האנרגיה הכוללת.
+    solution:
+      - kind: law
+        text: השטח שמקיף מסלול אינו משתנה בהזזה, ובאליפסה
+          $\frac{p^2}{2m}+\frac{m\omega^2x^2}2=\varepsilon$ השטח הוא
+          $2\pi\varepsilon/\omega$.
+      - kind: manipulation
+        text: "נשלים לריבוע:
+          $H=\\frac{p^2}{2m}+\\frac{m\\omega^2}2(q-q_0)^2-\\frac{F^2}{2m\\omega\
+          ^2}$. המסלול הוא אליפסה שמרכזה $q_0$ עם אנרגיית תנודה
+          $\\varepsilon=E+\\frac{F^2}{2m\\omega^2}$ וחצאי צירים
+          $\\sqrt{2\\varepsilon/m\\omega^2}$ ו־$\\sqrt{2m\\varepsilon}$. השטח
+          הוא
+          $\\pi\\sqrt{2\\varepsilon/m\\omega^2}\\sqrt{2m\\varepsilon}=2\\pi\\va\
+          repsilon/\\omega$."
+      - kind: result
+        text: $P=\left(E+\frac{F^2}{2m\omega^2}\right)/\omega$, ולכן $\omega
+          P-\frac{F^2}{2m\omega^2}=E=K$. הפעולה מודדת את גודל התנודה סביב שיווי
+          המשקל, לא את האנרגיה הכוללת.
+    id: W-9.6-08
+    objectives:
+      - OBJ-9.6-1
+      - OBJ-9.6-2
+  - prompt: סטודנט כותב לקפיץ $H=\frac{p^2}{2m}+\frac12kq^2$ את המשתנים $Q=q,\ P=2p$
+      ומציב $K(Q,P)=H(Q,P/2)$. איזו משוואה הוא מקבל עבור $\dot Q$, ומה הטעות?
+    level: bagrut
+    answer: "הקצב יוצא קטן פי $2$, כי ההחלפה אינה קנונית. אפשר לתקן זאת בבחירה
+      $K=2H$. זו החלפה קנונית במובן מורחב: כאשר $\\{Q,P\\}=c$ קבוע, משוואות
+      המילטון מתקיימות עם $K=cH$."
+    solution:
+      - kind: law
+        text: החלפה קנונית מקיימת $\{Q,P\}=1$, ורק אז $K=H$ נותן את משוואות המילטון.
+      - kind: manipulation
+        text: $\{Q,P\}=2\{q,p\}=2$. מ־$K=\frac{P^2}{8m}+\frac12kQ^2$ הוא מקבל $\dot
+          Q=\partial K/\partial P=P/4m$. אבל באמת $\dot Q=\dot q=p/m=P/2m$.
+      - kind: result
+        text: "הקצב יוצא קטן פי $2$, כי ההחלפה אינה קנונית. אפשר לתקן זאת בבחירה $K=2H$.
+          זו החלפה קנונית במובן מורחב: כאשר $\\{Q,P\\}=c$ קבוע, משוואות המילטון
+          מתקיימות עם $K=cH$."
+    id: W-9.6-09
+    objectives:
+      - OBJ-9.6-1
+      - OBJ-9.6-2
+  - prompt: לחלקיק עם $H=\frac{p^2}{2m}+V(q)$ משתמשים בפונקציה היוצרת $F_2=(q-vt)P$.
+      מצאו את ההחלפה ואת $K$, ובדקו את המשוואה עבור $\dot Q$ כאשר $V=0$.
+    level: bagrut
+    answer: זו המהירות ביחס למערכת שנעה במהירות $v$, כצפוי. $K$ שונה מן האנרגיה
+      הקינטית במערכת הנעה, $\frac{(P-mv)^2}{2m}$, בקבוע $mv^2/2$, ולכן שניהם
+      נותנים אותן משוואות. התמרה תלויה בזמן משנה את הערך של ההמילטוניאן, לא רק
+      את הנוסחה שלו.
+    solution:
+      - kind: law
+        text: "לפונקציה יוצרת מסוג שני: $p=\\partial F_2/\\partial q$, $Q=\\partial
+          F_2/\\partial P$, ו־$K=H+\\partial F_2/\\partial t$."
+      - kind: manipulation
+        text: "$p=P$ ו־$Q=q-vt$. $\\partial F_2/\\partial t=-vP$, ולכן
+          $K=\\frac{P^2}{2m}+V(Q+vt)-vP$. כאשר $V=0$: $\\dot Q=\\partial
+          K/\\partial P=P/m-v$."
+      - kind: result
+        text: זו המהירות ביחס למערכת שנעה במהירות $v$, כצפוי. $K$ שונה מן האנרגיה
+          הקינטית במערכת הנעה, $\frac{(P-mv)^2}{2m}$, בקבוע $mv^2/2$, ולכן שניהם
+          נותנים אותן משוואות. התמרה תלויה בזמן משנה את הערך של ההמילטוניאן, לא
+          רק את הנוסחה שלו.
+    id: W-9.6-10
+    objectives:
+      - OBJ-9.6-1
+      - OBJ-9.6-2
+  - prompt: חלקיק במסה $m$ נע בין שני קירות קשיחים במרחק $L$ במהירות $v$. חשבו את
+      הפעולה $P=\frac1{2\pi}\oint p\,dq$, בטאו את האנרגיה באמצעותה ומצאו את זמן
+      המחזור מתוך $\omega=dK/dP$.
+    level: bagrut
+    answer: $T=2\pi/\omega=2L/v$, בדיוק הזמן הלוך וחזור. כאן, להבדיל מהמתנד, התדירות
+      תלויה בפעולה, ומסלולים גדולים מסתובבים מהר יותר.
+    solution:
+      - kind: law
+        text: הפעולה היא השטח שמקיף המסלול חלקי $2\pi$. במשתני פעולה־זווית $\dot
+          Q=\partial K/\partial P$ וזמן המחזור הוא $2\pi/\omega$.
+      - kind: manipulation
+        text: "המסלול במישור הפאזה הוא מלבן: תנע $mv$ לאורך $L$ ותנע $-mv$ בחזרה. השטח
+          $2Lmv$, ולכן $P=Lmv/\\pi$. האנרגיה היא
+          $E=\\frac{(mv)^2}{2m}=\\frac{\\pi^2P^2}{2mL^2}$,
+          ו־$\\omega=dE/dP=\\frac{\\pi^2P}{mL^2}=\\frac{\\pi v}{L}$."
+      - kind: result
+        text: $T=2\pi/\omega=2L/v$, בדיוק הזמן הלוך וחזור. כאן, להבדיל מהמתנד, התדירות
+          תלויה בפעולה, ומסלולים גדולים מסתובבים מהר יותר.
+    id: W-9.6-11
+    objectives:
+      - OBJ-9.6-1
+      - OBJ-9.6-2
+  - id: W-9.6-12
+    level: bagrut
+    objectives:
+      - OBJ-9.6-1
+      - OBJ-9.6-2
+    prompt: חלקיק במסה $m=1$ נע בפוטנציאל $V=\tfrac92q^2-9q$ ומשתחרר ממנוחה ב־$q=0$.
+      מצאו את $P$, את $K$ ואת $q(t)$ באמצעות הזזה ומשתני פעולה־זווית.
+    answer: $q(t)=1+\sin(3t-\pi/2)=1-\cos3t$. החלקיק נע בין $0$ ל־$2$ עם זמן מחזור
+      $2\pi/3$.
+    solution:
+      - kind: law
+        text: $q_0=F/m\omega^2$, $q-q_0=\sqrt{2P/m\omega}\sin Q$,
+          $p=\sqrt{2Pm\omega}\cos Q$ ו־$K=\omega P-\frac{F^2}{2m\omega^2}$.
+      - kind: manipulation
+        text: $\omega=3$ ו־$F=9$, ולכן $q_0=1$. בהתחלה $q-q_0=-1$ ו־$p=0$, ואנרגיית
+          התנודה $\tfrac12\cdot9\cdot1=4.5$, כך ש־$P=1.5$ ו־$Q_0=-\pi/2$.
+          $K=4.5-81/18=0=H(0,0)$.
+      - kind: result
+        text: $q(t)=1+\sin(3t-\pi/2)=1-\cos3t$. החלקיק נע בין $0$ ל־$2$ עם זמן מחזור
+          $2\pi/3$.
 challenge: []

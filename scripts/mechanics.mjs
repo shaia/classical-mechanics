@@ -35,7 +35,7 @@ for(const file of fs.readdirSync('scripts/mechanics').sort()){
   return '<Spread fig="fig-'+slug+'-'+index+'" n="'+id+'אב'[index]+'" caption="'+lab[index]+'">\n<MechanicsPlot slot="figure" client:load model="'+id+'-'+index+'" />'
  }
  const investigation=fs.readFileSync('scripts/sections/lab-'+slug+'.mdx','utf8').trim()
- const guided=['4','5','6','7','8'].includes(slug[0])
+ const guided=['4','5','6','7','8','9'].includes(slug[0])
  const sequence=guided?fs.readFileSync('scripts/sections/study-'+slug+'.mdx','utf8').trim().split(/\r?\n@@\r?\n/):[]
  if(guided){
   assert.equal(sequence.length,3,id)

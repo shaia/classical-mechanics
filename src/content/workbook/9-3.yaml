@@ -3,15 +3,205 @@ practice:
   - id: W-9.3-01
     objectives:
       - OBJ-9.3-1
+    level: basic
+    prompt: עבור $F_2=qP+P^2$ חשבו את המקום החדש כאשר $q=1$ ו־$P=1.5$.
+    answer: $4$
+    solution:
+      - kind: reasoning
+        text: $Q=\partial F_2/\partial P=q+2P$.
+      - kind: result
+        text: $Q=1+2\cdot1.5=4$.
+  - id: W-9.3-02
+    objectives:
+      - OBJ-9.3-1
+    level: basic
+    prompt: הפונקציה $F_1=qQ$ מייצרת החלפה בין מקום לתנע. מה ערכו של התנע החדש
+      בנקודה $q=2,\ p=3$?
+    answer: $-2$
+    solution:
+      - kind: reasoning
+        text: $P=-\partial F_1/\partial Q$.
+      - kind: result
+        text: $P=-q=-2$, והמקום החדש הוא $Q=p=3$.
+  - id: W-9.3-03
+    objectives:
+      - OBJ-9.3-2
     level: mid
-    prompt: עבור $F_2=qP+P^2$ חשבו את המקום החדש כאשר $q=1,P=x$. פתחו ביטוי כללי
-      והציבו $x=7$.
-    answer: $15$
+    prompt: עבור $F_2=3qP$ חשבו את התנע החדש בנקודה $q=2,\ p=6$.
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: $p=\partial F_2/\partial q=3P$.
+      - kind: result
+        text: $P=p/3=2$, והמקום החדש $Q=3q=6$.
+  - id: W-9.3-04
+    objectives:
+      - OBJ-9.3-2
+    level: bagrut
+    prompt: עבור $F_2=q^2P$ (עם $q>0$) חשבו את התנע החדש בנקודה $q=2,\ p=8$.
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: $p=\partial F_2/\partial q=2qP$.
+      - kind: result
+        text: $P=p/(2q)=8/4=2$, והמקום החדש $Q=q^2=4$.
+  - id: W-9.3-05
+    objectives:
+      - OBJ-9.3-2
+    level: bagrut
+    prompt: במתנד עם $m=\omega=1$ השתמשו ב־$F_1=\tfrac12q^2\cot Q$ וחשבו את $P$
+      בנקודה $q=3,\ p=4$.
+    answer: $12.5$
+    solution:
+      - kind: reasoning
+        text: מן היחסים $q=\sqrt{2P}\sin Q,\ p=\sqrt{2P}\cos Q$ נובע $q^2+p^2=2P$.
+      - kind: result
+        text: $P=(9+16)/2=12.5$, וזו גם האנרגיה, כי $K=\omega P$.
+  - id: W-9.3-06
+    level: bagrut
+    objectives:
+      - OBJ-9.3-1
+      - OBJ-9.3-2
+    prompt: נתונה הפונקציה היוצרת מהסוג הראשון $F_1(q,Q)=qQ+q^2/2$ ונתון המתנד
+      $H=(p^2+q^2)/2$. מצאו את השינוי $Q(q,p)$, $P(q,p)$ ובדקו שהוא קנוני. כתבו
+      את ההמילטוניאן החדש $K(Q,P)$ ואת משוואות המילטון שלו.
+    answer: "$Q=p-q$ ו־$P=-q$,
+      ו־$\\{Q,P\\}=\\partial_qQ\\,\\partial_pP-\\partial_pQ\\,\\partial_qP=(-1)\
+      (0)-(1)(-1)=1$. $K=\\tfrac12(Q-P)^2+\\tfrac12P^2$, ומכאן $\\dot
+      Q=\\partial_PK=2P-Q$ ו־$\\dot P=-\\partial_QK=P-Q$. בדיקה: $\\dot P=-\\dot
+      q=-p=P-Q$."
     solution:
       - kind: law
-        text: $p=\partial_q F_2,\quad Q=\partial_P F_2$
+        text: $p=\partial_qF_1=Q+q$ ו־$P=-\partial_QF_1=-q$. הסוגר מחושב במשתנים הישנים.
       - kind: manipulation
-        text: $Q=q+2P=1+2x$
+        text: $Q=p-q$ ו־$P=-q$,
+          ו־$\{Q,P\}=\partial_qQ\,\partial_pP-\partial_pQ\,\partial_qP=(-1)(0)-(1)(-1)=1$.
+          $F_1$ אינה תלויה בזמן, ולכן $K=H$. מציבים $q=-P$ ו־$p=Q+q=Q-P$.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $15$.
+        text: "$K=\\tfrac12(Q-P)^2+\\tfrac12P^2$, ומכאן $\\dot Q=\\partial_PK=2P-Q$
+          ו־$\\dot P=-\\partial_QK=P-Q$. בדיקה: $\\dot P=-\\dot q=-p=P-Q$."
+  - prompt: האם לשינוי $Q=p,\ P=-q$ יש פונקציה יוצרת מהסוג השני? ואם לא, איזה סוג
+      מתאים לו?
+    level: mid
+    answer: "אין $F_2$, אבל יש $F_1=qQ$. גם $F_4$ אפשרית, כי $p$ ו־$P=-q$ בלתי
+      תלויים: $F_4=pP$ נותנת $q=-\\partial_pF_4=-P$ ו־$Q=\\partial_PF_4=p$."
+    solution:
+      - kind: law
+        text: $F_2(q,P)$ דורשת ש־$q$ ו־$P$ יהיו משתנים בלתי תלויים במישור הפאזה.
+      - kind: manipulation
+        text: כאן $P=-q$, ולכן $q$ ו־$P$ קשורים זה בזה ואינם יכולים לשמש קואורדינטות.
+          לעומת זאת $q$ ו־$Q=p$ בלתי תלויים, ו־$F_1=qQ$ נותנת $p=Q$ ו־$P=-q$.
+      - kind: result
+        text: "אין $F_2$, אבל יש $F_1=qQ$. גם $F_4$ אפשרית, כי $p$ ו־$P=-q$ בלתי תלויים:
+          $F_4=pP$ נותנת $q=-\\partial_pF_4=-P$ ו־$Q=\\partial_PF_4=p$."
+    id: W-9.3-07
+    objectives:
+      - OBJ-9.3-1
+      - OBJ-9.3-2
+  - prompt: עבור חלקיק חופשי $H=p^2/2m$ ו־$F_2=(q-vt)P$ מצאו את השינוי ואת $K$,
+      וכתבו את משוואות המילטון החדשות.
+    level: mid
+    answer: המקום החדש נע במהירות היחסית $p/m-v$, והתנע נשמר. ההמילטוניאן החדש אינו
+      שווה לאנרגיה הקינטית במערכת הנעה, $(P-mv)^2/2m$, אלא שונה ממנה בקבוע
+      $mv^2/2$, שאינו משפיע על התנועה.
+    solution:
+      - kind: law
+        text: $p=\partial_qF_2,\ Q=\partial_PF_2,\ K=H+\partial_tF_2$.
+      - kind: manipulation
+        text: $p=P$, $Q=q-vt$ ו־$\partial_tF_2=-vP$, ולכן $K=P^2/2m-vP$. מכאן $\dot
+          Q=P/m-v$ ו־$\dot P=0$.
+      - kind: result
+        text: המקום החדש נע במהירות היחסית $p/m-v$, והתנע נשמר. ההמילטוניאן החדש אינו
+          שווה לאנרגיה הקינטית במערכת הנעה, $(P-mv)^2/2m$, אלא שונה ממנה בקבוע
+          $mv^2/2$, שאינו משפיע על התנועה.
+    id: W-9.3-08
+    objectives:
+      - OBJ-9.3-1
+      - OBJ-9.3-2
+  - prompt: עבור $q>0$ בחרו $F_2=P\ln q$. מצאו את השינוי, בדקו את הסוגר, וכתבו את
+      $K$ עבור $H=p^2/2m$.
+    level: bagrut
+    answer: "התנע החדש הוא $qp$, המחולל של המתיחות (שיעור 8.5). ההמילטוניאן החדש
+      תלוי במקום, ולכן $P$ אינו נשמר: $\\dot
+      P=-\\partial_QK=P^2e^{-2Q}/m=p^2/m>0$."
+    solution:
+      - kind: law
+        text: "שינוי נקודתי: $Q=f(q)$ ו־$P=p/f'(q)$."
+      - kind: manipulation
+        text: "$Q=\\ln q$ ו־$p=P/q$, כלומר $P=qp$. הסוגר: $\\{Q,P\\}=\\partial_q(\\ln
+          q)\\,\\partial_p(qp)=\\tfrac1q\\cdot q=1$. הצבת $q=e^Q$ ו־$p=Pe^{-Q}$
+          נותנת $K=P^2e^{-2Q}/2m$."
+      - kind: result
+        text: "התנע החדש הוא $qp$, המחולל של המתיחות (שיעור 8.5). ההמילטוניאן החדש תלוי
+          במקום, ולכן $P$ אינו נשמר: $\\dot
+          P=-\\partial_QK=P^2e^{-2Q}/m=p^2/m>0$."
+    id: W-9.3-09
+    objectives:
+      - OBJ-9.3-1
+      - OBJ-9.3-2
+  - prompt: עבור $H=p^2/2m$ ו־$F_2=qP-tP^2/2m$ מצאו את השינוי ואת $K$. מה המשמעות של
+      המשתנים החדשים?
+    level: bagrut
+    answer: "ההמילטוניאן החדש מתאפס, ולכן $Q$ ו־$P$ קבועים: $Q$ הוא המקום ההתחלתי
+      ו־$P$ התנע ההתחלתי. הפונקציה היוצרת הזו מכילה את כל הפתרון. בפרק 10 נחפש
+      פונקציה כזו לכל מערכת."
+    solution:
+      - kind: law
+        text: יחסי הסוג השני עם $K=H+\partial_tF_2$.
+      - kind: manipulation
+        text: $p=P$ ו־$Q=q-tP/m=q-pt/m$. בנוסף $\partial_tF_2=-P^2/2m$, ולכן
+          $K=P^2/2m-P^2/2m=0$.
+      - kind: result
+        text: "ההמילטוניאן החדש מתאפס, ולכן $Q$ ו־$P$ קבועים: $Q$ הוא המקום ההתחלתי
+          ו־$P$ התנע ההתחלתי. הפונקציה היוצרת הזו מכילה את כל הפתרון. בפרק 10
+          נחפש פונקציה כזו לכל מערכת."
+    id: W-9.3-10
+    objectives:
+      - OBJ-9.3-1
+      - OBJ-9.3-2
+  - prompt: הראו שהפונקציה $F_1=\tfrac12m\omega q^2\cot Q$ מייצרת שינוי שבו
+      $H=p^2/2m+m\omega^2q^2/2$ הופך ל־$K=\omega P$, ובדקו ש־$\{Q,P\}=1$.
+    level: bagrut
+    answer: $K=\omega P$ אינו תלוי ב־$Q$. לכן $P$ קבוע וההמילטוניאן מקבל צורה פשוטה
+      במיוחד. את הפתרון נבנה בשיעור 9.6.
+    solution:
+      - kind: law
+        text: $p=\partial_qF_1,\ P=-\partial_QF_1$.
+      - kind: manipulation
+        text: $p=m\omega q\cot Q$ ו־$P=m\omega q^2/(2\sin^2Q)$. מכאן
+          $q=\sqrt{2P/m\omega}\sin Q$ ו־$p=\sqrt{2Pm\omega}\cos Q$, ואז
+          $H=\omega P(\cos^2Q+\sin^2Q)=\omega P$. במשתנים הישנים $P=H/\omega$
+          ו־$\tan Q=m\omega q/p$, והחישוב נותן
+          $\{Q,P\}=\tfrac{p}{m\omega}\cdot\tfrac{m\omega}{p^2+m^2\omega^2q^2}\cdot
+          p+\tfrac{m\omega q}{p^2+m^2\omega^2q^2}\cdot m\omega q=1$.
+      - kind: result
+        text: $K=\omega P$ אינו תלוי ב־$Q$. לכן $P$ קבוע וההמילטוניאן מקבל צורה פשוטה
+          במיוחד. את הפתרון נבנה בשיעור 9.6.
+    id: W-9.3-11
+    objectives:
+      - OBJ-9.3-1
+      - OBJ-9.3-2
+  - id: W-9.3-12
+    level: bagrut
+    objectives:
+      - OBJ-9.3-1
+      - OBJ-9.3-2
+    prompt: "מצאו פונקציה יוצרת מהסוג הראשון לסיבוב של מישור הפאזה בזווית $\\theta$
+      ($0<\\theta<\\pi$): $Q=q\\cos\\theta+p\\sin\\theta,\\
+      P=-q\\sin\\theta+p\\cos\\theta$. מדוע היא אינה קיימת ב־$\\theta=0$?"
+    answer: $F_1=\dfrac{qQ-\tfrac12(q^2+Q^2)\cos\theta}{\sin\theta}$. ב־$\theta=0$
+      השינוי הוא הזהות, $Q=q$, ולכן $q$ ו־$Q$ אינם בלתי תלויים ואין $F_1$.
+    solution:
+      - kind: law
+        text: $p=\partial F_1/\partial q,\ P=-\partial F_1/\partial Q$
+      - kind: manipulation
+        text: "מן הנוסחה הראשונה $p=(Q-q\\cos\\theta)/\\sin\\theta$, ואינטגרציה לפי $q$
+          נותנת
+          $F_1=\\big(qQ-\\tfrac12(q^2+Q^2)\\cos\\theta\\big)/\\sin\\theta$, כאשר
+          האיבר $-\\tfrac12Q^2\\cot\\theta$ נקבע מן היחס השני:
+          $-\\partial_QF_1=(Q\\cos\\theta-q)/\\sin\\theta=-q\\sin\\theta+p\\cos\
+          \\theta$."
+      - kind: result
+        text: $F_1=\dfrac{qQ-\tfrac12(q^2+Q^2)\cos\theta}{\sin\theta}$. ב־$\theta=0$
+          השינוי הוא הזהות, $Q=q$, ולכן $q$ ו־$Q$ אינם בלתי תלויים ואין $F_1$.
 challenge: []

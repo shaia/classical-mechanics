@@ -820,3 +820,49 @@
     תנאי ההתחלה.
   lesson: "8.6"
   en: ""
+- id: idea-9-1
+  term: שינוי קנוני
+  definition: החלפת משתנים $(q,p)\to(Q,P)$ שבה הסוגרים היסודיים נשמרים,
+    $\{Q,P\}=1$. לכל המילטוניאן $H$ המשתנים החדשים מקיימים את משוואות המילטון עם
+    $K(Q,P)=H\bigl(q(Q,P),p(Q,P)\bigr)$.
+  lesson: "9.1"
+  en: ""
+- id: idea-9-2
+  term: מטריצה סימפלקטית
+  definition: מטריצה $M$ בגודל $2n\times2n$ המקיימת $M^TJM=J$, כאשר $J$ היא
+    המטריצה שבלוק העליון הימני שלה $I$ ובלוק התחתון השמאלי $-I$. היעקוביאן של
+    שינוי קנוני הוא מטריצה סימפלקטית בכל נקודה.
+  lesson: "9.2"
+  en: ""
+- id: idea-9-3
+  term: פונקציה יוצרת
+  definition: "פונקציה $F$ של משתנה ישן אחד ומשתנה חדש אחד מכל זוג (וגם של הזמן)
+    שמגדירה שינוי קנוני דרך הדרישה $p\\,dq-H\\,dt=P\\,dQ-K\\,dt+dF$. בסוג הראשון
+    $F_1(q,Q)$: $p=\\partial F_1/\\partial q,\\ P=-\\partial F_1/\\partial Q$.
+    בסוג השני $F_2(q,P)$: $p=\\partial F_2/\\partial q,\\ Q=\\partial
+    F_2/\\partial P$. בכל הסוגים $K=H+\\partial F/\\partial t$."
+  lesson: "9.3"
+  en: ""
+- id: idea-9-4
+  term: מחולל אינפיניטסימלי
+  definition: פונקציה $G(q,p)$ שמגדירה שינוי קנוני קרוב לזהות, $\delta
+    q=\varepsilon\,\partial G/\partial p,\ \delta p=-\varepsilon\,\partial
+    G/\partial q$, ובאופן כללי $\delta f=\varepsilon\{f,G\}$. חזרה על הצעד יוצרת
+    את הזרימה של $G$, והשינוי הסופי הוא טור לי
+    $f+\varepsilon\{f,G\}+\tfrac{\varepsilon^2}{2}\{\{f,G\},G\}+\cdots$.
+  lesson: "9.4"
+  en: ""
+- id: idea-9-5
+  term: משפט ליוביל
+  definition: "הזרימה ההמילטוניאנית שומרת נפח במרחב הפאזה בכל מספר דרגות חופש.
+    באופן שקול, הצפיפות של אנסמבל מצבים קבועה לאורך כל מסלול:
+    $d\\rho/dt=\\partial_t\\rho+\\{\\rho,H\\}=0$."
+  lesson: "9.5"
+  en: ""
+- id: idea-9-6
+  term: משתני פעולה־זווית
+  definition: זוג קנוני $(Q,P)$ שבו ההמילטוניאן תלוי רק בפעולה $P$. הפעולה קבועה,
+    הזווית גדלה בקצב קבוע $\partial K/\partial P$, ו־$2\pi P$ הוא השטח שמקיף
+    המסלול במישור הפאזה.
+  lesson: "9.6"
+  en: ""

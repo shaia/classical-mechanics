@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-9.3-1
+      - OBJ-9.3-2
     qualitative: true
     prompt: עבור $F_2=qP+P^2$ חשבו את המקום החדש כאשר $q=1,P=x$. איזו משוואה מתאימה
       כנקודת מוצא?
@@ -27,6 +28,46 @@ questions:
     explanation: בוחרים משתנה אחד מכל זוג ישן וחדש. הבחירה קובעת את סוג הפונקציה
       היוצרת. ארבע האפשרויות מתקבלות מהחלפת מקום בתנע באמצעות התמרות לז׳נדר.
       בסוג השני שני סימני הגזירה חיוביים.
+  - type: numeric
+    id: Q-9.3-calc0
+    objectives: *a1
+    level: basic
+    prompt: עבור $F_2=qP+P^2$ חשבו את המקום החדש כאשר $q=1,P=x$. הציבו $x=2$.
+    answer: 5
+    unit: ""
+    hints:
+      - $p=\partial_q F_2,\quad Q=\partial_P F_2$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $5$.
+    wrongFeedback: בדקו את ההצבה בביטוי $Q=q+2P=1+2x$.
+    explanation: $p=\partial_q F_2,\quad Q=\partial_P F_2$ $Q=q+2P=1+2x$ בהצבת $x=2$
+      מתקבלת התוצאה $5$.
+  - id: Q-9.3-extra1
+    type: numeric
+    objectives:
+      - OBJ-9.3-1
+    prompt: עבור $F_2=qP+P^2$ חשבו את המקום החדש כאשר $q=1$ ו־$P=1.5$.
+    answer: 4
+    unit: ""
+    hints:
+      - $Q=\partial F_2/\partial P=q+2P$.
+    level: basic
+    correctFeedback: נכון. $Q=1+2\cdot1.5=4$.
+    wrongFeedback: $Q=\partial F_2/\partial P=q+2P$.
+    explanation: $Q=1+2\cdot1.5=4$.
+  - id: Q-9.3-extra2
+    type: numeric
+    objectives:
+      - OBJ-9.3-1
+    prompt: הפונקציה $F_1=qQ$ מייצרת החלפה בין מקום לתנע. מה ערכו של התנע החדש
+      בנקודה $q=2,\ p=3$?
+    answer: -2
+    unit: ""
+    hints:
+      - $P=-\partial F_1/\partial Q$.
+    level: basic
+    correctFeedback: נכון. $P=-q=-2$, והמקום החדש הוא $Q=p=3$.
+    wrongFeedback: $P=-\partial F_1/\partial Q$.
+    explanation: $P=-q=-2$, והמקום החדש הוא $Q=p=3$.
   - id: Q-9.3-concept
     objectives: *a1
     type: mc
@@ -45,19 +86,6 @@ questions:
           את סוג הפונקציה היוצרת. ארבע האפשרויות מתקבלות מהחלפת מקום בתנע
           באמצעות התמרות לז׳נדר. בסוג השני שני סימני הגזירה חיוביים.
   - type: numeric
-    id: Q-9.3-calc0
-    objectives: *a1
-    level: basic
-    prompt: עבור $F_2=qP+P^2$ חשבו את המקום החדש כאשר $q=1,P=x$. הציבו $x=2$.
-    answer: 5
-    unit: ""
-    hints:
-      - $p=\partial_q F_2,\quad Q=\partial_P F_2$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $5$.
-    wrongFeedback: בדקו את ההצבה בביטוי $Q=q+2P=1+2x$.
-    explanation: $p=\partial_q F_2,\quad Q=\partial_P F_2$ $Q=q+2P=1+2x$ בהצבת $x=2$
-      מתקבלת התוצאה $5$.
-  - type: numeric
     id: Q-9.3-calc1
     objectives: *a1
     level: mid
@@ -70,6 +98,19 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $Q=q+2P=1+2x$.
     explanation: $p=\partial_q F_2,\quad Q=\partial_P F_2$ $Q=q+2P=1+2x$ בהצבת $x=5$
       מתקבלת התוצאה $11$.
+  - id: Q-9.3-extra3
+    type: numeric
+    objectives:
+      - OBJ-9.3-2
+    prompt: עבור $F_2=3qP$ חשבו את התנע החדש בנקודה $q=2,\ p=6$.
+    answer: 2
+    unit: ""
+    hints:
+      - $p=\partial F_2/\partial q=3P$.
+    level: mid
+    correctFeedback: נכון. $P=p/3=2$, והמקום החדש $Q=3q=6$.
+    wrongFeedback: $p=\partial F_2/\partial q=3P$.
+    explanation: $P=p/3=2$, והמקום החדש $Q=3q=6$.
   - type: numeric
     id: Q-9.3-change
     objectives: *a1
@@ -81,3 +122,30 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $Q=q+2P=1+2x$ הערך הסופי הוא $13$ וההתחלתי $3$.
+  - id: Q-9.3-extra4
+    type: numeric
+    objectives:
+      - OBJ-9.3-2
+    prompt: עבור $F_2=q^2P$ (עם $q>0$) חשבו את התנע החדש בנקודה $q=2,\ p=8$.
+    answer: 2
+    unit: ""
+    hints:
+      - $p=\partial F_2/\partial q=2qP$.
+    level: bagrut
+    correctFeedback: נכון. $P=p/(2q)=8/4=2$, והמקום החדש $Q=q^2=4$.
+    wrongFeedback: $p=\partial F_2/\partial q=2qP$.
+    explanation: $P=p/(2q)=8/4=2$, והמקום החדש $Q=q^2=4$.
+  - id: Q-9.3-extra5
+    type: numeric
+    objectives:
+      - OBJ-9.3-2
+    prompt: במתנד עם $m=\omega=1$ השתמשו ב־$F_1=\tfrac12q^2\cot Q$ וחשבו את $P$
+      בנקודה $q=3,\ p=4$.
+    answer: 12.5
+    unit: ""
+    hints:
+      - מן היחסים $q=\sqrt{2P}\sin Q,\ p=\sqrt{2P}\cos Q$ נובע $q^2+p^2=2P$.
+    level: bagrut
+    correctFeedback: נכון. $P=(9+16)/2=12.5$, וזו גם האנרגיה, כי $K=\omega P$.
+    wrongFeedback: מן היחסים $q=\sqrt{2P}\sin Q,\ p=\sqrt{2P}\cos Q$ נובע $q^2+p^2=2P$.
+    explanation: $P=(9+16)/2=12.5$, וזו גם האנרגיה, כי $K=\omega P$.

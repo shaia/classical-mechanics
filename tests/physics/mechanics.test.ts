@@ -90,4 +90,28 @@ describe('interactive analytical mechanics',()=>{
   for(const t of [1,4,9])expect(mechanics['8.6-0'].evaluate(t,0)[0]).toBeCloseTo(1,12)
   expect(mechanics['8.6-0'].evaluate(4,1)[0]).not.toBeCloseTo(1,2)
  })
+ it('verifies chapter 9 canonical transformation identities',()=>{
+  // the scaled ellipse keeps the area 2π for every a, and a=√2 makes it a circle of radius √2
+  for(const a of [.8,1.41,2.3]){
+   let area=0
+   for(let i=0;i<4000;i++){const Q=-a+2*a*(i+.5)/4000;area+=2*mechanics['9.1-0'].evaluate(Q,a)[0]*2*a/4000}
+   expect(area).toBeCloseTo(2*Math.PI,2)
+  }
+  expect(mechanics['9.1-0'].evaluate(0,Math.SQRT2)[0]).toBeCloseTo(Math.SQRT2)
+  expect(mechanics['9.1-1'].evaluate(2,.5)[0]).toBe(1)
+  expect(mechanics['9.2-0'].evaluate(0,2)[0]).toBe(2)
+  expect(mechanics['9.2-0'].evaluate(Math.PI/2,2)[0]).toBeCloseTo(.5)
+  expect(mechanics['9.2-1'].evaluate(5,1)[0]).toBe(1)
+  const [q,p]=mechanics['9.3-0'].evaluate(.7,1.3)
+  expect((q*q+p*p)/2).toBeCloseTo(1.3,12)
+  expect(mechanics['9.3-1'].evaluate(2,1)[0]).toBe(5)
+  expect(mechanics['9.4-0'].evaluate(.5,1)[0]).toBeCloseTo(1.25)
+  const [exact,lin]=mechanics['9.4-1'].evaluate(.01,1)
+  expect(exact-lin).toBeCloseTo(.00005,6)
+  expect(mechanics['9.5-0'].evaluate(5,.2)[0]).toBeCloseTo(Math.exp(-1))
+  expect(mechanics['9.5-1'].evaluate(2,1)[0]).toBe(3)
+  const [V,min]=mechanics['9.6-0'].evaluate(2,2)
+  expect(V).toBe(min)
+  expect(mechanics['9.6-1'].evaluate(Math.PI/2,1)[0]).toBeCloseTo(Math.SQRT2)
+ })
 })

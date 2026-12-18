@@ -3,15 +3,201 @@ practice:
   - id: W-9.4-01
     objectives:
       - OBJ-9.4-1
+    level: basic
+    prompt: עבור המחולל $G=p^2$ חשבו את $\delta q/\varepsilon$ בנקודה $p=3$.
+    answer: $6$
+    solution:
+      - kind: reasoning
+        text: $\delta q=\varepsilon\,\partial G/\partial p$.
+      - kind: result
+        text: $\delta q/\varepsilon=2p=6$, ו־$\delta p=0$ כי $G$ אינה תלויה ב־$q$.
+  - id: W-9.4-02
+    objectives:
+      - OBJ-9.4-1
+    level: basic
+    prompt: עבור $G=L_z=xp_y-yp_x$ חשבו את $\delta y/\varepsilon$ בנקודה $x=2,\ y=1$.
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: $\delta y=\varepsilon\{y,L_z\}=\varepsilon\,\partial L_z/\partial p_y$.
+      - kind: result
+        text: "$\\delta y/\\varepsilon=x=2$, ובאותו אופן $\\delta x/\\varepsilon=-y=-1$:
+          סיבוב נגד כיוון השעון."
+  - id: W-9.4-03
+    objectives:
+      - OBJ-9.4-2
     level: mid
-    prompt: למחולל $G=p^2$ חשבו את מקדם השינוי במקום לכל יחידת פרמטר בנקודה $p=x$.
-      פתחו ביטוי כללי והציבו $x=7$.
-    answer: $14$
+    prompt: עבור $G=qp$ חשבו את $\delta p/\varepsilon$ בנקודה $q=1,\ p=4$.
+    answer: $-4$
+    solution:
+      - kind: reasoning
+        text: $\delta p=-\varepsilon\,\partial G/\partial q$.
+      - kind: result
+        text: $\delta p/\varepsilon=-p=-4$, וציר התנע מתכווץ.
+  - id: W-9.4-04
+    objectives:
+      - OBJ-9.4-2
+    level: bagrut
+    prompt: עבור $G=H=p^2/2m+mgq$ עם $m=2$ ו־$g=10$, חשבו את $\delta p/\varepsilon$.
+    answer: $-20$
+    solution:
+      - kind: reasoning
+        text: $\delta p=-\varepsilon\,\partial H/\partial q$, וכאשר $\varepsilon=\delta
+          t$ זהו $\dot p\,\delta t$.
+      - kind: result
+        text: $\delta p/\varepsilon=-mg=-20$, כוח הכובד.
+  - id: W-9.4-05
+    objectives:
+      - OBJ-9.4-2
+    level: bagrut
+    prompt: בסיבוב בזווית $\varepsilon=0.3$ בקירוב $Q=q+\varepsilon p,\
+      P=p-\varepsilon q$, מהו גורם השטח?
+    answer: $1.09$
+    solution:
+      - kind: reasoning
+        text: הדטרמיננטה של $\begin{pmatrix}1&\varepsilon\\-\varepsilon&1\end{pmatrix}$.
+      - kind: result
+        text: $1+\varepsilon^2=1.09$. השגיאה היא מסדר $\varepsilon^2$, כפי שצפוי מקירוב
+          מסדר ראשון.
+  - id: W-9.4-06
+    level: bagrut
+    objectives:
+      - OBJ-9.4-1
+      - OBJ-9.4-2
+    prompt: נתון המחולל $G=(p^2-q^2)/2$ במישור הפאזה. כתבו את השינוי האינפיניטסימלי
+      וחשבו את גורם השטח שלו בסדר שני. סכמו את טור לי של $q$ ושל $p$, ובדקו
+      שהשינוי הסופי קנוני בדיוק.
+    answer: $\delta q=\varepsilon p$ ו־$\delta p=\varepsilon q$. מאחר ש־$G_{qq}=-1,\
+      G_{pp}=1,\ G_{qp}=0$, גורם השטח הוא $1-\varepsilon^2$.
+      $q(\varepsilon)=q\cosh\varepsilon+p\sinh\varepsilon$
+      ו־$p(\varepsilon)=p\cosh\varepsilon+q\sinh\varepsilon$. הדטרמיננטה היא
+      $\cosh^2\varepsilon-\sinh^2\varepsilon=1$.
     solution:
       - kind: law
-        text: $\delta f=\epsilon\{f,G\}$
+        text: $\delta q=\varepsilon\,\partial_pG$, $\delta p=-\varepsilon\,\partial_qG$,
+          וגורם השטח הוא $1+\varepsilon^2(G_{qq}G_{pp}-G_{qp}^2)$.
       - kind: manipulation
-        text: $\delta q/\epsilon=\partial_pG=2x$
+        text: "$\\delta q=\\varepsilon p$ ו־$\\delta p=\\varepsilon q$. מאחר
+          ש־$G_{qq}=-1,\\ G_{pp}=1,\\ G_{qp}=0$, גורם השטח הוא
+          $1-\\varepsilon^2$. $\\{q,G\\}=p$ ו־$\\{p,G\\}=q$, ולכן הסוגרים
+          החוזרים מתחלפים: $q,p,q,p,\\dots$"
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $14$.
+        text: $q(\varepsilon)=q\cosh\varepsilon+p\sinh\varepsilon$
+          ו־$p(\varepsilon)=p\cosh\varepsilon+q\sinh\varepsilon$. הדטרמיננטה היא
+          $\cosh^2\varepsilon-\sinh^2\varepsilon=1$.
+  - prompt: הראו שעבור $Q=q+\varepsilon G_p,\ P=p-\varepsilon G_q$ מתקיים
+      $\{Q,P\}=1+\varepsilon^2(G_{qq}G_{pp}-G_{qp}^2)$, וחשבו אותו עבור המתיחה
+      $G=qp$.
+    level: mid
+    answer: $\{Q,P\}=1-\varepsilon^2$. איברי הסדר הראשון מתבטלים תמיד, ולכן כל שינוי
+      אינפיניטסימלי קנוני בסדר הראשון.
+    solution:
+      - kind: law
+        text: $\{Q,P\}=\partial_qQ\,\partial_pP-\partial_pQ\,\partial_qP$.
+      - kind: manipulation
+        text: "$\\partial_qQ=1+\\varepsilon G_{pq},\\ \\partial_pP=1-\\varepsilon
+          G_{qp},\\ \\partial_pQ=\\varepsilon G_{pp},\\
+          \\partial_qP=-\\varepsilon G_{qq}$. המכפלה נותנת
+          $1-\\varepsilon^2G_{qp}^2+\\varepsilon^2G_{pp}G_{qq}$. עבור $G=qp$:
+          $G_{qq}=G_{pp}=0$ ו־$G_{qp}=1$."
+      - kind: result
+        text: $\{Q,P\}=1-\varepsilon^2$. איברי הסדר הראשון מתבטלים תמיד, ולכן כל שינוי
+          אינפיניטסימלי קנוני בסדר הראשון.
+    id: W-9.4-07
+    objectives:
+      - OBJ-9.4-1
+      - OBJ-9.4-2
+  - prompt: סכמו את טור לי של $q$ ושל $p$ עבור המחולל $G=qp$.
+    level: mid
+    answer: $q(\varepsilon)=q\sum\varepsilon^k/k!=qe^{\varepsilon}$
+      ו־$p(\varepsilon)=pe^{-\varepsilon}$. המכפלה $qp$ נשמרת, כי $\{G,G\}=0$.
+    solution:
+      - kind: law
+        text: $f(\varepsilon)=\sum_k\frac{\varepsilon^k}{k!}\{\cdots\{f,G\},\dots,G\}$.
+      - kind: manipulation
+        text: $\{q,qp\}=q$, ולכן כל הסוגרים החוזרים של $q$ שווים ל־$q$. $\{p,qp\}=-p$,
+          ולכן הסוגר ה־$k$ של $p$ הוא $(-1)^kp$.
+      - kind: result
+        text: $q(\varepsilon)=q\sum\varepsilon^k/k!=qe^{\varepsilon}$
+          ו־$p(\varepsilon)=pe^{-\varepsilon}$. המכפלה $qp$ נשמרת, כי
+          $\{G,G\}=0$.
+    id: W-9.4-08
+    objectives:
+      - OBJ-9.4-1
+      - OBJ-9.4-2
+  - prompt: סכמו את טור לי של $x$ עבור המחולל $L_z=xp_y-yp_x$.
+    level: bagrut
+    answer: "$x(\\varepsilon)=x\\cos\\varepsilon-y\\sin\\varepsilon$ ובאותו אופן
+      $y(\\varepsilon)=y\\cos\\varepsilon+x\\sin\\varepsilon$: סיבוב בזווית
+      $\\varepsilon$."
+    solution:
+      - kind: law
+        text: $\{x,L_z\}=-y,\quad\{y,L_z\}=x$.
+      - kind: manipulation
+        text: הסוגרים החוזרים של $x$ הם $-y,\ -x,\ y,\ x,\dots$ במחזור של ארבעה. לכן
+          $x(\varepsilon)=x-\varepsilon
+          y-\tfrac{\varepsilon^2}{2}x+\tfrac{\varepsilon^3}{6}y+\cdots$.
+      - kind: result
+        text: "$x(\\varepsilon)=x\\cos\\varepsilon-y\\sin\\varepsilon$ ובאותו אופן
+          $y(\\varepsilon)=y\\cos\\varepsilon+x\\sin\\varepsilon$: סיבוב בזווית
+          $\\varepsilon$."
+    id: W-9.4-09
+    objectives:
+      - OBJ-9.4-1
+      - OBJ-9.4-2
+  - prompt: שני חלקיקים על קו, $H=(p_1^2+p_2^2)/2m+V(q_1-q_2)$. הראו ש־$G=p_1+p_2$
+      מחולל הזזה משותפת והסיקו שהוא נשמר.
+    level: bagrut
+    answer: ההמילטוניאן סימטרי להזזה משותפת, ולכן התנע הכולל נשמר. הכוחות הפנימיים
+      מבטלים זה את זה, כפי שקובע החוק השלישי של ניוטון.
+    solution:
+      - kind: law
+        text: $\dot G=\{G,H\}$ ו־$\{p_i,H\}=-\partial H/\partial q_i$.
+      - kind: manipulation
+        text: $\delta q_1=\delta q_2=\varepsilon$, והמרחק $q_1-q_2$ אינו משתנה.
+          $\{G,H\}=-\partial_{q_1}H-\partial_{q_2}H=-V'+V'=0$.
+      - kind: result
+        text: ההמילטוניאן סימטרי להזזה משותפת, ולכן התנע הכולל נשמר. הכוחות הפנימיים
+          מבטלים זה את זה, כפי שקובע החוק השלישי של ניוטון.
+    id: W-9.4-10
+    objectives:
+      - OBJ-9.4-1
+      - OBJ-9.4-2
+  - prompt: חשבו את $\{p_x,L_z\}$ ופרשו את התוצאה כמחולל.
+    level: bagrut
+    answer: הסוגר הוא $-p_y$, כלומר מחולל של הזזה בכיוון $y$. הזזה בכיוון $x$ וסיבוב
+      סביב $z$ אינם מתחלפים, והתיקון מסדר שני הוא הזזה בניצב.
+    solution:
+      - kind: law
+        text: $\{p_x,g\}=-\partial g/\partial x$.
+      - kind: manipulation
+        text: $\{p_x,xp_y-yp_x\}=-p_y$.
+      - kind: result
+        text: הסוגר הוא $-p_y$, כלומר מחולל של הזזה בכיוון $y$. הזזה בכיוון $x$ וסיבוב
+          סביב $z$ אינם מתחלפים, והתיקון מסדר שני הוא הזזה בניצב.
+    id: W-9.4-11
+    objectives:
+      - OBJ-9.4-1
+      - OBJ-9.4-2
+  - id: W-9.4-12
+    level: bagrut
+    objectives:
+      - OBJ-9.4-1
+      - OBJ-9.4-2
+    prompt: עבור $H=p^2/2+q^4/4$ חשבו את השינוי $\delta H$ תחת המחולל $G=qp$, והסיקו
+      את היחס בין הממוצעים בזמן של האנרגיה הקינטית והפוטנציאלית בתנועה מחזורית.
+    answer: $2\langle T\rangle=4\langle V\rangle$, כלומר $\langle T\rangle=2\langle
+      V\rangle$ ו־$\langle V\rangle=E/3$. זהו משפט הוויריאל, שנובע מן המחולל של
+      המתיחות.
+    solution:
+      - kind: law
+        text: $\delta H=\varepsilon\{H,G\},\quad \frac{d}{dt}(qp)=\{qp,H\}$
+      - kind: manipulation
+        text: "$\\{qp,H\\}=q\\{p,H\\}+p\\{q,H\\}=-q^4+p^2=2T-4V$, ולכן $\\delta
+          H=-\\varepsilon(2T-4V)\\neq0$: המתיחה אינה סימטריה. בתנועה מחזורית
+          הממוצע של נגזרת של גודל חסום מתאפס: $\\langle d(qp)/dt\\rangle=0$."
+      - kind: result
+        text: $2\langle T\rangle=4\langle V\rangle$, כלומר $\langle T\rangle=2\langle
+          V\rangle$ ו־$\langle V\rangle=E/3$. זהו משפט הוויריאל, שנובע מן המחולל
+          של המתיחות.
 challenge: []

@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-9.6-1
+      - OBJ-9.6-2
     qualitative: true
     prompt: נתון $V=q^2-2xq$. מה ערך הפוטנציאל המזערי לאחר ההזזה $Q=q-x$? איזו
       משוואה מתאימה כנקודת מוצא?
@@ -26,6 +27,49 @@ questions:
     explanation: בהחלפה קנונית שאינה תלויה בזמן מציבים את המשתנים הישנים
       בהמילטוניאן. הזזת הראשית לנקודת שיווי המשקל מעלימה איבר ליניארי בפוטנציאל
       ומותירה מתנד מוכר וקבוע אנרגיה.
+  - type: numeric
+    id: Q-9.6-calc0
+    objectives: *a1
+    level: basic
+    prompt: נתון $V=q^2-2xq$. מה ערך הפוטנציאל המזערי לאחר ההזזה $Q=q-x$? הציבו $x=2$.
+    answer: -4
+    unit: ""
+    hints:
+      - $K(Q,P)=H(q(Q,P),p(Q,P))$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $-4$.
+    wrongFeedback: בדקו את ההצבה בביטוי $V=Q^2-x^2\Rightarrow V_{\min}=-x^2$.
+    explanation: $K(Q,P)=H(q(Q,P),p(Q,P))$ $V=Q^2-x^2\Rightarrow V_{\min}=-x^2$
+      בהצבת $x=2$ מתקבלת התוצאה $-4$.
+  - id: Q-9.6-extra1
+    type: numeric
+    objectives:
+      - OBJ-9.6-1
+    prompt: נתון $V=q^2-2xq$ עם $x=3$. מה ערכו המזערי של הפוטנציאל לאחר ההזזה $Q=q-x$?
+    answer: -9
+    unit: ""
+    hints:
+      - "השלמה לריבוע: $q^2-2xq=(q-x)^2-x^2$."
+    level: basic
+    correctFeedback: נכון. $V=Q^2-9$, ולכן המינימום $-9$ ב־$Q=0$, כלומר ב־$q=3$.
+    wrongFeedback: "השלמה לריבוע: $q^2-2xq=(q-x)^2-x^2$."
+    explanation: $V=Q^2-9$, ולכן המינימום $-9$ ב־$Q=0$, כלומר ב־$q=3$.
+  - id: Q-9.6-extra2
+    type: numeric
+    objectives:
+      - OBJ-9.6-1
+    prompt: משקולת במסה $m=2$ תלויה על קפיץ עם $k=50$, ו־$g=10$. נמדוד את $q$ כלפי
+      מטה מן האורך הרפוי, כך ש־$H=\frac{p^2}{2m}+\frac12kq^2-mgq$. מהי ההזזה
+      $q_0$ לשיווי המשקל?
+    answer: 0.4
+    unit: ""
+    hints:
+      - $q_0=F/k$ עם $F=mg$.
+    level: basic
+    correctFeedback: נכון. $q_0=20/50=0.4$. סביב $q_0$ הקפיץ מתנודד בתדירות
+      $\omega=\sqrt{k/m}=5$, בדיוק כמו בלי כוח הכובד.
+    wrongFeedback: $q_0=F/k$ עם $F=mg$.
+    explanation: $q_0=20/50=0.4$. סביב $q_0$ הקפיץ מתנודד בתדירות
+      $\omega=\sqrt{k/m}=5$, בדיוק כמו בלי כוח הכובד.
   - id: Q-9.6-concept
     objectives: *a1
     type: mc
@@ -44,19 +88,6 @@ questions:
           הישנים בהמילטוניאן. הזזת הראשית לנקודת שיווי המשקל מעלימה איבר ליניארי
           בפוטנציאל ומותירה מתנד מוכר וקבוע אנרגיה.
   - type: numeric
-    id: Q-9.6-calc0
-    objectives: *a1
-    level: basic
-    prompt: נתון $V=q^2-2xq$. מה ערך הפוטנציאל המזערי לאחר ההזזה $Q=q-x$? הציבו $x=2$.
-    answer: -4
-    unit: ""
-    hints:
-      - $K(Q,P)=H(q(Q,P),p(Q,P))$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $-4$.
-    wrongFeedback: בדקו את ההצבה בביטוי $V=Q^2-x^2\Rightarrow V_{\min}=-x^2$.
-    explanation: $K(Q,P)=H(q(Q,P),p(Q,P))$ $V=Q^2-x^2\Rightarrow V_{\min}=-x^2$
-      בהצבת $x=2$ מתקבלת התוצאה $-4$.
-  - type: numeric
     id: Q-9.6-calc1
     objectives: *a1
     level: mid
@@ -69,6 +100,19 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $V=Q^2-x^2\Rightarrow V_{\min}=-x^2$.
     explanation: $K(Q,P)=H(q(Q,P),p(Q,P))$ $V=Q^2-x^2\Rightarrow V_{\min}=-x^2$
       בהצבת $x=5$ מתקבלת התוצאה $-25$.
+  - id: Q-9.6-extra3
+    type: numeric
+    objectives:
+      - OBJ-9.6-2
+    prompt: למתנד עם $m=1$ ו־$\omega=2$ יש אנרגיה $E=6$. מהי הפעולה $P$?
+    answer: 3
+    unit: ""
+    hints:
+      - $K=\omega P$ שווה לאנרגיה.
+    level: mid
+    correctFeedback: נכון. $P=E/\omega=6/2=3$, והשטח שמקיף המסלול הוא $2\pi\cdot3\approx18.85$.
+    wrongFeedback: $K=\omega P$ שווה לאנרגיה.
+    explanation: $P=E/\omega=6/2=3$, והשטח שמקיף המסלול הוא $2\pi\cdot3\approx18.85$.
   - type: numeric
     id: Q-9.6-change
     objectives: *a1
@@ -81,3 +125,31 @@ questions:
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $V=Q^2-x^2\Rightarrow V_{\min}=-x^2$ הערך הסופי הוא $-36$
       וההתחלתי $-1$.
+  - id: Q-9.6-extra4
+    type: numeric
+    objectives:
+      - OBJ-9.6-2
+    prompt: למתנד עם $m=2$ ו־$\omega=0.5$ יש פעולה $P=4$. מהי המשרעת במקום?
+    answer: 2.828
+    unit: ""
+    hints:
+      - $q=\sqrt{2P/m\omega}\,\sin Q$.
+    level: bagrut
+    correctFeedback: נכון. $\sqrt{2\cdot4/(2\cdot0.5)}=\sqrt8\approx2.828$.
+    wrongFeedback: $q=\sqrt{2P/m\omega}\,\sin Q$.
+    explanation: $\sqrt{2\cdot4/(2\cdot0.5)}=\sqrt8\approx2.828$.
+  - id: Q-9.6-extra5
+    type: numeric
+    objectives:
+      - OBJ-9.6-2
+    prompt: למתנד עם כוח קבוע $m=1$, $\omega=2$ ו־$F=4$ מתקבל $K=\omega P+c$. מהו
+      הקבוע $c$?
+    answer: -2
+    unit: ""
+    hints:
+      - $c=-F^2/(2m\omega^2)$, ערך הפוטנציאל בשיווי המשקל.
+    level: bagrut
+    correctFeedback: נכון. $c=-16/(2\cdot1\cdot4)=-2$. זו האנרגיה של מצב המנוחה
+      ב־$q_0=F/m\omega^2=1$.
+    wrongFeedback: $c=-F^2/(2m\omega^2)$, ערך הפוטנציאל בשיווי המשקל.
+    explanation: $c=-16/(2\cdot1\cdot4)=-2$. זו האנרגיה של מצב המנוחה ב־$q_0=F/m\omega^2=1$.

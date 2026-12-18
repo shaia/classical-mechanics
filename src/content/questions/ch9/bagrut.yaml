@@ -2,229 +2,247 @@ chapter: 9
 questions:
   - id: Q-9-bagrut-1
     type: bagrut
-    title: שינוי קנוני של קנה מידה
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: מתנד במסה $m=2$ ובתדירות $\omega=8$ מתואר על ידי $H=p^2/4+64q^2$.
+    title: מתנד במסה כבדה ובקפיץ קשיח
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: &a6
+        type: open
+        prompt: מצאו מתיחה קנונית $Q=aq,\ P=p/a$ שבה קווי האנרגיה הם מעגלים, וכתבו את
+          $K$.
+        objectives:
           - OBJ-9.1-1
-        prompt: התנע המקורי 12. מותחים את המקום פי $x$. חשבו את התנע החדש. הציבו $x=8$
-          ונמקו את החישוב.
+        standalone: true
         solution:
-          - kind: law
-            text: $Q=aq,\quad P=p/a$
           - kind: manipulation
-            text: $P=12/x$
+            text: "דרוש $a^2=m\\omega=16$, ולכן $a=4$. מציבים $q=Q/4$ ו־$p=4P$:
+              $(4P)^2/4+64(Q/4)^2=4P^2+4Q^2$."
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $1.5$.
+            text: $K=4(Q^2+P^2)=\tfrac{\omega}{2}(Q^2+P^2)$, והתנועה היא סיבוב בתדירות $8$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a1
-          - OBJ-9.2-1
-        prompt: עבור $Q=2q+p,\ P=xq+3p$ חשבו את הדטרמיננטה ובדקו מתי ההעתקה קנונית.
-          הזינו את הדטרמיננטה. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: תלמיד בחר $Q=4q$ וגם $P=4p$. מה משתבש, ואיך אפשר לתקן בלי לשנות את
+          המשתנים?
+        objectives:
+          - OBJ-9.1-2
+        standalone: false
         solution:
-          - kind: law
-            text: $M^TJM=J$
           - kind: manipulation
-            text: $D=2\cdot3-x=6-x$
+            text: כאן $\{Q,P\}=16$. מתקבל $K=P^2/64+4Q^2$, אבל $\dot Q=4\dot q=2p=P/2$ בעוד
+              $\partial K/\partial P=P/32$. הקצב האמיתי גדול פי $16$ מן התחזית.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $-3$.
+            text: השינוי אינו קנוני. משוואות המילטון מתקיימות עם $K'=16K=P^2/4+64Q^2$, או עם
+              $K$ וזמן חדש $\tau=16t$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-9-bagrut-2
     type: bagrut
-    title: המבנה הסימפלקטי
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: שני חלקיקים על ישר, במקומות $q_1,q_2$ ובתנעים $p_1,p_2$. מגדירים
+      $Q_1=(q_1+q_2)/2,\ Q_2=q_1-q_2,\ P_1=p_1+p_2,\ P_2=(p_1-p_2)/2$.
+    title: מרכז מסה ותנועה יחסית
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a1
-        prompt: עבור $Q=2q+p,\ P=xq+3p$ חשבו את הדטרמיננטה ובדקו מתי ההעתקה קנונית.
-          הזינו את הדטרמיננטה. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: בדקו שההעתקה קנונית בעזרת ארבעת הסוגרים בין מקום לתנע.
+        objectives:
+          - OBJ-9.2-1
+        standalone: true
         solution:
-          - kind: law
-            text: $M^TJM=J$
           - kind: manipulation
-            text: $D=2\cdot3-x=6-x$
+            text: $\{Q_1,P_1\}=\tfrac12\cdot1+\tfrac12\cdot1=1$,
+              $\{Q_2,P_2\}=1\cdot\tfrac12+(-1)(-\tfrac12)=1$,
+              $\{Q_1,P_2\}=\tfrac12\cdot\tfrac12+\tfrac12\cdot(-\tfrac12)=0$
+              ו־$\{Q_2,P_1\}=1\cdot1+(-1)\cdot1=0$. הסוגרים בין מקום למקום ובין
+              תנע לתנע מתאפסים, כי כל אחד מהם תלוי רק במקומות או רק בתנעים.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $-2$.
+            text: ההעתקה קנונית. $P_1$ הוא התנע הכולל, המצומד למרכז המסה.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a2
-          - OBJ-9.3-1
-        prompt: עבור $F_2=qP+P^2$ חשבו את המקום החדש כאשר $q=1,P=x$. הציבו $x=9$ ונמקו
-          את החישוב.
+        type: open
+        prompt: תלמיד בחר $P_2=p_1-p_2$ בלי החצי. איזה סוגר נהרס, ומה קורה לנפח?
+        objectives:
+          - OBJ-9.2-2
+        standalone: false
         solution:
-          - kind: law
-            text: $p=\partial_q F_2,\quad Q=\partial_P F_2$
           - kind: manipulation
-            text: $Q=q+2P=1+2x$
+            text: $\{Q_2,P_2\}=1\cdot1+(-1)(-1)=2$, ושאר הסוגרים לא השתנו. הנפח מוכפל ב־$2$,
+              כי רק הזוג השני השתנה.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $19$.
+            text: "ההעתקה אינה קנונית. הגורם $\\tfrac12$ הכרחי: במסות שוות התנע היחסי המצומד
+              ל־$q_1-q_2$ הוא $(p_1-p_2)/2$."
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-9-bagrut-3
     type: bagrut
-    title: פונקציות יוצרות
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: נתונה הפונקציה היוצרת מהסוג הראשון $F_1(q,Q)=qQ+q^2/2$ ונתון המתנד
+      $H=(p^2+q^2)/2$.
+    title: פונקציה יוצרת מעורבת
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a2
-        prompt: עבור $F_2=qP+P^2$ חשבו את המקום החדש כאשר $q=1,P=x$. הציבו $x=8$ ונמקו
-          את החישוב.
+        type: open
+        prompt: מצאו את השינוי $Q(q,p)$, $P(q,p)$ ובדקו שהוא קנוני.
+        objectives:
+          - OBJ-9.3-1
+        standalone: true
         solution:
-          - kind: law
-            text: $p=\partial_q F_2,\quad Q=\partial_P F_2$
           - kind: manipulation
-            text: $Q=q+2P=1+2x$
+            text: $p=\partial_qF_1=Q+q$ ו־$P=-\partial_QF_1=-q$. הסוגר מחושב במשתנים הישנים.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $17$.
+            text: $Q=p-q$ ו־$P=-q$,
+              ו־$\{Q,P\}=\partial_qQ\,\partial_pP-\partial_pQ\,\partial_qP=(-1)(0)-(1)(-1)=1$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a3
-          - OBJ-9.4-1
-        prompt: למחולל $G=p^2$ חשבו את מקדם השינוי במקום לכל יחידת פרמטר בנקודה $p=x$.
-          הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: כתבו את ההמילטוניאן החדש $K(Q,P)$ ואת משוואות המילטון שלו.
+        objectives:
+          - OBJ-9.3-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\delta f=\epsilon\{f,G\}$
           - kind: manipulation
-            text: $\delta q/\epsilon=\partial_pG=2x$
+            text: $F_1$ אינה תלויה בזמן, ולכן $K=H$. מציבים $q=-P$ ו־$p=Q+q=Q-P$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $18$.
+            text: "$K=\\tfrac12(Q-P)^2+\\tfrac12P^2$, ומכאן $\\dot Q=\\partial_PK=2P-Q$
+              ו־$\\dot P=-\\partial_QK=P-Q$. בדיקה: $\\dot P=-\\dot q=-p=P-Q$."
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-9-bagrut-4
     type: bagrut
-    title: מחולל אינפיניטסימלי
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: נתון המחולל $G=(p^2-q^2)/2$ במישור הפאזה.
+    title: מחולל היפרבולי
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a3
-        prompt: למחולל $G=p^2$ חשבו את מקדם השינוי במקום לכל יחידת פרמטר בנקודה $p=x$.
-          הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: כתבו את השינוי האינפיניטסימלי וחשבו את גורם השטח שלו בסדר שני.
+        objectives:
+          - OBJ-9.4-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\delta f=\epsilon\{f,G\}$
           - kind: manipulation
-            text: $\delta q/\epsilon=\partial_pG=2x$
+            text: $\delta q=\varepsilon\,\partial_pG$, $\delta p=-\varepsilon\,\partial_qG$,
+              וגורם השטח הוא $1+\varepsilon^2(G_{qq}G_{pp}-G_{qp}^2)$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $16$.
+            text: $\delta q=\varepsilon p$ ו־$\delta p=\varepsilon q$. מאחר ש־$G_{qq}=-1,\
+              G_{pp}=1,\ G_{qp}=0$, גורם השטח הוא $1-\varepsilon^2$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a4
-          - OBJ-9.5-1
-        prompt: מלבן במישור הפאזה ששטחו 8 נמתח למלבן ברוחב $x$ בזרימה המילטוניאנית. חשבו
-          את הגובה החדש. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: סכמו את טור לי של $q$ ושל $p$, ובדקו שהשינוי הסופי קנוני בדיוק.
+        objectives:
+          - OBJ-9.4-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\partial_q\dot q+\partial_p\dot p=H_{pq}-H_{qp}=0$
           - kind: manipulation
-            text: $xh=8\Rightarrow h=8/x$
+            text: "$\\{q,G\\}=p$ ו־$\\{p,G\\}=q$, ולכן הסוגרים החוזרים מתחלפים:
+              $q,p,q,p,\\dots$"
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $0.888889$.
+            text: $q(\varepsilon)=q\cosh\varepsilon+p\sinh\varepsilon$
+              ו־$p(\varepsilon)=p\cosh\varepsilon+q\sinh\varepsilon$. הדטרמיננטה
+              היא $\cosh^2\varepsilon-\sinh^2\varepsilon=1$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-9-bagrut-5
     type: bagrut
-    title: משפט ליוביל
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: אנסמבל של מתנדים עם $H=\frac{p^2+q^2}2$ ממלא בהתחלה עיגול ברדיוס $0.2$
+      שמרכזו $(q,p)=(1,0)$, בצפיפות אחידה.
+    title: אנסמבל של מתנדים עם חיכוך ובלעדיו
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a4
-        prompt: מלבן במישור הפאזה ששטחו 8 נמתח למלבן ברוחב $x$ בזרימה המילטוניאנית. חשבו
-          את הגובה החדש. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: "ללא חיכוך: מה השטח של האנסמבל אחרי $t=10$, מה הצפיפות ביחס להתחלה,
+          והיכן נמצא המרכז?"
+        objectives:
+          - OBJ-9.5-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\partial_q\dot q+\partial_p\dot p=H_{pq}-H_{qp}=0$
           - kind: manipulation
-            text: $xh=8\Rightarrow h=8/x$
+            text: "לפי משפט ליוביל השטח והצפיפות קבועים. במתנד הזרימה היא סיבוב קשיח של
+              המישור: $q=\\cos t$, $p=-\\sin t$ עבור המרכז."
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $1$.
+            text: השטח נשאר $\pi\cdot0.2^2\approx0.126$ והצפיפות היחסית $1$. העיגול אינו
+              משנה את צורתו, ומרכזו עובר ל־$(\cos10,-\sin10)\approx(-0.839,\
+              0.544)$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a5
-          - OBJ-9.6-1
-        prompt: נתון $V=q^2-2xq$. מה ערך הפוטנציאל המזערי לאחר ההזזה $Q=q-x$? הציבו
-          $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: "עם חיכוך $\\dot p=-q-0.1p$: מה יחס השטחים אחרי $t=10$, מה השטח, ופי כמה
+          גדלה הצפיפות?"
+        objectives:
+          - OBJ-9.5-2
+        standalone: false
         solution:
-          - kind: law
-            text: $K(Q,P)=H(q(Q,P),p(Q,P))$
           - kind: manipulation
-            text: $V=Q^2-x^2\Rightarrow V_{\min}=-x^2$
+            text: ההתבדרות היא $-0.1$ בכל נקודה, ולכן $\det M=e^{-0.1\cdot10}=e^{-1}$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $-81$.
+            text: יחס השטחים $e^{-1}\approx0.368$, השטח $0.126\cdot0.368\approx0.046$,
+              והצפיפות גדלה פי $e\approx2.718$. העיגול מתכווץ ונע בספירלה אל
+              הראשית, שהיא מושך.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-9-bagrut-6
     type: bagrut
-    title: פתרון באמצעות שינוי קנוני
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: משקולת במסה $m=0.5\,\text{kg}$ תלויה על קפיץ עם $k=8\,\text{N/m}$,
+      ו־$g=10\,\text{m/s}^2$. מודדים את $q$ כלפי מטה מן האורך הרפוי,
+      ו־$H=\frac{p^2}{2m}+\frac12kq^2-mgq$. המשקולת משתחררת ממנוחה ב־$q=0$.
+    title: משקולת על קפיץ אנכי
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a5
-        prompt: נתון $V=q^2-2xq$. מה ערך הפוטנציאל המזערי לאחר ההזזה $Q=q-x$? הציבו
-          $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את ההזזה לשיווי המשקל, את הפעולה $P$ ואת $K$.
+        objectives:
+          - OBJ-9.6-1
+        standalone: true
         solution:
-          - kind: law
-            text: $K(Q,P)=H(q(Q,P),p(Q,P))$
           - kind: manipulation
-            text: $V=Q^2-x^2\Rightarrow V_{\min}=-x^2$
+            text: $\omega=\sqrt{k/m}=4$ ו־$q_0=mg/k$. סביב שיווי המשקל האנרגיה היא
+              $\tfrac12kq_0^2$ ו־$P$ שווה לה חלקי $\omega$. $K=\omega
+              P-\frac{(mg)^2}{2k}$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $-64$.
+            text: $q_0=5/8=0.625\,\text{m}$,
+              $P=\tfrac12\cdot8\cdot0.625^2/4\approx0.391\,\text{J}\cdot\text{s}$,
+              ו־$K=1.5625-1.5625=0$, בהתאם ל־$H(0,0)=0$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: *a6
-        prompt: התנע המקורי 12. מותחים את המקום פי $x$. חשבו את התנע החדש. הציבו $x=9$
-          ונמקו את החישוב.
+        type: open
+        prompt: מצאו את $q(t)$, את המתיחה המרבית ואת זמן המחזור.
+        objectives:
+          - OBJ-9.6-2
+        standalone: false
         solution:
-          - kind: law
-            text: $Q=aq,\quad P=p/a$
           - kind: manipulation
-            text: $P=12/x$
+            text: המשרעת היא $\sqrt{2P/m\omega}=0.625$, ו־$Q_0=-\pi/2$ כי בהתחלה $q-q_0<0$
+              ו־$p=0$. $Q=\omega t-\pi/2$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $1.33333$.
+            text: $q(t)=0.625(1-\cos4t)\,\text{m}$. המתיחה המרבית היא $1.25\,\text{m}$,
+              פעמיים ההזזה, וזמן המחזור $\pi/2\approx1.571\,\text{s}$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה

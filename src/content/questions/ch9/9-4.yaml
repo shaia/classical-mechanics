@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-9.4-1
+      - OBJ-9.4-2
     qualitative: true
     prompt: למחולל $G=p^2$ חשבו את מקדם השינוי במקום לכל יחידת פרמטר בנקודה $p=x$.
       איזו משוואה מתאימה כנקודת מוצא?
@@ -27,6 +28,48 @@ questions:
     explanation: מחולל מגדיר כיוון זרימה קנונית. בגבול של צעד קטן מספיק האיבר
       הליניארי מתאר את השינוי. התנע מחולל הזזה במיקום ואילו ההמילטוניאן מחולל
       התקדמות בזמן במערכת אוטונומית.
+  - type: numeric
+    id: Q-9.4-calc0
+    objectives: *a1
+    level: basic
+    prompt: למחולל $G=p^2$ חשבו את מקדם השינוי במקום לכל יחידת פרמטר בנקודה $p=x$.
+      הציבו $x=2$.
+    answer: 4
+    unit: ""
+    hints:
+      - $\delta f=\epsilon\{f,G\}$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $4$.
+    wrongFeedback: בדקו את ההצבה בביטוי $\delta q/\epsilon=\partial_pG=2x$.
+    explanation: $\delta f=\epsilon\{f,G\}$ $\delta q/\epsilon=\partial_pG=2x$ בהצבת
+      $x=2$ מתקבלת התוצאה $4$.
+  - id: Q-9.4-extra1
+    type: numeric
+    objectives:
+      - OBJ-9.4-1
+    prompt: עבור המחולל $G=p^2$ חשבו את $\delta q/\varepsilon$ בנקודה $p=3$.
+    answer: 6
+    unit: ""
+    hints:
+      - $\delta q=\varepsilon\,\partial G/\partial p$.
+    level: basic
+    correctFeedback: נכון. $\delta q/\varepsilon=2p=6$, ו־$\delta p=0$ כי $G$ אינה תלויה ב־$q$.
+    wrongFeedback: $\delta q=\varepsilon\,\partial G/\partial p$.
+    explanation: $\delta q/\varepsilon=2p=6$, ו־$\delta p=0$ כי $G$ אינה תלויה ב־$q$.
+  - id: Q-9.4-extra2
+    type: numeric
+    objectives:
+      - OBJ-9.4-1
+    prompt: עבור $G=L_z=xp_y-yp_x$ חשבו את $\delta y/\varepsilon$ בנקודה $x=2,\ y=1$.
+    answer: 2
+    unit: ""
+    hints:
+      - $\delta y=\varepsilon\{y,L_z\}=\varepsilon\,\partial L_z/\partial p_y$.
+    level: basic
+    correctFeedback: "נכון. $\\delta y/\\varepsilon=x=2$, ובאותו אופן $\\delta
+      x/\\varepsilon=-y=-1$: סיבוב נגד כיוון השעון."
+    wrongFeedback: $\delta y=\varepsilon\{y,L_z\}=\varepsilon\,\partial L_z/\partial p_y$.
+    explanation: "$\\delta y/\\varepsilon=x=2$, ובאותו אופן $\\delta
+      x/\\varepsilon=-y=-1$: סיבוב נגד כיוון השעון."
   - id: Q-9.4-concept
     objectives: *a1
     type: mc
@@ -45,20 +88,6 @@ questions:
           האיבר הליניארי מתאר את השינוי. התנע מחולל הזזה במיקום ואילו
           ההמילטוניאן מחולל התקדמות בזמן במערכת אוטונומית.
   - type: numeric
-    id: Q-9.4-calc0
-    objectives: *a1
-    level: basic
-    prompt: למחולל $G=p^2$ חשבו את מקדם השינוי במקום לכל יחידת פרמטר בנקודה $p=x$.
-      הציבו $x=2$.
-    answer: 4
-    unit: ""
-    hints:
-      - $\delta f=\epsilon\{f,G\}$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $4$.
-    wrongFeedback: בדקו את ההצבה בביטוי $\delta q/\epsilon=\partial_pG=2x$.
-    explanation: $\delta f=\epsilon\{f,G\}$ $\delta q/\epsilon=\partial_pG=2x$ בהצבת
-      $x=2$ מתקבלת התוצאה $4$.
-  - type: numeric
     id: Q-9.4-calc1
     objectives: *a1
     level: mid
@@ -72,6 +101,19 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $\delta q/\epsilon=\partial_pG=2x$.
     explanation: $\delta f=\epsilon\{f,G\}$ $\delta q/\epsilon=\partial_pG=2x$ בהצבת
       $x=5$ מתקבלת התוצאה $10$.
+  - id: Q-9.4-extra3
+    type: numeric
+    objectives:
+      - OBJ-9.4-2
+    prompt: עבור $G=qp$ חשבו את $\delta p/\varepsilon$ בנקודה $q=1,\ p=4$.
+    answer: -4
+    unit: ""
+    hints:
+      - $\delta p=-\varepsilon\,\partial G/\partial q$.
+    level: mid
+    correctFeedback: נכון. $\delta p/\varepsilon=-p=-4$, וציר התנע מתכווץ.
+    wrongFeedback: $\delta p=-\varepsilon\,\partial G/\partial q$.
+    explanation: $\delta p/\varepsilon=-p=-4$, וציר התנע מתכווץ.
   - type: numeric
     id: Q-9.4-change
     objectives: *a1
@@ -83,3 +125,35 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $\delta q/\epsilon=\partial_pG=2x$ הערך הסופי הוא $12$ וההתחלתי $2$.
+  - id: Q-9.4-extra4
+    type: numeric
+    objectives:
+      - OBJ-9.4-2
+    prompt: עבור $G=H=p^2/2m+mgq$ עם $m=2$ ו־$g=10$, חשבו את $\delta p/\varepsilon$.
+    answer: -20
+    unit: ""
+    hints:
+      - $\delta p=-\varepsilon\,\partial H/\partial q$, וכאשר
+        $\varepsilon=\delta t$ זהו $\dot p\,\delta t$.
+    level: bagrut
+    correctFeedback: נכון. $\delta p/\varepsilon=-mg=-20$, כוח הכובד.
+    wrongFeedback: $\delta p=-\varepsilon\,\partial H/\partial q$, וכאשר
+      $\varepsilon=\delta t$ זהו $\dot p\,\delta t$.
+    explanation: $\delta p/\varepsilon=-mg=-20$, כוח הכובד.
+  - id: Q-9.4-extra5
+    type: numeric
+    objectives:
+      - OBJ-9.4-2
+    prompt: בסיבוב בזווית $\varepsilon=0.3$ בקירוב $Q=q+\varepsilon p,\
+      P=p-\varepsilon q$, מהו גורם השטח?
+    answer: 1.09
+    unit: ""
+    hints:
+      - הדטרמיננטה של
+        $\begin{pmatrix}1&\varepsilon\\-\varepsilon&1\end{pmatrix}$.
+    level: bagrut
+    correctFeedback: נכון. $1+\varepsilon^2=1.09$. השגיאה היא מסדר $\varepsilon^2$,
+      כפי שצפוי מקירוב מסדר ראשון.
+    wrongFeedback: הדטרמיננטה של $\begin{pmatrix}1&\varepsilon\\-\varepsilon&1\end{pmatrix}$.
+    explanation: $1+\varepsilon^2=1.09$. השגיאה היא מסדר $\varepsilon^2$, כפי שצפוי
+      מקירוב מסדר ראשון.

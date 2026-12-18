@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-9.5-1
+      - OBJ-9.5-2
     qualitative: true
     prompt: מלבן במישור הפאזה ששטחו 8 נמתח למלבן ברוחב $x$ בזרימה המילטוניאנית. חשבו
       את הגובה החדש. איזו משוואה מתאימה כנקודת מוצא?
@@ -27,6 +28,52 @@ questions:
     explanation: לנגזרות מעורבות רציפות אין תלות בסדר הגזירה. לכן ההתבדרות מתאפסת
       וחבילת מצבים שומרת על נפחה גם כשהיא מתארכת ומתקפלת. צפיפות הנישאת עם
       הזרימה נשמרת.
+  - type: numeric
+    id: Q-9.5-calc0
+    objectives: *a1
+    level: basic
+    prompt: מלבן במישור הפאזה ששטחו 8 נמתח למלבן ברוחב $x$ בזרימה המילטוניאנית. חשבו
+      את הגובה החדש. הציבו $x=2$.
+    answer: 4
+    unit: ""
+    hints:
+      - $\partial_q\dot q+\partial_p\dot p=H_{pq}-H_{qp}=0$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $4$.
+    wrongFeedback: בדקו את ההצבה בביטוי $xh=8\Rightarrow h=8/x$.
+    explanation: $\partial_q\dot q+\partial_p\dot p=H_{pq}-H_{qp}=0$
+      $xh=8\Rightarrow h=8/x$ בהצבת $x=2$ מתקבלת התוצאה $4$.
+  - id: Q-9.5-extra1
+    type: numeric
+    objectives:
+      - OBJ-9.5-1
+    prompt: מלבן של מצבים במישור הפאזה ששטחו $8$ נמתח בזרימה המילטוניאנית למלבן
+      ברוחב $4$. מה גובהו?
+    answer: 2
+    unit: ""
+    hints:
+      - לפי משפט ליוביל השטח נשמר.
+    level: basic
+    correctFeedback: נכון. $4h=8$ ולכן $h=2$. ההתארכות בכיוון אחד מחייבת היצרות שווה
+      בכיוון השני.
+    wrongFeedback: לפי משפט ליוביל השטח נשמר.
+    explanation: $4h=8$ ולכן $h=2$. ההתארכות בכיוון אחד מחייבת היצרות שווה בכיוון השני.
+  - id: Q-9.5-extra2
+    type: numeric
+    objectives:
+      - OBJ-9.5-1
+    prompt: למערכת $\dot q=p/m$, $\dot p=-kq-\gamma p$ עם $m=2$, $k=5$
+      ו־$\gamma=0.3$, מהי ההתבדרות של שדה הזרימה?
+    answer: -0.3
+    unit: ""
+    hints:
+      - $\nabla\cdot X=\partial\dot q/\partial q+\partial\dot p/\partial p$.
+    level: basic
+    correctFeedback: נכון. $\partial(p/m)/\partial q=0$ ו־$\partial(-kq-\gamma
+      p)/\partial p=-\gamma$, ולכן ההתבדרות $-0.3$ בכל נקודה, ללא תלות ב־$m$
+      וב־$k$.
+    wrongFeedback: $\nabla\cdot X=\partial\dot q/\partial q+\partial\dot p/\partial p$.
+    explanation: $\partial(p/m)/\partial q=0$ ו־$\partial(-kq-\gamma p)/\partial
+      p=-\gamma$, ולכן ההתבדרות $-0.3$ בכל נקודה, ללא תלות ב־$m$ וב־$k$.
   - id: Q-9.5-concept
     objectives: *a1
     type: mc
@@ -45,20 +92,6 @@ questions:
           בסדר הגזירה. לכן ההתבדרות מתאפסת וחבילת מצבים שומרת על נפחה גם כשהיא
           מתארכת ומתקפלת. צפיפות הנישאת עם הזרימה נשמרת.
   - type: numeric
-    id: Q-9.5-calc0
-    objectives: *a1
-    level: basic
-    prompt: מלבן במישור הפאזה ששטחו 8 נמתח למלבן ברוחב $x$ בזרימה המילטוניאנית. חשבו
-      את הגובה החדש. הציבו $x=2$.
-    answer: 4
-    unit: ""
-    hints:
-      - $\partial_q\dot q+\partial_p\dot p=H_{pq}-H_{qp}=0$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $4$.
-    wrongFeedback: בדקו את ההצבה בביטוי $xh=8\Rightarrow h=8/x$.
-    explanation: $\partial_q\dot q+\partial_p\dot p=H_{pq}-H_{qp}=0$
-      $xh=8\Rightarrow h=8/x$ בהצבת $x=2$ מתקבלת התוצאה $4$.
-  - type: numeric
     id: Q-9.5-calc1
     objectives: *a1
     level: mid
@@ -72,6 +105,20 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $xh=8\Rightarrow h=8/x$.
     explanation: $\partial_q\dot q+\partial_p\dot p=H_{pq}-H_{qp}=0$
       $xh=8\Rightarrow h=8/x$ בהצבת $x=5$ מתקבלת התוצאה $1.6$.
+  - id: Q-9.5-extra3
+    type: numeric
+    objectives:
+      - OBJ-9.5-2
+    prompt: במתנד עם ההתבדרות $-\gamma$, $\gamma=0.5$, פי כמה קטן שטחה של חבילת
+      מצבים אחרי $t=2$? הזינו את היחס $A(t)/A(0)$.
+    answer: 0.368
+    unit: ""
+    hints:
+      - $\det M=\exp\int_0^t\nabla\cdot X\,dt'$.
+    level: mid
+    correctFeedback: נכון. $A(t)/A(0)=e^{-0.5\cdot2}=e^{-1}\approx0.368$.
+    wrongFeedback: $\det M=\exp\int_0^t\nabla\cdot X\,dt'$.
+    explanation: $A(t)/A(0)=e^{-0.5\cdot2}=e^{-1}\approx0.368$.
   - type: numeric
     id: Q-9.5-change
     objectives: *a1
@@ -84,3 +131,36 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $xh=8\Rightarrow h=8/x$ הערך הסופי הוא $1.33333$ וההתחלתי $8$.
+  - id: Q-9.5-extra4
+    type: numeric
+    objectives:
+      - OBJ-9.5-2
+    prompt: לאנסמבל של חלקיקים חופשיים במסה $m=2$ יש פיזור מקום התחלתי $\Delta
+      q_0=1$ ופיזור תנע $\Delta p=0.5$, ללא קשר ביניהם. מהו הפיזור במקום אחרי
+      $t=6$?
+    answer: 2.5
+    unit: ""
+    hints:
+      - $q=q_0+pt/m$, והשורות בעלות תנע גבוה זזות רחוק יותר.
+    level: bagrut
+    correctFeedback: נכון. $\Delta q=\Delta q_0+\Delta p\,t/m=1+0.5\cdot6/2=2.5$.
+      השטח נשאר $\Delta q_0\Delta p=0.5$.
+    wrongFeedback: $q=q_0+pt/m$, והשורות בעלות תנע גבוה זזות רחוק יותר.
+    explanation: $\Delta q=\Delta q_0+\Delta p\,t/m=1+0.5\cdot6/2=2.5$. השטח נשאר
+      $\Delta q_0\Delta p=0.5$.
+  - id: Q-9.5-extra5
+    type: numeric
+    objectives:
+      - OBJ-9.5-2
+    prompt: אנסמבל של מטוטלות מרוסנות עם $\dot p=-\sin q-\gamma p$ ו־$\gamma=0.2$.
+      הצפיפות לאורך מסלול מסוים היא בהתחלה $3$. מה היא אחרי $t=5$?
+    answer: 8.155
+    unit: ""
+    hints:
+      - מספר העותקים באזור הנישא עם הזרימה קבוע, ולכן $\rho\cdot\det M$ קבוע.
+    level: bagrut
+    correctFeedback: נכון. $\det M=e^{-\gamma t}=e^{-1}$, ולכן
+      $\rho=3e\approx8.155$. התוצאה אינה תלויה באי־ליניאריות של $\sin q$.
+    wrongFeedback: מספר העותקים באזור הנישא עם הזרימה קבוע, ולכן $\rho\cdot\det M$ קבוע.
+    explanation: $\det M=e^{-\gamma t}=e^{-1}$, ולכן $\rho=3e\approx8.155$. התוצאה
+      אינה תלויה באי־ליניאריות של $\sin q$.

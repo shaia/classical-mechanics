@@ -3,15 +3,197 @@ practice:
   - id: W-9.2-01
     objectives:
       - OBJ-9.2-1
+    level: basic
+    prompt: עבור $Q=2q+p,\ P=xq+3p$, באיזה ערך של $x$ ההעתקה קנונית?
+    answer: $5$
+    solution:
+      - kind: reasoning
+        text: בזוג אחד התנאי הוא $\det M=1$.
+      - kind: result
+        text: $\det M=6-x=1$, ולכן $x=5$.
+  - id: W-9.2-02
+    objectives:
+      - OBJ-9.2-1
+    level: basic
+    prompt: חשבו את הדטרמיננטה של $Q=3q+p,\ P=q+p$.
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: $\det M=\alpha\delta-\beta\gamma$.
+      - kind: result
+        text: $\det M=3\cdot1-1\cdot1=2$. השטח מוכפל ב־$2$, וההעתקה אינה קנונית.
+  - id: W-9.2-03
+    objectives:
+      - OBJ-9.2-2
     level: mid
-    prompt: עבור $Q=2q+p,\ P=xq+3p$ חשבו את הדטרמיננטה ובדקו מתי ההעתקה קנונית.
-      הזינו את הדטרמיננטה. פתחו ביטוי כללי והציבו $x=7$.
-    answer: $-1$
+    prompt: באוילר המפורש עבור המתנד $H=(q^2+p^2)/2$ עם $\Delta t=0.2$, פי כמה גדל
+      שטח במישור הפאזה בצעד אחד?
+    answer: $1.04$
+    solution:
+      - kind: reasoning
+        text: $\det\begin{pmatrix}1&\Delta t\\-\Delta t&1\end{pmatrix}=1+\Delta t^2$.
+      - kind: result
+        text: $1+0.04=1.04$. אחרי $100$ צעדים השטח גדל פי $1.04^{100}\approx50$.
+  - id: W-9.2-04
+    objectives:
+      - OBJ-9.2-2
+    level: bagrut
+    prompt: מצאו את $c$ שעבורו $Q=q+p,\ P=cq+2p$ קנונית.
+    answer: $1$
+    solution:
+      - kind: reasoning
+        text: $\det M=1\cdot2-1\cdot c$.
+      - kind: result
+        text: $2-c=1$, ולכן $c=1$.
+  - id: W-9.2-05
+    objectives:
+      - OBJ-9.2-2
+    level: bagrut
+    prompt: בהעתקה $Q_1=3q_1,\ P_1=3p_1,\ Q_2=q_2/3,\ P_2=p_2/3$ חשבו את $\{Q_1,P_1\}$.
+    answer: $9$
+    solution:
+      - kind: reasoning
+        text: $\{Q_1,P_1\}=\frac{\partial Q_1}{\partial q_1}\frac{\partial P_1}{\partial
+          p_1}$.
+      - kind: result
+        text: $\{Q_1,P_1\}=3\cdot3=9$, אף שהנפח הארבע־ממדי נשמר.
+  - id: W-9.2-06
+    level: bagrut
+    objectives:
+      - OBJ-9.2-1
+      - OBJ-9.2-2
+    prompt: שני חלקיקים על ישר, במקומות $q_1,q_2$ ובתנעים $p_1,p_2$. מגדירים
+      $Q_1=(q_1+q_2)/2,\ Q_2=q_1-q_2,\ P_1=p_1+p_2,\ P_2=(p_1-p_2)/2$. בדקו
+      שההעתקה קנונית בעזרת ארבעת הסוגרים בין מקום לתנע. תלמיד בחר $P_2=p_1-p_2$
+      בלי החצי. איזה סוגר נהרס, ומה קורה לנפח?
+    answer: "ההעתקה קנונית. $P_1$ הוא התנע הכולל, המצומד למרכז המסה. ההעתקה אינה
+      קנונית. הגורם $\\tfrac12$ הכרחי: במסות שוות התנע היחסי המצומד ל־$q_1-q_2$
+      הוא $(p_1-p_2)/2$."
     solution:
       - kind: law
-        text: $M^TJM=J$
+        text: $\{Q_1,P_1\}=\tfrac12\cdot1+\tfrac12\cdot1=1$,
+          $\{Q_2,P_2\}=1\cdot\tfrac12+(-1)(-\tfrac12)=1$,
+          $\{Q_1,P_2\}=\tfrac12\cdot\tfrac12+\tfrac12\cdot(-\tfrac12)=0$
+          ו־$\{Q_2,P_1\}=1\cdot1+(-1)\cdot1=0$. הסוגרים בין מקום למקום ובין תנע
+          לתנע מתאפסים, כי כל אחד מהם תלוי רק במקומות או רק בתנעים.
       - kind: manipulation
-        text: $D=2\cdot3-x=6-x$
+        text: ההעתקה קנונית. $P_1$ הוא התנע הכולל, המצומד למרכז המסה.
+          $\{Q_2,P_2\}=1\cdot1+(-1)(-1)=2$, ושאר הסוגרים לא השתנו. הנפח מוכפל
+          ב־$2$, כי רק הזוג השני השתנה.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $-1$.
+        text: "ההעתקה אינה קנונית. הגורם $\\tfrac12$ הכרחי: במסות שוות התנע היחסי המצומד
+          ל־$q_1-q_2$ הוא $(p_1-p_2)/2$."
+  - prompt: הוכיחו שלכל מטריצה $2\times2$ מתקיים $M^TJM=(\det M)\,J$.
+    level: mid
+    answer: האיברים על האלכסון מתאפסים ומחוץ לו מופיעים $\pm\det M$. לכן
+      $M^TJM=(\det M)J$, ובזוג אחד הקנוניות שקולה ל־$\det M=1$.
+    solution:
+      - kind: law
+        text: $J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$
+          ו־$M=\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}$.
+      - kind: manipulation
+        text: $JM=\begin{pmatrix}\gamma&\delta\\-\alpha&-\beta\end{pmatrix}$, ולכן
+          $M^TJM=\begin{pmatrix}\alpha\gamma-\gamma\alpha&\alpha\delta-\gamma\beta\\\beta\gamma-\delta\alpha&\beta\delta-\delta\beta\end{pmatrix}$.
+      - kind: result
+        text: האיברים על האלכסון מתאפסים ומחוץ לו מופיעים $\pm\det M$. לכן $M^TJM=(\det
+          M)J$, ובזוג אחד הקנוניות שקולה ל־$\det M=1$.
+    id: W-9.2-07
+    objectives:
+      - OBJ-9.2-1
+      - OBJ-9.2-2
+  - prompt: עבור $H=p^2/2-\cos q$ צעד של אוילר הסימפלקטי הוא $p'=p-\Delta t\sin q,\
+      q'=q+\Delta t\,p'$. הראו שהיעקוביאן שלו הוא בעל דטרמיננטה $1$ בכל נקודה.
+    level: mid
+    answer: "הצעד קנוני גם במערכת לא ליניארית: הוא הרכבה של בעיטה $p\\to p-\\Delta
+      t\\sin q$ ושל סחיפה $q\\to q+\\Delta t\\,p$, ושתיהן גזירות שהדטרמיננטה
+      שלהן $1$."
+    solution:
+      - kind: law
+        text: $\det M=\frac{\partial q'}{\partial q}\frac{\partial p'}{\partial
+          p}-\frac{\partial q'}{\partial p}\frac{\partial p'}{\partial q}$.
+      - kind: manipulation
+        text: $\partial p'/\partial q=-\Delta t\cos q$, $\partial p'/\partial p=1$,
+          $\partial q'/\partial q=1-\Delta t^2\cos q$, $\partial q'/\partial
+          p=\Delta t$. לכן $\det M=(1-\Delta t^2\cos q)\cdot1-\Delta
+          t\cdot(-\Delta t\cos q)=1$.
+      - kind: result
+        text: "הצעד קנוני גם במערכת לא ליניארית: הוא הרכבה של בעיטה $p\\to p-\\Delta
+          t\\sin q$ ושל סחיפה $q\\to q+\\Delta t\\,p$, ושתיהן גזירות שהדטרמיננטה
+          שלהן $1$."
+    id: W-9.2-08
+    objectives:
+      - OBJ-9.2-1
+      - OBJ-9.2-2
+  - prompt: הראו שאם $M^TJM=J$ אז $M^{-1}=-JM^TJ$.
+    level: bagrut
+    answer: $M^{-1}=-JM^TJ$. בזוג אחד זה נותן
+      $M^{-1}=\begin{pmatrix}\delta&-\beta\\-\gamma&\alpha\end{pmatrix}$, ההפוכה
+      הרגילה כאשר $\det M=1$.
+    solution:
+      - kind: law
+        text: $J^2=-I$.
+      - kind: manipulation
+        text: "נכפיל: $(-JM^TJ)M=-J(M^TJM)=-J\\cdot J=-J^2=I$."
+      - kind: result
+        text: $M^{-1}=-JM^TJ$. בזוג אחד זה נותן
+          $M^{-1}=\begin{pmatrix}\delta&-\beta\\-\gamma&\alpha\end{pmatrix}$,
+          ההפוכה הרגילה כאשר $\det M=1$.
+    id: W-9.2-09
+    objectives:
+      - OBJ-9.2-1
+      - OBJ-9.2-2
+  - prompt: נתון $Q_1=q_1\cos\theta-q_2\sin\theta,\ Q_2=q_1\sin\theta+q_2\cos\theta$
+      ואותו סיבוב לתנעים. בדקו את $\{Q_1,P_1\}$ ואת $\{Q_1,P_2\}$.
+    level: bagrut
+    answer: סיבוב משותף של המקומות ושל התנעים קנוני. זהו שינוי נקודתי, והתנעים
+      עוברים באותו סיבוב כי מטריצת סיבוב היא אורתוגונלית.
+    solution:
+      - kind: law
+        text: $\{Q_a,P_b\}=\sum_i\frac{\partial Q_a}{\partial q_i}\frac{\partial
+          P_b}{\partial p_i}$, כי המקומות אינם תלויים בתנעים ולהפך.
+      - kind: manipulation
+        text: $\{Q_1,P_1\}=\cos^2\theta+\sin^2\theta=1$
+          ו־$\{Q_1,P_2\}=\cos\theta\sin\theta-\sin\theta\cos\theta=0$.
+      - kind: result
+        text: סיבוב משותף של המקומות ושל התנעים קנוני. זהו שינוי נקודתי, והתנעים עוברים
+          באותו סיבוב כי מטריצת סיבוב היא אורתוגונלית.
+    id: W-9.2-10
+    objectives:
+      - OBJ-9.2-1
+      - OBJ-9.2-2
+  - prompt: בשינוי $Q=2q,\ P=p/2$ כתבו את $f=q^2$ ואת $g=p$ במשתנים החדשים, וחשבו את
+      $\{f,g\}$ בשתי המערכות.
+    level: bagrut
+    answer: שני החישובים נותנים $2q$, כצפוי משינוי קנוני.
+    solution:
+      - kind: law
+        text: $\{f,g\}_z=\{f,g\}_Z$ בשינוי קנוני.
+      - kind: manipulation
+        text: $f=Q^2/4$ ו־$g=2P$. אז $\{f,g\}_{Q,P}=\frac{Q}{2}\cdot2=Q=2q$, ובמשתנים
+          הישנים $\{q^2,p\}=2q$.
+      - kind: result
+        text: שני החישובים נותנים $2q$, כצפוי משינוי קנוני.
+    id: W-9.2-11
+    objectives:
+      - OBJ-9.2-1
+      - OBJ-9.2-2
+  - id: W-9.2-12
+    level: bagrut
+    objectives:
+      - OBJ-9.2-1
+      - OBJ-9.2-2
+    prompt: מצאו את כל הערכים של $c$ שעבורם $Q=q+cp,\ P=cq+5p$ היא העתקה קנונית,
+      ולכל אחד מהם קבעו אם ההעתקה מסובבת מצבים או מותחת אותם.
+    answer: "$c=\\pm2$. שתי ההעתקות קנוניות ומותחות: פי $5.828$ בכיוון אחד ומכווצות
+      באותו יחס בכיוון השני."
+    solution:
+      - kind: law
+        text: בזוג אחד $\det M=1$; למטריצה סימפלקטית $\lambda_1\lambda_2=1$
+          ו־$\lambda_1+\lambda_2=\operatorname{tr}M$.
+      - kind: manipulation
+        text: $\det M=5-c^2=1$ ולכן $c=\pm2$. בשני המקרים $\operatorname{tr}M=6>2$,
+          והערכים העצמיים הם $3\pm2\sqrt2$, כלומר $5.828$ ו־$0.172$.
+      - kind: result
+        text: "$c=\\pm2$. שתי ההעתקות קנוניות ומותחות: פי $5.828$ בכיוון אחד ומכווצות
+          באותו יחס בכיוון השני."
 challenge: []

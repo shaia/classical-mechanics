@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-9.1-1
+      - OBJ-9.1-2
     qualitative: true
     prompt: התנע המקורי 12. מותחים את המקום פי $x$. חשבו את התנע החדש. איזו משוואה
       מתאימה כנקודת מוצא?
@@ -27,6 +28,46 @@ questions:
     explanation: מתיחת ציר המקום דורשת כיווץ הפוך של ציר התנע. שני הגורמים מתבטלים
       בסוגר פואסון ולכן הזוג החדש מקיים את היחס הקנוני. האנרגיה נכתבת מחדש
       באמצעות המשתנים ההפוכים.
+  - type: numeric
+    id: Q-9.1-calc0
+    objectives: *a1
+    level: basic
+    prompt: התנע המקורי 12. מותחים את המקום פי $x$. חשבו את התנע החדש. הציבו $x=2$.
+    answer: 6
+    unit: ""
+    hints:
+      - $Q=aq,\quad P=p/a$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $6$.
+    wrongFeedback: בדקו את ההצבה בביטוי $P=12/x$.
+    explanation: $Q=aq,\quad P=p/a$ $P=12/x$ בהצבת $x=2$ מתקבלת התוצאה $6$.
+  - id: Q-9.1-extra1
+    type: numeric
+    objectives:
+      - OBJ-9.1-1
+    prompt: מודדים מקום בסנטימטרים, $Q=100q$, ומשנים את התנע כך שהשינוי יהיה קנוני.
+      מה התנע החדש כאשר $p=3$?
+    answer: 0.03
+    unit: ""
+    hints:
+      - התנאי הוא $ab=1$, ולכן $b=1/100$.
+    level: basic
+    correctFeedback: נכון. $P=p/100=0.03$.
+    wrongFeedback: התנאי הוא $ab=1$, ולכן $b=1/100$.
+    explanation: $P=p/100=0.03$.
+  - id: Q-9.1-extra2
+    type: numeric
+    objectives:
+      - OBJ-9.1-1
+    prompt: חשבו את $\{Q,P\}$ עבור $Q=4q,\ P=0.75p$.
+    answer: 3
+    unit: ""
+    hints:
+      - בשינוי ליניארי $\{Q,P\}=ab$.
+    level: basic
+    correctFeedback: נכון. $\{Q,P\}=4\cdot0.75=3$, ולכן השינוי אינו קנוני והשטחים
+      גדלים פי שלושה.
+    wrongFeedback: בשינוי ליניארי $\{Q,P\}=ab$.
+    explanation: $\{Q,P\}=4\cdot0.75=3$, ולכן השינוי אינו קנוני והשטחים גדלים פי שלושה.
   - id: Q-9.1-concept
     objectives: *a1
     type: mc
@@ -45,18 +86,6 @@ questions:
           מתבטלים בסוגר פואסון ולכן הזוג החדש מקיים את היחס הקנוני. האנרגיה
           נכתבת מחדש באמצעות המשתנים ההפוכים.
   - type: numeric
-    id: Q-9.1-calc0
-    objectives: *a1
-    level: basic
-    prompt: התנע המקורי 12. מותחים את המקום פי $x$. חשבו את התנע החדש. הציבו $x=2$.
-    answer: 6
-    unit: ""
-    hints:
-      - $Q=aq,\quad P=p/a$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $6$.
-    wrongFeedback: בדקו את ההצבה בביטוי $P=12/x$.
-    explanation: $Q=aq,\quad P=p/a$ $P=12/x$ בהצבת $x=2$ מתקבלת התוצאה $6$.
-  - type: numeric
     id: Q-9.1-calc1
     objectives: *a1
     level: mid
@@ -68,6 +97,20 @@ questions:
     correctFeedback: נכון. בהצבת $x=5$ מתקבלת התוצאה $2.4$.
     wrongFeedback: בדקו את ההצבה בביטוי $P=12/x$.
     explanation: $Q=aq,\quad P=p/a$ $P=12/x$ בהצבת $x=5$ מתקבלת התוצאה $2.4$.
+  - id: Q-9.1-extra3
+    type: numeric
+    objectives:
+      - OBJ-9.1-2
+    prompt: למתנד במסה $m=2$ ובתדירות $\omega=8$ מחפשים $Q=aq,\ P=p/a$ שבו קווי
+      האנרגיה הם מעגלים. מהו $a$?
+    answer: 4
+    unit: ""
+    hints:
+      - דרוש $p^2/2m=\omega P^2/2$, כלומר $a^2=m\omega$.
+    level: mid
+    correctFeedback: נכון. $a=\sqrt{m\omega}=\sqrt{16}=4$.
+    wrongFeedback: דרוש $p^2/2m=\omega P^2/2$, כלומר $a^2=m\omega$.
+    explanation: $a=\sqrt{m\omega}=\sqrt{16}=4$.
   - type: numeric
     id: Q-9.1-change
     objectives: *a1
@@ -79,3 +122,31 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $P=12/x$ הערך הסופי הוא $2$ וההתחלתי $12$.
+  - id: Q-9.1-extra4
+    type: numeric
+    objectives:
+      - OBJ-9.1-2
+    prompt: במתנד עם $\omega=2$ ואנרגיה $E=9$ עוברים ל־$Q=\sqrt{m\omega}\,q,\
+      P=p/\sqrt{m\omega}$. מהו רדיוס המעגל במישור $(Q,P)$?
+    answer: 3
+    unit: ""
+    hints:
+      - $K=\omega(Q^2+P^2)/2=E$.
+    level: bagrut
+    correctFeedback: נכון. $Q^2+P^2=2E/\omega=9$, ולכן הרדיוס הוא $3$, ללא תלות במסה.
+    wrongFeedback: $K=\omega(Q^2+P^2)/2=E$.
+    explanation: $Q^2+P^2=2E/\omega=9$, ולכן הרדיוס הוא $3$, ללא תלות במסה.
+  - id: Q-9.1-extra5
+    type: numeric
+    objectives:
+      - OBJ-9.1-2
+    prompt: במשתנים המעגליים $K=\omega(Q^2+P^2)/2$ עם $\omega=5$. חשבו את $\dot Q$
+      ברגע שבו $Q=0.8,\ P=0.6$.
+    answer: 3
+    unit: ""
+    hints:
+      - $\dot Q=\partial K/\partial P$.
+    level: bagrut
+    correctFeedback: נכון. $\dot Q=\omega P=5\cdot0.6=3$.
+    wrongFeedback: $\dot Q=\partial K/\partial P$.
+    explanation: $\dot Q=\omega P=5\cdot0.6=3$.

@@ -325,6 +325,60 @@ function scene(model:ModelId,x:number,b:number):[string,preact.JSX.Element]|null
    {dot(200+40*Math.max(-3.4,Math.min(3.4,q-p*x)),52,5,accent)}
   </g>]
  }
+ case '9.1-0':{
+  const a=b,k=18
+  return ['אליפסת האנרגיה (אפור) ותמונתה אחרי המתיחה (ירוק): השטח זהה',<g>
+   {line(60,52,340,52,'#888')}{line(200,8,200,96,'#888')}
+   {path(t=>[200+k*cos(2*PI*t),52-k*2*sin(2*PI*t)],'#888')}
+   {path(t=>[200+k*a*cos(2*PI*t),52-k*(2/a)*sin(2*PI*t)],ink)}
+   {dot(200+k*x,52-k*(2/a)*Math.sqrt(Math.max(0,1-(x/a)**2)),5,accent)}
+  </g>]
+ }
+ case '9.2-0':{
+  const l=b,k=30
+  return ['מעגל היחידה (אפור) ותמונתו בכיווץ (ירוק)',<g>
+   {line(60,52,340,52,'#888')}{line(200,8,200,96,'#888')}
+   {path(t=>[200+k*cos(2*PI*t),52-k*sin(2*PI*t)],'#888')}
+   {path(t=>[200+k*Math.min(4,l)*cos(2*PI*t),52-k*sin(2*PI*t)/l],ink)}
+   {dot(200+k*l*cos(x),52-k*sin(x)/l,5,accent)}
+  </g>]
+ }
+ case '9.3-0':{
+  const r=Math.sqrt(2*b),k=18
+  return ['נקודה על מעגל ברדיוס √(2P) בזווית Q',<g>
+   {line(110,52,290,52,'#888')}{line(200,4,200,100,'#888')}
+   {path(t=>[200+k*r*cos(2*PI*t),52-k*r*sin(2*PI*t)],ink)}
+   {line(200,52,200+k*r*sin(x),52-k*r*cos(x),accent)}
+   {dot(200+k*r*sin(x),52-k*r*cos(x),5,accent)}
+  </g>]
+ }
+ case '9.4-0':{
+  const e=x*b,k=34,q=1,p=0
+  return ['צעד מדויק על המעגל (ירוק) וצעד ליניארי על המשיק (כתום)',<g>
+   {path(t=>[200+k*cos(2*PI*t),52-k*sin(2*PI*t)],'#888')}
+   {dot(200+k*q,52-k*p,4,'#888')}
+   {dot(200+k*cos(e),52+k*sin(e),5,ink)}
+   {arrow(200+k*q,52-k*p,200+k,52+k*Math.min(1.4,e),accent)}
+  </g>]
+ }
+ case '9.5-0':{
+  const g=b,r=14*Math.exp(-g*x/2),R=34*Math.exp(-g*x/2),f=x
+  const cq=R*cos(f),cp=-R*sin(f)
+  return ['חבילת מצבים במתנד מרוסן: השטח קטן כמו e^{−γt}',<g>
+   {line(110,52,290,52,'#888')}{line(200,4,200,100,'#888')}
+   {path(t=>[200+cq+r*cos(2*PI*t),52-cp-r*sin(2*PI*t)],ink)}
+   {dot(200+34,52,4,'#888')}
+  </g>]
+ }
+ case '9.6-0':{
+  const k=12,q0=b
+  return ['הפוטנציאל q²−2xq ושיווי המשקל המוזז ל־q=x',<g>
+   {line(40,54,360,54,'#888')}
+   {path(t=>{const q=-3+8*t;return [200+40*(q-1),Math.max(4,54-k*(q*q-2*q0*q)/3)]},ink)}
+   {line(200+40*(q0-1),6,200+40*(q0-1),98,accent)}
+   {dot(200+40*(x-1),Math.max(4,54-k*(x*x-2*q0*x)/3),5,accent)}
+  </g>]
+ }
  default:return null
  }
 }

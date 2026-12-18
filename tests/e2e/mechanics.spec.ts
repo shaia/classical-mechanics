@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test'
-for(const chapter of [2,3,4,5,6,7,8]){
+for(const chapter of [2,3,4,5,6,7,8,9]){
  test('chapter '+chapter+' examples, plots, practice and predictions',async({page})=>{
   test.setTimeout(120000)
   const errors:string[]=[]

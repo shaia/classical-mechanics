@@ -3,15 +3,198 @@ practice:
   - id: W-9.1-01
     objectives:
       - OBJ-9.1-1
+    level: basic
+    prompt: מודדים מקום בסנטימטרים, $Q=100q$, ומשנים את התנע כך שהשינוי יהיה קנוני.
+      מה התנע החדש כאשר $p=3$?
+    answer: $0.03$
+    solution:
+      - kind: reasoning
+        text: התנאי הוא $ab=1$, ולכן $b=1/100$.
+      - kind: result
+        text: $P=p/100=0.03$.
+  - id: W-9.1-02
+    objectives:
+      - OBJ-9.1-1
+    level: basic
+    prompt: חשבו את $\{Q,P\}$ עבור $Q=4q,\ P=0.75p$.
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: בשינוי ליניארי $\{Q,P\}=ab$.
+      - kind: result
+        text: $\{Q,P\}=4\cdot0.75=3$, ולכן השינוי אינו קנוני והשטחים גדלים פי שלושה.
+  - id: W-9.1-03
+    objectives:
+      - OBJ-9.1-2
     level: mid
-    prompt: התנע המקורי 12. מותחים את המקום פי $x$. חשבו את התנע החדש. פתחו ביטוי
-      כללי והציבו $x=7$.
-    answer: $1.71429$
+    prompt: למתנד במסה $m=2$ ובתדירות $\omega=8$ מחפשים $Q=aq,\ P=p/a$ שבו קווי
+      האנרגיה הם מעגלים. מהו $a$?
+    answer: $4$
+    solution:
+      - kind: reasoning
+        text: דרוש $p^2/2m=\omega P^2/2$, כלומר $a^2=m\omega$.
+      - kind: result
+        text: $a=\sqrt{m\omega}=\sqrt{16}=4$.
+  - id: W-9.1-04
+    objectives:
+      - OBJ-9.1-2
+    level: bagrut
+    prompt: במתנד עם $\omega=2$ ואנרגיה $E=9$ עוברים ל־$Q=\sqrt{m\omega}\,q,\
+      P=p/\sqrt{m\omega}$. מהו רדיוס המעגל במישור $(Q,P)$?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: $K=\omega(Q^2+P^2)/2=E$.
+      - kind: result
+        text: $Q^2+P^2=2E/\omega=9$, ולכן הרדיוס הוא $3$, ללא תלות במסה.
+  - id: W-9.1-05
+    objectives:
+      - OBJ-9.1-2
+    level: bagrut
+    prompt: במשתנים המעגליים $K=\omega(Q^2+P^2)/2$ עם $\omega=5$. חשבו את $\dot Q$
+      ברגע שבו $Q=0.8,\ P=0.6$.
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: $\dot Q=\partial K/\partial P$.
+      - kind: result
+        text: $\dot Q=\omega P=5\cdot0.6=3$.
+  - id: W-9.1-06
+    level: bagrut
+    objectives:
+      - OBJ-9.1-1
+      - OBJ-9.1-2
+    prompt: מתנד במסה $m=2$ ובתדירות $\omega=8$ מתואר על ידי $H=p^2/4+64q^2$. מצאו
+      מתיחה קנונית $Q=aq,\ P=p/a$ שבה קווי האנרגיה הם מעגלים, וכתבו את $K$.
+      תלמיד בחר $Q=4q$ וגם $P=4p$. מה משתבש, ואיך אפשר לתקן בלי לשנות את
+      המשתנים?
+    answer: $K=4(Q^2+P^2)=\tfrac{\omega}{2}(Q^2+P^2)$, והתנועה היא סיבוב בתדירות
+      $8$. השינוי אינו קנוני. משוואות המילטון מתקיימות עם $K'=16K=P^2/4+64Q^2$,
+      או עם $K$ וזמן חדש $\tau=16t$.
     solution:
       - kind: law
-        text: $Q=aq,\quad P=p/a$
+        text: "דרוש $a^2=m\\omega=16$, ולכן $a=4$. מציבים $q=Q/4$ ו־$p=4P$:
+          $(4P)^2/4+64(Q/4)^2=4P^2+4Q^2$."
       - kind: manipulation
-        text: $P=12/x$
+        text: $K=4(Q^2+P^2)=\tfrac{\omega}{2}(Q^2+P^2)$, והתנועה היא סיבוב בתדירות $8$.
+          כאן $\{Q,P\}=16$. מתקבל $K=P^2/64+4Q^2$, אבל $\dot Q=4\dot q=2p=P/2$
+          בעוד $\partial K/\partial P=P/32$. הקצב האמיתי גדול פי $16$ מן התחזית.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $1.71429$.
+        text: השינוי אינו קנוני. משוואות המילטון מתקיימות עם $K'=16K=P^2/4+64Q^2$, או עם
+          $K$ וזמן חדש $\tau=16t$.
+  - prompt: הוכיחו שהשינוי $Q=aq,\ P=p/a$ קנוני לכל $a\neq0$, ושהמשתנים החדשים
+      מקיימים את משוואות המילטון עם $K(Q,P)=H(Q/a,aP)$.
+    level: mid
+    answer: השינוי קנוני, וההמילטוניאן החדש הוא הישן לאחר הצבה. אין צורך להוסיף לו
+      שום איבר.
+    solution:
+      - kind: law
+        text: $\{Q,P\}=1$ וכלל השרשרת.
+      - kind: manipulation
+        text: $\{Q,P\}=a\cdot(1/a)=1$. בנוסף $\partial K/\partial P=a\,\partial
+          H/\partial p$ ו־$\partial K/\partial Q=(1/a)\,\partial H/\partial q$,
+          ולכן $\dot Q=a\dot q=a\,\partial H/\partial p=\partial K/\partial P$
+          ו־$\dot P=\dot p/a=-(1/a)\,\partial H/\partial q=-\partial K/\partial
+          Q$.
+      - kind: result
+        text: השינוי קנוני, וההמילטוניאן החדש הוא הישן לאחר הצבה. אין צורך להוסיף לו שום
+          איבר.
+    id: W-9.1-07
+    objectives:
+      - OBJ-9.1-1
+      - OBJ-9.1-2
+  - prompt: לחלקיק חופשי $H=p^2/2m$ עוברים ל־$Q=p,\ P=-q$. כתבו את $K$ ואת משוואות
+      המילטון החדשות, ובדקו שהן מתארות את אותה תנועה.
+    level: mid
+    answer: "קיבלנו את התנועה החופשית המוכרת: התנע קבוע והמקום גדל בקצב $p/m$.
+      ההמילטוניאן החדש תלוי במקום בלבד, ולכן $P$ אינו נשמר אבל $Q$ נשמר."
+    solution:
+      - kind: law
+        text: $K(Q,P)=H$ ו־$\dot Q=\partial K/\partial P,\ \dot P=-\partial K/\partial
+          Q$.
+      - kind: manipulation
+        text: "$K=Q^2/2m$, ולכן $\\dot Q=0$ ו־$\\dot P=-Q/m$. בחזרה למשתנים הישנים:
+          $\\dot p=0$ ו־$-\\dot q=-p/m$."
+      - kind: result
+        text: "קיבלנו את התנועה החופשית המוכרת: התנע קבוע והמקום גדל בקצב $p/m$.
+          ההמילטוניאן החדש תלוי במקום בלבד, ולכן $P$ אינו נשמר אבל $Q$ נשמר."
+    id: W-9.1-08
+    objectives:
+      - OBJ-9.1-1
+      - OBJ-9.1-2
+  - prompt: נתון השינוי $Q=e^q$. מצאו את $P$ שהופך אותו לקנוני, וכתבו את $K$ עבור
+      $H=p^2/2$.
+    level: bagrut
+    answer: $P=pe^{-q}$ ו־$K=Q^2P^2/2$. גם המילטוניאן פשוט יכול להיראות מסובך
+      במשתנים חדשים, ולהפך.
+    solution:
+      - kind: law
+        text: $P=p/f'(q)$ עבור $Q=f(q)$.
+      - kind: manipulation
+        text: "$f'(q)=e^q$, ולכן $P=pe^{-q}=p/Q$. אז $p=QP$ ו־$K=Q^2P^2/2$. בדיקה:
+          $\\dot Q=\\partial K/\\partial P=Q^2P=e^q\\,p=e^q\\dot q$, כנדרש."
+      - kind: result
+        text: $P=pe^{-q}$ ו־$K=Q^2P^2/2$. גם המילטוניאן פשוט יכול להיראות מסובך במשתנים
+          חדשים, ולהפך.
+    id: W-9.1-09
+    objectives:
+      - OBJ-9.1-1
+      - OBJ-9.1-2
+  - prompt: מטוטלת באורך $\ell=2.5\,\text{m}$ ($g=10\,\text{m/s}^2$). בכמה שניות
+      אמיתיות מתקדמת המערכת $h=P^2/2-\cos Q$ ביחידת זמן אחת $\tau=1$?
+    level: bagrut
+    answer: יחידת זמן חסרת ממדים היא $0.5$ שנייה. מחזור התנודות הקטנות $\tau=2\pi$
+      מתאים ל־$\pi\approx3.14$ שניות.
+    solution:
+      - kind: law
+        text: $\tau=\omega_0t$ עם $\omega_0=\sqrt{g/\ell}$.
+      - kind: manipulation
+        text: $\omega_0=\sqrt{10/2.5}=2\ \text{s}^{-1}$, ולכן
+          $t=\tau/\omega_0=0.5\,\text{s}$.
+      - kind: result
+        text: יחידת זמן חסרת ממדים היא $0.5$ שנייה. מחזור התנודות הקטנות $\tau=2\pi$
+          מתאים ל־$\pi\approx3.14$ שניות.
+    id: W-9.1-10
+    objectives:
+      - OBJ-9.1-1
+      - OBJ-9.1-2
+  - prompt: הראו שהשטח שתוחמת אליפסת האנרגיה של מתנד, $\oint p\,\mathrm dq$, אינו
+      משתנה במעבר למשתנים המעגליים, ומצאו אותו.
+    level: bagrut
+    answer: $\oint p\,\mathrm dq=2\pi E/\omega$ בשני התיאורים. הגודל $E/\omega$ אינו
+      תלוי בבחירת המשתנים, ובשיעור 9.6 נקרא לו פעולה.
+    solution:
+      - kind: law
+        text: שטח אליפסה הוא $\pi$ כפול מכפלת חצאי הצירים, ובשינוי קנוני $\mathrm
+          dQ\,\mathrm dP=\mathrm dq\,\mathrm dp$.
+      - kind: manipulation
+        text: חצאי הצירים הם $\sqrt{2E/m\omega^2}$ ו־$\sqrt{2mE}$, והמכפלה היא
+          $2E/\omega$. במשתנים החדשים זהו מעגל ברדיוס $\sqrt{2E/\omega}$ ושטחו
+          $2\pi E/\omega$.
+      - kind: result
+        text: $\oint p\,\mathrm dq=2\pi E/\omega$ בשני התיאורים. הגודל $E/\omega$ אינו
+          תלוי בבחירת המשתנים, ובשיעור 9.6 נקרא לו פעולה.
+    id: W-9.1-11
+    objectives:
+      - OBJ-9.1-1
+      - OBJ-9.1-2
+  - id: W-9.1-12
+    level: bagrut
+    objectives:
+      - OBJ-9.1-1
+      - OBJ-9.1-2
+    prompt: מתנד במסה $m=0.25\,\text{kg}$ ובתדירות $\omega=16\,\text{s}^{-1}$ נמצא
+      ב־$q=0.1\,\text{m}$ עם תנע $p=0.3\,\text{kg}\cdot\text{m/s}$. מצאו את
+      המתיחה הקנונית שהופכת את קווי האנרגיה למעגלים, את הרדיוס במשתנים החדשים,
+      את האנרגיה ואת המשרעת.
+    answer: $a=2$, $R=0.25$, $E=0.5\,\text{J}$, והמשרעת $R/a=0.125\,\text{m}$.
+    solution:
+      - kind: law
+        text: $Q=\sqrt{m\omega}\,q,\ P=p/\sqrt{m\omega},\ K=\tfrac{\omega}{2}(Q^2+P^2)$
+      - kind: manipulation
+        text: "$m\\omega=4$ ולכן $a=2$: $Q=0.2,\\ P=0.15$, $R^2=0.04+0.0225=0.0625$
+          ו־$R=0.25$. $E=\\omega R^2/2=16\\cdot0.0625/2=0.5\\,\\text{J}$; בדיקה:
+          $p^2/2m+m\\omega^2q^2/2=0.18+0.32=0.5\\,\\text{J}$."
+      - kind: result
+        text: $a=2$, $R=0.25$, $E=0.5\,\text{J}$, והמשרעת $R/a=0.125\,\text{m}$.
 challenge: []
