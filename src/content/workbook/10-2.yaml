@@ -3,15 +3,238 @@ practice:
   - id: W-10.2-01
     objectives:
       - OBJ-10.2-1
+    level: basic
+    prompt: חלקיקים במסה $m=1$ יוצאים כולם מן הראשית ב־$t=0$, ו־$S=q^2/2t$. מהו התנע
+      של החלקיק שנמצא ב־$q=2.4$ בזמן $t=0.8$?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: התנע הוא $\partial S/\partial q$.
+      - kind: result
+        text: $p=q/t=2.4/0.8=3$. זו המהירות הקבועה שנדרשת כדי לעבור $2.4$ בזמן $0.8$.
+  - id: W-10.2-02
+    objectives:
+      - OBJ-10.2-1
+    level: basic
+    prompt: לחלקיק חופשי במסה $m=2$ נתון $S=\alpha q-\alpha^2t/2m$ עם $\alpha=3$.
+      מהו $\partial S/\partial t$?
+    answer: $-2.25$
+    solution:
+      - kind: reasoning
+        text: לפי משוואת המילטון־יעקובי $\partial S/\partial t=-H$.
+      - kind: result
+        text: $\partial S/\partial t=-\alpha^2/2m=-9/4=-2.25$, מינוס האנרגיה של כל
+          החלקיקים במשפחה.
+  - id: W-10.2-03
+    objectives:
+      - OBJ-10.2-2
     level: mid
-    prompt: עבור $H=p^2/2$ ופתרון בעל שיפוע מרחבי $x$ חשבו את הנגזרת החלקית בזמן.
-      פתחו ביטוי כללי והציבו $x=7$.
-    answer: $-24.5$
+    prompt: לחלקיק חופשי במסה $1$ נתון $S=\alpha q-\alpha^2t/2$ עם $\alpha=2$. חשבו
+      את $\beta=\partial S/\partial\alpha$ עבור החלקיק שנמצא ב־$q=5$ בזמן
+      $t=1.5$.
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: $\beta=q-\alpha t/m$, המקום ב־$t=0$.
+      - kind: result
+        text: $\beta=5-2\cdot1.5=2$. החלקיק יצא מ־$q=2$ ב־$t=0$ ונע במהירות $2$.
+  - id: W-10.2-04
+    objectives:
+      - OBJ-10.2-2
+    level: bagrut
+    prompt: לחלקיק במסה $m=1$ בשדה $g=10$, עם $H=p^2/2m+mgq$ ואנרגיה $E=30$, הפעולה
+      המקוצרת היא $W=-\left(2m(E-mgq)\right)^{3/2}/3m^2g$. מעל איזה גובה $W$
+      אינה ממשית?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: השורש $\sqrt{2m(E-mgq)}$ צריך להיות ממשי.
+      - kind: result
+        text: $q^*=E/mg=30/10=3$. שם התנע מתאפס והחלקיק מתחיל לרדת.
+  - id: W-10.2-05
+    objectives:
+      - OBJ-10.2-2
+    level: bagrut
+    prompt: גל מישורי של חלקיקים חופשיים במסה $1$ ובאנרגיה $E=8$. באיזו מהירות זזה
+      חזית $S=\text{const}$?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: $u=E/\lvert\nabla S\rvert$.
+      - kind: result
+        text: $\lvert\nabla S\rvert=\sqrt{2mE}=4$ ולכן $u=8/4=2$. החלקיקים עצמם נעים
+          במהירות $p/m=4$, פי שניים.
+  - id: W-10.2-06
+    level: bagrut
+    objectives:
+      - OBJ-10.2-1
+      - OBJ-10.2-2
+    prompt: כדור במסה $m=1\,\text{kg}$ נזרק אופקית במהירות $3\,\text{m/s}$ מגובה
+      $5\,\text{m}$, עם $g=10\,\text{m/s}^2$ ו־$H=\frac{p_x^2+p_y^2}{2m}+mgy$.
+      מצאו פתרון שלם מהצורה $S=\alpha
+      x-\left(\frac{\alpha^2}{2m}+\varepsilon\right)t+W(y)$, וקבעו את $\alpha$,
+      את $\varepsilon$ ואת הענף של $W$ שמתאים לכדור. השתמשו במשפט יעקובי כדי
+      למצוא את $x(t)$, $y(t)$ ואת המסלול $y(x)$, את זמן הנחיתה ואת המרחק האופקי.
+    answer: $W=\pm\frac{\left(2m(\varepsilon-mgy)\right)^{3/2}}{3m^2g}$. לכדור
+      $\alpha=3\,\text{kg}\cdot\text{m/s}$ ו־$\varepsilon=mgh=50\,\text{J}$, כי
+      ברגע הזריקה $p_y=0$. הכדור יורד, $p_y=W'\le0$, ולכן הסימן החיובי. $x=3t$
+      ו־$2(50-10y)=100t^2$, כלומר $y=5-5t^2$ ו־$y=5-\frac59x^2$. הכדור נוחת
+      ב־$t=1\,\text{s}$ במרחק $3\,\text{m}$.
     solution:
       - kind: law
-        text: $S_t+H(q,S_q,t)=0$
+        text: "ההצבה במשוואת המילטון־יעקובי מפרידה את $x$ מ־$y$:
+          $\\frac{(W')^2}{2m}+mgy=\\varepsilon$. $\\alpha$ הוא התנע האופקי,
+          ו־$\\varepsilon$ האנרגיה של התנועה האנכית."
       - kind: manipulation
-        text: $S_t=-H=-x^2/2$
+        text: $W=\pm\frac{\left(2m(\varepsilon-mgy)\right)^{3/2}}{3m^2g}$. לכדור
+          $\alpha=3\,\text{kg}\cdot\text{m/s}$ ו־$\varepsilon=mgh=50\,\text{J}$,
+          כי ברגע הזריקה $p_y=0$. הכדור יורד, $p_y=W'\le0$, ולכן הסימן החיובי.
+          $\beta_1=\partial S/\partial\alpha=x-\alpha t/m$ ו־$\beta_2=\partial
+          S/\partial\varepsilon=-t+\frac{\sqrt{2m(\varepsilon-mgy)}}{mg}$
+          קבועים. ב־$t=0$ הכדור ב־$x=0$, $y=5$, ולכן $\beta_1=0$ ו־$\beta_2=0$.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $-24.5$.
+        text: $x=3t$ ו־$2(50-10y)=100t^2$, כלומר $y=5-5t^2$ ו־$y=5-\frac59x^2$. הכדור
+          נוחת ב־$t=1\,\text{s}$ במרחק $3\,\text{m}$.
+  - prompt: הראו ש־$S=\frac{m(q-q_0)^2}{2t}$ פותרת את משוואת המילטון־יעקובי של חלקיק
+      חופשי לכל $q_0$, והשתמשו ב־$q_0$ כקבוע $\alpha$ כדי למצוא את התנועה בעזרת
+      משפט יעקובי.
+    level: mid
+    answer: $q(t)=q_0+p_0t/m$ עם $p_0=-\beta$. הקבוע של יעקובי הוא מינוס התנע
+      ההתחלתי, כמו הכלל $\partial S/\partial q_0=-p_0$ משיעור 10.1.
+    solution:
+      - kind: law
+        text: $S_t+\frac{1}{2m}S_q^2=0$, ו־$\beta=\partial S/\partial\alpha$ קבוע לאורך
+          התנועה.
+      - kind: manipulation
+        text: $S_q=m(q-q_0)/t$ ו־$S_t=-m(q-q_0)^2/2t^2$, ולכן $S_t+S_q^2/2m=0$. עם
+          $\alpha=q_0$ מתקבל $\beta=\partial S/\partial q_0=-m(q-q_0)/t$, ומכאן
+          $q=q_0-\beta t/m$.
+      - kind: result
+        text: $q(t)=q_0+p_0t/m$ עם $p_0=-\beta$. הקבוע של יעקובי הוא מינוס התנע ההתחלתי,
+          כמו הכלל $\partial S/\partial q_0=-p_0$ משיעור 10.1.
+    id: W-10.2-07
+    objectives:
+      - OBJ-10.2-1
+      - OBJ-10.2-2
+  - prompt: לחלקיק במסה $m$ עם $H=\frac{p^2}{2m}-Fq$ נסו $S=(\alpha+Ft)q-f(t)$. מצאו
+      את $f$, ובעזרת משפט יעקובי את $q(t)$.
+    level: mid
+    answer: "$q=\\beta+\\frac{\\alpha}{m}t+\\frac{F}{2m}t^2$: תנועה בתאוצה קבועה
+      $F/m$ עם מקום התחלתי $\\beta$ ותנע התחלתי $\\alpha$. התנע $S_q=\\alpha+Ft$
+      גדל בקצב $F$, כמו בחוק השני."
+    solution:
+      - kind: law
+        text: מציבים ב־$S_t+S_q^2/2m-Fq=0$, ואחר כך $\beta=\partial S/\partial\alpha$.
+      - kind: manipulation
+        text: $S_q=\alpha+Ft$ ו־$S_t=Fq-f'$. ההצבה נותנת
+          $Fq-f'+\frac{(\alpha+Ft)^2}{2m}-Fq=0$, כלומר
+          $f'=\frac{(\alpha+Ft)^2}{2m}$ ו־$f=\frac{\alpha^2t+\alpha
+          Ft^2+F^2t^3/3}{2m}$. אז $\beta=\partial
+          S/\partial\alpha=q-\frac{\alpha t}{m}-\frac{Ft^2}{2m}$.
+      - kind: result
+        text: "$q=\\beta+\\frac{\\alpha}{m}t+\\frac{F}{2m}t^2$: תנועה בתאוצה קבועה $F/m$
+          עם מקום התחלתי $\\beta$ ותנע התחלתי $\\alpha$. התנע $S_q=\\alpha+Ft$
+          גדל בקצב $F$, כמו בחוק השני."
+    id: W-10.2-08
+    objectives:
+      - OBJ-10.2-1
+      - OBJ-10.2-2
+  - prompt: לחלקיק חופשי במסה $m$ במישור נתון
+      $S=\alpha_xx+\alpha_yy-\frac{\alpha_x^2+\alpha_y^2}{2m}t$. תארו את החזיתות
+      $S=S_0$, הראו שהתנע ניצב להן ומצאו את מהירותן.
+    level: bagrut
+    answer: "החזיתות הן ישרים מקבילים הניצבים ל־$\\boldsymbol\\alpha$, והם נעים
+      במהירות $\\alpha/2m$, חצי ממהירות החלקיקים $\\alpha/m$. אין כאן סתירה:
+      החזית היא מקום גיאומטרי של ערך אחד של $S$, לא חלקיק."
+    solution:
+      - kind: law
+        text: החזיתות הן קווי גובה של $S$ בזמן קבוע, ו־$\mathbf p=\nabla S$.
+      - kind: manipulation
+        text: $S=S_0$ הוא הישר $\boldsymbol\alpha\cdot\mathbf r=S_0+Et$ עם
+          $E=\alpha^2/2m$. הגרדיאנט $\nabla S=\boldsymbol\alpha$ ניצב לכל ישר
+          כזה. המרחק של הישר מן הראשית הוא $(S_0+Et)/\alpha$, והוא גדל בקצב
+          $E/\alpha=\alpha/2m$.
+      - kind: result
+        text: "החזיתות הן ישרים מקבילים הניצבים ל־$\\boldsymbol\\alpha$, והם נעים
+          במהירות $\\alpha/2m$, חצי ממהירות החלקיקים $\\alpha/m$. אין כאן סתירה:
+          החזית היא מקום גיאומטרי של ערך אחד של $S$, לא חלקיק."
+    id: W-10.2-09
+    objectives:
+      - OBJ-10.2-1
+      - OBJ-10.2-2
+  - prompt: למתנד $H=\frac{p^2}{2m}+\frac12m\omega^2q^2$ נסו $S=\frac12A(t)q^2$.
+      מצאו את המשוואה ל־$A$, פתרו אותה בתנאי $A\approx m/t$ כאשר $t\to0$, ופרשו
+      את התוצאה.
+    level: bagrut
+    answer: "$S=\\frac{m\\omega}{2}q^2\\cot\\omega t$, הפעולה הראשית של שיעור 10.1
+      עם $q_0=0$. זהו מקור נקודתי של מתנדים. התנע $p=m\\omega q\\cot\\omega t$
+      מתבדר ב־$\\omega t=\\pi$, כשכל החלקיקים חוזרים יחד לראשית: נקודת המוקד."
+    solution:
+      - kind: law
+        text: מציבים במשוואת המילטון־יעקובי ודורשים שהמקדם של $q^2$ יתאפס.
+      - kind: manipulation
+        text: "$S_t=\\frac12\\dot Aq^2$ ו־$S_q=Aq$, ולכן $\\frac12q^2\\left(\\dot
+          A+\\frac{A^2}{m}+m\\omega^2\\right)=0$. זו משוואת ריקאטי, $\\dot
+          A=-A^2/m-m\\omega^2$. ננחש $A=m\\omega\\cot\\omega t$: $\\dot
+          A=-m\\omega^2/\\sin^2\\omega t=-m\\omega^2(1+\\cot^2\\omega t)$, וזה
+          בדיוק $-A^2/m-m\\omega^2$. ליד $t=0$ מתקיים $\\cot\\omega
+          t\\approx1/\\omega t$, ולכן $A\\approx m/t$."
+      - kind: result
+        text: "$S=\\frac{m\\omega}{2}q^2\\cot\\omega t$, הפעולה הראשית של שיעור 10.1 עם
+          $q_0=0$. זהו מקור נקודתי של מתנדים. התנע $p=m\\omega q\\cot\\omega t$
+          מתבדר ב־$\\omega t=\\pi$, כשכל החלקיקים חוזרים יחד לראשית: נקודת
+          המוקד."
+    id: W-10.2-10
+    objectives:
+      - OBJ-10.2-1
+      - OBJ-10.2-2
+  - prompt: לכל נקודה $(q,t)$ בחרו את הקבוע $\alpha$ שעבורו הפתרון השלם $\alpha
+      q-\alpha^2t/2m$ אינו משתנה בשינוי קטן של $\alpha$. הראו שמתקבל המקור
+      הנקודתי $mq^2/2t$.
+    level: bagrut
+    answer: $S=mq^2/2t$. מכל גל מישורי לקחנו את החלקיק עם $\beta=0$, זה שיצא מן
+      הראשית. המעטפת של משפחת פתרונות היא שוב פתרון.
+    solution:
+      - kind: law
+        text: תנאי המעטפת הוא $\partial S/\partial\alpha=0$, כלומר $\beta=0$.
+      - kind: manipulation
+        text: "$\\partial_\\alpha\\left(\\alpha q-\\alpha^2t/2m\\right)=q-\\alpha t/m=0$
+          נותן $\\alpha=mq/t$. בהצבה:
+          $S=\\frac{mq}{t}q-\\frac{m^2q^2}{t^2}\\cdot\\frac{t}{2m}=\\frac{mq^2}\
+          {t}-\\frac{mq^2}{2t}$."
+      - kind: result
+        text: $S=mq^2/2t$. מכל גל מישורי לקחנו את החלקיק עם $\beta=0$, זה שיצא מן
+          הראשית. המעטפת של משפחת פתרונות היא שוב פתרון.
+    id: W-10.2-11
+    objectives:
+      - OBJ-10.2-1
+      - OBJ-10.2-2
+  - id: W-10.2-12
+    level: bagrut
+    objectives:
+      - OBJ-10.2-1
+      - OBJ-10.2-2
+    prompt: חלקיק במסה $m=1$ נע במישור בשדה אחיד $g=1$ עם
+      $H=\frac{p_x^2+p_y^2}{2}+y$. בגובה $y=0$ התנע שלו $(1,\sqrt3)$. כתבו פתרון
+      שלם $S=\alpha_xx+W(y)-Et$ של משוואת המילטון־יעקובי, מצאו את קו המפנה,
+      ובעזרת משפט יעקובי מצאו את המסלול $y(x)$ של החלקיק שחצה את $y=0$ ב־$x=0$
+      ברגע $t=0$.
+    answer: "$y=\\sqrt3\\,x-\\tfrac12x^2$: פרבולה שהשיא שלה
+      ב־$x=\\sqrt3\\approx1.732$ בגובה $1.5$, בדיוק על קו המפנה. החלקיק חוזר
+      ל־$y=0$ ב־$x=2\\sqrt3\\approx3.464$."
+    solution:
+      - kind: law
+        text: $\frac{\alpha_x^2+(W^{\prime})^2}{2}+y=E$, ו־$\beta=\partial
+          S/\partial\alpha$ קבוע לאורך התנועה.
+      - kind: manipulation
+        text: "$E=\\frac{1+3}{2}=2$ ו־$W^{\\prime}=\\sqrt{3-2y}$, ולכן
+          $W=\\frac{3\\sqrt3-(3-2y)^{3/2}}{3}$ וקו המפנה ב־$y^*=1.5$. עם
+          $\\alpha_y$ כקבוע השני: $\\beta_x=x-\\alpha_xt$
+          ו־$\\beta_y=\\alpha_y(\\alpha_y-p_y)-\\alpha_yt$. עבור החלקיק שלנו
+          $\\boldsymbol\\beta=0$, ולכן $x=t$ ו־$p_y=\\sqrt3-t$, כלומר
+          $y=\\sqrt3\\,t-\\tfrac12t^2$."
+      - kind: result
+        text: "$y=\\sqrt3\\,x-\\tfrac12x^2$: פרבולה שהשיא שלה ב־$x=\\sqrt3\\approx1.732$
+          בגובה $1.5$, בדיוק על קו המפנה. החלקיק חוזר ל־$y=0$
+          ב־$x=2\\sqrt3\\approx3.464$."
 challenge: []

@@ -2,267 +2,320 @@ chapter: 10
 questions:
   - id: Q-10-bagrut-1
     type: bagrut
-    title: הפעולה הראשית
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: כדור במסה $m=0.5\,\text{kg}$ נזרק כלפי מעלה מ־$q_0=0$ בשדה
+      $g=10\,\text{m/s}^2$ ומגיע ל־$q=5\,\text{m}$ אחרי $T=1\,\text{s}$.
+    title: כדור בשדה כובד
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: &a7
+        type: open
+        prompt: חשבו את הפעולה הראשית ואת התנעים $p=\partial S/\partial q$
+          ו־$p_0=-\partial S/\partial q_0$.
+        objectives:
           - OBJ-10.1-1
-        prompt: למסה חופשית 2 היוצאת מהראשית ומגיעה למקום $x$ בזמן 4 חשבו את נגזרת
-          הפעולה לפי מיקום הקצה. הציבו $x=8$ ונמקו את החישוב.
+        standalone: true
         solution:
-          - kind: law
-            text: $dS=p\,dq-H\,dt$
           - kind: manipulation
-            text: $S=x^2/4\Rightarrow S_x=x/2$
+            text: $S=\frac{m(q-q_0)^2}{2T}-\frac{mgT(q+q_0)}{2}-\frac{mg^2T^3}{24}$,
+              $p=\frac{m(q-q_0)}{T}-\frac{mgT}{2}$
+              ו־$p_0=\frac{m(q-q_0)}{T}+\frac{mgT}{2}$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $4$.
+            text: $S=6.25-12.5-2.083\approx-8.333\,\text{J}\cdot\text{s}$, $p=2.5-2.5=0$
+              ו־$p_0=2.5+2.5=5\,\text{kg}\cdot\text{m/s}$. הכדור מגיע לגובה 5
+              בדיוק בשיא המעוף.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a1
-          - OBJ-10.2-1
-        prompt: עבור $H=p^2/2$ ופתרון בעל שיפוע מרחבי $x$ חשבו את הנגזרת החלקית בזמן.
-          הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: הראו ש־$-\partial S/\partial T$ שווה לאנרגיה של הכדור, והסבירו למה היא
+          שווה בשני הקצוות.
+        objectives:
+          - OBJ-10.1-2
+        standalone: false
         solution:
-          - kind: law
-            text: $S_t+H(q,S_q,t)=0$
           - kind: manipulation
-            text: $S_t=-H=-x^2/2$
+            text: $-\partial S/\partial
+              T=\frac{m(q-q_0)^2}{2T^2}+\frac{mg(q+q_0)}{2}+\frac{mg^2T^2}{8}$,
+              והלגרנז׳יאן אינו תלוי בזמן.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $-40.5$.
+            text: $-\partial S/\partial T=6.25+12.5+6.25=25\,\text{J}$. בהתחלה $p_0^2/2m=25$
+              ובקצה $mgq=25$. הפעולה תלויה רק ב־$T-t_0$, ולכן $H=H_0$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-10-bagrut-2
     type: bagrut
-    title: משוואת המילטון־יעקובי
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: כדור במסה $m=1\,\text{kg}$ נזרק אופקית במהירות $3\,\text{m/s}$ מגובה
+      $5\,\text{m}$, עם $g=10\,\text{m/s}^2$ ו־$H=\frac{p_x^2+p_y^2}{2m}+mgy$.
+    title: זריקה אופקית בשיטת המילטון־יעקובי
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a1
-        prompt: עבור $H=p^2/2$ ופתרון בעל שיפוע מרחבי $x$ חשבו את הנגזרת החלקית בזמן.
-          הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו פתרון שלם מהצורה $S=\alpha
+          x-\left(\frac{\alpha^2}{2m}+\varepsilon\right)t+W(y)$, וקבעו את
+          $\alpha$, את $\varepsilon$ ואת הענף של $W$ שמתאים לכדור.
+        objectives:
+          - OBJ-10.2-1
+        standalone: true
         solution:
-          - kind: law
-            text: $S_t+H(q,S_q,t)=0$
           - kind: manipulation
-            text: $S_t=-H=-x^2/2$
+            text: "ההצבה במשוואת המילטון־יעקובי מפרידה את $x$ מ־$y$:
+              $\\frac{(W')^2}{2m}+mgy=\\varepsilon$. $\\alpha$ הוא התנע האופקי,
+              ו־$\\varepsilon$ האנרגיה של התנועה האנכית."
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $-32$.
+            text: $W=\pm\frac{\left(2m(\varepsilon-mgy)\right)^{3/2}}{3m^2g}$. לכדור
+              $\alpha=3\,\text{kg}\cdot\text{m/s}$
+              ו־$\varepsilon=mgh=50\,\text{J}$, כי ברגע הזריקה $p_y=0$. הכדור
+              יורד, $p_y=W'\le0$, ולכן הסימן החיובי.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a2
-          - OBJ-10.3-1
-        prompt: במסה 2 ובאזור שבו $E-V=x$ חשבו את נגזרת הפעולה המקוצרת בענף המתקדם.
-          הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: השתמשו במשפט יעקובי כדי למצוא את $x(t)$, $y(t)$ ואת המסלול $y(x)$, את
+          זמן הנחיתה ואת המרחק האופקי.
+        objectives:
+          - OBJ-10.2-2
+        standalone: false
         solution:
-          - kind: law
-            text: $S(q,t)=W(q)-Et$
           - kind: manipulation
-            text: $(W')^2/4=x\Rightarrow W'=2\sqrt{x}$
+            text: $\beta_1=\partial S/\partial\alpha=x-\alpha t/m$ ו־$\beta_2=\partial
+              S/\partial\varepsilon=-t+\frac{\sqrt{2m(\varepsilon-mgy)}}{mg}$
+              קבועים. ב־$t=0$ הכדור ב־$x=0$, $y=5$, ולכן $\beta_1=0$
+              ו־$\beta_2=0$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $6$.
+            text: $x=3t$ ו־$2(50-10y)=100t^2$, כלומר $y=5-5t^2$ ו־$y=5-\frac59x^2$. הכדור
+              נוחת ב־$t=1\,\text{s}$ במרחק $3\,\text{m}$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-10-bagrut-3
     type: bagrut
-    title: הפרדת משתנים
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: חלקיק במסה $m=0.5\,\text{kg}$ נע בפוטנציאל $V=F\lvert q\rvert$ עם
+      $F=2\,\text{N}$ ובאנרגיה $E=1\,\text{J}$.
+    title: "טריז: הפרדה וקוודרטורה"
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a2
-        prompt: במסה 2 ובאזור שבו $E-V=x$ חשבו את נגזרת הפעולה המקוצרת בענף המתקדם.
-          הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את שני הענפים של $W'(q)$, את נקודות המפנה ואת $W(q)$ בענף העולה
+          עבור $q\ge0$.
+        objectives:
+          - OBJ-10.3-1
+        standalone: true
         solution:
-          - kind: law
-            text: $S(q,t)=W(q)-Et$
           - kind: manipulation
-            text: $(W')^2/4=x\Rightarrow W'=2\sqrt{x}$
+            text: $S=W-Et$ ו־$\frac{(W')^2}{2m}+F\lvert q\rvert=E$. בנקודות המפנה $W'=0$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $5.65685$.
+            text: "$W'=\\pm\\sqrt{2m(E-F\\lvert q\\rvert)}=\\pm\\sqrt{1-2\\lvert q\\rvert}$,
+              נקודות המפנה $q_\\pm=\\pm E/F=\\pm0.5\\,\\text{m}$, ועבור
+              $q\\ge0$:
+              $W=\\frac{\\sqrt{2m}}{F}\\cdot\\frac23\\left[E^{3/2}-(E-Fq)^{3/2}\
+              \\right]=\\tfrac13\\left[1-(1-2q)^{3/2}\\right]$."
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a3
-          - OBJ-10.4-1
-        prompt: ביחידות מסה אחת ובשדה $V=-1/r$ נתונים $r=1,\ell=1,E=x$. מצאו תנע רדיאלי
-          יוצא. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את $t(q)$ מתוך $\partial W/\partial E$, את חצי המחזור ואת $q(t)$
+          ברבע המחזור הראשון.
+        objectives:
+          - OBJ-10.3-2
+        standalone: false
         solution:
-          - kind: law
-            text: $W=\ell\phi+W_r(r)$
           - kind: manipulation
-            text: $p_r=\sqrt{2(E+1/r)-\ell^2/r^2}=\sqrt{2x+1}$
+            text: "גזירה לפי $E$ מתחת לאינטגרל:
+              $t=\\int_0^q\\frac{m\\,dx}{\\sqrt{2m(E-Fx)}}=\\frac{\\sqrt{2mE}-\
+              \\sqrt{2m(E-Fq)}}{F}$."
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $4.3589$.
+            text: "$t(q)=\\tfrac12\\left[1-\\sqrt{1-2q}\\right]\\,\\text{s}$, ובנקודת המפנה
+              $t=0.5\\,\\text{s}$, ולכן חצי המחזור
+              $2\\sqrt{2mE}/F=1\\,\\text{s}$. ההיפוך נותן
+              $q=2t-2t^2\\,\\text{m}$: האטה אחידה בתאוצה $F/m=4\\,\\text{m/s}^2$
+              מן המהירות $2\\,\\text{m/s}$."
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-10-bagrut-4
     type: bagrut
-    title: הפרדה במתנד ובבעיית קפלר
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: גוף בבעיית קפלר עם $m=k=1$ נמצא ב־$r=1$. מהירותו הרדיאלית $\dot r=0.5$
+      ומהירותו המשיקית $r\dot\phi=1$.
+    title: מסלול קפלר ממצב נתון
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a3
-        prompt: ביחידות מסה אחת ובשדה $V=-1/r$ נתונים $r=1,\ell=1,E=x$. מצאו תנע רדיאלי
-          יוצא. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את קבועי ההפרדה $E$ ו־$\ell$ ואת $p_r=W_r'(r)$, ובדקו שהם מקיימים
+          את המשוואה הרדיאלית.
+        objectives:
+          - OBJ-10.4-1
+        standalone: true
         solution:
-          - kind: law
-            text: $W=\ell\phi+W_r(r)$
           - kind: manipulation
-            text: $p_r=\sqrt{2(E+1/r)-\ell^2/r^2}=\sqrt{2x+1}$
+            text: $\ell=p_\phi=mr^2\dot\phi$, $p_r=m\dot r$, והאנרגיה
+              $E=\frac{p_r^2}{2m}+\frac{\ell^2}{2mr^2}-\frac kr$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $4.12311$.
+            text: "$\\ell=1$, $p_r=0.5$ ו־$E=0.125+0.5-1=-0.375$. בדיקה:
+              $W_r'=\\sqrt{2(E+1)-1}=\\sqrt{0.25}=0.5=p_r$."
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a4
-          - OBJ-10.5-1
-        prompt: למתנד אנרגיה 12 ותדירות זוויתית $x$. מה הפעולה? הציבו $x=9$ ונמקו את
-          החישוב.
+        type: open
+        prompt: מצאו את $e$, את $r_\pm$, את זמן המחזור ואת הזווית של הגוף ביחס לנקודת
+          הקרבה.
+        objectives:
+          - OBJ-10.4-2
+        standalone: false
         solution:
-          - kind: law
-            text: $J=\frac1{2\pi}\oint p\,dq$
           - kind: manipulation
-            text: $J=\frac{\pi q_{\max}p_{\max}}{2\pi}=E/\omega=12/x$
+            text: $e=\sqrt{1+2E\ell^2}$, $r_\pm=a(1\pm e)$ עם $a=-1/2E$, $T=2\pi a^{3/2}$,
+              והמסלול $r=p/(1+e\cos\phi)$ עם $p=\ell^2$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $1.33333$.
+            text: "$e=0.5$, $a=1.333$, $r_-=0.667$, $r_+=2$ ו־$T=9.674$.
+              מ־$1=1/(1+0.5\\cos\\phi)$ נובע $\\cos\\phi=0$, ומכיוון ש־$\\dot
+              r>0$ הגוף מתרחק: $\\phi=\\pi/2$. הוא עבר בנקודת הקרבה לפני $0.946$
+              יחידות זמן."
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-10-bagrut-5
     type: bagrut
-    title: משתני פעולה־זווית
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: "חלקיק במסה $m$ מחובר לקפיץ עם תדירות $\\omega_0$ ונע רק בתחום $q\\ge0$:
+      ב־$q=0$ עומד קיר קשיח, והחלקיק מוחזר ממנו בהתנגשות אלסטית."
+    title: חצי מתנד
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a4
-        prompt: למתנד אנרגיה 12 ותדירות זוויתית $x$. מה הפעולה? הציבו $x=8$ ונמקו את
-          החישוב.
+        type: open
+        prompt: מצאו את הפעולה $J(E)$, את $H(J)$ ואת התדירות $\omega=dH/dJ$.
+        objectives:
+          - OBJ-10.5-1
+        standalone: true
         solution:
-          - kind: law
-            text: $J=\frac1{2\pi}\oint p\,dq$
           - kind: manipulation
-            text: $J=\frac{\pi q_{\max}p_{\max}}{2\pi}=E/\omega=12/x$
+            text: "המסלול במישור הפאזה הוא חצי אליפסה: קשת בתחום $q>0$, וקטע אנכי על הקיר
+              שבו התנע מתהפך בבת אחת. שטח האליפסה השלמה הוא $2\\pi
+              E/\\omega_0$."
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $1.5$.
+            text: $J=\frac{1}{2\pi}\cdot\frac{2\pi E}{2\omega_0}=\frac{E}{2\omega_0}$,
+              $H=2\omega_0J$ ו־$\omega=2\omega_0$. זמן המחזור $\pi/\omega_0$,
+              חצי מזה של מתנד שלם, כי החלקיק עובר רק את החצי הימני של התנודה.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a5
-          - OBJ-10.6-1
-        prompt: נתון $H=J_1^2+3J_2$. חשבו את התדירות הראשונה כאשר $J_1=x$. הציבו $x=9$
-          ונמקו את החישוב.
+        type: open
+        prompt: השתמשו בכלל בוהר–זומרפלד $J=n\hbar$ כדי למצוא את רמות האנרגיה, והשוו
+          למרווח בין הרמות של מתנד שלם.
+        objectives:
+          - OBJ-10.5-2
+        standalone: false
         solution:
-          - kind: law
-            text: $\dot\theta_i=\partial_{J_i}H,\quad\dot J_i=0$
           - kind: manipulation
-            text: $\omega_1=2J_1=2x$
+            text: $E_n=H(n\hbar)=2n\hbar\omega_0$. המרווח הוא $\hbar\omega=2\hbar\omega_0$,
+              כמו שקובע עקרון ההתאמה.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $18$.
+            text: הרמות הן $E_n=2n\hbar\omega_0$, במרווח $2\hbar\omega_0$, כפול מזה של מתנד
+              שלם. בתורת הקוונטים הקיר מותיר רק את הרמות של המתנד השלם שבהן
+              פונקציית הגל מתאפסת ב־$q=0$, כלומר כל רמה שנייה, וגם שם המרווח
+              $2\hbar\omega_0$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-10-bagrut-6
     type: bagrut
-    title: מערכות אינטגרביליות
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: נתון $H=\tfrac12(p_1^2+p_2^2)+\tfrac12(q_1^2+2q_2^2)$. המתנד משתחרר
+      ממנוחה ב־$q_1=1$, $q_2=0.5$.
+    title: מתנד דו־ממדי עם יחס תדירויות $\sqrt2$
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a5
-        prompt: נתון $H=J_1^2+3J_2$. חשבו את התדירות הראשונה כאשר $J_1=x$. הציבו $x=8$
-          ונמקו את החישוב.
+        type: open
+        prompt: מצאו את משתני הפעולה ואת ההמילטוניאן כפונקציה שלהם, והראו שהמסלול אינו
+          נסגר לעולם.
+        objectives:
+          - OBJ-10.6-1
+        standalone: true
         solution:
-          - kind: law
-            text: $\dot\theta_i=\partial_{J_i}H,\quad\dot J_i=0$
           - kind: manipulation
-            text: $\omega_1=2J_1=2x$
+            text: בכל אופן $J_i=E_i/\omega_i$, ומסלול סגור דורש יחס תדירויות רציונלי.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $16$.
+            text: $\omega_1=1$ ו־$\omega_2=\sqrt2$. $E_1=0.5$
+              ו־$E_2=\tfrac12\cdot2\cdot0.25=0.25$, ולכן $J_1=0.5$,
+              $J_2=0.25/\sqrt2\approx0.177$ ו־$H=J_1+\sqrt2J_2=0.75$. היחס
+              $\sqrt2$ אי־רציונלי, ולכן המסלול אינו נסגר ומכסה בצפיפות את המלבן
+              $\lvert q_1\rvert\le1$, $\lvert q_2\rvert\le0.5$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: &a6
-          - OBJ-10.7-1
-        prompt: אנרגיית מתנד בתחילה 6 ותדירותו הזוויתית 2. התדירות משתנה באיטיות לערך
-          $x$. העריכו את האנרגיה הסופית. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: נרשום את $\theta_2$ בכל פעם ש־$q_1=1$, כלומר $\theta_1=0$. אחרי כמה
+          מעברים הזווית $\theta_2$ מתקרבת לראשונה לערכה ההתחלתי בפחות מ־$0.5$
+          רדיאן, ומה הקשר לשבר $7/5$?
+        objectives:
+          - OBJ-10.6-2
+        standalone: false
         solution:
-          - kind: law
-            text: $J\simeq\mathrm{const}$
           - kind: manipulation
-            text: $E_f/x\simeq6/2\Rightarrow E_f\simeq3x$
+            text: בכל מעבר $\theta_2$ גדלה ב־$2\pi\sqrt2$. אחרי $k$ מעברים המרחק מן ההתחלה
+              הוא $2\pi$ כפול המרחק של $k\sqrt2$ מן השלם הקרוב אליו.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $27$.
+            text: "$k=1$: $2.603$; $k=2$: $1.078$; $k=5$: $0.447$. לכן אחרי $5$ מעברים, כי
+              $5\\sqrt2\\approx7.071$ קרוב ל־$7$. החזרות הקרובות ביותר קורות
+              במכנים $2,5,12,29$ של השברים המשולבים $3/2,\\ 7/5,\\ 17/12,\\
+              41/29$ של $\\sqrt2$."
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
   - id: Q-10-bagrut-7
     type: bagrut
-    title: אינווריאנטים אדיאבטיים
-    prompt: עבדו ביחידות עקביות. הראו את שלבי החישוב בשתי המערכות.
+    prompt: משקולת במסה $m=0.5\,\text{kg}$ על קפיץ עם $k=2\,\text{N/m}$ מתנודדת
+      באנרגיה $E_i=0.1\,\text{J}$. הקשיחות עולה ל־$8\,\text{N/m}$.
+    title: קפיץ שמתקשח
     parts:
-      - type: open
-        label: א
+      - label: א
         points: 10
-        objectives: *a6
-        prompt: אנרגיית מתנד בתחילה 6 ותדירותו הזוויתית 2. התדירות משתנה באיטיות לערך
-          $x$. העריכו את האנרגיה הסופית. הציבו $x=8$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את האנרגיה הסופית ואת המשרעת הסופית אם הקשיחות עולה לאט מאוד.
+        objectives:
+          - OBJ-10.7-1
+        standalone: true
         solution:
-          - kind: law
-            text: $J\simeq\mathrm{const}$
           - kind: manipulation
-            text: $E_f/x\simeq6/2\Rightarrow E_f\simeq3x$
+            text: הפעולה $E/\omega$ נשמרת, $\omega=\sqrt{k/m}$, והמשרעת היא $\sqrt{2E/k}$.
           - kind: result
-            text: בהצבת $x=8$ מתקבלת התוצאה $24$.
+            text: $\omega$ עולה מ־$2$ ל־$4\,\text{s}^{-1}$, ולכן $E_f=0.2\,\text{J}$. המשרעת
+              קטנה מ־$\sqrt{0.2/2}=0.316\,\text{m}$
+              ל־$\sqrt{0.4/8}=0.224\,\text{m}$, פי $\sqrt2$.
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
-      - type: open
-        label: ב
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה
+      - label: ב
         points: 10
-        objectives: *a7
-        prompt: למסה חופשית 2 היוצאת מהראשית ומגיעה למקום $x$ בזמן 4 חשבו את נגזרת
-          הפעולה לפי מיקום הקצה. הציבו $x=9$ ונמקו את החישוב.
+        type: open
+        prompt: מצאו את האנרגיה הסופית הממוצעת אם הקשיחות קופצת בבת אחת, ברגע אקראי.
+        objectives:
+          - OBJ-10.7-2
+        standalone: false
         solution:
-          - kind: law
-            text: $dS=p\,dq-H\,dt$
           - kind: manipulation
-            text: $S=x^2/4\Rightarrow S_x=x/2$
+            text: בקפיצה המקום והתנע נשמרים. בממוצע על השלב האנרגיה הקינטית והפוטנציאלית
+              שוות, כל אחת $E_i/2$, והאנרגיה הפוטנציאלית גדלה פי $k_f/k_i$.
           - kind: result
-            text: בהצבת $x=9$ מתקבלת התוצאה $4.5$.
+            text: "$\\langle E_f\\rangle=0.05+4\\cdot0.05=0.25\\,\\text{J}$, יותר
+              מ־$0.2\\,\\text{J}$ של השינוי האיטי. התוצאה בפועל תלויה ברגע
+              הקפיצה: בין $0.1\\,\\text{J}$, אם המשקולת עוברת בשיווי המשקל,
+              ל־$0.4\\,\\text{J}$, אם היא בקצה."
         rubric:
-          - text: בחירת המשוואה המתאימה והסבר ההנחות
-          - text: פיתוח הביטוי והצבה נכונה
+          - text: בחירת משתנים ונימוק של דרך הפתרון
+          - text: תוצאה נכונה ובדיקת התנאים בשאלה

@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-10.4-1
+      - OBJ-10.4-2
     qualitative: true
     prompt: ביחידות מסה אחת ובשדה $V=-1/r$ נתונים $r=1,\ell=1,E=x$. מצאו תנע רדיאלי
       יוצא. איזו משוואה מתאימה כנקודת מוצא?
@@ -26,6 +27,52 @@ questions:
     explanation: במתנד מחלצים תנע משורש הפרש האנרגיות. בבעיית קפלר מפרידים תחילה את
       הזווית הציקלית. המשוואה הרדיאלית מקבלת אותה צורה עם פוטנציאל אפקטיבי הכולל
       את התנע הזוויתי.
+  - type: numeric
+    id: Q-10.4-calc0
+    objectives: *a1
+    level: basic
+    prompt: ביחידות מסה אחת ובשדה $V=-1/r$ נתונים $r=1,\ell=1,E=x$. מצאו תנע רדיאלי
+      יוצא. הציבו $x=2$.
+    answer: 2.23607
+    unit: ""
+    hints:
+      - $W=\ell\phi+W_r(r)$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $2.23607$.
+    wrongFeedback: בדקו את ההצבה בביטוי $p_r=\sqrt{2(E+1/r)-\ell^2/r^2}=\sqrt{2x+1}$.
+    explanation: $W=\ell\phi+W_r(r)$ $p_r=\sqrt{2(E+1/r)-\ell^2/r^2}=\sqrt{2x+1}$
+      בהצבת $x=2$ מתקבלת התוצאה $2.23607$.
+  - id: Q-10.4-extra1
+    type: numeric
+    objectives:
+      - OBJ-10.4-1
+    prompt: מתנד דו־ממדי עם $m=1$, $\omega_1=1$ ו־$\omega_2=2$ נמצא ב־$x=1$, $y=0.5$
+      עם $p_x=0$ ו־$p_y=1$. מהו קבוע ההפרדה $E_2$ של התנועה בציר $y$?
+    answer: 1
+    unit: ""
+    hints:
+      - $E_2=\frac{p_y^2}{2m}+\frac12m\omega_2^2y^2$ תלוי רק במשתנים של ציר $y$.
+    level: basic
+    correctFeedback: נכון. $E_2=\frac12+\frac12\cdot4\cdot0.25=1$. הוא נשמר לחוד,
+      וגם $E_1=\frac12$ נשמר לחוד.
+    wrongFeedback: $E_2=\frac{p_y^2}{2m}+\frac12m\omega_2^2y^2$ תלוי רק במשתנים של ציר $y$.
+    explanation: $E_2=\frac12+\frac12\cdot4\cdot0.25=1$. הוא נשמר לחוד, וגם
+      $E_1=\frac12$ נשמר לחוד.
+  - id: Q-10.4-extra2
+    type: numeric
+    objectives:
+      - OBJ-10.4-1
+    prompt: בבעיית קפלר עם $m=k=1$ ותנע זוויתי $\ell=1.5$, באיזה רדיוס נמצא המינימום
+      של הפוטנציאל האפקטיבי?
+    answer: 2.25
+    unit: ""
+    hints:
+      - גזרו את $-1/r+\ell^2/2r^2$ לפי $r$ והשוו לאפס.
+    level: basic
+    correctFeedback: נכון. $1/r^2-\ell^2/r^3=0$ נותן $r=\ell^2=2.25$. שם אפשר לנוע
+      עם $p_r=0$ כל הזמן, והמסלול מעגל.
+    wrongFeedback: גזרו את $-1/r+\ell^2/2r^2$ לפי $r$ והשוו לאפס.
+    explanation: $1/r^2-\ell^2/r^3=0$ נותן $r=\ell^2=2.25$. שם אפשר לנוע עם $p_r=0$
+      כל הזמן, והמסלול מעגל.
   - id: Q-10.4-concept
     objectives: *a1
     type: mc
@@ -44,20 +91,6 @@ questions:
           מפרידים תחילה את הזווית הציקלית. המשוואה הרדיאלית מקבלת אותה צורה עם
           פוטנציאל אפקטיבי הכולל את התנע הזוויתי.
   - type: numeric
-    id: Q-10.4-calc0
-    objectives: *a1
-    level: basic
-    prompt: ביחידות מסה אחת ובשדה $V=-1/r$ נתונים $r=1,\ell=1,E=x$. מצאו תנע רדיאלי
-      יוצא. הציבו $x=2$.
-    answer: 2.23607
-    unit: ""
-    hints:
-      - $W=\ell\phi+W_r(r)$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $2.23607$.
-    wrongFeedback: בדקו את ההצבה בביטוי $p_r=\sqrt{2(E+1/r)-\ell^2/r^2}=\sqrt{2x+1}$.
-    explanation: $W=\ell\phi+W_r(r)$ $p_r=\sqrt{2(E+1/r)-\ell^2/r^2}=\sqrt{2x+1}$
-      בהצבת $x=2$ מתקבלת התוצאה $2.23607$.
-  - type: numeric
     id: Q-10.4-calc1
     objectives: *a1
     level: mid
@@ -71,6 +104,21 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $p_r=\sqrt{2(E+1/r)-\ell^2/r^2}=\sqrt{2x+1}$.
     explanation: $W=\ell\phi+W_r(r)$ $p_r=\sqrt{2(E+1/r)-\ell^2/r^2}=\sqrt{2x+1}$
       בהצבת $x=5$ מתקבלת התוצאה $3.31662$.
+  - id: Q-10.4-extra3
+    type: numeric
+    objectives:
+      - OBJ-10.4-2
+    prompt: בבעיית קפלר עם $m=k=1$, $E=-0.5$ ו־$\ell=0.5$, מהי האקסצנטריות של המסלול?
+    answer: 0.866
+    unit: ""
+    hints:
+      - $e=\sqrt{1+2E\ell^2/mk^2}$.
+    level: mid
+    correctFeedback: נכון. $e=\sqrt{1-0.25}=\sqrt{0.75}\approx0.866$. במעבדה של
+      השיעור, בערכים האלה, הקריאה היא $e=0.866$.
+    wrongFeedback: $e=\sqrt{1+2E\ell^2/mk^2}$.
+    explanation: $e=\sqrt{1-0.25}=\sqrt{0.75}\approx0.866$. במעבדה של השיעור, בערכים
+      האלה, הקריאה היא $e=0.866$.
   - type: numeric
     id: Q-10.4-change
     objectives: *a1
@@ -83,3 +131,31 @@ questions:
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $p_r=\sqrt{2(E+1/r)-\ell^2/r^2}=\sqrt{2x+1}$ הערך הסופי הוא
       $3.60555$ וההתחלתי $1.73205$.
+  - id: Q-10.4-extra4
+    type: numeric
+    objectives:
+      - OBJ-10.4-2
+    prompt: בבעיית קפלר עם $m=k=1$ והאנרגיה $E=-0.125$, מהו זמן המחזור?
+    answer: 50.27
+    unit: ""
+    hints:
+      - $T=2\pi a^{3/2}$ עם $a=-k/2E$.
+    level: bagrut
+    correctFeedback: נכון. $a=4$ ו־$T=2\pi\cdot8\approx50.27$. התנע הזוויתי אינו נכנס לחשבון.
+    wrongFeedback: $T=2\pi a^{3/2}$ עם $a=-k/2E$.
+    explanation: $a=4$ ו־$T=2\pi\cdot8\approx50.27$. התנע הזוויתי אינו נכנס לחשבון.
+  - id: Q-10.4-extra5
+    type: numeric
+    objectives:
+      - OBJ-10.4-2
+    prompt: בבעיית קפלר עם $m=k=1$, $E=-0.125$ ו־$\ell=0.5$, מהי הפעולה הרדיאלית $J_r$?
+    answer: 1.5
+    unit: ""
+    hints:
+      - $J_r=1/\sqrt{-2E}-\ell$.
+    level: bagrut
+    correctFeedback: נכון. $1/\sqrt{0.25}=2$, ולכן $J_r=2-0.5=1.5$. בגרף השני של
+      השיעור זו הנקודה $E=-0.125$ עם $\ell=0.5$.
+    wrongFeedback: $J_r=1/\sqrt{-2E}-\ell$.
+    explanation: $1/\sqrt{0.25}=2$, ולכן $J_r=2-0.5=1.5$. בגרף השני של השיעור זו
+      הנקודה $E=-0.125$ עם $\ell=0.5$.

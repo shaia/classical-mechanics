@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-10.1-1
+      - OBJ-10.1-2
     qualitative: true
     prompt: למסה חופשית 2 היוצאת מהראשית ומגיעה למקום $x$ בזמן 4 חשבו את נגזרת
       הפעולה לפי מיקום הקצה. איזו משוואה מתאימה כנקודת מוצא?
@@ -27,6 +28,50 @@ questions:
     explanation: מחשבים את הפעולה על פתרון פיזיקלי ומשנים את אירוע הקצה. התרומה
       מפנים המסלול מתאפסת לפי משוואות התנועה. המקדם של שינוי המקום בקצה הוא התנע
       הסופי.
+  - type: numeric
+    id: Q-10.1-calc0
+    objectives: *a1
+    level: basic
+    prompt: למסה חופשית 2 היוצאת מהראשית ומגיעה למקום $x$ בזמן 4 חשבו את נגזרת
+      הפעולה לפי מיקום הקצה. הציבו $x=2$.
+    answer: 1
+    unit: ""
+    hints:
+      - $dS=p\,dq-H\,dt$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $1$.
+    wrongFeedback: בדקו את ההצבה בביטוי $S=x^2/4\Rightarrow S_x=x/2$.
+    explanation: $dS=p\,dq-H\,dt$ $S=x^2/4\Rightarrow S_x=x/2$ בהצבת $x=2$ מתקבלת
+      התוצאה $1$.
+  - id: Q-10.1-extra1
+    type: numeric
+    objectives:
+      - OBJ-10.1-1
+    prompt: חלקיק במסה $m=2$ יוצא מ־$q_0=0$ ומגיע ל־$q=3$ בזמן $T=1.5$. מהי הפעולה
+      הראשית?
+    answer: 6
+    unit: ""
+    hints:
+      - $S=m(q-q_0)^2/2T$.
+    level: basic
+    correctFeedback: נכון. $S=2\cdot9/3=6$. המהירות היא $2$, האנרגיה הקינטית $4$,
+      והיא נשמרת למשך $1.5$.
+    wrongFeedback: $S=m(q-q_0)^2/2T$.
+    explanation: $S=2\cdot9/3=6$. המהירות היא $2$, האנרגיה הקינטית $4$, והיא נשמרת
+      למשך $1.5$.
+  - id: Q-10.1-extra2
+    type: numeric
+    objectives:
+      - OBJ-10.1-1
+    prompt: לחלקיק חופשי במסה $2$ שיוצא מהראשית, $S=x^2/T$. מהו התנע שבו הוא מגיע
+      ל־$x=3$ בזמן $T=4$?
+    answer: 1.5
+    unit: ""
+    hints:
+      - $p=\partial S/\partial x$.
+    level: basic
+    correctFeedback: נכון. $p=2x/T=6/4=1.5$, כלומר מהירות $0.75$ כפול מסה $2$.
+    wrongFeedback: $p=\partial S/\partial x$.
+    explanation: $p=2x/T=6/4=1.5$, כלומר מהירות $0.75$ כפול מסה $2$.
   - id: Q-10.1-concept
     objectives: *a1
     type: mc
@@ -45,20 +90,6 @@ questions:
           התרומה מפנים המסלול מתאפסת לפי משוואות התנועה. המקדם של שינוי המקום
           בקצה הוא התנע הסופי.
   - type: numeric
-    id: Q-10.1-calc0
-    objectives: *a1
-    level: basic
-    prompt: למסה חופשית 2 היוצאת מהראשית ומגיעה למקום $x$ בזמן 4 חשבו את נגזרת
-      הפעולה לפי מיקום הקצה. הציבו $x=2$.
-    answer: 1
-    unit: ""
-    hints:
-      - $dS=p\,dq-H\,dt$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $1$.
-    wrongFeedback: בדקו את ההצבה בביטוי $S=x^2/4\Rightarrow S_x=x/2$.
-    explanation: $dS=p\,dq-H\,dt$ $S=x^2/4\Rightarrow S_x=x/2$ בהצבת $x=2$ מתקבלת
-      התוצאה $1$.
-  - type: numeric
     id: Q-10.1-calc1
     objectives: *a1
     level: mid
@@ -72,6 +103,22 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $S=x^2/4\Rightarrow S_x=x/2$.
     explanation: $dS=p\,dq-H\,dt$ $S=x^2/4\Rightarrow S_x=x/2$ בהצבת $x=5$ מתקבלת
       התוצאה $2.5$.
+  - id: Q-10.1-extra3
+    type: numeric
+    objectives:
+      - OBJ-10.1-2
+    prompt: חלקיק חופשי במסה $1$ יוצא מהראשית ומגיע ל־$x=2$ בזמן $T=4$. חשבו את
+      $-\partial S/\partial T$.
+    answer: 0.125
+    unit: ""
+    hints:
+      - $S=mx^2/2T$ ו־$E=-\partial S/\partial T$.
+    level: mid
+    correctFeedback: נכון. $-\partial S/\partial T=mx^2/2T^2=4/32=0.125$. זו האנרגיה
+      הקינטית $\tfrac12\cdot0.5^2$.
+    wrongFeedback: $S=mx^2/2T$ ו־$E=-\partial S/\partial T$.
+    explanation: $-\partial S/\partial T=mx^2/2T^2=4/32=0.125$. זו האנרגיה הקינטית
+      $\tfrac12\cdot0.5^2$.
   - type: numeric
     id: Q-10.1-change
     objectives: *a1
@@ -84,3 +131,36 @@ questions:
     correctFeedback: נכון, חישבתם את השינוי עם הסימן.
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $S=x^2/4\Rightarrow S_x=x/2$ הערך הסופי הוא $3$ וההתחלתי $0.5$.
+  - id: Q-10.1-extra4
+    type: numeric
+    objectives:
+      - OBJ-10.1-2
+    prompt: כדור במסה $m=1$ נזרק מ־$q_0=0$ כלפי מעלה בשדה $g=10$ וחוזר ל־$q=0$ אחרי
+      $T=1.2$. מהי הפעולה הראשית?
+    answer: -7.2
+    unit: ""
+    hints:
+      - $S=\frac{m(q-q_0)^2}{2T}-\frac{mgT(q+q_0)}{2}-\frac{mg^2T^3}{24}$.
+    level: bagrut
+    correctFeedback: נכון. שני האיברים הראשונים מתאפסים, ונשאר
+      $S=-100\cdot1.728/24=-7.2$. הפוטנציאל הגבוה בזמן המעוף גובר על האנרגיה
+      הקינטית.
+    wrongFeedback: $S=\frac{m(q-q_0)^2}{2T}-\frac{mgT(q+q_0)}{2}-\frac{mg^2T^3}{24}$.
+    explanation: שני האיברים הראשונים מתאפסים, ונשאר $S=-100\cdot1.728/24=-7.2$.
+      הפוטנציאל הגבוה בזמן המעוף גובר על האנרגיה הקינטית.
+  - id: Q-10.1-extra5
+    type: numeric
+    objectives:
+      - OBJ-10.1-2
+    prompt: מתנד עם $\omega=2$ יוצא מ־$q_0=0.5$ במהירויות שונות. באיזה זמן נפגשים כל
+      המסלולים לראשונה?
+    answer: 1.571
+    unit: ""
+    hints:
+      - $q(t)=q_0\cos\omega t+(v_0/\omega)\sin\omega t$.
+    level: bagrut
+    correctFeedback: נכון. האיבר התלוי ב־$v_0$ מתאפס לראשונה ב־$\omega t=\pi$, כלומר
+      ב־$t=\pi/2\approx1.571$. שם כל המסלולים נמצאים ב־$q=-0.5$.
+    wrongFeedback: $q(t)=q_0\cos\omega t+(v_0/\omega)\sin\omega t$.
+    explanation: האיבר התלוי ב־$v_0$ מתאפס לראשונה ב־$\omega t=\pi$, כלומר
+      ב־$t=\pi/2\approx1.571$. שם כל המסלולים נמצאים ב־$q=-0.5$.

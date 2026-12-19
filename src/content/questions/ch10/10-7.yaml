@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-10.7-1
+      - OBJ-10.7-2
     qualitative: true
     prompt: אנרגיית מתנד בתחילה 6 ותדירותו הזוויתית 2. התדירות משתנה באיטיות לערך
       $x$. העריכו את האנרגיה הסופית. איזו משוואה מתאימה כנקודת מוצא?
@@ -27,6 +28,55 @@ questions:
     explanation: כאשר פרמטר משתנה מעט במהלך מחזור אחד, הפעולה נשמרת בקירוב הרחק
       ממסלול מפריד. האנרגיה יכולה להשתנות כי גורם חיצוני מבצע עבודה. בקרבת מסלול
       מפריד זמן המחזור גדל והנחת האיטיות עלולה להיכשל.
+  - type: numeric
+    id: Q-10.7-calc0
+    objectives: *a1
+    level: basic
+    prompt: אנרגיית מתנד בתחילה 6 ותדירותו הזוויתית 2. התדירות משתנה באיטיות לערך
+      $x$. העריכו את האנרגיה הסופית. הציבו $x=2$.
+    answer: 6
+    unit: ""
+    hints:
+      - $J\simeq\mathrm{const}$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $6$.
+    wrongFeedback: בדקו את ההצבה בביטוי $E_f/x\simeq6/2\Rightarrow E_f\simeq3x$.
+    explanation: $J\simeq\mathrm{const}$ $E_f/x\simeq6/2\Rightarrow E_f\simeq3x$
+      בהצבת $x=2$ מתקבלת התוצאה $6$.
+  - id: Q-10.7-extra1
+    type: numeric
+    objectives:
+      - OBJ-10.7-1
+    prompt: אנרגיית מתנד בתחילה $6$ ותדירותו $2$. התדירות עולה באיטיות ל־$3$. מהי
+      האנרגיה הסופית?
+    answer: 9
+    unit: ""
+    hints:
+      - הפעולה $J=E/\omega$ נשמרת.
+    level: basic
+    correctFeedback: נכון. $J=6/2=3$, ולכן $E_f=3\cdot3=9$. האנרגיה גדלה באותו יחס
+      כמו התדירות, פי $1.5$.
+    wrongFeedback: הפעולה $J=E/\omega$ נשמרת.
+    explanation: $J=6/2=3$, ולכן $E_f=3\cdot3=9$. האנרגיה גדלה באותו יחס כמו
+      התדירות, פי $1.5$.
+  - id: Q-10.7-extra2
+    type: numeric
+    objectives:
+      - OBJ-10.7-1
+    prompt: מטוטלת באורך $1\,\text{m}$ מתנודדת במשרעת $0.1$ רדיאן. החוט מתקצר לאט
+      ל־$0.25\,\text{m}$. מהי המשרעת הזוויתית החדשה, ברדיאנים?
+    answer: 0.283
+    unit: ""
+    hints:
+      - שימור $E/\omega$ עם $\omega=\sqrt{g/\ell}$
+        ו־$E=\tfrac12mg\ell\theta_0^2$ נותן $\theta_0\propto\ell^{-3/4}$.
+    level: basic
+    correctFeedback: נכון.
+      $\theta_0=0.1\cdot(0.25)^{-3/4}=0.1\cdot2.828\approx0.283$. המשרעת האופקית
+      קטנה מ־$0.1\,\text{m}$ ל־$0.0707\,\text{m}$.
+    wrongFeedback: שימור $E/\omega$ עם $\omega=\sqrt{g/\ell}$
+      ו־$E=\tfrac12mg\ell\theta_0^2$ נותן $\theta_0\propto\ell^{-3/4}$.
+    explanation: $\theta_0=0.1\cdot(0.25)^{-3/4}=0.1\cdot2.828\approx0.283$. המשרעת
+      האופקית קטנה מ־$0.1\,\text{m}$ ל־$0.0707\,\text{m}$.
   - id: Q-10.7-concept
     objectives: *a1
     type: mc
@@ -46,20 +96,6 @@ questions:
           להשתנות כי גורם חיצוני מבצע עבודה. בקרבת מסלול מפריד זמן המחזור גדל
           והנחת האיטיות עלולה להיכשל.
   - type: numeric
-    id: Q-10.7-calc0
-    objectives: *a1
-    level: basic
-    prompt: אנרגיית מתנד בתחילה 6 ותדירותו הזוויתית 2. התדירות משתנה באיטיות לערך
-      $x$. העריכו את האנרגיה הסופית. הציבו $x=2$.
-    answer: 6
-    unit: ""
-    hints:
-      - $J\simeq\mathrm{const}$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $6$.
-    wrongFeedback: בדקו את ההצבה בביטוי $E_f/x\simeq6/2\Rightarrow E_f\simeq3x$.
-    explanation: $J\simeq\mathrm{const}$ $E_f/x\simeq6/2\Rightarrow E_f\simeq3x$
-      בהצבת $x=2$ מתקבלת התוצאה $6$.
-  - type: numeric
     id: Q-10.7-calc1
     objectives: *a1
     level: mid
@@ -73,6 +109,22 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $E_f/x\simeq6/2\Rightarrow E_f\simeq3x$.
     explanation: $J\simeq\mathrm{const}$ $E_f/x\simeq6/2\Rightarrow E_f\simeq3x$
       בהצבת $x=5$ מתקבלת התוצאה $15$.
+  - id: Q-10.7-extra3
+    type: numeric
+    objectives:
+      - OBJ-10.7-2
+    prompt: חלקיק בקופסה חד־ממדית באורך $2$ נע באנרגיה $1$. הדופן נעה לאט עד שהאורך
+      $1$. מהי האנרגיה הסופית?
+    answer: 4
+    unit: ""
+    hints:
+      - $J=mvL/\pi$ נשמר, ולכן $EL^2$ קבוע.
+    level: mid
+    correctFeedback: נכון. $E_f=1\cdot(2/1)^2=4$. המהירות הוכפלה, כי כל פגיעה בדופן
+      הנעה פנימה מוסיפה לה מעט.
+    wrongFeedback: $J=mvL/\pi$ נשמר, ולכן $EL^2$ קבוע.
+    explanation: $E_f=1\cdot(2/1)^2=4$. המהירות הוכפלה, כי כל פגיעה בדופן הנעה פנימה
+      מוסיפה לה מעט.
   - type: numeric
     id: Q-10.7-change
     objectives: *a1
@@ -86,3 +138,38 @@ questions:
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $E_f/x\simeq6/2\Rightarrow E_f\simeq3x$ הערך הסופי הוא $18$
       וההתחלתי $3$.
+  - id: Q-10.7-extra4
+    type: numeric
+    objectives:
+      - OBJ-10.7-2
+    prompt: מטען מסתובב במהירות ניצבת $2$ בשדה $B$. השדה מתחזק לאט פי $3$. מהי
+      המהירות הניצבת החדשה?
+    answer: 3.464
+    unit: ""
+    hints:
+      - המומנט המגנטי $\mu=mv_\perp^2/2B$ נשמר.
+    level: bagrut
+    correctFeedback: נכון. $v_\perp^2\propto B$, ולכן $v_\perp=2\sqrt3\approx3.464$.
+      רדיוס הסיבוב $mv_\perp/eB$ קטן פי $\sqrt3$.
+    wrongFeedback: המומנט המגנטי $\mu=mv_\perp^2/2B$ נשמר.
+    explanation: $v_\perp^2\propto B$, ולכן $v_\perp=2\sqrt3\approx3.464$. רדיוס
+      הסיבוב $mv_\perp/eB$ קטן פי $\sqrt3$.
+  - id: Q-10.7-extra5
+    type: numeric
+    objectives:
+      - OBJ-10.7-2
+    prompt: מתנד באנרגיה $4$ ובתדירות $1$. התדירות קופצת בבת אחת ל־$3$, בשלב אקראי.
+      מהי האנרגיה הסופית בממוצע על השלב?
+    answer: 20
+    unit: ""
+    hints:
+      - בקפיצה $q$ ו־$p$ נשמרים. בממוצע על השלב חצי מהאנרגיה קינטית וחצי
+        פוטנציאלית.
+    level: bagrut
+    correctFeedback: נכון. $\langle
+      E_f\rangle=\tfrac12\cdot4+9\cdot\tfrac12\cdot4=2+18=20$. בשינוי איטי
+      האנרגיה הייתה $12$ בלבד.
+    wrongFeedback: בקפיצה $q$ ו־$p$ נשמרים. בממוצע על השלב חצי מהאנרגיה קינטית וחצי
+      פוטנציאלית.
+    explanation: $\langle E_f\rangle=\tfrac12\cdot4+9\cdot\tfrac12\cdot4=2+18=20$.
+      בשינוי איטי האנרגיה הייתה $12$ בלבד.

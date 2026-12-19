@@ -32,6 +32,25 @@ function boost(t:number,w:number){
 }
 // truncated rotation q→q+εp, p→p−εq: area factor 1+ε², the exact rotation keeps 1
 function truncated(e:number,w:number):Pair{return [1+(w*e)**2,1]}
+// chapter 10: the reduced action of the unit oscillator V=q²/2 from q=0, clamped at the turning point
+function reducedW(q:number,E:number):Pair{
+ const a=Math.sqrt(2*E),u=Math.max(-a,Math.min(a,q))
+ return [u*Math.sqrt(Math.max(0,a*a-u*u))/2+E*Math.asin(u/a),Math.asin(u/a)]
+}
+// ∫₀¹√(1−u⁴)du, so that J=QUARTIC·E^{3/4} in V=q⁴/4 with m=1
+export const QUARTIC=2*2*0.8740191847640399/PI
+// the oscillator q̈=−ω(t)²q with ω ramped smoothly, ω=1+(1−cos πt/τ)/2, from 1 to 2 over τ, started at J=1 with phase φ; returns J_f/J_i
+export function ramp(tau:number,phi:number){
+ const w=(t:number)=>1+(1-cos(PI*Math.min(1,Math.max(0,t/tau))))/2
+ let q=Math.sqrt(2)*sin(phi),p=Math.sqrt(2)*cos(phi),t=0
+ const n=Math.ceil(tau/.02),h=tau/n
+ const f=(t:number,q:number,p:number)=>[p,-(w(t)**2)*q]
+ for(let i=0;i<n;i++){
+  const [a1,b1]=f(t,q,p),[a2,b2]=f(t+h/2,q+h*a1/2,p+h*b1/2),[a3,b3]=f(t+h/2,q+h*a2/2,p+h*b2/2),[a4,b4]=f(t+h,q+h*a3,p+h*b3)
+  q+=h*(a1+2*a2+2*a3+a4)/6;p+=h*(b1+2*b2+2*b3+b4)/6;t+=h
+ }
+ return (p*p/2+2*q*q)/2
+}
 export const mechanics={
  '2.1-0':plot(time,amp,['לגרנז׳יאן','אנרגיה'],(t,a)=>[-a*a*cos(2*t)/2,a*a/2]),
  '2.1-1':plot(['משך',.5,5,.05,2],['מרחק',1,4,.1,2],['מהירות אחידה','תאוצה קבועה ממנוחה'],(t,d)=>[d*d/(2*t),2*d*d/(3*t)]),
@@ -132,6 +151,20 @@ export const mechanics={
  '9.5-0':plot(['זמן',0,10,.02,2],['מקדם חיכוך γ',0,1,.01,.2],['יחס שטח עם חיכוך e^{−γt}','יחס שטח המילטוניאני'],(t,g)=>[Math.exp(-g*t),1]),
  '9.5-1':plot(['זמן',0,5,.01,2],['פיזור תנע Δp',.1,2,.05,1],['פיזור במקום Δq₀+Δp·t','שטח יחסי של החבילה'],(t,d)=>[1+d*t,1]),
  '9.6-0':plot(['מקום q',-3,5,.01,1],['גודל הכוח x',-2,3,.05,1],['פוטנציאל q²−2xq','מינימום −x²'],(q,x)=>[q*q-2*x*q,-x*x]),
- '9.6-1':plot(time,['תדירות ω',.3,2,.05,1],['מקום q=√(2/ω)·sin ωt','פעולה P=1'],(t,w)=>[Math.sqrt(2/w)*sin(w*t),1])
+ '9.6-1':plot(time,['תדירות ω',.3,2,.05,1],['מקום q=√(2/ω)·sin ωt','פעולה P=1'],(t,w)=>[Math.sqrt(2/w)*sin(w*t),1]),
+ '10.1-0':plot(['מקום הקצה x',-3,3,.01,2],['זמן המעבר T',1,6,.05,4],['פעולה ראשית S=mx²/2T','תנע סופי p=∂S/∂x'],(x,T)=>[x*x/T,2*x/T]),
+ '10.1-1':plot(['זמן המעבר T',.2,3,.01,1],['תדירות ω',.5,1,.01,1],['פעולה S מ־q=0 אל q=1','אנרגיה E=−∂S/∂T'],(T,w)=>[w*cos(w*T)/(2*sin(w*T)),w*w/(2*sin(w*T)**2)]),
+ '10.2-0':plot(['מקום q',-3,3,.01,1],['זמן t',.5,4,.05,1],['∂S/∂t עבור S=q²/2t','−H(q,∂S/∂q)'],(q,t)=>[-q*q/(2*t*t),-q*q/(2*t*t)]),
+ '10.2-1':plot(['קבוע הפתרון α',-3,3,.01,1],['זמן t',0,3,.05,1],['∂S/∂t=−α²/2','β=∂S/∂α בנקודה q=1'],(a,t)=>[-a*a/2,1-a*t]),
+ '10.3-0':plot(['מקום q',-3,3,.01,.5],['אנרגיה E',.1,4,.05,1],['ענף מתקדם W′=+√(2(E−V))','ענף חוזר W′=−√(2(E−V))'],(q,E)=>{const p=Math.sqrt(2*Math.max(0,E-q*q/2));return [p,-p]}),
+ '10.3-1':plot(['מקום q',-2.5,2.5,.01,1],['אנרגיה E',.2,3,.05,1],['פעולה מקוצרת W(q)','זמן מהראשית ∂W/∂E'],(q,E)=>reducedW(q,E)),
+ '10.4-0':plot(['רדיוס r',.3,6,.01,1],['תנע זוויתי ℓ',.3,2,.01,1],['פוטנציאל אפקטיבי −1/r+ℓ²/2r²','אנרגיה E=−0.3'],(r,l)=>[-1/r+l*l/(2*r*r),-.3]),
+ '10.4-1':plot(['אנרגיה E',-2,-.05,.01,-.5],['תנע זוויתי ℓ',.2,1.5,.01,.5],['פעולה רדיאלית J_r','J_r+ℓ=1/√(−2E)'],(E,l)=>[Math.max(0,1/Math.sqrt(-2*E)-l),1/Math.sqrt(-2*E)]),
+ '10.5-0':plot(['אנרגיה E',0,4,.01,1],['תדירות ω',.5,3,.05,2],['מתנד הרמוני J=E/ω','פוטנציאל q⁴/4'],(E,w)=>[E/w,QUARTIC*E**.75]),
+ '10.5-1':plot(['פעולה J',.05,4,.01,1],['תדירות ω',.5,3,.05,2],['מתנד: dE/dJ=ω','פוטנציאל q⁴/4: dE/dJ'],(J,w)=>[w,(4/3)*QUARTIC**(-4/3)*J**(1/3)]),
+ '10.6-0':plot(['זמן',0,30,.01,5],['יחס התדירויות ρ=ω₂/ω₁',.3,2,.001,.618],['q₁=cos t','q₂=cos ρt'],(t,r)=>[cos(t),cos(r*t)]),
+ '10.6-1':plot(['פעולה J₁',0,3,.01,1],['מקדם c',1,5,.05,3],['ω₁=∂H/∂J₁=2J₁','ω₂=∂H/∂J₂=c'],(J,c)=>[2*J,c]),
+ '10.7-0':plot(['תדירות סופית ω_f',.5,4,.01,2],['תדירות התחלתית ω_i',1,3,.05,2],['שינוי איטי: E_f=6ω_f/ω_i','שינוי פתאומי: ממוצע על השלב'],(wf,wi)=>[6*wf/wi,3*(1+wf*wf/(wi*wi))]),
+ '10.7-1':plot(['משך השינוי τ',.5,30,.05,10],['שלב התחלתי φ',0,3.14,.01,0],['יחס הפעולות J_f/J_i','אינווריאנט אדיאבטי 1'],(tau,phi)=>[ramp(tau,phi),1])
 } as const
 export type ModelId=keyof typeof mechanics

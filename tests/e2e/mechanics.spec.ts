@@ -1,10 +1,10 @@
 import {test,expect} from '@playwright/test'
-for(const chapter of [2,3,4,5,6,7,8,9]){
+for(const chapter of [2,3,4,5,6,7,8,9,10]){
  test('chapter '+chapter+' examples, plots, practice and predictions',async({page})=>{
   test.setTimeout(120000)
   const errors:string[]=[]
   page.on('pageerror',error=>errors.push(error.message))
-  for(let i=1;i<=(chapter===2||chapter===6||chapter===7?7:chapter===4?5:6);i++){
+  for(let i=1;i<=(chapter===2||chapter===6||chapter===7||chapter===10?7:chapter===4?5:6);i++){
    const id=chapter+'-'+i
    await page.goto('/lessons/'+id+'/')
    expect(await page.evaluate(()=>document.body.scrollWidth-screen.width),id).toBeLessThanOrEqual(1)

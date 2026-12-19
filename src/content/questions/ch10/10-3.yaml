@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-10.3-1
+      - OBJ-10.3-2
     qualitative: true
     prompt: במסה 2 ובאזור שבו $E-V=x$ חשבו את נגזרת הפעולה המקוצרת בענף המתקדם. איזו
       משוואה מתאימה כנקודת מוצא?
@@ -27,6 +28,51 @@ questions:
     explanation: כשההמילטוניאן אינו תלוי בזמן, מפרידים את הזמן באמצעות קבוע האנרגיה.
       המשוואה הנותרת קובעת את נגזרת הפעולה המקוצרת. בחירת הסימן מתאימה לענף
       התנועה.
+  - type: numeric
+    id: Q-10.3-calc0
+    objectives: *a1
+    level: basic
+    prompt: במסה 2 ובאזור שבו $E-V=x$ חשבו את נגזרת הפעולה המקוצרת בענף המתקדם.
+      הציבו $x=2$.
+    answer: 2.82843
+    unit: ""
+    hints:
+      - $S(q,t)=W(q)-Et$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $2.82843$.
+    wrongFeedback: בדקו את ההצבה בביטוי $(W')^2/4=x\Rightarrow W'=2\sqrt{x}$.
+    explanation: $S(q,t)=W(q)-Et$ $(W')^2/4=x\Rightarrow W'=2\sqrt{x}$ בהצבת $x=2$
+      מתקבלת התוצאה $2.82843$.
+  - id: Q-10.3-extra1
+    type: numeric
+    objectives:
+      - OBJ-10.3-1
+    prompt: חלקיק במסה $m=2$ נמצא במקום שבו $E-V=4$. מהו $W'$ בענף המתקדם?
+    answer: 4
+    unit: ""
+    hints:
+      - $(W')^2/2m=E-V$.
+    level: basic
+    correctFeedback: נכון. $W'=\sqrt{2\cdot2\cdot4}=4$. בענף החוזר $W'=-4$, ובשני
+      המקרים האנרגיה הקינטית $W'^2/2m=4$.
+    wrongFeedback: $(W')^2/2m=E-V$.
+    explanation: $W'=\sqrt{2\cdot2\cdot4}=4$. בענף החוזר $W'=-4$, ובשני המקרים
+      האנרגיה הקינטית $W'^2/2m=4$.
+  - id: Q-10.3-extra2
+    type: numeric
+    objectives:
+      - OBJ-10.3-1
+    prompt: חלקיק במסה $m=1$ נע בפוטנציאל $V=q^4/4$ באנרגיה $E=4$. היכן נקודת המפנה
+      החיובית?
+    answer: 2
+    unit: ""
+    hints:
+      - בנקודת מפנה $W'=0$, כלומר $V(q_+)=E$.
+    level: basic
+    correctFeedback: נכון. $q_+^4=16$, ולכן $q_+=2$. זה הערך שמציגה המעבדה של השיעור
+      בפוטנציאל הרביעי ב־$E=4$.
+    wrongFeedback: בנקודת מפנה $W'=0$, כלומר $V(q_+)=E$.
+    explanation: $q_+^4=16$, ולכן $q_+=2$. זה הערך שמציגה המעבדה של השיעור בפוטנציאל
+      הרביעי ב־$E=4$.
   - id: Q-10.3-concept
     objectives: *a1
     type: mc
@@ -45,20 +91,6 @@ questions:
           את הזמן באמצעות קבוע האנרגיה. המשוואה הנותרת קובעת את נגזרת הפעולה
           המקוצרת. בחירת הסימן מתאימה לענף התנועה.
   - type: numeric
-    id: Q-10.3-calc0
-    objectives: *a1
-    level: basic
-    prompt: במסה 2 ובאזור שבו $E-V=x$ חשבו את נגזרת הפעולה המקוצרת בענף המתקדם.
-      הציבו $x=2$.
-    answer: 2.82843
-    unit: ""
-    hints:
-      - $S(q,t)=W(q)-Et$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $2.82843$.
-    wrongFeedback: בדקו את ההצבה בביטוי $(W')^2/4=x\Rightarrow W'=2\sqrt{x}$.
-    explanation: $S(q,t)=W(q)-Et$ $(W')^2/4=x\Rightarrow W'=2\sqrt{x}$ בהצבת $x=2$
-      מתקבלת התוצאה $2.82843$.
-  - type: numeric
     id: Q-10.3-calc1
     objectives: *a1
     level: mid
@@ -72,6 +104,22 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $(W')^2/4=x\Rightarrow W'=2\sqrt{x}$.
     explanation: $S(q,t)=W(q)-Et$ $(W')^2/4=x\Rightarrow W'=2\sqrt{x}$ בהצבת $x=5$
       מתקבלת התוצאה $4.47214$.
+  - id: Q-10.3-extra3
+    type: numeric
+    objectives:
+      - OBJ-10.3-2
+    prompt: במתנד עם $m=\omega=1$ ו־$E=2$, כמה זמן עובר מן המעבר בראשית ועד $q=1$?
+      עגלו לשלוש ספרות.
+    answer: 0.524
+    unit: ""
+    hints:
+      - $t=\partial W/\partial E=\arcsin(q/\sqrt{2E})$.
+    level: mid
+    correctFeedback: נכון. $\arcsin(1/2)=\pi/6\approx0.524$. זה הערך של העקומה
+      המקווקוות באיור השני ב־$q=1$ וב־$E=2$.
+    wrongFeedback: $t=\partial W/\partial E=\arcsin(q/\sqrt{2E})$.
+    explanation: $\arcsin(1/2)=\pi/6\approx0.524$. זה הערך של העקומה המקווקוות באיור
+      השני ב־$q=1$ וב־$E=2$.
   - type: numeric
     id: Q-10.3-change
     objectives: *a1
@@ -84,3 +132,37 @@ questions:
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $(W')^2/4=x\Rightarrow W'=2\sqrt{x}$ הערך הסופי הוא $4.89898$
       וההתחלתי $2$.
+  - id: Q-10.3-extra4
+    type: numeric
+    objectives:
+      - OBJ-10.3-2
+    prompt: חלקיק במסה $m=1$ נע בפוטנציאל $V=F\lvert q\rvert$ עם $F=1$ באנרגיה
+      $E=2$. מהו חצי המחזור?
+    answer: 4
+    unit: ""
+    hints:
+      - $T/2=2\sqrt{2mE}/F$.
+    level: bagrut
+    correctFeedback: נכון. $2\sqrt{4}/1=4$. בכל צד החלקיק מאט בתאוצה קבועה $F/m$ מן
+      המהירות $\sqrt{2E/m}=2$ ועד עצירה, ולכן כל רבע מחזור הוא $2$.
+    wrongFeedback: $T/2=2\sqrt{2mE}/F$.
+    explanation: $2\sqrt{4}/1=4$. בכל צד החלקיק מאט בתאוצה קבועה $F/m$ מן המהירות
+      $\sqrt{2E/m}=2$ ועד עצירה, ולכן כל רבע מחזור הוא $2$.
+  - id: Q-10.3-extra5
+    type: numeric
+    objectives:
+      - OBJ-10.3-2
+    prompt: בבאר מורס $V=(1-e^{-q})^2$ עם $m=1$ האנרגיה היא $E=0.75$. מהו חצי
+      המחזור? עגלו לשלוש ספרות.
+    answer: 4.443
+    unit: ""
+    hints:
+      - $T/2=\pi/\sqrt{2(1-E)}$.
+    level: bagrut
+    correctFeedback: "נכון. $\\pi/\\sqrt{0.5}=\\pi\\sqrt2\\approx4.443$. זה פי $2$
+      מחצי המחזור של תנודות קטנות, $\\pi/\\sqrt2\\approx2.221$: הבאר רחבה יותר
+      ככל שעולים בה."
+    wrongFeedback: $T/2=\pi/\sqrt{2(1-E)}$.
+    explanation: "$\\pi/\\sqrt{0.5}=\\pi\\sqrt2\\approx4.443$. זה פי $2$ מחצי המחזור
+      של תנודות קטנות, $\\pi/\\sqrt2\\approx2.221$: הבאר רחבה יותר ככל שעולים
+      בה."

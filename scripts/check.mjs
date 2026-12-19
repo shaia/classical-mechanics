@@ -6,13 +6,18 @@ const chapters=JSON.parse(fs.readFileSync('src/map.json','utf8'))
 const read=p=>parse(fs.readFileSync('src/content/'+p+'.yaml','utf8'))
 const seen=new Set()
 const concepts=read('misconceptions/index')
+// ONLY=10.3 limits the per-lesson checks to one lesson, for authors working in parallel
+const only=process.env.ONLY
 let i=0,review=0
 assert.equal(chapters.length,11)
 for(const {n,lessons} of chapters){
- const bank=read('questions/ch'+n+'/bagrut')
- assert.ok(bank.questions.length>=5)
- review+=bank.questions.length
+ if(!only||only.split('.')[0]===String(n)){
+  const bank=read('questions/ch'+n+'/bagrut')
+  assert.ok(bank.questions.length>=5)
+  review+=bank.questions.length
+ }
  for(const {id,objectives} of lessons){
+  if(only&&id!==only){i++;continue}
   const slug=id.replace('.','-')
   const text=fs.readFileSync('src/content/lessons/ch'+n+'/'+slug+'.mdx','utf8')
   assert.ok(text.includes(objectives[0].id))
@@ -21,7 +26,7 @@ for(const {n,lessons} of chapters){
   const f=models[i++]
   for(let t=10;t<=100;t++)assert.ok(Number.isFinite(f(t/10)))
   const {questions}=read('questions/ch'+n+'/'+slug)
-  if(n<=9){
+  if(n<=10){
    const examples=Array.from(text.matchAll(/<Example id="([^"]+)"/g),m=>m[1])
    assert.ok(examples.length>=6,id)
    if(n>=2){

@@ -3,15 +3,229 @@ practice:
   - id: W-10.1-01
     objectives:
       - OBJ-10.1-1
+    level: basic
+    prompt: חלקיק במסה $m=2$ יוצא מ־$q_0=0$ ומגיע ל־$q=3$ בזמן $T=1.5$. מהי הפעולה
+      הראשית?
+    answer: $6$
+    solution:
+      - kind: reasoning
+        text: $S=m(q-q_0)^2/2T$.
+      - kind: result
+        text: $S=2\cdot9/3=6$. המהירות היא $2$, האנרגיה הקינטית $4$, והיא נשמרת למשך
+          $1.5$.
+  - id: W-10.1-02
+    objectives:
+      - OBJ-10.1-1
+    level: basic
+    prompt: לחלקיק חופשי במסה $2$ שיוצא מהראשית, $S=x^2/T$. מהו התנע שבו הוא מגיע
+      ל־$x=3$ בזמן $T=4$?
+    answer: $1.5$
+    solution:
+      - kind: reasoning
+        text: $p=\partial S/\partial x$.
+      - kind: result
+        text: $p=2x/T=6/4=1.5$, כלומר מהירות $0.75$ כפול מסה $2$.
+  - id: W-10.1-03
+    objectives:
+      - OBJ-10.1-2
     level: mid
-    prompt: למסה חופשית 2 היוצאת מהראשית ומגיעה למקום $x$ בזמן 4 חשבו את נגזרת
-      הפעולה לפי מיקום הקצה. פתחו ביטוי כללי והציבו $x=7$.
-    answer: $3.5$
+    prompt: חלקיק חופשי במסה $1$ יוצא מהראשית ומגיע ל־$x=2$ בזמן $T=4$. חשבו את
+      $-\partial S/\partial T$.
+    answer: $0.125$
+    solution:
+      - kind: reasoning
+        text: $S=mx^2/2T$ ו־$E=-\partial S/\partial T$.
+      - kind: result
+        text: $-\partial S/\partial T=mx^2/2T^2=4/32=0.125$. זו האנרגיה הקינטית
+          $\tfrac12\cdot0.5^2$.
+  - id: W-10.1-04
+    objectives:
+      - OBJ-10.1-2
+    level: bagrut
+    prompt: כדור במסה $m=1$ נזרק מ־$q_0=0$ כלפי מעלה בשדה $g=10$ וחוזר ל־$q=0$ אחרי
+      $T=1.2$. מהי הפעולה הראשית?
+    answer: $-7.2$
+    solution:
+      - kind: reasoning
+        text: $S=\frac{m(q-q_0)^2}{2T}-\frac{mgT(q+q_0)}{2}-\frac{mg^2T^3}{24}$.
+      - kind: result
+        text: שני האיברים הראשונים מתאפסים, ונשאר $S=-100\cdot1.728/24=-7.2$. הפוטנציאל
+          הגבוה בזמן המעוף גובר על האנרגיה הקינטית.
+  - id: W-10.1-05
+    objectives:
+      - OBJ-10.1-2
+    level: bagrut
+    prompt: מתנד עם $\omega=2$ יוצא מ־$q_0=0.5$ במהירויות שונות. באיזה זמן נפגשים כל
+      המסלולים לראשונה?
+    answer: $1.571$
+    solution:
+      - kind: reasoning
+        text: $q(t)=q_0\cos\omega t+(v_0/\omega)\sin\omega t$.
+      - kind: result
+        text: האיבר התלוי ב־$v_0$ מתאפס לראשונה ב־$\omega t=\pi$, כלומר
+          ב־$t=\pi/2\approx1.571$. שם כל המסלולים נמצאים ב־$q=-0.5$.
+  - id: W-10.1-06
+    level: bagrut
+    objectives:
+      - OBJ-10.1-1
+      - OBJ-10.1-2
+    prompt: כדור במסה $m=0.5\,\text{kg}$ נזרק כלפי מעלה מ־$q_0=0$ בשדה
+      $g=10\,\text{m/s}^2$ ומגיע ל־$q=5\,\text{m}$ אחרי $T=1\,\text{s}$. חשבו את
+      הפעולה הראשית ואת התנעים $p=\partial S/\partial q$ ו־$p_0=-\partial
+      S/\partial q_0$. הראו ש־$-\partial S/\partial T$ שווה לאנרגיה של הכדור,
+      והסבירו למה היא שווה בשני הקצוות.
+    answer: $S=6.25-12.5-2.083\approx-8.333\,\text{J}\cdot\text{s}$, $p=2.5-2.5=0$
+      ו־$p_0=2.5+2.5=5\,\text{kg}\cdot\text{m/s}$. הכדור מגיע לגובה 5 בדיוק בשיא
+      המעוף. $-\partial S/\partial T=6.25+12.5+6.25=25\,\text{J}$. בהתחלה
+      $p_0^2/2m=25$ ובקצה $mgq=25$. הפעולה תלויה רק ב־$T-t_0$, ולכן $H=H_0$.
     solution:
       - kind: law
-        text: $dS=p\,dq-H\,dt$
+        text: $S=\frac{m(q-q_0)^2}{2T}-\frac{mgT(q+q_0)}{2}-\frac{mg^2T^3}{24}$,
+          $p=\frac{m(q-q_0)}{T}-\frac{mgT}{2}$
+          ו־$p_0=\frac{m(q-q_0)}{T}+\frac{mgT}{2}$.
       - kind: manipulation
-        text: $S=x^2/4\Rightarrow S_x=x/2$
+        text: $S=6.25-12.5-2.083\approx-8.333\,\text{J}\cdot\text{s}$, $p=2.5-2.5=0$
+          ו־$p_0=2.5+2.5=5\,\text{kg}\cdot\text{m/s}$. הכדור מגיע לגובה 5 בדיוק
+          בשיא המעוף. $-\partial S/\partial
+          T=\frac{m(q-q_0)^2}{2T^2}+\frac{mg(q+q_0)}{2}+\frac{mg^2T^2}{8}$,
+          והלגרנז׳יאן אינו תלוי בזמן.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $3.5$.
+        text: $-\partial S/\partial T=6.25+12.5+6.25=25\,\text{J}$. בהתחלה $p_0^2/2m=25$
+          ובקצה $mgq=25$. הפעולה תלויה רק ב־$T-t_0$, ולכן $H=H_0$.
+  - prompt: עבור $S=\frac{m(q-q_0)^2}{2(t-t_0)}$ חשבו את ארבע הנגזרות החלקיות והראו
+      שהן מקיימות $dS=p\,dq-H\,dt-p_0\,dq_0+H_0\,dt_0$.
+    level: mid
+    answer: $p=p_0=mv$ ו־$H=H_0=\tfrac12mv^2$. התנע והאנרגיה שווים בשני הקצוות, כמו
+      שצריך בתנועה חופשית. $S$ תלויה רק בהפרשים $q-q_0$ ו־$t-t_0$, וזה מבטא את
+      הסימטריה להזזות במקום ובזמן.
+    solution:
+      - kind: law
+        text: $\partial S/\partial q=p$, $\partial S/\partial q_0=-p_0$, $\partial
+          S/\partial t=-H$ ו־$\partial S/\partial t_0=H_0$.
+      - kind: manipulation
+        text: נסמן $v=(q-q_0)/(t-t_0)$. אז $\partial S/\partial q=mv$ ו־$\partial
+          S/\partial q_0=-mv$. בנוסף $\partial S/\partial t=-\tfrac12mv^2$
+          ו־$\partial S/\partial t_0=+\tfrac12mv^2$.
+      - kind: result
+        text: $p=p_0=mv$ ו־$H=H_0=\tfrac12mv^2$. התנע והאנרגיה שווים בשני הקצוות, כמו
+          שצריך בתנועה חופשית. $S$ תלויה רק בהפרשים $q-q_0$ ו־$t-t_0$, וזה מבטא
+          את הסימטריה להזזות במקום ובזמן.
+    id: W-10.1-07
+    objectives:
+      - OBJ-10.1-1
+      - OBJ-10.1-2
+  - prompt: מתוך $S=\frac{m\omega}{2\sin\omega T}\left[(q^2+q_0^2)\cos\omega
+      T-2qq_0\right]$ מצאו את $p$ ואת $p_0$, והראו שהם מתאימים למסלול
+      $q(t)=q_0\cos\omega t+(p_0/m\omega)\sin\omega t$.
+    level: mid
+    answer: זה בדיוק $m\dot q(T)$ של המסלול. הנגזרת לפי ההתחלה נתנה את התנועה,
+      והנגזרת לפי הקצה נתנה את התנע בסופה.
+    solution:
+      - kind: law
+        text: $p=\partial S/\partial q$, $p_0=-\partial S/\partial q_0$.
+      - kind: manipulation
+        text: "$p=\\frac{m\\omega(q\\cos\\omega T-q_0)}{\\sin\\omega T}$
+          ו־$p_0=\\frac{m\\omega(q-q_0\\cos\\omega T)}{\\sin\\omega T}$. מן השני
+          $q=q_0\\cos\\omega T+(p_0/m\\omega)\\sin\\omega T$, וזה המסלול בזמן
+          $T$. נציב בראשון: $p=m\\omega\\frac{q_0\\cos^2\\omega
+          T+(p_0/m\\omega)\\sin\\omega T\\cos\\omega T-q_0}{\\sin\\omega
+          T}=-m\\omega q_0\\sin\\omega T+p_0\\cos\\omega T$."
+      - kind: result
+        text: זה בדיוק $m\dot q(T)$ של המסלול. הנגזרת לפי ההתחלה נתנה את התנועה, והנגזרת
+          לפי הקצה נתנה את התנע בסופה.
+    id: W-10.1-08
+    objectives:
+      - OBJ-10.1-1
+      - OBJ-10.1-2
+  - prompt: עבור $S=\frac{m(q-q_0)^2}{2T}-\frac{mgT(q+q_0)}{2}-\frac{mg^2T^3}{24}$
+      פתרו את $p_0=-\partial S/\partial q_0$ עבור $q$, ובדקו ש־$-\partial
+      S/\partial T$ שווה לאנרגיה.
+    level: bagrut
+    answer: הצבת $q$ נותנת $-\partial S/\partial T=\frac{p_0^2}{2m}+mgq_0$, האנרגיה
+      בהתחלה. בבדיקה עם $m=1$, $g=10$, $q_0=0$ ו־$p_0=6$ מתקבל $T=1.2$ עבור
+      $q=0$, ו־$-\partial S/\partial T=18=6^2/2$.
+    solution:
+      - kind: law
+        text: במשתני ההתחלה, $p_0=-\partial S/\partial q_0$ קבוע, ופתרונו עבור $q$ הוא
+          התנועה.
+      - kind: manipulation
+        text: $-\partial S/\partial q_0=\frac{m(q-q_0)}{T}+\frac{mgT}{2}=p_0$, ולכן
+          $q=q_0+\frac{p_0}{m}T-\frac12gT^2$. בנוסף $-\partial S/\partial
+          T=\frac{m(q-q_0)^2}{2T^2}+\frac{mg(q+q_0)}{2}+\frac{mg^2T^2}{8}$.
+      - kind: result
+        text: הצבת $q$ נותנת $-\partial S/\partial T=\frac{p_0^2}{2m}+mgq_0$, האנרגיה
+          בהתחלה. בבדיקה עם $m=1$, $g=10$, $q_0=0$ ו־$p_0=6$ מתקבל $T=1.2$ עבור
+          $q=0$, ו־$-\partial S/\partial T=18=6^2/2$.
+    id: W-10.1-09
+    objectives:
+      - OBJ-10.1-1
+      - OBJ-10.1-2
+  - prompt: הראו שאם הלגרנז׳יאן אינו תלוי בזמן, אז $S(q,t;q_0,t_0)$ תלויה בזמנים רק
+      דרך ההפרש $t-t_0$, והסיקו מכך ש־$H=H_0$.
+    level: bagrut
+    answer: "מכאן $H_0=-(-H)=H$: האנרגיה בסוף שווה לאנרגיה בהתחלה. חוק שימור האנרגיה
+      נובע מסימטריה של הפונקציה $S$ להזזה בזמן, כמו במשפט נתר בשיעור 3.5."
+    solution:
+      - kind: law
+        text: $\partial S/\partial t=-H$ ו־$\partial S/\partial t_0=H_0$.
+      - kind: manipulation
+        text: אם $L$ אינו תלוי בזמן, הזזת שני הזמנים באותו $\tau$ מזיזה את המסלול האמיתי
+          בזמן ואינה משנה את האינטגרל. לכן $S$ תלויה רק ב־$t-t_0$, ו־$\partial
+          S/\partial t_0=-\partial S/\partial t$.
+      - kind: result
+        text: "מכאן $H_0=-(-H)=H$: האנרגיה בסוף שווה לאנרגיה בהתחלה. חוק שימור האנרגיה
+          נובע מסימטריה של הפונקציה $S$ להזזה בזמן, כמו במשפט נתר בשיעור 3.5."
+    id: W-10.1-10
+    objectives:
+      - OBJ-10.1-1
+      - OBJ-10.1-2
+  - prompt: למתנד, חשבו את $\partial^2S/\partial q\,\partial q_0$, ומצאו מתי הפעולה
+      הראשית אינה יכולה לשמש פונקציה יוצרת מהסוג הראשון. איזו העתקה מתקבלת אז?
+    level: bagrut
+    answer: ב־$T=n\pi/\omega$ ההעתקה היא $q=(-1)^nq_0$, $p=(-1)^np_0$, ו־$q$ אינו
+      בלתי תלוי ב־$q_0$. לכן אין פונקציה מהסוג הראשון, כמו לזהות. בזמנים אלה
+      צריך פונקציה מסוג אחר, למשל $F_2(q,P)$.
+    solution:
+      - kind: law
+        text: פונקציה מהסוג הראשון קיימת רק אם $\partial^2F_1/\partial q\,\partial
+          Q\neq0$.
+      - kind: manipulation
+        text: $\partial^2S/\partial q\,\partial q_0=-\frac{m\omega}{\sin\omega T}$. בזמן
+          $T=\pi/\omega$ הביטוי מתבדר, ומן הזרימה $q=q_0\cos\omega
+          T+(p_0/m\omega)\sin\omega T$ נובע $q=-q_0$ ו־$p=-p_0$.
+      - kind: result
+        text: ב־$T=n\pi/\omega$ ההעתקה היא $q=(-1)^nq_0$, $p=(-1)^np_0$, ו־$q$ אינו בלתי
+          תלוי ב־$q_0$. לכן אין פונקציה מהסוג הראשון, כמו לזהות. בזמנים אלה צריך
+          פונקציה מסוג אחר, למשל $F_2(q,P)$.
+    id: W-10.1-11
+    objectives:
+      - OBJ-10.1-1
+      - OBJ-10.1-2
+  - id: W-10.1-12
+    level: bagrut
+    objectives:
+      - OBJ-10.1-1
+      - OBJ-10.1-2
+    prompt: מתנד עם $m=1$ ו־$\omega=1$ יוצא מ־$x_0=1$ בזמן $0$ ומגיע ל־$x=0$ בזמן
+      $T=3$. חשבו את הפעולה הראשית, את התנעים בשני הקצוות ואת האנרגיה, והסבירו
+      מה קורה להם כאשר $T$ מתקרב ל־$\pi$.
+    answer: "$S\\approx-3.508$, $p_0\\approx7.015$, $p\\approx-7.086$
+      ו־$E\\approx25.107$. כאשר $T\\to\\pi$ כל הגדלים מתבדרים כמו $1/\\sin T$,
+      כי $(\\pi,-1)$ היא נקודה מוקדית: כל המסלולים מ־$x_0=1$ מגיעים שם ל־$-1$,
+      ואף אחד מהם אינו מגיע ל־$0$."
+    solution:
+      - kind: law
+        text: $S=\frac{m\omega}{2\sin\omega T}\left[(x^2+x_0^2)\cos\omega
+          T-2xx_0\right]$, $p=\partial S/\partial x$, $p_0=-\partial S/\partial
+          x_0$ ו־$E=-\partial S/\partial T$.
+      - kind: manipulation
+        text: "עם $x=0$: $S=\\tfrac12\\cot3\\approx-3.508$, $p=-1/\\sin3\\approx-7.086$
+          ו־$p_0=-\\cot3\\approx7.015$. האנרגיה היא
+          $\\frac{p_0^2}{2}+\\frac{x_0^2}{2}=\\frac{1}{2\\sin^23}\\approx25.107\
+          $, ובקצה $\\frac{p^2}{2}=25.107$."
+      - kind: result
+        text: "$S\\approx-3.508$, $p_0\\approx7.015$, $p\\approx-7.086$
+          ו־$E\\approx25.107$. כאשר $T\\to\\pi$ כל הגדלים מתבדרים כמו $1/\\sin
+          T$, כי $(\\pi,-1)$ היא נקודה מוקדית: כל המסלולים מ־$x_0=1$ מגיעים שם
+          ל־$-1$, ואף אחד מהם אינו מגיע ל־$0$."
 challenge: []

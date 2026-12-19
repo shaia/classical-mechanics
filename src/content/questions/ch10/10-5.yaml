@@ -4,6 +4,7 @@ questions:
     type: mc
     objectives: &a1
       - OBJ-10.5-1
+      - OBJ-10.5-2
     qualitative: true
     prompt: למתנד אנרגיה 12 ותדירות זוויתית $x$. מה הפעולה? איזו משוואה מתאימה
       כנקודת מוצא?
@@ -27,6 +28,46 @@ questions:
     explanation: הפעולה היא שטח המסלול הסגור במישור הפאזה חלקי שתי פאי. במתנד
       ההרמוני השטח הוא שטח אליפסה שחצאי ציריה הם המיקום והתנע המרביים. התלות
       במסה מתבטלת במכפלתם.
+  - type: numeric
+    id: Q-10.5-calc0
+    objectives: *a1
+    level: basic
+    prompt: למתנד אנרגיה 12 ותדירות זוויתית $x$. מה הפעולה? הציבו $x=2$.
+    answer: 6
+    unit: ""
+    hints:
+      - $J=\frac1{2\pi}\oint p\,dq$
+    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $6$.
+    wrongFeedback: בדקו את ההצבה בביטוי $J=\frac{\pi q_{\max}p_{\max}}{2\pi}=E/\omega=12/x$.
+    explanation: $J=\frac1{2\pi}\oint p\,dq$ $J=\frac{\pi
+      q_{\max}p_{\max}}{2\pi}=E/\omega=12/x$ בהצבת $x=2$ מתקבלת התוצאה $6$.
+  - id: Q-10.5-extra1
+    type: numeric
+    objectives:
+      - OBJ-10.5-1
+    prompt: למתנד עם $m=1$ ו־$\omega=4$ יש אנרגיה $E=10$. מהי הפעולה $J$?
+    answer: 2.5
+    unit: ""
+    hints:
+      - השטח של אליפסת האנרגיה, חלקי $2\pi$, הוא $E/\omega$.
+    level: basic
+    correctFeedback: נכון. $J=10/4=2.5$, והשטח שמקיף המסלול הוא $2\pi J\approx15.71$.
+    wrongFeedback: השטח של אליפסת האנרגיה, חלקי $2\pi$, הוא $E/\omega$.
+    explanation: $J=10/4=2.5$, והשטח שמקיף המסלול הוא $2\pi J\approx15.71$.
+  - id: Q-10.5-extra2
+    type: numeric
+    objectives:
+      - OBJ-10.5-1
+    prompt: חלקיק במסה $m=1$ נע בין שני קירות קשיחים במרחק $L=2$ באנרגיה $E=2$. מהי
+      הפעולה $J$?
+    answer: 1.273
+    unit: ""
+    hints:
+      - המסלול במישור הפאזה הוא מלבן ברוחב $L$ ובגובה $2\sqrt{2mE}$.
+    level: basic
+    correctFeedback: נכון. התנע הוא $\pm2$, השטח $2\cdot4=8$ ו־$J=8/2\pi=4/\pi\approx1.273$.
+    wrongFeedback: המסלול במישור הפאזה הוא מלבן ברוחב $L$ ובגובה $2\sqrt{2mE}$.
+    explanation: התנע הוא $\pm2$, השטח $2\cdot4=8$ ו־$J=8/2\pi=4/\pi\approx1.273$.
   - id: Q-10.5-concept
     objectives: *a1
     type: mc
@@ -45,19 +86,6 @@ questions:
           שתי פאי. במתנד ההרמוני השטח הוא שטח אליפסה שחצאי ציריה הם המיקום והתנע
           המרביים. התלות במסה מתבטלת במכפלתם.
   - type: numeric
-    id: Q-10.5-calc0
-    objectives: *a1
-    level: basic
-    prompt: למתנד אנרגיה 12 ותדירות זוויתית $x$. מה הפעולה? הציבו $x=2$.
-    answer: 6
-    unit: ""
-    hints:
-      - $J=\frac1{2\pi}\oint p\,dq$
-    correctFeedback: נכון. בהצבת $x=2$ מתקבלת התוצאה $6$.
-    wrongFeedback: בדקו את ההצבה בביטוי $J=\frac{\pi q_{\max}p_{\max}}{2\pi}=E/\omega=12/x$.
-    explanation: $J=\frac1{2\pi}\oint p\,dq$ $J=\frac{\pi
-      q_{\max}p_{\max}}{2\pi}=E/\omega=12/x$ בהצבת $x=2$ מתקבלת התוצאה $6$.
-  - type: numeric
     id: Q-10.5-calc1
     objectives: *a1
     level: mid
@@ -70,6 +98,23 @@ questions:
     wrongFeedback: בדקו את ההצבה בביטוי $J=\frac{\pi q_{\max}p_{\max}}{2\pi}=E/\omega=12/x$.
     explanation: $J=\frac1{2\pi}\oint p\,dq$ $J=\frac{\pi
       q_{\max}p_{\max}}{2\pi}=E/\omega=12/x$ בהצבת $x=5$ מתקבלת התוצאה $2.4$.
+  - id: Q-10.5-extra3
+    type: numeric
+    objectives:
+      - OBJ-10.5-2
+    prompt: בקופסה עם $m=1$ ו־$L=\pi$ הפעולה היא $J=3$. מהי התדירות $\omega=dE/dJ$?
+    answer: 3
+    unit: ""
+    hints:
+      - $E=\pi^2J^2/2mL^2$, ולכן $\omega=\pi^2J/mL^2$.
+    level: mid
+    correctFeedback: "נכון. כאן $E=J^2/2=4.5$ ו־$\\omega=J=3$. בדיקה: המהירות
+      $v=\\sqrt{2E}=3$, הדרך הלוך וחזור $2\\pi$ וזמן המחזור
+      $2\\pi/3=2\\pi/\\omega$."
+    wrongFeedback: $E=\pi^2J^2/2mL^2$, ולכן $\omega=\pi^2J/mL^2$.
+    explanation: "כאן $E=J^2/2=4.5$ ו־$\\omega=J=3$. בדיקה: המהירות
+      $v=\\sqrt{2E}=3$, הדרך הלוך וחזור $2\\pi$ וזמן המחזור
+      $2\\pi/3=2\\pi/\\omega$."
   - type: numeric
     id: Q-10.5-change
     objectives: *a1
@@ -82,3 +127,33 @@ questions:
     wrongFeedback: חשבו כל ערך בנפרד לפני החיסור.
     explanation: לפי $J=\frac{\pi q_{\max}p_{\max}}{2\pi}=E/\omega=12/x$ הערך הסופי
       הוא $2$ וההתחלתי $12$.
+  - id: Q-10.5-extra4
+    type: numeric
+    objectives:
+      - OBJ-10.5-2
+    prompt: בפוטנציאל $V=q^4/4$ מכפילים את הפעולה פי $2$. פי כמה גדלה האנרגיה?
+    answer: 2.52
+    unit: ""
+    hints:
+      - $J\propto E^{3/4}$, ולכן $E\propto J^{4/3}$.
+    level: bagrut
+    correctFeedback: נכון. $2^{4/3}\approx2.520$. התדירות $\omega=\frac43E/J$ גדלה
+      פי $2^{1/3}\approx1.26$.
+    wrongFeedback: $J\propto E^{3/4}$, ולכן $E\propto J^{4/3}$.
+    explanation: $2^{4/3}\approx2.520$. התדירות $\omega=\frac43E/J$ גדלה פי
+      $2^{1/3}\approx1.26$.
+  - id: Q-10.5-extra5
+    type: numeric
+    objectives:
+      - OBJ-10.5-2
+    prompt: בבעיית קפלר עם $m=k=1$ נתונים $J_r=1$ ו־$J_\theta+J_\phi=1$. מהי האנרגיה?
+    answer: -0.125
+    unit: ""
+    hints:
+      - $E=-mk^2/2(J_r+J_\theta+J_\phi)^2$.
+    level: bagrut
+    correctFeedback: נכון. $E=-1/(2\cdot2^2)=-0.125$. כל מצב עם אותו סכום, למשל
+      מסלול מעגלי עם $J_r=0$ ו־$\ell=2$, נמצא באותה אנרגיה.
+    wrongFeedback: $E=-mk^2/2(J_r+J_\theta+J_\phi)^2$.
+    explanation: $E=-1/(2\cdot2^2)=-0.125$. כל מצב עם אותו סכום, למשל מסלול מעגלי עם
+      $J_r=0$ ו־$\ell=2$, נמצא באותה אנרגיה.

@@ -3,15 +3,239 @@ practice:
   - id: W-10.3-01
     objectives:
       - OBJ-10.3-1
+    level: basic
+    prompt: חלקיק במסה $m=2$ נמצא במקום שבו $E-V=4$. מהו $W'$ בענף המתקדם?
+    answer: $4$
+    solution:
+      - kind: reasoning
+        text: $(W')^2/2m=E-V$.
+      - kind: result
+        text: $W'=\sqrt{2\cdot2\cdot4}=4$. בענף החוזר $W'=-4$, ובשני המקרים האנרגיה
+          הקינטית $W'^2/2m=4$.
+  - id: W-10.3-02
+    objectives:
+      - OBJ-10.3-1
+    level: basic
+    prompt: חלקיק במסה $m=1$ נע בפוטנציאל $V=q^4/4$ באנרגיה $E=4$. היכן נקודת המפנה
+      החיובית?
+    answer: $2$
+    solution:
+      - kind: reasoning
+        text: בנקודת מפנה $W'=0$, כלומר $V(q_+)=E$.
+      - kind: result
+        text: $q_+^4=16$, ולכן $q_+=2$. זה הערך שמציגה המעבדה של השיעור בפוטנציאל הרביעי
+          ב־$E=4$.
+  - id: W-10.3-03
+    objectives:
+      - OBJ-10.3-2
     level: mid
-    prompt: במסה 2 ובאזור שבו $E-V=x$ חשבו את נגזרת הפעולה המקוצרת בענף המתקדם. פתחו
-      ביטוי כללי והציבו $x=7$.
-    answer: $5.2915$
+    prompt: במתנד עם $m=\omega=1$ ו־$E=2$, כמה זמן עובר מן המעבר בראשית ועד $q=1$?
+      עגלו לשלוש ספרות.
+    answer: $0.524$
+    solution:
+      - kind: reasoning
+        text: $t=\partial W/\partial E=\arcsin(q/\sqrt{2E})$.
+      - kind: result
+        text: $\arcsin(1/2)=\pi/6\approx0.524$. זה הערך של העקומה המקווקוות באיור השני
+          ב־$q=1$ וב־$E=2$.
+  - id: W-10.3-04
+    objectives:
+      - OBJ-10.3-2
+    level: bagrut
+    prompt: חלקיק במסה $m=1$ נע בפוטנציאל $V=F\lvert q\rvert$ עם $F=1$ באנרגיה
+      $E=2$. מהו חצי המחזור?
+    answer: $4$
+    solution:
+      - kind: reasoning
+        text: $T/2=2\sqrt{2mE}/F$.
+      - kind: result
+        text: $2\sqrt{4}/1=4$. בכל צד החלקיק מאט בתאוצה קבועה $F/m$ מן המהירות
+          $\sqrt{2E/m}=2$ ועד עצירה, ולכן כל רבע מחזור הוא $2$.
+  - id: W-10.3-05
+    objectives:
+      - OBJ-10.3-2
+    level: bagrut
+    prompt: בבאר מורס $V=(1-e^{-q})^2$ עם $m=1$ האנרגיה היא $E=0.75$. מהו חצי
+      המחזור? עגלו לשלוש ספרות.
+    answer: $4.443$
+    solution:
+      - kind: reasoning
+        text: $T/2=\pi/\sqrt{2(1-E)}$.
+      - kind: result
+        text: "$\\pi/\\sqrt{0.5}=\\pi\\sqrt2\\approx4.443$. זה פי $2$ מחצי המחזור של
+          תנודות קטנות, $\\pi/\\sqrt2\\approx2.221$: הבאר רחבה יותר ככל שעולים
+          בה."
+  - id: W-10.3-06
+    level: bagrut
+    objectives:
+      - OBJ-10.3-1
+      - OBJ-10.3-2
+    prompt: חלקיק במסה $m=0.5\,\text{kg}$ נע בפוטנציאל $V=F\lvert q\rvert$ עם
+      $F=2\,\text{N}$ ובאנרגיה $E=1\,\text{J}$. מצאו את שני הענפים של $W'(q)$,
+      את נקודות המפנה ואת $W(q)$ בענף העולה עבור $q\ge0$. מצאו את $t(q)$ מתוך
+      $\partial W/\partial E$, את חצי המחזור ואת $q(t)$ ברבע המחזור הראשון.
+    answer: "$W'=\\pm\\sqrt{2m(E-F\\lvert q\\rvert)}=\\pm\\sqrt{1-2\\lvert
+      q\\rvert}$, נקודות המפנה $q_\\pm=\\pm E/F=\\pm0.5\\,\\text{m}$, ועבור
+      $q\\ge0$:
+      $W=\\frac{\\sqrt{2m}}{F}\\cdot\\frac23\\left[E^{3/2}-(E-Fq)^{3/2}\\right]=\
+      \\tfrac13\\left[1-(1-2q)^{3/2}\\right]$.
+      $t(q)=\\tfrac12\\left[1-\\sqrt{1-2q}\\right]\\,\\text{s}$, ובנקודת המפנה
+      $t=0.5\\,\\text{s}$, ולכן חצי המחזור $2\\sqrt{2mE}/F=1\\,\\text{s}$.
+      ההיפוך נותן $q=2t-2t^2\\,\\text{m}$: האטה אחידה בתאוצה
+      $F/m=4\\,\\text{m/s}^2$ מן המהירות $2\\,\\text{m/s}$."
     solution:
       - kind: law
-        text: $S(q,t)=W(q)-Et$
+        text: $S=W-Et$ ו־$\frac{(W')^2}{2m}+F\lvert q\rvert=E$. בנקודות המפנה $W'=0$.
       - kind: manipulation
-        text: $(W')^2/4=x\Rightarrow W'=2\sqrt{x}$
+        text: "$W'=\\pm\\sqrt{2m(E-F\\lvert q\\rvert)}=\\pm\\sqrt{1-2\\lvert q\\rvert}$,
+          נקודות המפנה $q_\\pm=\\pm E/F=\\pm0.5\\,\\text{m}$, ועבור $q\\ge0$:
+          $W=\\frac{\\sqrt{2m}}{F}\\cdot\\frac23\\left[E^{3/2}-(E-Fq)^{3/2}\\ri\
+          ght]=\\tfrac13\\left[1-(1-2q)^{3/2}\\right]$. גזירה לפי $E$ מתחת
+          לאינטגרל:
+          $t=\\int_0^q\\frac{m\\,dx}{\\sqrt{2m(E-Fx)}}=\\frac{\\sqrt{2mE}-\\sqr\
+          t{2m(E-Fq)}}{F}$."
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $5.2915$.
+        text: "$t(q)=\\tfrac12\\left[1-\\sqrt{1-2q}\\right]\\,\\text{s}$, ובנקודת המפנה
+          $t=0.5\\,\\text{s}$, ולכן חצי המחזור $2\\sqrt{2mE}/F=1\\,\\text{s}$.
+          ההיפוך נותן $q=2t-2t^2\\,\\text{m}$: האטה אחידה בתאוצה
+          $F/m=4\\,\\text{m/s}^2$ מן המהירות $2\\,\\text{m/s}$."
+  - prompt: כדור במסה $m=1$ נזרק מ־$q=0$ כלפי מעלה בתנע $p=10$, ו־$g=10$. מצאו את
+      $W$ בענף העולה, את הזמן עד השיא מתוך $\partial W/\partial E$, ואת $q(t)$.
+    level: mid
+    answer: "נפתור את $t(q)$ עבור $q$: $\\sqrt{2m(E-mgq)}=\\sqrt{2mE}-mgt$, ובריבוע
+      $q=\\frac{\\sqrt{2mE}}{m}t-\\frac{g}{2}t^2=10t-5t^2$. הכדור מגיע לשיא $5$
+      ב־$t=1$, והענף היורד ממשיך את אותה פרבולה."
+    solution:
+      - kind: law
+        text: $\frac{(W')^2}{2m}+mgq=E$, $W'=+\sqrt{2m(E-mgq)}$ ו־$t-t_0=\partial
+          W/\partial E$.
+      - kind: manipulation
+        text: "$E=p^2/2m=50$.
+          $W=\\int_0^q\\sqrt{2m(E-mgx)}\\,dx=\\frac{(2m)^{1/2}}{mg}\\cdot\\frac\
+          23\\left[E^{3/2}-(E-mgq)^{3/2}\\right]$. גזירה לפי $E$:
+          $t=\\frac{\\sqrt{2m}}{mg}\\left[\\sqrt E-\\sqrt{E-mgq}\\right]$. בשיא
+          $q=E/mg=5$ ולכן $t=\\sqrt{2mE}/mg=10/10=1$."
+      - kind: result
+        text: "נפתור את $t(q)$ עבור $q$: $\\sqrt{2m(E-mgq)}=\\sqrt{2mE}-mgt$, ובריבוע
+          $q=\\frac{\\sqrt{2mE}}{m}t-\\frac{g}{2}t^2=10t-5t^2$. הכדור מגיע לשיא
+          $5$ ב־$t=1$, והענף היורד ממשיך את אותה פרבולה."
+    id: W-10.3-07
+    objectives:
+      - OBJ-10.3-1
+      - OBJ-10.3-2
+  - prompt: מצאו את $W(q)$ ואת $q(t)$ עבור $H=\frac{p^2}{2m}+\frac12m\omega^2q^2$,
+      כאשר בזמן $t_0$ החלקיק עובר בראשית בתנע חיובי.
+    level: mid
+    answer: "$q(t)=A\\sin\\omega(t-t_0)$ ו־$p=W'=m\\omega A\\cos\\omega(t-t_0)$.
+      בדיקה: עבור $m=\\omega=1$ ו־$E=1$ נותן
+      $W(1)=\\tfrac12+\\tfrac\\pi4\\approx1.285$, הערך באיור השני."
+    solution:
+      - kind: law
+        text: $W'=\sqrt{2mE-m^2\omega^2q^2}$ ו־$\partial W/\partial E=t-t_0$, עם
+          $A=\sqrt{2E/m\omega^2}$.
+      - kind: manipulation
+        text: "$W=\\int_0^q\\sqrt{2mE-m^2\\omega^2x^2}\\,dx=\\frac{m\\omega}{2}\\left[q\
+          \\sqrt{A^2-q^2}+A^2\\arcsin\\frac qA\\right]$. הגזירה לפי $E$ פשוטה
+          יותר מתחת לאינטגרל: $\\frac{\\partial W}{\\partial
+          E}=\\int_0^q\\frac{m\\,dx}{\\sqrt{2mE-m^2\\omega^2x^2}}=\\frac1\\omega\
+          \\arcsin\\frac qA$."
+      - kind: result
+        text: "$q(t)=A\\sin\\omega(t-t_0)$ ו־$p=W'=m\\omega A\\cos\\omega(t-t_0)$.
+          בדיקה: עבור $m=\\omega=1$ ו־$E=1$ נותן
+          $W(1)=\\tfrac12+\\tfrac\\pi4\\approx1.285$, הערך באיור השני."
+    id: W-10.3-08
+    objectives:
+      - OBJ-10.3-1
+      - OBJ-10.3-2
+  - prompt: הראו שבפוטנציאל $V=q^4/4$ עם $m=1$ חצי המחזור הוא $T/2=2\sqrt2\,K_4/q_+$
+      עם $K_4=\int_0^1du/\sqrt{1-u^4}\approx1.311$, ומצאו אותו ב־$E=1$ וב־$E=4$.
+    level: bagrut
+    answer: "ב־$E=1$: $q_+=\\sqrt2$ ו־$T/2=2K_4\\approx2.622$. ב־$E=4$: $q_+=2$
+      ו־$T/2=\\sqrt2K_4\\approx1.854$. אלה הערכים שמציגה המעבדה בקוודרטורה,
+      באינטגרציה הנומרית ובנוסחה הסגורה."
+    solution:
+      - kind: law
+        text: $T/2=2\int_0^{q_+}\frac{dq}{\sqrt{2(E-V)}}$ בגלל הסימטריה, עם $E=q_+^4/4$.
+      - kind: manipulation
+        text: "נציב $q=q_+u$: $2(E-q^4/4)=\\frac{q_+^4}{2}(1-u^4)$, ולכן
+          $\\frac{dq}{\\sqrt{2(E-V)}}=\\frac{q_+\\,du}{q_+^2\\sqrt{1-u^4}/\\sqr\
+          t2}=\\frac{\\sqrt2}{q_+}\\frac{du}{\\sqrt{1-u^4}}$. כפול $2$ נותן
+          $T/2=2\\sqrt2K_4/q_+$."
+      - kind: result
+        text: "ב־$E=1$: $q_+=\\sqrt2$ ו־$T/2=2K_4\\approx2.622$. ב־$E=4$: $q_+=2$
+          ו־$T/2=\\sqrt2K_4\\approx1.854$. אלה הערכים שמציגה המעבדה בקוודרטורה,
+          באינטגרציה הנומרית ובנוסחה הסגורה."
+    id: W-10.3-09
+    objectives:
+      - OBJ-10.3-1
+      - OBJ-10.3-2
+  - prompt: חלקיק במסה $m=1$ נע במישור עם
+      $H=\frac{p_x^2+p_y^2}{2}+\frac{x^2}{2}+gy$, ו־$g=10$. בזמן $t=0$ הוא
+      בראשית עם $p_x=2$ ו־$p_y=5$. מצאו את קבועי ההפרדה ואת $x(t)$ ו־$y(t)$.
+    level: bagrut
+    answer: $x(t)=2\sin t$ ו־$y(t)=5t-5t^2$. כל קואורדינטה נעה בשעון משלה, והאנרגיה
+      הכוללת $14.5$ מתחלקת בין שתי דרגות החופש בלי מעבר ביניהן.
+    solution:
+      - kind: law
+        text: $S=W_x(x)+W_y(y)-(E_x+E_y)t$ עם $\frac{(W_x')^2}{2}+\frac{x^2}{2}=E_x$,
+          $\frac{(W_y')^2}{2}+gy=E_y$, ו־$\partial W_i/\partial E_i=t-t_i$.
+      - kind: manipulation
+        text: "$E_x=\\tfrac12\\cdot4=2$ ו־$E_y=\\tfrac12\\cdot25=12.5$. בציר $x$:
+          $\\partial W_x/\\partial E_x=\\arcsin(x/\\sqrt{2E_x})$, ולכן $x=2\\sin
+          t$. בציר $y$: $\\partial W_y/\\partial
+          E_y=\\frac{\\sqrt2}{g}\\left[\\sqrt{E_y}-\\sqrt{E_y-gy}\\right]$ בענף
+          העולה, ולכן $y=5t-5t^2$."
+      - kind: result
+        text: $x(t)=2\sin t$ ו־$y(t)=5t-5t^2$. כל קואורדינטה נעה בשעון משלה, והאנרגיה
+          הכוללת $14.5$ מתחלקת בין שתי דרגות החופש בלי מעבר ביניהן.
+    id: W-10.3-10
+    objectives:
+      - OBJ-10.3-1
+      - OBJ-10.3-2
+  - prompt: בפוטנציאל $V=q^4/4$ עם $m=1$ ו־$E=4$ נקודת המפנה היא $q_+=2$. העריכו את
+      הזמן שהחלקיק מבלה בקטע האחרון $1.9\le q\le2$ בדרכו אל נקודת המפנה, והשוו
+      לערך המדויק מן הקוודרטורה.
+    level: bagrut
+    answer: הזמן סופי אף שהמהירות מתאפסת, כי היא מתאפסת כמו שורש המרחק. הקירוב
+      הליניארי מחמיץ כ־$1\%$, כי הכוח קטן מעט לפני נקודת המפנה. בקטע של $0.01$
+      הקירוב נותן $0.0500$ והערך המדויק $0.0501$.
+    solution:
+      - kind: law
+        text: ליד נקודת מפנה $E-V\approx F(q_+-q)$ עם $F=V'(q_+)$, ולכן
+          $W'\approx\sqrt{2mF(q_+-q)}$.
+      - kind: manipulation
+        text: $F=q_+^3=8$.
+          $t\approx\int_{q_+-\delta}^{q_+}\frac{m\,dq}{\sqrt{2mF(q_+-q)}}=\sqrt{\frac{2m\delta}{F}}=\sqrt{\frac{0.2}{8}}\approx0.158$.
+          הקוודרטורה המדויקת נותנת $t(2)-t(1.9)\approx0.160$.
+      - kind: result
+        text: הזמן סופי אף שהמהירות מתאפסת, כי היא מתאפסת כמו שורש המרחק. הקירוב
+          הליניארי מחמיץ כ־$1\%$, כי הכוח קטן מעט לפני נקודת המפנה. בקטע של
+          $0.01$ הקירוב נותן $0.0500$ והערך המדויק $0.0501$.
+    id: W-10.3-11
+    objectives:
+      - OBJ-10.3-1
+      - OBJ-10.3-2
+  - id: W-10.3-12
+    level: bagrut
+    objectives:
+      - OBJ-10.3-1
+      - OBJ-10.3-2
+    prompt: חלקיק במסה $m=2$ נע בפוטנציאל $V=q^4/4$ באנרגיה $E=4$. מצאו בהפרדת
+      משתנים את נקודות המפנה ואת חצי המחזור, והשוו לחלקיק במסה $m=1$ באותה
+      אנרגיה.
+    answer: "נקודות המפנה $\\pm2$ אינן תלויות במסה, וחצי המחזור $2.622$, פי
+      $\\sqrt2$ מ־$1.854$ של מסה $1$: $T\\propto\\sqrt m$."
+    solution:
+      - kind: law
+        text: $\frac{(W')^2}{2m}+V=E$, $\frac
+          T2=\int_{q_-}^{q_+}\frac{m\,dq}{\sqrt{2m(E-V)}}$ עם
+          $K_4=\int_0^1\frac{du}{\sqrt{1-u^4}}\approx1.311$.
+      - kind: manipulation
+        text: "$q_\\pm=\\pm(4E)^{1/4}=\\pm2$. בהצבה $q=q_+u$: $2m(E-V)=2mE(1-u^4)$, ולכן
+          $\\frac
+          T2=2\\int_0^{q_+}\\frac{m\\,dq}{\\sqrt{2mE(1-u^4)}}=2q_+\\sqrt{\\frac\
+          {m}{2E}}K_4=2\\cdot2\\cdot\\frac12\\cdot1.311\\approx2.622$."
+      - kind: result
+        text: "נקודות המפנה $\\pm2$ אינן תלויות במסה, וחצי המחזור $2.622$, פי $\\sqrt2$
+          מ־$1.854$ של מסה $1$: $T\\propto\\sqrt m$."
 challenge: []

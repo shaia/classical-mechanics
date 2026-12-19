@@ -379,6 +379,68 @@ function scene(model:ModelId,x:number,b:number):[string,preact.JSX.Element]|null
    {dot(200+40*(x-1),Math.max(4,54-k*(x*x-2*q0*x)/3),5,accent)}
   </g>]
  }
+ case '10.1-0':{
+  const T=b,k=24
+  return ['הקו הישר מן הראשית אל האירוע (T, x) במישור הזמן והמקום',<g>
+   {line(60,52,360,52,'#888')}{line(60,6,60,98,'#888')}
+   {line(60,52,60+50*T,52-k*x/1.5,ink)}
+   {dot(60,52,4,'#888')}{dot(60+50*T,52-k*x/1.5,6,accent)}
+  </g>]
+ }
+ case '10.2-0':{
+  const t=b,k=14,S=(q:number)=>q*q/(2*t)
+  return ['פרופיל הפעולה S=q²/2t בזמן t, והשיפוע בנקודה הנבחרת',<g>
+   {line(50,94,350,94,'#888')}
+   {path(u=>{const q=-3+6*u;return [200+50*q,Math.max(4,94-k*S(q))]})}
+   {arrow(200+50*x,Math.max(4,94-k*S(x)),200+50*x+24,Math.max(4,94-k*S(x))-24*k*(x/t)/50,accent)}
+   {dot(200+50*x,Math.max(4,94-k*S(x)),5,accent)}
+  </g>]
+ }
+ case '10.3-0':{
+  const E=b,k=18,a=Math.sqrt(2*E)
+  return ['הפוטנציאל q²/2, קו האנרגיה ונקודות המפנה ±√(2E)',<g>
+   {path(u=>{const q=-3+6*u;return [200+50*q,Math.max(4,98-k*q*q/2)]},'#888')}
+   {line(200-50*Math.min(3,a),98-k*E,200+50*Math.min(3,a),98-k*E,ink)}
+   {dot(200-50*Math.min(3,a),98-k*E,4,ink)}{dot(200+50*Math.min(3,a),98-k*E,4,ink)}
+   {Math.abs(x)<=a&&dot(200+50*x,98-k*x*x/2,6,accent)}
+  </g>]
+ }
+ case '10.4-0':{
+  const l=b,E=-.3,e=Math.sqrt(Math.max(0,1+2*E*l*l)),p=l*l,k=14
+  const bound=1+2*E*l*l>=0
+  return [bound?'מסלול קפלר באנרגיה E=−0.3 ומעגל ברדיוס r':'אין תנועה: E נמוכה מן המינימום של הפוטנציאל האפקטיבי',<g>
+   {dot(170,52,4,'#888')}
+   {bound&&path(u=>{const f=2*PI*u,r=p/(1+e*cos(f));return [170+k*r*cos(f),52-k*r*sin(f)]})}
+   {path(u=>[170+k*x*cos(2*PI*u),52-k*x*sin(2*PI*u)],accent)}
+  </g>]
+ }
+ case '10.5-0':{
+  const E=Math.max(x,.01),w=b,k=16,aq=Math.sqrt(2*E)/w,ap=Math.sqrt(2*E),qm=(4*E)**.25
+  return ['מסלול המתנד (ירוק) ומסלול הפוטנציאל q⁴/4 (כתום) באותה אנרגיה',<g>
+   {line(40,52,360,52,'#888')}{line(200,4,200,100,'#888')}
+   {path(u=>[200+k*Math.min(9,aq)*cos(2*PI*u),52-k*ap*sin(2*PI*u)])}
+   {path(u=>{const q=qm*cos(2*PI*u);return [200+k*q,52-k*Math.sign(sin(2*PI*u))*Math.sqrt(Math.max(0,2*(E-q**4/4)))]},accent)}
+  </g>]
+ }
+ case '10.6-0':{
+  const r=b
+  return ['המסלול במישור (q₁, q₂) עד הזמן הנבחר',<g>
+   <rect x="150" y="4" width="100" height="96" fill="none" stroke="currentColor" opacity=".2"/>
+   <polyline stroke={ink} strokeWidth="1.2" fill="none" points={Array.from({length:Math.max(2,Math.ceil(x*20)+1)},(_,i)=>{const t=x*i/Math.max(1,Math.ceil(x*20));return (200+46*cos(t))+','+(52-44*cos(r*t))}).join(' ')}/>
+   {dot(200+46*cos(x),52-44*cos(r*x),5,accent)}
+  </g>]
+ }
+ case '10.7-0':{
+  const wi=b,wf=x,Ei=6,Ef=6*wf/wi
+  const ellipse=(E:number,w:number)=>[Math.sqrt(2*E)/w,Math.sqrt(2*E)]
+  const [qi,pi]=ellipse(Ei,wi),[qf,pf]=ellipse(Ef,wf)
+  const k=Math.min(44/Math.max(pi,pf),150/Math.max(qi,qf))
+  return ['אליפסה התחלתית (אפור) ואליפסה סופית בשינוי איטי (ירוק): אותו שטח',<g>
+   {line(40,52,360,52,'#888')}{line(200,4,200,100,'#888')}
+   {path(u=>[200+k*qi*cos(2*PI*u),52-k*pi*sin(2*PI*u)],'#888')}
+   {path(u=>[200+k*qf*cos(2*PI*u),52-k*pf*sin(2*PI*u)])}
+  </g>]
+ }
  default:return null
  }
 }

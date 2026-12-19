@@ -3,15 +3,221 @@ practice:
   - id: W-10.5-01
     objectives:
       - OBJ-10.5-1
+    level: basic
+    prompt: למתנד עם $m=1$ ו־$\omega=4$ יש אנרגיה $E=10$. מהי הפעולה $J$?
+    answer: $2.5$
+    solution:
+      - kind: reasoning
+        text: השטח של אליפסת האנרגיה, חלקי $2\pi$, הוא $E/\omega$.
+      - kind: result
+        text: $J=10/4=2.5$, והשטח שמקיף המסלול הוא $2\pi J\approx15.71$.
+  - id: W-10.5-02
+    objectives:
+      - OBJ-10.5-1
+    level: basic
+    prompt: חלקיק במסה $m=1$ נע בין שני קירות קשיחים במרחק $L=2$ באנרגיה $E=2$. מהי
+      הפעולה $J$?
+    answer: $1.273$
+    solution:
+      - kind: reasoning
+        text: המסלול במישור הפאזה הוא מלבן ברוחב $L$ ובגובה $2\sqrt{2mE}$.
+      - kind: result
+        text: התנע הוא $\pm2$, השטח $2\cdot4=8$ ו־$J=8/2\pi=4/\pi\approx1.273$.
+  - id: W-10.5-03
+    objectives:
+      - OBJ-10.5-2
     level: mid
-    prompt: למתנד אנרגיה 12 ותדירות זוויתית $x$. מה הפעולה? פתחו ביטוי כללי והציבו
-      $x=7$.
-    answer: $1.71429$
+    prompt: בקופסה עם $m=1$ ו־$L=\pi$ הפעולה היא $J=3$. מהי התדירות $\omega=dE/dJ$?
+    answer: $3$
+    solution:
+      - kind: reasoning
+        text: $E=\pi^2J^2/2mL^2$, ולכן $\omega=\pi^2J/mL^2$.
+      - kind: result
+        text: "כאן $E=J^2/2=4.5$ ו־$\\omega=J=3$. בדיקה: המהירות $v=\\sqrt{2E}=3$, הדרך
+          הלוך וחזור $2\\pi$ וזמן המחזור $2\\pi/3=2\\pi/\\omega$."
+  - id: W-10.5-04
+    objectives:
+      - OBJ-10.5-2
+    level: bagrut
+    prompt: בפוטנציאל $V=q^4/4$ מכפילים את הפעולה פי $2$. פי כמה גדלה האנרגיה?
+    answer: $2.52$
+    solution:
+      - kind: reasoning
+        text: $J\propto E^{3/4}$, ולכן $E\propto J^{4/3}$.
+      - kind: result
+        text: $2^{4/3}\approx2.520$. התדירות $\omega=\frac43E/J$ גדלה פי
+          $2^{1/3}\approx1.26$.
+  - id: W-10.5-05
+    objectives:
+      - OBJ-10.5-2
+    level: bagrut
+    prompt: בבעיית קפלר עם $m=k=1$ נתונים $J_r=1$ ו־$J_\theta+J_\phi=1$. מהי האנרגיה?
+    answer: $-0.125$
+    solution:
+      - kind: reasoning
+        text: $E=-mk^2/2(J_r+J_\theta+J_\phi)^2$.
+      - kind: result
+        text: $E=-1/(2\cdot2^2)=-0.125$. כל מצב עם אותו סכום, למשל מסלול מעגלי עם
+          $J_r=0$ ו־$\ell=2$, נמצא באותה אנרגיה.
+  - id: W-10.5-06
+    level: bagrut
+    objectives:
+      - OBJ-10.5-1
+      - OBJ-10.5-2
+    prompt: "חלקיק במסה $m$ מחובר לקפיץ עם תדירות $\\omega_0$ ונע רק בתחום $q\\ge0$:
+      ב־$q=0$ עומד קיר קשיח, והחלקיק מוחזר ממנו בהתנגשות אלסטית. מצאו את הפעולה
+      $J(E)$, את $H(J)$ ואת התדירות $\\omega=dH/dJ$. השתמשו בכלל בוהר–זומרפלד
+      $J=n\\hbar$ כדי למצוא את רמות האנרגיה, והשוו למרווח בין הרמות של מתנד
+      שלם."
+    answer: $J=\frac{1}{2\pi}\cdot\frac{2\pi E}{2\omega_0}=\frac{E}{2\omega_0}$,
+      $H=2\omega_0J$ ו־$\omega=2\omega_0$. זמן המחזור $\pi/\omega_0$, חצי מזה של
+      מתנד שלם, כי החלקיק עובר רק את החצי הימני של התנודה. הרמות הן
+      $E_n=2n\hbar\omega_0$, במרווח $2\hbar\omega_0$, כפול מזה של מתנד שלם.
+      בתורת הקוונטים הקיר מותיר רק את הרמות של המתנד השלם שבהן פונקציית הגל
+      מתאפסת ב־$q=0$, כלומר כל רמה שנייה, וגם שם המרווח $2\hbar\omega_0$.
     solution:
       - kind: law
-        text: $J=\frac1{2\pi}\oint p\,dq$
+        text: "המסלול במישור הפאזה הוא חצי אליפסה: קשת בתחום $q>0$, וקטע אנכי על הקיר
+          שבו התנע מתהפך בבת אחת. שטח האליפסה השלמה הוא $2\\pi E/\\omega_0$."
       - kind: manipulation
-        text: $J=\frac{\pi q_{\max}p_{\max}}{2\pi}=E/\omega=12/x$
+        text: $J=\frac{1}{2\pi}\cdot\frac{2\pi E}{2\omega_0}=\frac{E}{2\omega_0}$,
+          $H=2\omega_0J$ ו־$\omega=2\omega_0$. זמן המחזור $\pi/\omega_0$, חצי
+          מזה של מתנד שלם, כי החלקיק עובר רק את החצי הימני של התנודה.
+          $E_n=H(n\hbar)=2n\hbar\omega_0$. המרווח הוא
+          $\hbar\omega=2\hbar\omega_0$, כמו שקובע עקרון ההתאמה.
       - kind: result
-        text: בהצבת $x=7$ מתקבלת התוצאה $1.71429$.
+        text: הרמות הן $E_n=2n\hbar\omega_0$, במרווח $2\hbar\omega_0$, כפול מזה של מתנד
+          שלם. בתורת הקוונטים הקיר מותיר רק את הרמות של המתנד השלם שבהן פונקציית
+          הגל מתאפסת ב־$q=0$, כלומר כל רמה שנייה, וגם שם המרווח
+          $2\hbar\omega_0$.
+  - prompt: למתנד $H=\frac{p^2}{2m}+\frac12m\omega^2q^2$ חשבו את $W(q,J)$, את
+      $w=\partial W/\partial J$ ואת ההחלפה $q(w,J)$, והראו ש־$w$ גדלה ב־$2\pi$
+      במחזור אחד.
+    level: mid
+    answer: $q=\sqrt{2J/m\omega}\,\sin w$ ו־$p=\sqrt{2m\omega J}\,\cos w$, עם
+      $\Delta w=4\cdot\frac\pi2=2\pi$. זו ההחלפה של שיעור 9.6, שהתקבלה הפעם בלי
+      לנחש פונקציה יוצרת.
+    solution:
+      - kind: law
+        text: $J=E/\omega$, $\partial W/\partial q=\sqrt{2m\omega J-m^2\omega^2q^2}$
+          ו־$w=\partial W/\partial J$.
+      - kind: manipulation
+        text: $w=\int_0^q\frac{m\omega\,dq'}{\sqrt{2m\omega
+          J-m^2\omega^2q'^2}}=\arcsin\big(q\sqrt{m\omega/2J}\big)$ בענף $p>0$.
+          בענף $p<0$ הסימן של השורש מתהפך,
+          ו־$w=\pi-\arcsin\big(q\sqrt{m\omega/2J}\big)$. מחזור מלא עובר ארבעה
+          רבעים, כל אחד מוסיף $\pi/2$.
+      - kind: result
+        text: $q=\sqrt{2J/m\omega}\,\sin w$ ו־$p=\sqrt{2m\omega J}\,\cos w$, עם $\Delta
+          w=4\cdot\frac\pi2=2\pi$. זו ההחלפה של שיעור 9.6, שהתקבלה הפעם בלי לנחש
+          פונקציה יוצרת.
+    id: W-10.5-07
+    objectives:
+      - OBJ-10.5-1
+      - OBJ-10.5-2
+  - prompt: גוף קשיח מסתובב סביב ציר קבוע עם מומנט התמד $I$, $H=p_\phi^2/2I$. מצאו
+      את $J$, את $H(J)$, את $\omega$ ואת $w$.
+    level: mid
+    answer: "$\\omega=dH/dJ=J/I$, המהירות הזוויתית. כאן משתני הפעולה־זווית הם
+      המשתנים המקוריים: הזווית היא הזווית, והפעולה היא התנע הזוויתי."
+    solution:
+      - kind: law
+        text: "בתנועת סיבוב הלולאה היא סיבוב אחד:
+          $J=\\frac{1}{2\\pi}\\int_0^{2\\pi}p_\\phi\\,d\\phi$."
+      - kind: manipulation
+        text: $p_\phi$ קבוע, ולכן $J=p_\phi$ ו־$H=J^2/2I$. הפעולה המקוצרת היא $W=J\phi$,
+          ולכן $w=\partial W/\partial J=\phi$.
+      - kind: result
+        text: "$\\omega=dH/dJ=J/I$, המהירות הזוויתית. כאן משתני הפעולה־זווית הם המשתנים
+          המקוריים: הזווית היא הזווית, והפעולה היא התנע הזוויתי."
+    id: W-10.5-08
+    objectives:
+      - OBJ-10.5-1
+      - OBJ-10.5-2
+  - prompt: למטוטלת $H=\frac{p^2}2+1-\cos q$ חשבו את השטח שמקיף המסלול המפריד $E=2$,
+      ואת הפעולות של ליברציה ושל סיבוב בקרבתו.
+    level: bagrut
+    answer: $J\to8/\pi\approx2.546$ מלמטה ו־$J\to4/\pi\approx1.273$ מלמעלה. הפעולה
+      קופצת פי $2$, והתדירות שואפת לאפס משני הצדדים.
+    solution:
+      - kind: law
+        text: על המסלול המפריד $p^2=2(1+\cos q)=4\cos^2(q/2)$.
+      - kind: manipulation
+        text: $\oint p\,dq=2\int_{-\pi}^{\pi}2\cos\frac q2\,dq=8\big[\sin\frac
+          q2\big]_{-\pi}^{\pi}=16$. ליברציה ממש מתחת ל־$E=2$ מקיפה את כל השטח.
+          סיבוב ממש מעליו מכסה רק את השטח שמעל הציר, $8$, לאורך $2\pi$.
+      - kind: result
+        text: $J\to8/\pi\approx2.546$ מלמטה ו־$J\to4/\pi\approx1.273$ מלמעלה. הפעולה
+          קופצת פי $2$, והתדירות שואפת לאפס משני הצדדים.
+    id: W-10.5-09
+    objectives:
+      - OBJ-10.5-1
+      - OBJ-10.5-2
+  - prompt: בבעיית קפלר $E=-mk^2/2J^2$ עם $J=J_r+J_\theta+J_\phi$. מצאו את זמן
+      המחזור, והראו שהוא תלוי רק בחצי הציר הארוך $a=-k/2E$.
+    level: bagrut
+    answer: $T=\frac{2\pi J^3}{mk^2}=2\pi\sqrt{\frac mk}\,a^{3/2}$. זמן המחזור תלוי
+      רק ב־$a$, כי $E$ תלויה רק בסכום הפעולות ולא באופן שבו הוא מתחלק בין $J_r$
+      לתנע הזוויתי.
+    solution:
+      - kind: law
+        text: $\omega=\partial E/\partial J$ ו־$T=2\pi/\omega$.
+      - kind: manipulation
+        text: $\omega=mk^2/J^3$. מ־$E=-k/2a$ ומ־$E=-mk^2/2J^2$ נובע $J^2=mka$, ולכן
+          $J^3=(mka)^{3/2}$.
+      - kind: result
+        text: $T=\frac{2\pi J^3}{mk^2}=2\pi\sqrt{\frac mk}\,a^{3/2}$. זמן המחזור תלוי רק
+          ב־$a$, כי $E$ תלויה רק בסכום הפעולות ולא באופן שבו הוא מתחלק בין $J_r$
+          לתנע הזוויתי.
+    id: W-10.5-10
+    objectives:
+      - OBJ-10.5-1
+      - OBJ-10.5-2
+  - prompt: השתמשו בכלל $J=n\hbar$ כדי למצוא את רמות האנרגיה של מתנד הרמוני ושל
+      חלקיק בקופסה באורך $L$, והשוו את המרווחים בין הרמות לתדירויות הקלאסיות.
+    level: bagrut
+    answer: "המרווח בין רמות סמוכות הוא בקירוב $\\hbar\\,dE/dJ=\\hbar\\omega$: במתנד
+      בדיוק, ובקופסה עד כדי תיקון יחסי $1/2n$. התדירות הקלאסית היא תדירות הקרינה
+      במעבר בין רמות סמוכות, וזה עקרון ההתאמה של בוהר."
+    solution:
+      - kind: law
+        text: $H(J)=\omega J$ במתנד ו־$H(J)=\pi^2J^2/2mL^2$ בקופסה.
+      - kind: manipulation
+        text: במתנד $E_n=n\hbar\omega$, ובקופסה $E_n=\frac{\pi^2\hbar^2n^2}{2mL^2}$.
+          בקופסה $E_{n+1}-E_n=\frac{\pi^2\hbar^2(2n+1)}{2mL^2}$, ואילו
+          $\hbar\omega(J)=\frac{\pi^2\hbar^2n}{mL^2}$ ב־$J=n\hbar$.
+      - kind: result
+        text: "המרווח בין רמות סמוכות הוא בקירוב $\\hbar\\,dE/dJ=\\hbar\\omega$: במתנד
+          בדיוק, ובקופסה עד כדי תיקון יחסי $1/2n$. התדירות הקלאסית היא תדירות
+          הקרינה במעבר בין רמות סמוכות, וזה עקרון ההתאמה של בוהר."
+    id: W-10.5-11
+    objectives:
+      - OBJ-10.5-1
+      - OBJ-10.5-2
+  - id: W-10.5-12
+    level: bagrut
+    objectives:
+      - OBJ-10.5-1
+      - OBJ-10.5-2
+    prompt: חלקיק במסה $m$ נע בפוטנציאל $V=c\,q^6$. השתמשו בתלות של הפעולה באנרגיה
+      כדי למצוא את התדירות כפונקציה של $J$ ואת הממוצעים בזמן של האנרגיה הקינטית
+      והפוטנציאלית.
+    answer: "$\\omega\\propto J^{1/2}$: מסלולים גדולים מהירים יותר. $\\langle
+      K\\rangle=3E/4$ ו־$\\langle V\\rangle=E/4$, כלומר $\\langle
+      K\\rangle=3\\langle V\\rangle=\\frac n2\\langle V\\rangle$, בהתאם למשפט
+      הוויריאל."
+    solution:
+      - kind: law
+        text: $J\propto E^{\frac12+\frac1n}$ בפוטנציאל $c\lvert q\rvert^n$,
+          $\omega=dE/dJ$, ו־$\langle2K\rangle=\frac1T\oint p\,dq=\omega J$.
+      - kind: manipulation
+        text: "עבור $n=6$: $J\\propto E^{2/3}$, ולכן $E\\propto J^{3/2}$
+          ו־$\\omega=\\frac{dE}{dJ}=\\frac32\\frac EJ\\propto J^{1/2}$. מכאן
+          $\\omega J=\\frac32E$, כלומר $\\langle K\\rangle=\\frac34E$
+          ו־$\\langle V\\rangle=E-\\langle K\\rangle=\\frac14E$."
+      - kind: result
+        text: "$\\omega\\propto J^{1/2}$: מסלולים גדולים מהירים יותר. $\\langle
+          K\\rangle=3E/4$ ו־$\\langle V\\rangle=E/4$, כלומר $\\langle
+          K\\rangle=3\\langle V\\rangle=\\frac n2\\langle V\\rangle$, בהתאם
+          למשפט הוויריאל."
 challenge: []
