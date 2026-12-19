@@ -4,9 +4,10 @@ import assert from 'node:assert/strict'
 export const units=new Map()
 export const review=[]
 export const vocabulary=[]
-for(const file of fs.readdirSync('scripts/mechanics').sort()){
- if(!/^\d-\d\.md$/.test(file))continue
- const slug=file.slice(0,3), id=slug.replace('-','.')
+for(const file of fs.readdirSync('scripts/mechanics').sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))){
+ if(!/^\d+-\d+\.md$/.test(file))continue
+ try{
+ const slug=file.slice(0,-3), id=slug.replace('-','.'), [chapter,order]=slug.split('-').map(Number)
  const [header,theory,experiment,extension,exercises,assessment,closing,explore]=fs.readFileSync('scripts/mechanics/'+file,'utf8').trim().replace(/\r/g,'').split(/\n@@\n/)
  assert.ok(explore?.startsWith('<Explore '),id)
  const [meta,opening,vote,lab,term]=header.split('\n').map(s=>s.split('|'))
@@ -15,7 +16,7 @@ for(const file of fs.readdirSync('scripts/mechanics').sort()){
  vocabulary.push({id:'idea-'+slug,term:name,definition,lesson:id,en:''})
  const [title,intro]=opening
  const [prompt,correct,other,third,reason]=vote
- const answer=(+slug[2]+Number(slug[0]))%3
+ const answer=(order+chapter)%3
  const choices=[other,third]
  choices.splice(answer,0,correct)
  const rows=exercises.split('\n').map(line=>line.split('|'))
@@ -35,7 +36,7 @@ for(const file of fs.readdirSync('scripts/mechanics').sort()){
   return '<Spread fig="fig-'+slug+'-'+index+'" n="'+id+'אב'[index]+'" caption="'+lab[index]+'">\n<MechanicsPlot slot="figure" client:load model="'+id+'-'+index+'" />'
  }
  const investigation=fs.readFileSync('scripts/sections/lab-'+slug+'.mdx','utf8').trim()
- const guided=['4','5','6','7','8','9'].includes(slug[0])
+ const guided=chapter>=4
  const sequence=guided?fs.readFileSync('scripts/sections/study-'+slug+'.mdx','utf8').trim().split(/\r?\n@@\r?\n/):[]
  if(guided){
   assert.equal(sequence.length,3,id)
@@ -58,4 +59,9 @@ for(const file of fs.readdirSync('scripts/mechanics').sort()){
   '<Summary>','<Term id="idea-'+slug+'">'+name+'</Term> — '+definition,closing,'</Summary>','</Page>'
  ].join('\n\n')
  units.set(id,{section,goals,subtitle,questions,written,advanced})
+ }catch(error){
+  // LENIENT=1 skips a lesson whose sources are still being written, so parallel authors can regenerate
+  if(!process.env.LENIENT)throw error
+  console.warn('skipping',file+':',error.message)
+ }
 }

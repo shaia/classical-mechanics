@@ -64,8 +64,8 @@ export function writeLesson(save,fields,questions){
 }
 
 export function writeReview(save,n,chapter){
- if(n>9)return false
- const problems=[...lines('problems'),...review].filter(([id])=>id.startsWith(n+'.'))
+ if(n>10||!fs.existsSync('scripts/sections/summary-'+n+'.mdx'))return false
+ const problems=[...lines('problems'),...review].filter(([id])=>id.split('.')[0]===String(n))
  const questions=problems.map(([id,title,prompt,...parts],index)=>({
   id:'Q-'+n+'-bagrut-'+(index+1),type:'bagrut',prompt,title,
   parts:[0,1].map(i=>{
